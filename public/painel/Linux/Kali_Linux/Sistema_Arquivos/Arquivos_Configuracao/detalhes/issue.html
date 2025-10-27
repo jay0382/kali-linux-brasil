@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/issue - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/issue - Mensagem de Login do Sistema</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/issue</code> é um arquivo de configuração de texto simples que controla a mensagem exibida antes do prompt de login em terminais locais (TTYs). Esta mensagem é frequentemente usada para exibir informações do sistema, avisos de segurança ou identificação personalizada.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o /etc/issue</h2>
+       <p>Este arquivo define a mensagem que aparece nos terminais locais antes do login.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Exibir mensagem pré-login em TTYs</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/issue</pre></li>
+          <li><pre><code><strong>Quando é exibido</strong></code> - Antes do prompt de login em consoles</pre></li>
+          <li><pre><code><strong>Escopo</strong></code> - Apenas terminais locais (não SSH)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Códigos de Escape e Variáveis</h2>
+       <p>O arquivo issue suporta códigos especiais para informações dinâmicas do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>\d</strong></code> - Data atual</pre></li>
+          <li><pre><code><strong>\l</strong></code> - Nome do terminal (TTY)</pre></li>
+          <li><pre><code><strong>\m</strong></code> - Arquitetura da máquina</pre></li>
+          <li><pre><code><strong>\n</strong></code> - Nome do host (hostname)</pre></li>
+          <li><pre><code><strong>\o</strong></code> - Nome do domínio</pre></li>
+          <li><pre><code><strong>\r</strong></code> - Versão do kernel</pre></li>
+          <li><pre><code><strong>\t</strong></code> - Hora atual</pre></li>
+          <li><pre><code><strong>\s</strong></code> - Nome do sistema operacional</pre></li>
+          <li><pre><code><strong>\v</strong></code> - Versão do sistema operacional</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos Práticos</h2>
+       <p>Diferentes configurações para o arquivo issue.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Configuração Padrão</strong></code>
+Kali GNU/Linux Rolling \n \l</pre></li>
+          <li><pre><code><strong>Com informações do sistema</strong></code>
+Bem-vindo ao \s \v em \n
+Data: \d Hora: \t
+Terminal: \l
+
+Por favor, faça login</pre></li>
+          <li><pre><code><strong>Mensagem de segurança</strong></code>
+AVISO: Sistema restrito
+Acesso autorizado somente
+Data: \d Hora: \t
+\n (\m)</pre></li>
+          <li><pre><code><strong>Personalizado corporativo</strong></code>
+Empresa XYZ - Sistema Seguro
+Servidor: \n - Kernel: \r
+Acesso monitorado e auditado</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Relacionados</h2>
+       <p>Comandos para visualizar e testar o arquivo issue.</p>
+       <ul class="commands">
+          <li><pre><code><strong>cat /etc/issue</strong></code> - Exibe o conteúdo do arquivo</pre></li>
+          <li><pre><code><strong>sudo nano /etc/issue</strong></code> - Edita o arquivo</pre></li>
+          <li><pre><code><strong>agetty --show-issue</strong></code> - Mostra como a mensagem será renderizada</pre></li>
+          <li><pre><code><strong>Ctrl + Alt + F1-F6</strong></code> - Acessa TTYs para testar</pre></li>
+          <li><pre><code><strong>systemctl get-default</strong></code> - Verifica o target padrão</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos que controlam mensagens de login e banners.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/issue.net</strong></code> - Banner para logins via SSH</pre></li>
+          <li><pre><code><strong>/etc/motd</strong></code> - Message of the Day (após login)</pre></li>
+          <li><pre><code><strong>/etc/ssh/sshd_config</strong></code> - Configura Banner do SSH</pre></li>
+          <li><pre><code><strong>/etc/default/console-setup</strong></code> - Configuração do console</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Diferença entre /etc/issue e /etc/issue.net</h2>
+       <p>Entenda quando cada arquivo é usado.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/issue</strong></code> - Terminais locais (TTY1-TTY6)</pre></li>
+          <li><pre><code><strong>/etc/issue.net</strong></code> - Conexões de rede (SSH, telnet)</pre></li>
+          <li><pre><code><strong>Visualização</strong></code> - issue: TTY local, issue.net: SSH</pre></li>
+          <li><pre><code><strong>Configuração SSH</strong></code> - Banner /etc/issue.net requer opção no sshd_config</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Resumo dos Códigos de Escape</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Código</th>
+                  <th>Função</th>
+                  <th>Exemplo de Saída</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>\d</td>
+                  <td>Data atual</td>
+                  <td>Segunda-feira, 15 de Janeiro 2024</td>
+              </tr>
+              <tr>
+                  <td>\l</td>
+                  <td>Nome do terminal</td>
+                  <td>tty1, tty2, etc</td>
+              </tr>
+              <tr>
+                  <td>\m</td>
+                  <td>Arquitetura</td>
+                  <td>x86_64, i686, armv7l</td>
+              </tr>
+              <tr>
+                  <td>\n</td>
+                  <td>Hostname</td>
+                  <td>kali, ubuntu, servidor</td>
+              </tr>
+              <tr>
+                  <td>\r</td>
+                  <td>Versão do kernel</td>
+                  <td>6.1.0-kali5-amd64</td>
+              </tr>
+              <tr>
+                  <td>\t</td>
+                  <td>Hora atual</td>
+                  <td>14:30:25</td>
+              </tr>
+              <tr>
+                  <td>\s</td>
+                  <td>Nome do SO</td>
+                  <td>Kali GNU/Linux</td>
+              </tr>
+              <tr>
+                  <td>\v</td>
+                  <td>Versão do SO</td>
+                  <td>2023.4, Rolling</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Comparação: issue vs motd</h2>
+       <p>Diferenças entre as mensagens pré e pós-login:</p>
+       <table>
+          <thead>
+              <tr>
+                  <th>Arquivo</th>
+                  <th>Quando é exibido</th>
+                  <th>Propósito</th>
+                  <th>Exemplo de Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>/etc/issue</td>
+                  <td>Antes do login</td>
+                  <td>Identificação do sistema</td>
+                  <td>Banner de boas-vindas, avisos legais</td>
+              </tr>
+              <tr>
+                  <td>/etc/motd</td>
+                  <td>Após login bem-sucedido</td>
+                  <td>Comunicação com usuário</td>
+                  <td>Avisos do sistema, manutenção</td>
+              </tr>
+              <tr>
+                  <td>/etc/issue.net</td>
+                  <td>Antes do login SSH</td>
+                  <td>Banner para conexões remotas</td>
+                  <td>Avisos de segurança para acesso remoto</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configuração para SSH</h2>
+       <p>Como usar o issue.net para banners SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Habilitar Banner SSH</strong></code>
+# Edite /etc/ssh/sshd_config
+Banner /etc/issue.net</pre></li>
+          <li><pre><code><strong>Reiniciar SSH</strong></code>
+sudo systemctl restart ssh</pre></li>
+          <li><pre><code><strong>Testar Banner</strong></code>
+ssh user@localhost</pre></li>
+          <li><pre><code><strong>Exemplo issue.net</strong></code>
+AVISO: Sistema de Segurança
+Acesso restrito a pessoal autorizado
+Todas as atividades são monitoradas
+Servidor: \n - \s \v</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas e Segurança</h2>
+       <p>Recomendações para uso eficiente e seguro.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Minimize informações</strong></code> - Evite revelar detalhes do sistema</pre></li>
+          <li><pre><code><strong>Avisos legais</strong></code> - Use para políticas de acesso</pre></li>
+          <li><pre><code><strong>Mantenha atualizado</strong></code> - Revise mensagens periodicamente</pre></li>
+          <li><pre><code><strong>Teste em TTY</strong></code> - Sempre verifique a renderização</pre></li>
+          <li><pre><code><strong>Backup</strong></code> - Mantenha backup da configuração original</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Um exemplo realista para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/issue (corporativo)</strong></code>
+#######################################
+#        EMPRESA XYZ - TI             #
+#      SISTEMA RESTRITO               #
+#######################################
+Servidor: \n
+Sistema: \s \v - Kernel: \r
+Data: \d - Hora: \t - Terminal: \l
+
+AVISO: Acesso exclusivo para pessoal autorizado.
+       Todas as atividades são logadas.
+#######################################</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

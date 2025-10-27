@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevTools (F12) - Portal Hackers Brasil</title>
+  <link rel="stylesheet" href="../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<header class="header-container">
+  <img src="../../images/Portal.jpg" class="logo">
+  <h1>Explorando o DevTools (F12)</h1>
+
+  <nav>
+    <a href="../../inicio.html">Início</a>
+    <a href="ferramentas.html">Ferramentas</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+</header>
+
+<body>
+  <div class="container">
+
+    <section class="introducao">
+      <h2>O que é o DevTools?</h2>
+      <p>O DevTools é uma poderosa ferramenta embutida nos navegadores modernos como Google Chrome, Firefox, Edge e Opera. Ela permite inspeção, modificação e depuração de qualquer site em tempo real.</p>
+      <p>Para abrir o DevTools, pressione <strong>F12</strong> ou clique com o botão direito em qualquer elemento da página e escolha <strong>“Inspecionar”</strong>.</p>
+      <img src="image/devtools_geral.png" alt="Visão geral do DevTools">
+    </section>
+
+    <section class="console">
+      <h2>Console</h2>
+      <p>O console permite executar comandos JavaScript, visualizar logs, erros e interagir com o DOM da página.</p>
+      <ul class="commands">
+        <li>
+          <pre><code><strong>document.cookie</strong></code> - Mostra os cookies disponíveis da sessão atual.</pre>
+        </li>
+        <li>
+          <pre><code><strong>document.querySelector('h1').innerText = 'Texto alterado'</strong></code> - Altera o texto de um título H1 na página.</pre>
+        </li>
+        <li>
+          <pre><code><strong>fetch('https://api.site.com/dados')</strong></code> - Realiza uma requisição GET diretamente do console.</pre>
+        </li>
+      </ul>
+      <p>É possível usar o console para simular ataques XSS, capturar sessões e até burlar restrições simples em sites mal configurados.</p>
+      <img src="image/devtools_console.png" alt="Console JavaScript no DevTools">
+    </section>
+
+    <section class="elements">
+      <h2>Elements</h2>
+      <p>Nesta aba é possível inspecionar o código HTML e CSS da página em tempo real. Você pode modificar qualquer parte do DOM e ver os resultados imediatamente.</p>
+      <ul class="commands">
+        <li>
+          <pre><code><strong>Clique direito → Inspecionar</strong></code> - Leva você diretamente ao elemento selecionado.</pre>
+        </li>
+        <li>
+          <pre><code><strong>Altere classes e estilos</strong></code> - Edite cores, fontes, tamanhos e veja a mudança instantaneamente.</pre>
+        </li>
+      </ul>
+      <p>Essa ferramenta é muito útil para testes visuais, debugging de layout e até para descobrir senhas escondidas em inputs HTML (type="password").</p>
+      <img src="image/devtools_elements.png" alt="Inspecionando elementos com DevTools">
+    </section>
+
+    <section class="network">
+      <h2>Network</h2>
+      <p>A aba Network permite monitorar todas as requisições feitas pelo navegador: HTML, CSS, JavaScript, imagens, APIs, etc. É essencial para debugging de carregamento e análise de desempenho.</p>
+      <ul class="commands">
+        <li>
+          <pre><code><strong>F5 com Network aberto</strong></code> - Recarrega a página e registra todas as requisições feitas.</pre>
+        </li>
+        <li>
+          <pre><code><strong>Filtro por tipo (JS, XHR, Img...)</strong></code> - Permite visualizar apenas determinados tipos de requisições.</pre>
+        </li>
+        <li>
+          <pre><code><strong>Clique em uma linha → Headers</strong></code> - Mostra cabeçalhos HTTP, cookies e parâmetros enviados.</pre>
+        </li>
+      </ul>
+      <p>É muito útil para capturar APIs, interceptar tokens, analisar vazamentos de dados e até descobrir rotas privadas de um site.</p>
+      <img src="image/devtools_network.png" alt="Aba Network do DevTools">
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <p>Na aba Sources, você acessa todo o código-fonte carregado pelo navegador, inclusive arquivos JavaScript, imagens e conteúdos dinâmicos. Também pode usar breakpoints para depuração.</p>
+      <ul class="commands">
+        <li>
+          <pre><code><strong>Ctrl+P</strong></code> - Abre a busca rápida por arquivos carregados.</pre>
+        </li>
+        <li>
+          <pre><code><strong>Adicione breakpoints</strong></code> - Clique na linha desejada de um script para pausar a execução ali.</pre>
+        </li>
+        <li>
+          <pre><code><strong>LocalStorage e SessionStorage</strong></code> - Também são acessíveis por Sources → Storage.</pre>
+        </li>
+      </ul>
+      <p>Essa aba é essencial para quem deseja analisar scripts maliciosos, interceptar valores de formulários ou entender como funciona a lógica de determinada aplicação.</p>
+      <img src="image/devtools_sources.png" alt="Aba Sources mostrando arquivos e breakpoints">
+    </section>
+
+    <section class="application">
+      <h2>Application</h2>
+      <p>A aba Application exibe todos os dados armazenados pelo site no navegador, como cookies, cache, IndexedDB, LocalStorage, SessionStorage e service workers.</p>
+      <ul class="commands">
+        <li>
+          <pre><code><strong>Cookies</strong></code> - Veja e edite cookies de sessão, autenticação e rastreamento.</pre>
+        </li>
+        <li>
+          <pre><code><strong>LocalStorage / SessionStorage</strong></code> - Armazenamento local de variáveis e dados de sessão.</pre>
+        </li>
+        <li>
+          <pre><code><strong>Service Workers</strong></code> - Scripts em background que controlam cache e notificações.</pre>
+        </li>
+      </ul>
+      <p>Com essas ferramentas é possível, por exemplo, importar cookies de outro navegador para logar em um site sem senha (como você faz com Facebook ou Wigle).</p>
+      <img src="image/devtools_application.png" alt="Aba Application com cookies e armazenamento local">
+    </section>
+
+    <section class="performance">
+      <h2>Performance</h2>
+      <p>A aba Performance permite gravar e analisar o comportamento do site durante o carregamento e execução. Ideal para identificar gargalos, travamentos e lentidão.</p>
+      <ul class="commands">
+        <li>
+          <pre><code><strong>Click em "Record" e recarregue a página</strong></code> - Grava todos os eventos de performance em tempo real.</pre>
+        </li>
+        <li>
+          <pre><code><strong>Flame chart</strong></code> - Mostra graficamente o tempo gasto em cada operação (scripts, layout, render, etc).</pre>
+        </li>
+        <li>
+          <pre><code><strong>FPS e memória</strong></code> - Útil para detectar lentidões causadas por animações ou loops pesados.</pre>
+        </li>
+      </ul>
+      <p>Ferramenta muito utilizada por desenvolvedores e também útil para analistas de segurança que desejam verificar execução oculta de scripts pesados ou comportamento anormal durante o carregamento de páginas maliciosas.</p>
+      <img src="image/devtools_performance.png" alt="Aba Performance com análise de carregamento">
+    </section>
+
+    <section class="memory">
+      <h2>Memory</h2>   
+      <p>Com a aba Memory é possível tirar snapshots da memória usada pela aplicação e identificar vazamentos ou uso excessivo de objetos JavaScript.</p>
+      <ul class="commands">
+        <li>
+          <pre><code><strong>Take Snapshot</strong></code> - Gera uma imagem da memória atual, permitindo filtrar objetos e tipos.</pre>
+        </li>
+        <li>
+          <pre><code><strong>Comparison View</strong></code> - Compara dois snapshots e mostra o que aumentou ou diminuiu.</pre>
+        </li>
+        <li>
+          <pre><code><strong>Garbage Collection</strong></code> - Força limpeza de objetos não utilizados.</pre>
+        </li>
+      </ul>
+      <p>Além de ajudar no desempenho, pode ser útil em investigação de malwares web que sobrecarregam a memória do navegador ou deixam objetos persistentes intencionalmente.</p>
+      <img src="image/devtools_memory.png" alt="Análise de memória no DevTools">
+    </section>
+ 
+    <section class="security">
+      <h2>Security</h2> 
+      <p>A aba Security fornece uma visão geral da segurança da página, como certificados HTTPS, conexões criptografadas, recursos bloqueados e mixed content.</p>
+      <ul class="commands">
+        <li>
+          <pre><code><strong>Verificar certificado SSL</strong></code> - Mostra validade, emissor e tipo de criptografia usado.</pre>
+        </li>
+        <li>
+          <pre><code><strong>Mixed Content</strong></code> - Detecta recursos HTTP carregados dentro de páginas HTTPS.</pre>
+        </li>
+        <li>
+          <pre><code><strong>Policy Violations</strong></code> - Indica falhas em políticas de segurança (CSP, HSTS, etc).</pre>
+        </li>
+        </ul>
+        <p>Essencial para analistas e pentesters que querem avaliar rapidamente se o site está aplicando medidas básicas de segurança na camada de transporte.</p>
+        <img src="image/devtools_security.png" alt="Aba Security mostrando certificado HTTPS e políticas de segurança">
+    </section>
+
+
+  </div>
+
+   <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

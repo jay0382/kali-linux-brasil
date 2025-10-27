@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nmap</title>
+    <link rel="stylesheet" href="../../../../componentes/estilo-global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header-container">
+        <img src="../../../../images/Portal.jpg" class="logo">
+ 
+        <h1>Nmap</h1>
+
+          <nav>
+                <a href="index.html">Início</a>
+                <a href="comandos.html">Comandos</a>
+                <a href="scripts.html">Scripts</a>
+          </nav>
+    </header>
+
+    <div class="container">
+        
+        <section class="introducao">
+            <h2>O que é o Nmap?</h2>
+            <p>
+               O <strong>Nmap (Network Mapper)</strong> é uma ferramenta de código aberto usada para varredura de redes
+               e auditoria de segurança. Ela permite descobrir hosts ativos, serviços, sistemas operacionais e possíveis
+                vulnerabilidades em uma rede.
+            </p>
+
+            <h3>História e criação</h3>
+            <p>
+               O Nmap foi criado em <strong>1997</strong> por <strong>Gordon Lyon</strong>, também conhecido pelo pseudônimo <em>Fyodor</em>. 
+               Inicialmente, ele surgiu como um projeto pessoal para facilitar a descoberta de máquinas ativas e serviços em redes, 
+               mas rapidamente se tornou uma ferramenta essencial em segurança da informação.
+            </p>
+
+            <h3>Objetivo e importância</h3>
+            <p>
+               A principal função do Nmap é mapear redes e identificar possíveis pontos vulneráveis. Ele é amplamente usado por:
+            <ul>
+               <li>Profissionais de segurança para testes de penetração;</li>
+               <li>Administradores de redes para monitoramento e inventário de dispositivos;</li>
+               <li>Estudantes e pesquisadores para aprender sobre protocolos, portas e serviços de rede.</li>
+            </ul>
+            </p>
+
+            <h3>Principais recursos</h3>
+            <p>O Nmap possui diversos recursos avançados, como:</p>
+            <ul>
+               <li>Detecção de hosts ativos em uma rede;</li>
+               <li>Identificação de portas abertas e serviços em execução;</li>
+               <li>Detecção de sistema operacional e versão do serviço;</li>
+               <li>Scripts para detecção de vulnerabilidades (Nmap Scripting Engine - NSE);</li>
+               <li>Escaneamento de rede em grande escala, útil para auditorias corporativas.</li>
+            </ul>
+
+            <h3>Versões e manutenção</h3>
+            <p>
+               O Nmap continua sendo mantido e atualizado por Gordon Lyon e a comunidade open source. Ele está disponível para 
+               Linux, Windows e macOS, e possui interfaces gráficas como o <strong>Zenmap</strong>, que facilitam o uso para iniciantes.
+            </p>
+
+            <p>Para mais informações, acesse a página oficial de documentação do Nmap:</p>
+            <a href="https://nmap.org/man/pt_BR/" target="_blank">Página de documentação do Nmap</a>
+        </section>
+
+
+        <section>
+            <h2>Instalando o Nmap</h2>
+            <p>No Kali Linux, o Nmap já vem instalado. Mas caso precise reinstalar, use o comando:</p>
+            <pre><code>sudo apt install nmap</code></pre>
+        </section>
+
+        <section class="alias">
+            <h2>🔹 Escaneamento Básico (Qualquer Rede)</h2>
+            <p>Comandos essenciais para começar:</p>
+            <ul class="commands">
+               <li>
+                  <pre><code>nmap 192.168.1.1</code> - Escaneia um único IP</pre>
+               </li>
+                  <p><strong>Explicação:</strong> sem parâmetros adicionais, o Nmap escaneia as portas TCP mais comuns no IP alvo.</p>
+               
+               <li>
+                  <pre><code>nmap 192.168.1.1/24</code> - Escaneia toda a sub-rede</pre>
+               </li>
+                  <p><strong>Explicação:</strong> o sufixo <code>/24</code> indica máscara de rede (255 endereços IP). Aqui ele tenta escanear todos os hosts.</p>
+               
+               <li>
+                  <pre><code>nmap -p 80 192.168.1.1</code> - Verifica se a porta 80 está aberta</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-p</code> especifica portas. Neste exemplo, apenas a porta <code>80</code> (HTTP) é verificada.</p>
+               
+               <li>
+                  <pre><code>nmap -sV 192.168.1.1</code> - Descobre serviços e versões rodando no IP</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-sV</code> habilita detecção de versão dos serviços em portas abertas.</p>
+               
+               <li>
+                  <pre><code>nmap -O 192.168.1.1</code> - Tenta identificar o sistema operacional</pre>
+               </li>  
+                  <p><strong>Explicação:</strong> <code>-O</code> ativa fingerprinting para identificar o Sistema Operacional do host.</p>
+            </ul>
+        </section>
+
+        <section class="alias">
+            <h2>🖧 Escaneamento Interno (LAN)</h2>
+            <p>Quando você está dentro da mesma rede local:</p>
+            <ul class="commands">
+               <li>
+                  <pre><code>nmap -sn 192.168.10.0/24</code> - Descobrir hosts ativos via ARP (padrão na LAN)</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-sn</code> desabilita scan de portas e faz apenas descoberta de hosts (ping/ARP).</p>
+        
+               <li>
+                  <pre><code>nmap -sn -PR 192.168.10.0/24</code> - Força ARP Ping explicitamente</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-PR</code> força uso de ARP para detectar hosts ativos na LAN.</p>
+        
+               <li>
+                  <pre><code>nmap -O -F 192.168.10.0/24</code> - Detectar hosts e tentar identificar o SO</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-O</code> identifica SO e <code>-F</code> acelera o scan, verificando apenas portas mais comuns.</p>
+        
+               <li>
+                  <pre><code>nmap -p 554 --open 192.168.10.0/24</code> - Encontrar câmeras IP (porta RTSP)</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-p 554</code> foca na porta RTSP (streaming de vídeo). <code>--open</code> mostra apenas hosts com essa porta aberta.</p>
+            </ul>
+        </section>
+
+        <section class="alias">
+            <h2>🌍 Escaneamento Externo (WAN / Internet)</h2>
+            <p>Quando o alvo está fora da sua rede local:</p>
+            <ul class="commands">
+               <li>
+                  <pre><code>nmap -sn -PE scanme.nmap.org</code> - Ping ICMP clássico</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-PE</code> envia pacotes ICMP Echo (ping). Útil em redes externas.</p>
+        
+               <li>
+                  <pre><code>nmap -sn -PS80,443 scanme.nmap.org</code> - Ping TCP SYN em portas web</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-PS</code> envia SYN para portas especificadas (aqui 80 e 443).</p>
+         
+               <li>
+                  <pre><code>nmap -sn -PA22 scanme.nmap.org</code> - Ping TCP ACK (bypass firewall stateful)</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-PA</code> envia pacotes ACK. Bom contra firewalls stateful.</p>
+        
+               <li>
+                  <pre><code>nmap -sn -PU53 scanme.nmap.org</code> - Ping UDP na porta 53 (DNS)</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-PU</code> testa pacotes UDP. Porta 53 (DNS) é bastante usada.</p>
+        
+               <li>
+                  <pre><code>nmap -sn -PE -PS80,443 -PA22 -PU53 scanme.nmap.org</code> - Combinação para maior eficácia</pre>
+               </li>
+                  <p><strong>Explicação:</strong> mistura ICMP, TCP SYN, TCP ACK e UDP para aumentar as chances de resposta.</p>
+        
+               <li>
+                  <pre><code>nmap -sn -PO1,2 scanme.nmap.org</code> - Ping por protocolo IP (ICMP e IGMP)</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-PO</code> envia pacotes de protocolos específicos (1=ICMP, 2=IGMP).</p>
+            </ul>
+        </section>
+
+        <section class="alias">
+            <h2>⚡ Escaneamento Avançado</h2>
+            <p>Comandos usados em auditoria de segurança:</p>
+            <ul class="commands">
+               <li>
+                  <pre><code>nmap -A 192.168.1.1</code> - Scan completo (SO, versão, scripts NSE, traceroute)</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-A</code> habilita detecção avançada (SO, versão, scripts, traceroute).</p>
+        
+               <li>
+                  <pre><code>nmap -Pn 192.168.1.1</code> - Ignora ping e assume host ativo</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-Pn</code> pula a fase de host discovery e trata todos como ativos.</p>
+     
+               <li>
+                  <pre><code>nmap --script=vuln 192.168.1.1</code> - Busca vulnerabilidades conhecidas</pre>
+               </li>
+                  <p><strong>Explicação:</strong> executa scripts da categoria <code>vuln</code> do NSE (Nmap Scripting Engine).</p>
+     
+               <li>
+                  <pre><code>nmap -sS 192.168.1.1</code> - TCP SYN Scan (furtivo)</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-sS</code> faz um scan furtivo enviando SYN sem completar a conexão.</p>
+     
+               <li>
+                  <pre><code>nmap -sU 192.168.1.1</code> - Escaneamento de portas UDP</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-sU</code> escaneia serviços que usam UDP, como DNS, SNMP, etc.</p>
+        
+               <li>
+                  <pre><code>nmap -A -T4 192.168.10.0/24</code> - Scan completo e rápido de toda a rede</pre>
+               </li>
+                  <p><strong>Explicação:</strong> <code>-T4</code> acelera o scan em redes estáveis. Bom para LANs.</p>
+      
+               <li>
+                  <pre><code>nmap -sS -sV -O -Pn 192.168.1.xxx</code> - Varredura furtiva + detecção de serviços e SO</pre>
+               </li>
+                  <p><strong>Explicação:</strong> combina <code>-sS</code> (furtivo), <code>-sV</code> (versões), <code>-O</code> (SO) e <code>-Pn</code> (ignora ping).</p>
+            </ul>
+        </section>
+
+        <section class="tables">
+            <h2>📊 Resumo: Quando usar cada técnica</h2>
+            <table>
+               <thead>
+                   <tr>
+                       <th>Cenário</th>
+                       <th>Melhor técnica</th>
+                       <th>Observação</th>
+                   </tr>
+               </thead>
+               <tbody>
+                   <tr>
+                       <td>LAN (rede interna)</td>
+                       <td><code>-PR</code> (ARP Ping)</td>
+                       <td>Mais rápido e confiável</td>
+                   </tr>
+                   <tr>
+                       <td>WAN (externa)</td>
+                       <td><code>-PE</code>, <code>-PS</code>, <code>-PA</code>, <code>-PU</code></td>
+                       <td>Combinar métodos aumenta eficácia</td>
+                   </tr>
+                   <tr>
+                       <td>Rede filtrada</td>
+                       <td><code>-PU</code>, <code>-PO</code></td>
+                       <td>Pode escapar de bloqueios de ICMP/TCP</td>
+                   </tr>
+                   <tr>
+                       <td>Scan passivo</td>
+                       <td><code>-sL</code></td>
+                       <td>Apenas resolve nomes, não envia pacotes</td>
+                   </tr>
+               </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Conclusão</h2>
+            <p>
+                O Nmap é uma ferramenta essencial para profissionais de segurança e redes.
+                Seu uso responsável pode ajudar a identificar falhas antes que atacantes explorem vulnerabilidades.
+            </p>
+        </section>
+
+    </div>
+
+     <footer>
+            <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+        <div class="redes-sociais">
+            <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+     </footer>
+
+</body>
+</html>

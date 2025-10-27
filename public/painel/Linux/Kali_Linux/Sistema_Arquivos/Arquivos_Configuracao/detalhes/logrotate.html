@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/logrotate.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/logrotate.conf - Configuração do Logrotate</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/logrotate.conf</code> é o arquivo de configuração principal do Logrotate, uma ferramenta para gerenciar a rotação, compressão e remoção de arquivos de log do sistema. Ele define políticas globais para todos os logs do sistema.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o logrotate.conf</h2>
+       <p>Arquivo de configuração principal que define políticas globais de rotação de logs.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar políticas de rotação de logs</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/logrotate.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Diretivas globais e definições específicas</pre></li>
+          <li><pre><code><strong>Includes</strong></code> - /etc/logrotate.d/*</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo logrotate.conf.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Diretivas globais</strong></code> - diretiva valor</pre></li>
+          <li><pre><code><strong>Definições específicas</strong></code> - /caminho/arquivo.log { ... }</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Includes</strong></code> - include /etc/logrotate.d</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - rotate 4</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Rotação</h2>
+       <p>Diretivas que controlam a rotação de arquivos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Número de rotações</strong></code>
+rotate 4</pre></li>
+          <li><pre><code><strong>Frequência</strong></code>
+daily
+weekly
+monthly</pre></li>
+          <li><pre><code><strong>Tamanho máximo</strong></code>
+size 100M</pre></li>
+          <li><pre><code><strong>Compactação</strong></code>
+compress</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Tempo</h2>
+       <p>Diretivas relacionadas a tempo e datas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Frequência de rotação</strong></code>
+daily
+weekly
+monthly
+yearly</pre></li>
+          <li><pre><code><strong>Dataext</strong></code>
+dateext
+dateformat .%Y-%m-%d</pre></li>
+          <li><pre><code><strong>Maxage</strong></code>
+maxage 365</pre></li>
+          <li><pre><code><strong>Mintime</strong></code>
+mintime 1</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Compactação</h2>
+       <p>Diretivas para compressão de logs.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Habilitar compressão</strong></code>
+compress</pre></li>
+          <li><pre><code><strong>Compressão atrasada</strong></code>
+delaycompress</pre></li>
+          <li><pre><code><strong>Método de compressão</strong></code>
+compresscmd /usr/bin/xz
+compressext .xz</pre></li>
+          <li><pre><code><strong>Opções de compressão</strong></code>
+compressoptions -9</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Script</h2>
+       <p>Execução de scripts durante a rotação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Pré-rotação</strong></code>
+prerotate
+    /usr/bin/command
+endscript</pre></li>
+          <li><pre><code><strong>Pós-rotação</strong></code>
+postrotate
+    /bin/kill -HUP pid
+endscript</pre></li>
+          <li><pre><code><strong>Primeira ação</strong></code>
+firstaction
+    /bin/echo "Starting rotation"
+endscript</pre></li>
+          <li><pre><code><strong>Última ação</strong></code>
+lastaction
+    /bin/echo "Rotation complete"
+endscript</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Criação</h2>
+       <p>Diretivas para criação de novos arquivos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Criar novo arquivo</strong></code>
+create</pre></li>
+          <li><pre><code><strong>Permissões</strong></code>
+create 0644 root root</pre></li>
+          <li><pre><code><strong>Modo de criação</strong></code>
+createolddir 0755</pre></li>
+          <li><pre><code><strong>Copy truncate</strong></code>
+copytruncate</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Erro</h2>
+       <p>Tratamento de erros e condições especiais.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Ignorar erros</strong></code>
+missingok</pre></li>
+          <li><pre><code><strong>Ignorar arquivos vazios</strong></code>
+notifempty</pre></li>
+          <li><pre><code><strong>Se compartilhado</strong></code>
+sharedscripts</pre></li>
+          <li><pre><code><strong>Forçar rotação</strong></code>
+force</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Logrotate Relacionados</h2>
+       <p>Comandos úteis para gerenciar o Logrotate.</p>
+       <ul class="commands">
+          <li><pre><code><strong>logrotate /etc/logrotate.conf</strong></code> - Executar rotação manual</pre></li>
+          <li><pre><code><strong>logrotate -d /etc/logrotate.conf</strong></code> - Modo debug</pre></li>
+          <li><pre><code><strong>logrotate -f /etc/logrotate.conf</strong></code> - Forçar rotação</pre></li>
+          <li><pre><code><strong>logrotate -v /etc/logrotate.conf</strong></code> - Modo verbose</pre></li>
+          <li><pre><code><strong>systemctl status cron</strong></code> - Verificar agendador</pre></li>
+          <li><pre><code><strong>crontab -l</strong></code> - Verificar agendamentos</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do Logrotate.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/logrotate.d/</strong></code> - Configurações específicas</pre></li>
+          <li><pre><code><strong>/etc/cron.daily/logrotate</strong></code> - Script de execução diária</pre></li>
+          <li><pre><code><strong>/var/lib/logrotate.status</strong></code> - Status da rotação</pre></li>
+          <li><pre><code><strong>/var/lib/logrotate/</strong></code> - Dados do Logrotate</pre></li>
+          <li><pre><code><strong>/etc/anacrontab</strong></code> - Agendamento alternativo</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Opções de Frequência</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Frequência</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>daily</td>
+                  <td>Rotação diária</td>
+                  <td>Logs de alta atividade</td>
+              </tr>
+              <tr>
+                  <td>weekly</td>
+                  <td>Rotação semanal</td>
+                  <td>Logs de média atividade</td>
+              </tr>
+              <tr>
+                  <td>monthly</td>
+                  <td>Rotação mensal</td>
+                  <td>Logs de baixa atividade</td>
+              </tr>
+              <tr>
+                  <td>yearly</td>
+                  <td>Rotação anual</td>
+                  <td>Logs de arquivamento</td>
+              </tr>
+              <tr>
+                  <td>size</td>
+                  <td>Baseado em tamanho</td>
+                  <td>Logs de crescimento rápido</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Opções de Compressão</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Opção</th>
+                  <th>Descrição</th>
+                  <th>Performance</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>gzip</td>
+                  <td>Compressão padrão</td>
+                  <td>Boa</td>
+              </tr>
+              <tr>
+                  <td>bzip2</td>
+                  <td>Melhor compressão</td>
+                  <td>Lenta</td>
+              </tr>
+              <tr>
+                  <td>xz</td>
+                  <td>Excelente compressão</td>
+                  <td>Muito lenta</td>
+              </tr>
+              <tr>
+                  <td>lzma</td>
+                  <td>Similar ao xz</td>
+                  <td>Lenta</td>
+              </tr>
+              <tr>
+                  <td>compress</td>
+                  <td>Compressão antiga</td>
+                  <td>Rápida</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes tipos de logs.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Logs do Sistema</strong></code>
+# Logs do sistema - rotação semanal
+/var/log/syslog
+/var/log/messages
+{
+    rotate 4
+    weekly
+    missingok
+    notifempty
+    compress
+    delaycompress
+    sharedscripts
+    postrotate
+        /bin/kill -HUP $(cat /var/run/rsyslogd.pid 2> /dev/null) 2> /dev/null || true
+    endscript
+}</pre></li>
+          <li><pre><code><strong>Logs de Serviços Web</strong></code>
+# Apache/Nginx - rotação diária
+/var/log/apache2/*.log
+/var/log/nginx/*.log
+{
+    daily
+    missingok
+    rotate 52
+    compress
+    delaycompress
+    notifempty
+    create 0640 www-data adm
+    sharedscripts
+    postrotate
+        # Apache
+        /etc/init.d/apache2 reload > /dev/null
+        # Nginx
+        /etc/init.d/nginx reload > /dev/null
+    endscript
+}</pre></li>
+          <li><pre><code><strong>Logs de Banco de Dados</strong></code>
+# MySQL - rotação baseada em tamanho
+/var/log/mysql.log
+/var/log/mysql/mysql.log
+/var/log/mysql/mysql-slow.log
+{
+    daily
+    rotate 7
+    size 100M
+    missingok
+    compress
+    notifempty
+    create 640 mysql adm
+    postrotate
+        # Just if mysqld is really running
+        if test -x /usr/bin/mysqladmin && \
+           /usr/bin/mysqladmin ping &>/dev/null
+        then
+           /usr/bin/mysqladmin flush-logs
+        fi
+    endscript
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Avançadas</h2>
+       <p>Exemplos de configurações complexas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Múltiplos padrões</strong></code>
+# Múltiplos arquivos com padrões
+/var/log/httpd/*log {
+    missingok
+    notifempty
+    sharedscripts
+    delaycompress
+    postrotate
+        /bin/kill -USR1 $(cat /var/run/httpd.pid 2>/dev/null) 2> /dev/null || true
+    endscript
+}</pre></li>
+          <li><pre><code><strong>Rotação com data</strong></code>
+# Rotações com data no nome
+/var/log/myapp/*.log {
+    daily
+    rotate 30
+    dateext
+    dateformat .%Y-%m-%d
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}</pre></li>
+          <li><pre><code><strong>Configuração complexa</strong></code>
+# Configuração com múltiplas opções
+/var/log/complex-app/*.log {
+    missingok
+    notifempty
+    daily
+    rotate 365
+    compress
+    compresscmd /bin/xz
+    compressext .xz
+    compressoptions -9
+    delaycompress
+    dateext
+    dateformat -%Y%m%d
+    extension .log
+    create 0644 appuser appgroup
+    sharedscripts
+    prerotate
+        echo "$(date): Starting log rotation" >> /var/log/rotation.log
+    endscript
+    postrotate
+        /usr/bin/pkill -HUP -f "myapp"
+    endscript
+    lastaction
+        echo "$(date): Log rotation completed" >> /var/log/rotation.log
+    endscript
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com o Logrotate.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Testar configuração</strong></code>
+# Testar configuração
+logrotate -d /etc/logrotate.conf
+
+# Testar com verbose
+logrotate -v /etc/logrotate.conf
+
+# Forçar rotação
+logrotate -f /etc/logrotate.conf</pre></li>
+          <li><pre><code><strong>Problemas de permissão</strong></code>
+# Verificar permissões
+ls -la /var/log/
+ls -la /etc/logrotate.d/
+
+# Verificar status
+cat /var/lib/logrotate/status
+
+# Verificar se cron está executando
+systemctl status cron</pre></li>
+          <li><pre><code><strong>Problemas de execução</strong></code>
+# Executar manualmente
+logrotate -v /etc/logrotate.conf
+
+# Verificar logs do cron
+grep logrotate /var/log/syslog
+
+# Verificar scripts pós-rotação
+ps aux | grep HUP</pre></li>
+          <li><pre><code><strong>Problemas de espaço</strong></code>
+# Verificar espaço em disco
+df -h /var/log/
+
+# Verificar tamanho dos logs
+ls -lh /var/log/*.log
+
+# Limpar logs antigos
+find /var/log -name "*.gz" -mtime +30 -delete</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do Logrotate.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use include</strong></code> - Separe configurações por serviço</pre></li>
+          <li><pre><code><strong>Configure retenção</strong></code> - Baseado em requisitos legais</pre></li>
+          <li><pre><code><strong>Monitore espaço</strong></code> - Ajuste rotate conforme necessidade</pre></li>
+          <li><pre><code><strong>Teste scripts</strong></code> - Valide pré/pós-rotação</pre></li>
+          <li><pre><code><strong>Use compressão</strong></code> - Economize espaço em disco</pre></li>
+          <li><pre><code><strong>Documente políticas</strong></code> - Mantenha registro das configurações</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do logrotate.conf para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/logrotate.conf - Exemplo Completo</strong></code>
+# /etc/logrotate.conf
+# Configuração global do logrotate para ambiente corporativo
+#
+# Políticas globais de rotação de logs - use /etc/logrotate.d/ para configurações específicas
+
+# ===== CONFIGURAÇÕES GLOBAIS =====
+
+# Rotacionar logs semanalmente
+weekly
+
+# Manter 4 semanas de logs
+rotate 4
+
+# Criar novos arquivos de log após rotação (modo, proprietário, grupo)
+create
+
+# Usar extensão de data para arquivos antigos
+dateext
+
+# Formato da data (YYYY-MM-DD)
+dateformat .%Y-%m-%d
+
+# Compactar arquivos antigos
+compress
+
+# Usar compressão xz para melhor taxa
+compresscmd /usr/bin/xz
+uncompresscmd /usr/bin/unxz
+compressext .xz
+
+# Opções de compressão (máxima compressão)
+compressoptions -9
+
+# Compactar na próxima rotação (evita compactar log atual)
+delaycompress
+
+# Não reclamar se arquivo de log estiver missing
+missingok
+
+# Não rotacionar se arquivo estiver vazio
+notifempty
+
+# Número de dias para manter logs (backup)
+maxage 365
+
+# Tamanho mínimo do arquivo para considerar rotação
+minsize 1M
+
+# ===== CONFIGURAÇÕES DE SISTEMA =====
+
+# Incluir configurações específicas de pacotes
+include /etc/logrotate.d
+
+# ===== CONFIGURAÇÕES ESPECÍFICAS GLOBAIS =====
+
+# Logs do sistema
+/var/log/syslog
+/var/log/messages
+{
+    rotate 4
+    weekly
+    postrotate
+        /usr/bin/systemctl kill -s HUP rsyslog.service
+    endscript
+}
+
+# Logs de auth
+/var/log/auth.log
+/var/log/secure
+{
+    rotate 4
+    weekly
+    postrotate
+        /usr/bin/systemctl reload rsyslog
+    endscript
+}
+
+# Logs de debug
+/var/log/debug
+{
+    rotate 2
+    weekly
+    size 10M
+    notifempty
+    compress
+    delaycompress
+}
+
+# Logs do kernel
+/var/log/kern.log
+{
+    rotate 4
+    weekly
+    compress
+    delaycompress
+    postrotate
+        /usr/bin/systemctl kill -s HUP rsyslog.service
+    endscript
+}
+
+# ===== CONFIGURAÇÕES DE APLICAÇÕES =====
+
+# Logs do Apache
+/var/log/apache2/*.log {
+    daily
+    missingok
+    rotate 52
+    compress
+    delaycompress
+    notifempty
+    create 0640 www-data adm
+    sharedscripts
+    postrotate
+        if /etc/init.d/apache2 status > /dev/null ; then \
+            /etc/init.d/apache2 reload > /dev/null; \
+        fi;
+    endscript
+}
+
+# Logs do Nginx
+/var/log/nginx/*.log {
+    daily
+    missingok
+    rotate 52
+    compress
+    delaycompress
+    notifempty
+    create 0640 www-data adm
+    sharedscripts
+    postrotate
+        invoke-rc.d nginx rotate >/dev/null 2>&1
+    endscript
+}
+
+# Logs do MySQL
+/var/log/mysql.log /var/log/mysql/mysql.log /var/log/mysql/mysql-slow.log /var/log/mysql/error.log {
+    daily
+    rotate 7
+    missingok
+    compress
+    delaycompress
+    notifempty
+    create 640 mysql adm
+    postrotate
+        # Just if mysqld is really running
+        if test -x /usr/bin/mysqladmin && \
+           /usr/bin/mysqladmin ping &>/dev/null
+        then
+           /usr/bin/mysqladmin flush-logs
+        fi
+    endscript
+}
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA =====
+
+# Logs de firewall
+/var/log/ufw.log
+/var/log/firewall.log
+{
+    weekly
+    rotate 13
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 root adm
+}
+
+# Logs de auditoria
+/var/log/audit/audit.log
+{
+    weekly
+    rotate 4
+    compress
+    delaycompress
+    notifempty
+    size 100M
+    postrotate
+        /usr/bin/systemctl kill -s HUP auditd.service 2>/dev/null || true
+    endscript
+}
+
+# ===== CONFIGURAÇÕES DE BACKUP =====
+
+# Logs de backup
+/var/log/backup.log
+{
+    monthly
+    rotate 6
+    compress
+    delaycompress
+    missingok
+    notifempty
+    size 1G
+}
+
+# ===== CONFIGURAÇÕES DE MONITORAMENTO =====
+
+# Logs de monitoramento
+/var/log/monitoring/*.log
+{
+    daily
+    rotate 30
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    create 0644 monitoring monitoring
+}
+
+# ===== CONFIGURAÇÕES DE APLICAÇÕES PERSONALIZADAS =====
+
+# Aplicação corporativa
+/var/log/myapp/*.log
+{
+    daily
+    rotate 90
+    compress
+    compresscmd /usr/bin/xz
+    compressext .xz
+    compressoptions -9
+    delaycompress
+    dateext
+    dateformat .%Y-%m-%d
+    missingok
+    notifempty
+    copytruncate
+    create 0644 appuser appgroup
+    sharedscripts
+    prerotate
+        echo "$(date): Starting rotation for myapp" >> /var/log/rotation.log
+    endscript
+    postrotate
+        /usr/bin/pkill -HUP -f "myapp"
+    endscript
+    lastaction
+        echo "$(date): Rotation completed for myapp" >> /var/log/rotation.log
+    endscript
+}
+
+# ===== CONFIGURAÇÕES DE PERFORMANCE =====
+
+# Logs de alta performance
+/var/log/high-volume/*.log
+{
+    size 100M
+    rotate 10
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    create 0644 appuser appgroup
+}
+
+# ===== CONFIGURAÇÕES DE ARQUIVAMENTO =====
+
+# Logs para arquivamento longo
+/var/log/archive/*.log
+{
+    monthly
+    rotate 36
+    compress
+    compresscmd /usr/bin/xz
+    compressext .xz
+    delaycompress
+    dateext
+    dateformat .%Y-%m
+    missingok
+    notifempty
+    create 0644 root root
+}
+
+# ===== NOTAS =====
+#
+# Comandos úteis:
+# logrotate -d /etc/logrotate.conf  # Debug mode
+# logrotate -f /etc/logrotate.conf  # Forçar rotação
+# logrotate -v /etc/logrotate.conf  # Verbose mode
+#
+# Agendamento: /etc/cron.daily/logrotate
+# Status: /var/lib/logrotate/status
+#
+# Sempre teste em modo debug antes de produção!
+
+# ===== FIM DO ARQUIVO =====</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>~/.bashrc - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>~/.bashrc - Configuração do Bash</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>~/.bashrc</code> é o arquivo de configuração pessoal do shell Bash para sessões interativas não-login. Ele é executado toda vez que você abre um novo terminal e é onde usuários personalizam seu ambiente de trabalho, definem aliases, funções e variáveis de ambiente.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o .bashrc</h2>
+       <p>Este arquivo personaliza o comportamento do Bash para cada usuário.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar o shell Bash para sessões interativas</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - ~/.bashrc (diretório home do usuário)</pre></li>
+          <li><pre><code><strong>Quando é executado</strong></code> - Em cada novo terminal/sessão interativa</pre></li>
+          <li><pre><code><strong>Escopo</strong></code> - Apenas para o usuário específico</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Aliases Úteis</h2>
+       <p>Atalhos para comandos frequentes.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Navegação</strong></code>
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias ..='cd ..'
+alias ...='cd ../..'</pre></li>
+          <li><pre><code><strong>Sistema</strong></code>
+alias update='sudo apt update && sudo apt upgrade'
+alias reboot='sudo reboot'
+alias shutdown='sudo shutdown -h now'
+alias psg='ps aux | grep'</pre></li>
+          <li><pre><code><strong>Segurança</strong></code>
+alias nmap='nmap --privileged'
+alias wireshark='wireshark 2>/dev/null &'
+alias msfconsole='msfconsole --quiet -x "db_connect -y ~/.msf4/database.yml"'</pre></li>
+          <li><pre><code><strong>Git</strong></code>
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+alias gl='git log --oneline --graph'</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Funções Personalizadas</h2>
+       <p>Funções úteis para automatizar tarefas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Extrair arquivos</strong></code>
+extract() {
+    if [ -f $1 ] ; then
+        case $1 in
+            *.tar.bz2)   tar xjf $1     ;;
+            *.tar.gz)    tar xzf $1     ;;
+            *.bz2)       bunzip2 $1     ;;
+            *.rar)       unrar e $1     ;;
+            *.gz)        gunzip $1      ;;
+            *.tar)       tar xf $1      ;;
+            *.tbz2)      tar xjf $1     ;;
+            *.tgz)       tar xzf $1     ;;
+            *.zip)       unzip $1       ;;
+            *.Z)         uncompress $1  ;;
+            *.7z)        7z x $1        ;;
+            *)           echo "'$1' cannot be extracted via extract()" ;;
+        esac
+    else
+        echo "'$1' is not a valid file"
+    fi
+}</pre></li>
+          <li><pre><code><strong>Navegação melhorada</strong></code>
+# Cria diretório e entra nele
+mkcd() {
+    mkdir -p "$1" && cd "$1"
+}
+
+# Encontra arquivo
+ff() {
+    find . -type f -iname "*$1*"
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Variáveis de Ambiente</h2>
+       <p>Configurações que afetam o comportamento do shell.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Editor padrão</strong></code>
+export EDITOR=vim
+export VISUAL=vim</pre></li>
+          <li><pre><code><strong>Histórico</strong></code>
+export HISTSIZE=10000
+export HISTFILESIZE=20000
+export HISTCONTROL=ignoreboth:erasedups
+shopt -s histappend</pre></li>
+          <li><pre><code><strong>PATH personalizado</strong></code>
+export PATH=$PATH:$HOME/bin:$HOME/.local/bin:/usr/local/go/bin</pre></li>
+          <li><pre><code><strong>Ferramentas de segurança</strong></code>
+export MSF_DATABASE_CONFIG=$HOME/.msf4/database.yml
+export BURP_PROXY="http://127.0.0.1:8080"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Prompt Personalizado</h2>
+       <p>Customização do prompt do terminal.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Prompt colorido</strong></code>
+PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '</pre></li>
+          <li><pre><code><strong>Com Git branch</strong></code>
+parse_git_branch() {
+    git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/ (\1)/'
+}
+PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[01;31m\]$(parse_git_branch)\[\033[00m\]\$ '</pre></li>
+          <li><pre><code><strong>Prompt minimalista</strong></code>
+PS1='\W \$ '</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Úteis para Bashrc</h2>
+       <p>Comandos para gerenciar e testar o .bashrc.</p>
+       <ul class="commands">
+          <li><pre><code><strong>source ~/.bashrc</strong></code> - Recarrega o .bashrc</pre></li>
+          <li><pre><code><strong>. ~/.bashrc</strong></code> - Alternativa para recarregar</pre></li>
+          <li><pre><code><strong>nano ~/.bashrc</strong></code> - Editar o arquivo</pre></li>
+          <li><pre><code><strong>cp ~/.bashrc ~/.bashrc.backup</strong></code> - Fazer backup</pre></li>
+          <li><pre><code><strong>bash -x</strong></code> - Executar Bash em modo debug</pre></li>
+          <li><pre><code><strong>type alias_name</strong></code> - Verificar se alias existe</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração do Bash.</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.bash_profile</strong></code> - Executado em login shells</pre></li>
+          <li><pre><code><strong>~/.profile</strong></code> - Configurações de sessão de login</pre></li>
+          <li><pre><code><strong>~/.bash_logout</strong></code> - Executado no logout</pre></li>
+          <li><pre><code><strong>/etc/bash.bashrc</strong></code> - Configuração global do Bash</pre></li>
+          <li><pre><code><strong>~/.inputrc</strong></code> - Configurações do readline</pre></li>
+          <li><pre><code><strong>~/.bash_aliases</strong></code> - Aliases em arquivo separado</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Cores do Prompt</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Cor</th>
+                  <th>Código</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Preto</td>
+                  <td>\[\033[0;30m\]</td>
+                  <td>Texto normal</td>
+              </tr>
+              <tr>
+                  <td>Vermelho</td>
+                  <td>\[\033[0;31m\]</td>
+                  <td>Erros, alertas</td>
+              </tr>
+              <tr>
+                  <td>Verde</td>
+                  <td>\[\033[0;32m\]</td>
+                  <td>Sucesso, usuário</td>
+              </tr>
+              <tr>
+                  <td>Amarelo</td>
+                  <td>\[\033[0;33m\]</td>
+                  <td>Avisos</td>
+              </tr>
+              <tr>
+                  <td>Azul</td>
+                  <td>\[\033[0;34m\]</td>
+                  <td>Diretório, informações</td>
+              </tr>
+              <tr>
+                  <td>Magenta</td>
+                  <td>\[\033[0;35m\]</td>
+                  <td>Destaque</td>
+              </tr>
+              <tr>
+                  <td>Ciano</td>
+                  <td>\[\033[0;36m\]</td>
+                  <td>Comentários</td>
+              </tr>
+              <tr>
+                  <td>Branco</td>
+                  <td>\[\033[0;37m\]</td>
+                  <td>Texto padrão</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Variáveis de Prompt</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Variável</th>
+                  <th>Significado</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>\u</td>
+                  <td>Nome do usuário</td>
+                  <td>kali</td>
+              </tr>
+              <tr>
+                  <td>\h</td>
+                  <td>Nome do host</td>
+                  <td>localhost</td>
+              </tr>
+              <tr>
+                  <td>\w</td>
+                  <td>Diretório atual completo</td>
+                  <td>/home/kali/projects</td>
+              </tr>
+              <tr>
+                  <td>\W</td>
+                  <td>Nome do diretório atual</td>
+                  <td>projects</td>
+              </tr>
+              <tr>
+                  <td>\$</td>
+                  <td># para root, $ para usuários</td>
+                  <td>$</td>
+              </tr>
+              <tr>
+                  <td>\t</td>
+                  <td>Hora atual (24h)</td>
+                  <td>14:30:25</td>
+              </tr>
+              <tr>
+                  <td>\d</td>
+                  <td>Data atual</td>
+                  <td>Mon Jan 15</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Aliases e funções para pentesting.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Ferramentas de rede</strong></code>
+alias myip='curl ifconfig.me'
+alias ports='netstat -tulanp'
+alias listen='netstat -tulanp | grep LISTEN'</pre></li>
+          <li><pre><code><strong>Scanning</strong></code>
+alias nmap-fast='nmap -F -T5'
+alias nmap-full='nmap -sS -sU -T4 -A -v'
+alias nmap-os='nmap -O'</pre></li>
+          <li><pre><code><strong>Metasploit</strong></code>
+alias msf='msfconsole --quiet -x "db_connect -y ~/.msf4/database.yml"'
+alias msfdb='systemctl start postgresql && msfdb init'</pre></li>
+          <li><pre><code><strong>Wireless</strong></code>
+alias wlan-mon='sudo airmon-ng start wlan0'
+alias wlan-man='sudo airmon-ng stop wlan0mon'</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para um .bashrc eficiente.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup regular</strong></code> - Mantenha backup do .bashrc</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - Documente aliases e funções complexas</pre></li>
+          <li><pre><code><strong>Teste incremental</strong></code> - Adicione uma coisa por vez</pre></li>
+          <li><pre><code><strong>Organização</strong></code> - Use arquivos separados para aliases complexos</pre></li>
+          <li><pre><code><strong>Performance</strong></code> - Evite comandos lentos no .bashrc</pre></li>
+          <li><pre><code><strong>Portabilidade</strong></code> - Mantenha compatibilidade entre sistemas</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do .bashrc para Kali Linux:</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.bashrc - Exemplo Completo</strong></code>
+# ~/.bashrc: executed by bash(1) for non-login shells.
+
+# If not running interactively, don't do anything
+case $- in
+    *i*) ;;
+      *) return;;
+esac
+
+# History settings
+HISTSIZE=10000
+HISTFILESIZE=20000
+HISTCONTROL=ignoreboth:erasedups
+shopt -s histappend
+
+# Check the window size after each command and, if necessary,
+# update the values of LINES and COLUMNS.
+shopt -s checkwinsize
+
+# Set variable identifying the chroot you work in (used in the prompt below)
+if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
+    debian_chroot=$(cat /etc/debian_chroot)
+fi
+
+# Color prompt
+PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+
+# If this is an xterm set the title to user@host:dir
+case "$TERM" in
+xterm*|rxvt*)
+    PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h: \w\a\]$PS1"
+    ;;
+*)
+    ;;
+esac
+
+# Enable color support of ls and also add handy aliases
+if [ -x /usr/bin/dircolors ]; then
+    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
+    alias ls='ls --color=auto'
+    alias grep='grep --color=auto'
+    alias fgrep='fgrep --color=auto'
+    alias egrep='egrep --color=auto'
+fi
+
+# Aliases
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+
+# System aliases
+alias update='sudo apt update && sudo apt upgrade'
+alias reboot='sudo reboot'
+alias shutdown='sudo shutdown -h now'
+alias psg='ps aux | grep'
+
+# Security tools aliases
+alias nmap='nmap --privileged'
+alias nmap-fast='nmap -F -T5'
+alias nmap-full='nmap -sS -sU -T4 -A -v -PE -PP -PS80,443 -PA3389 -PU40125 -PY -g 53'
+alias wireshark='wireshark 2>/dev/null &'
+alias burp='java -jar /usr/share/burpsuite/burpsuite.jar 2>/dev/null &'
+alias msf='msfconsole --quiet -x "db_connect -y ~/.msf4/database.yml"'
+alias msfdb='systemctl start postgresql && msfdb init'
+
+# Network aliases
+alias myip='curl ifconfig.me'
+alias ports='netstat -tulanp'
+alias listen='netstat -tulanp | grep LISTEN'
+
+# Git aliases
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+alias gl='git log --oneline --graph --all'
+
+# Custom functions
+extract() {
+    if [ -f $1 ] ; then
+        case $1 in
+            *.tar.bz2)   tar xjf $1     ;;
+            *.tar.gz)    tar xzf $1     ;;
+            *.bz2)       bunzip2 $1     ;;
+            *.rar)       unrar e $1     ;;
+            *.gz)        gunzip $1      ;;
+            *.tar)       tar xf $1      ;;
+            *.tbz2)      tar xjf $1     ;;
+            *.tgz)       tar xzf $1     ;;
+            *.zip)       unzip $1       ;;
+            *.Z)         uncompress $1  ;;
+            *.7z)        7z x $1        ;;
+            *)           echo "'$1' cannot be extracted via extract()" ;;
+        esac
+    else
+        echo "'$1' is not a valid file"
+    fi
+}
+
+mkcd() {
+    mkdir -p "$1" && cd "$1"
+}
+
+ff() {
+    find . -type f -iname "*$1*"
+}
+
+# Add to PATH
+export PATH=$PATH:$HOME/bin:$HOME/.local/bin:/usr/local/go/bin
+
+# Editor
+export EDITOR=vim
+export VISUAL=vim
+
+# Security tools environment
+export MSF_DATABASE_CONFIG=$HOME/.msf4/database.yml
+
+# Source global definitions if available
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
+
+# Load aliases file if exists
+if [ -f ~/.bash_aliases ]; then
+    . ~/.bash_aliases
+fi</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

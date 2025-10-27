@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Política de Privacidade - Portal Hackers Brasil</title>
+  <link rel="stylesheet" href="/Portal_Hackers_Brasil2/componentes/estilo-global.css">
+</head>
+<body>
+  <h1>Política de Privacidade</h1>
+  <p>Aqui você insere o conteúdo completo da política de privacidade...</p>
+
+  <div id="footer-placeholder"></div>
+  <script>
+    fetch("/Portal_Hackers_Brasil2/componentes/footer.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("footer-placeholder").innerHTML = data;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>~/.profile - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>~/.profile - Configuração de Sessão</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>~/.profile</code> é executado durante o login do usuário (sessões de login) e é usado para configurar o ambiente de trabalho, definir variáveis de ambiente e executar comandos de inicialização. Diferente do <code>.bashrc</code>, ele é executado apenas uma vez por sessão de login.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o .profile</h2>
+       <p>Este arquivo configura o ambiente do usuário durante o login.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar ambiente de sessão de login</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - ~/.profile (diretório home do usuário)</pre></li>
+          <li><pre><code><strong>Quando é executado</strong></code> - Durante o login (apenas uma vez)</pre></li>
+          <li><pre><code><strong>Shells</strong></code> - Compatível com Bourne shell (sh, bash, dash, etc)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Diferença entre .profile e .bashrc</h2>
+       <p>Quando cada arquivo é executado.</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.profile</strong></code> - Sessões de login (login, SSH, su -)</pre></li>
+          <li><pre><code><strong>~/.bashrc</strong></code> - Sessões interativas não-login (terminal novo)</pre></li>
+          <li><pre><code><strong>Exemplo login</strong></code> - SSH conexão: executa .profile</pre></li>
+          <li><pre><code><strong>Exemplo não-login</strong></code> - Abrir terminal: executa .bashrc</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Variáveis de Ambiente Comuns</h2>
+       <p>Configurações que afetam todo o ambiente do usuário.</p>
+       <ul class="commands">
+          <li><pre><code><strong>PATH</strong></code>
+export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"</pre></li>
+          <li><pre><code><strong>Editor padrão</strong></code>
+export EDITOR=vim
+export VISUAL=vim</pre></li>
+          <li><pre><code><strong>Idioma e localização</strong></code>
+export LANG=pt_BR.UTF-8
+export LC_ALL=pt_BR.UTF-8</pre></li>
+          <li><pre><code><strong>Histórico</strong></code>
+export HISTSIZE=10000
+export HISTFILESIZE=20000</pre></li>
+          <li><pre><code><strong>Pager e browser</strong></code>
+export PAGER=less
+export BROWSER=firefox</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Desenvolvimento</h2>
+       <p>Variáveis para ambientes de programação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Python</strong></code>
+export PYTHONSTARTUP=~/.pythonrc
+export PYTHONPATH="$HOME/lib/python:$PYTHONPATH"</pre></li>
+          <li><pre><code><strong>Go</strong></code>
+export GOPATH=$HOME/go
+export PATH=$PATH:$GOPATH/bin</pre></li>
+          <li><pre><code><strong>Node.js</strong></code>
+export NODE_PATH=/usr/local/lib/node_modules
+export NPM_PACKAGES="$HOME/.npm-packages"</pre></li>
+          <li><pre><code><strong>Java</strong></code>
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+export PATH=$PATH:$JAVA_HOME/bin</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Variáveis para ferramentas de pentesting.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Metasploit</strong></code>
+export MSF_DATABASE_CONFIG=$HOME/.msf4/database.yml
+export MSFLOGDIR=$HOME/.msf4/logs</pre></li>
+          <li><pre><code><strong>Burp Suite</strong></code>
+export BURP_PROXY="http://127.0.0.1:8080"
+export BURP_HOME="/usr/share/burpsuite"</pre></li>
+          <li><pre><code><strong>Outras ferramentas</strong></code>
+export SQLMAP_PATH=/usr/share/sqlmap
+export NMAP_PRIVILEGED=1</pre></li>
+          <li><pre><code><strong>Proxy</strong></code>
+export http_proxy="http://proxy.example.com:8080"
+export https_proxy="https://proxy.example.com:8080"
+export ftp_proxy="ftp://proxy.example.com:8080"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Inicialização</h2>
+       <p>Comandos executados durante o login.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar serviços</strong></code>
+# Verificar se PostgreSQL está rodando para Metasploit
+if ! systemctl is-active --quiet postgresql; then
+    echo "Iniciando PostgreSQL..."
+    sudo systemctl start postgresql
+fi</pre></li>
+          <li><pre><code><strong>Mensagens de sistema</strong></code>
+# Mostrar última vez que fez backup
+if [ -f $HOME/.last_backup ]; then
+    echo "Último backup: $(cat $HOME/.last_backup)"
+fi</pre></li>
+          <li><pre><code><strong>Verificar atualizações</strong></code>
+# Verificar atualizações uma vez por dia
+if [ ! -f /tmp/update_check ] || [ "$(find /tmp/update_check -mtime +1)" ]; then
+    apt-check 2>/dev/null
+    touch /tmp/update_check
+fi</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Gerenciar .profile</h2>
+       <p>Comandos úteis para trabalhar com o arquivo .profile.</p>
+       <ul class="commands">
+          <li><pre><code><strong>source ~/.profile</strong></code> - Recarregar o .profile</pre></li>
+          <li><pre><code><strong>. ~/.profile</strong></code> - Alternativa para recarregar</pre></li>
+          <li><pre><code><strong>nano ~/.profile</strong></code> - Editar o arquivo</pre></li>
+          <li><pre><code><strong>env | grep VARIABLE</strong></code> - Verificar variáveis de ambiente</pre></li>
+          <li><pre><code><strong>echo $PATH</strong></code> - Verificar PATH atual</pre></li>
+          <li><pre><code><strong>printenv</strong></code> - Listar todas as variáveis de ambiente</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração de ambiente.</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.bash_profile</strong></code> - Alternativa ao .profile para Bash</pre></li>
+          <li><pre><code><strong>~/.bashrc</strong></code> - Configurações de sessão interativa</pre></li>
+          <li><pre><code><strong>~/.bash_logout</strong></code> - Executado no logout</pre></li>
+          <li><pre><code><strong>/etc/profile</strong></code> - Configuração global de login</pre></li>
+          <li><pre><code><strong>/etc/environment</strong></code> - Variáveis de ambiente globais</pre></li>
+          <li><pre><code><strong>~/.pam_environment</strong></code> - Variáveis de ambiente via PAM</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Variáveis de Ambiente Importantes</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Variável</th>
+                  <th>Função</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>PATH</td>
+                  <td>Diretórios para procurar comandos</td>
+                  <td>/usr/local/bin:/usr/bin:/bin</td>
+              </tr>
+              <tr>
+                  <td>HOME</td>
+                  <td>Diretório home do usuário</td>
+                  <td>/home/kali</td>
+              </tr>
+              <tr>
+                  <td>USER</td>
+                  <td>Nome do usuário atual</td>
+                  <td>kali</td>
+              </tr>
+              <tr>
+                  <td>SHELL</td>
+                  <td>Shell padrão do usuário</td>
+                  <td>/bin/bash</td>
+              </tr>
+              <tr>
+                  <td>EDITOR</td>
+                  <td>Editor de texto padrão</td>
+                  <td>vim</td>
+              </tr>
+              <tr>
+                  <td>LANG</td>
+                  <td>Idioma e codificação padrão</td>
+                  <td>pt_BR.UTF-8</td>
+              </tr>
+              <tr>
+                  <td>PWD</td>
+                  <td>Diretório atual de trabalho</td>
+                  <td>/home/kali</td>
+              </tr>
+              <tr>
+                  <td>TERM</td>
+                  <td>Tipo de terminal</td>
+                  <td>xterm-256color</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Tipos de Sessão Shell</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tipo de Sessão</th>
+                  <th>Arquivos Executados</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Login Shell</td>
+                  <td>/etc/profile, ~/.profile, ~/.bash_profile</td>
+                  <td>ssh user@host, su -</td>
+              </tr>
+              <tr>
+                  <td>Non-Login Shell</td>
+                  <td>~/.bashrc, /etc/bash.bashrc</td>
+                  <td>Terminal novo, su user</td>
+              </tr>
+              <tr>
+                  <td>Interactive Shell</td>
+                  <td>~/.bashrc</td>
+                  <td>Terminal com prompt</td>
+              </tr>
+              <tr>
+                  <td>Non-Interactive Shell</td>
+                  <td>Nenhum (ou variável BASH_ENV)</td>
+                  <td>Scripts, comandos remotos</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Integração com .bashrc</h2>
+       <p>Como fazer .profile e .bashrc trabalharem juntos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>No .profile</strong></code>
+# Executar .bashrc se existir e shell for Bash
+if [ -n "$BASH_VERSION" ]; then
+    if [ -f "$HOME/.bashrc" ]; then
+        . "$HOME/.bashrc"
+    fi
+fi</pre></li>
+          <li><pre><code><strong>No .bash_profile</strong></code>
+# Alternativa: usar .bash_profile em vez de .profile
+if [ -f ~/.bashrc ]; then
+    . ~/.bashrc
+fi</pre></li>
+          <li><pre><code><strong>Verificar tipo de shell</strong></code>
+# No .bashrc: não executar em login shells
+case $- in
+    *i*) ;;
+      *) return;;
+esac</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para um .profile eficiente.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comandos rápidos</strong></code> - Evite comandos lentos no .profile</pre></li>
+          <li><pre><code><strong>Verificações</strong></code> - Verifique se comandos/programas existem</pre></li>
+          <li><pre><code><strong>Backup</strong></code> - Mantenha backup do .profile original</pre></li>
+          <li><pre><code><strong>Portabilidade</strong></code> - Use sintaxe compatível com Bourne shell</pre></li>
+          <li><pre><code><strong>Organização</strong></code> - Mantenha o arquivo bem comentado</pre></li>
+          <li><pre><code><strong>Teste</strong></code> - Teste mudanças com nova sessão de login</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do .profile para Kali Linux:</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.profile - Exemplo Completo</strong></code>
+# ~/.profile: executed by the command interpreter for login shells.
+# This file is not read by bash(1), if ~/.bash_profile or ~/.bash_login
+# exists.
+
+# Set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/bin" ] ; then
+    PATH="$HOME/bin:$PATH"
+fi
+
+# Set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/.local/bin" ] ; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+
+# Add Go to PATH
+if [ -d "$HOME/go/bin" ] ; then
+    PATH="$HOME/go/bin:$PATH"
+fi
+
+# Add custom directories to PATH
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
+export PATH
+
+# Set default editor
+export EDITOR=vim
+export VISUAL=vim
+
+# Set language and locale
+export LANG=pt_BR.UTF-8
+export LC_ALL=pt_BR.UTF-8
+
+# History settings
+export HISTSIZE=10000
+export HISTFILESIZE=20000
+export HISTCONTROL=ignoreboth:erasedups
+
+# Pager and browser
+export PAGER=less
+export BROWSER=firefox
+
+# Development environment variables
+export PYTHONPATH="$HOME/lib/python:$PYTHONPATH"
+export NODE_PATH="/usr/local/lib/node_modules"
+export GOPATH="$HOME/go"
+export JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64"
+
+# Security tools configuration
+export MSF_DATABASE_CONFIG="$HOME/.msf4/database.yml"
+export MSFLOGDIR="$HOME/.msf4/logs"
+export BURP_PROXY="http://127.0.0.1:8080"
+export NMAP_PRIVILEGED=1
+
+# Proxy settings (if needed)
+# export http_proxy="http://proxy.example.com:8080"
+# export https_proxy="https://proxy.example.com:8080"
+# export ftp_proxy="ftp://proxy.example.com:8080"
+# export no_proxy="localhost,127.0.0.1,.example.com"
+
+# System checks and startup commands
+
+# Start PostgreSQL if not running (for Metasploit)
+if ! systemctl is-active --quiet postgresql; then
+    echo "Iniciando PostgreSQL para Metasploit..."
+    sudo systemctl start postgresql
+fi
+
+# Check for system updates once per day
+if [ ! -f /tmp/update_check ] || [ "$(find /tmp/update_check -mtime +1)" ]; then
+    updates=$(apt list --upgradable 2>/dev/null | wc -l)
+    if [ $updates -gt 1 ]; then
+        echo "Há $((updates-1)) atualizações disponíveis."
+    fi
+    touch /tmp/update_check
+fi
+
+# Show last login info
+if [ -f "$HOME/.last_login" ]; then
+    echo "Último login: $(cat $HOME/.last_login)"
+fi
+date > "$HOME/.last_login"
+
+# Set umask
+umask 022
+
+# Load bashrc if this is bash
+if [ -n "$BASH_VERSION" ]; then
+    if [ -f "$HOME/.bashrc" ]; then
+        . "$HOME/.bashrc"
+    fi
+fi
+
+# Welcome message
+echo "Bem-vindo, $USER! Sistema $(lsb_release -d | cut -f2) - $(uname -r)"</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

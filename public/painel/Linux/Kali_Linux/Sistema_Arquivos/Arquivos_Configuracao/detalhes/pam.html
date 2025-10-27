@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/pam.d/ - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/pam.d/ - Módulos de Autenticação PAM</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O diretório <code>/etc/pam.d/</code> contém arquivos de configuração para o PAM (Pluggable Authentication Modules), um sistema flexível de autenticação do Linux. Cada arquivo neste diretório define como um serviço específico (login, ssh, sudo, etc) deve realizar a autenticação de usuários.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o PAM</h2>
+       <p>PAM permite autenticação modular e configurável para serviços do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Gerenciar autenticação de serviços de forma modular</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/pam.d/</pre></li>
+          <li><pre><code><strong>Arquivos</strong></code> - Um arquivo por serviço (login, ssh, sudo, etc)</pre></li>
+          <li><pre><code><strong>Flexibilidade</strong></code> - Permite políticas de autenticação complexas</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Estrutura dos Arquivos PAM</h2>
+       <p>Cada linha em um arquivo PAM contém 4 campos principais.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato Completo</strong></code> - module_type control_flag module_path arguments</pre></li>
+          <li><pre><code><strong>Campo 1 - module_type</strong></code> - Tipo do módulo (auth, account, session, password)</pre></li>
+          <li><pre><code><strong>Campo 2 - control_flag</strong></code> - Comportamento (required, requisite, sufficient, optional)</pre></li>
+          <li><pre><code><strong>Campo 3 - module_path</strong></code> - Caminho para o módulo PAM</pre></li>
+          <li><pre><code><strong>Campo 4 - arguments</strong></code> - Argumentos para o módulo</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Tipos de Módulos PAM</h2>
+       <p>Os quatro tipos fundamentais de módulos PAM.</p>
+       <ul class="commands">
+          <li><pre><code><strong>auth</strong></code> - Autenticação (verificar identidade)</pre></li>
+          <li><pre><code><strong>account</strong></code> - Verificação de conta (acesso, expiração)</pre></li>
+          <li><pre><code><strong>session</strong></code> - Gerenciamento de sessão (antes/depois do login)</pre></li>
+          <li><pre><code><strong>password</strong></code> - Atualização de senhas</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Flags de Controle</h2>
+       <p>Como os módulos interagem entre si.</p>
+       <ul class="commands">
+          <li><pre><code><strong>required</strong></code> - Deve ter sucesso (falha atrasada)</pre></li>
+          <li><pre><code><strong>requisite</strong></code> - Deve ter sucesso (falha imediata)</pre></li>
+          <li><pre><code><strong>sufficient</strong></code> - Se sucesso, ignora módulos seguintes</pre></li>
+          <li><pre><code><strong>optional</strong></code> - Sucesso/falha não é crítico</pre></li>
+          <li><pre><code><strong>include</strong></code> - Inclui configurações de outro arquivo</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos PAM Comuns</h2>
+       <p>Principais arquivos de configuração PAM.</p>
+       <ul class="commands">
+          <li><pre><code><strong>login</strong></code> - Autenticação no console/TTY</pre></li>
+          <li><pre><code><strong>sshd</strong></code> - Autenticação SSH</pre></li>
+          <li><pre><code><strong>sudo</strong></code> - Autenticação do comando sudo</pre></li>
+          <li><pre><code><strong>su</strong></code> - Autenticação do comando su</pre></li>
+          <li><pre><code><strong>passwd</strong></code> - Alteração de senhas</pre></li>
+          <li><pre><code><strong>system-auth</strong></code> - Configuração comum para vários serviços</pre></li>
+          <li><pre><code><strong>common-*</strong></code> - Configurações compartilhadas</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos Práticos</h2>
+       <p>Configurações típicas em arquivos PAM.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Arquivo login comum</strong></code>
+auth       required     pam_securetty.so
+auth       include      system-auth
+account    include      system-auth
+password   include      system-auth
+session    required     pam_limits.so
+session    include      system-auth</pre></li>
+          <li><pre><code><strong>Autenticação com limites</strong></code>
+auth       required     pam_tally2.so deny=3 unlock_time=300
+auth       include      system-auth
+account    required     pam_tally2.so</pre></li>
+          <li><pre><code><strong>Política de senha forte</strong></code>
+password   required     pam_pwquality.so retry=3
+password   required     pam_unix.so sha512 shadow nullok use_authtok</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Módulos PAM Populares</h2>
+       <p>Módulos comuns e suas funções.</p>
+       <ul class="commands">
+          <li><pre><code><strong>pam_unix</strong></code> - Autenticação tradicional Unix</pre></li>
+          <li><pre><code><strong>pam_ldap</strong></code> - Autenticação LDAP</pre></li>
+          <li><pre><code><strong>pam_sss</strong></code> - System Security Services</pre></li>
+          <li><pre><code><strong>pam_tally2</strong></code> - Bloqueio após tentativas falhas</pre></li>
+          <li><pre><code><strong>pam_limits</strong></code> - Limites de recursos</pre></li>
+          <li><pre><code><strong>pam_time</strong></code> - Restrições de horário</pre></li>
+          <li><pre><code><strong>pam_mount</strong></code> - Montagem automática</pre></li>
+          <li><pre><code><strong>pam_pwquality</strong></code> - Qualidade de senhas</pre></li>
+          <li><pre><code><strong>pam_google_authenticator</strong></code> - Autenticação em duas etapas</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Trabalhar com PAM</h2>
+       <p>Ferramentas úteis para gerenciamento PAM.</p>
+       <ul class="commands">
+          <li><pre><code><strong>pam-auth-update</strong></code> - Atualiza configurações PAM (Debian)</pre></li>
+          <li><pre><code><strong>authselect</strong></code> - Configura PAM (Red Hat)</pre></li>
+          <li><pre><code><strong>pam_tally2</strong></code> - Ver/limpar tentativas falhas</pre></li>
+          <li><pre><code><strong>faillock</strong></code> - Gerenciar bloqueios de conta</pre></li>
+          <li><pre><code><strong>ls -la /etc/pam.d/</strong></code> - Listar arquivos PAM</pre></li>
+          <li><pre><code><strong>man pam.d</strong></code> - Documentação PAM</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos que trabalham com PAM.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/security/</strong></code> - Configurações de segurança PAM</pre></li>
+          <li><pre><code><strong>/lib/security/</strong></code> - Módulos PAM (arquivos .so)</pre></li>
+          <li><pre><code><strong>/usr/share/pam-configs/</strong></code> - Configurações PAM (Debian)</pre></li>
+          <li><pre><code><strong>/etc/nsswitch.conf</strong></code> - Ordem de resolução de nomes</pre></li>
+          <li><pre><code><strong>/etc/passwd</strong></code> - Usuários do sistema</pre></li>
+          <li><pre><code><strong>/etc/shadow</strong></code> - Senhas dos usuários</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Tipos de Módulos PAM</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tipo</th>
+                  <th>Função</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>auth</td>
+                  <td>Verificar identidade do usuário</td>
+                  <td>pam_unix.so, pam_ldap.so</td>
+              </tr>
+              <tr>
+                  <td>account</td>
+                  <td>Verificar permissões de acesso</td>
+                  <td>pam_time.so, pam_access.so</td>
+              </tr>
+              <tr>
+                  <td>session</td>
+                  <td>Gerenciar sessão do usuário</td>
+                  <td>pam_limits.so, pam_mkhomedir.so</td>
+              </tr>
+              <tr>
+                  <td>password</td>
+                  <td>Atualizar tokens de autenticação</td>
+                  <td>pam_pwquality.so, pam_unix.so</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Flags de Controle PAM</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Flag</th>
+                  <th>Comportamento</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>required</td>
+                  <td>Sucesso necessário, falha ao final</td>
+                  <td>Autenticação principal</td>
+              </tr>
+              <tr>
+                  <td>requisite</td>
+                  <td>Sucesso necessário, falha imediata</td>
+                  <td>Verificações críticas</td>
+              </tr>
+              <tr>
+                  <td>sufficient</td>
+                  <td>Se sucesso, ignora o restante</td>
+                  <td>Autenticação alternativa</td>
+              </tr>
+              <tr>
+                  <td>optional</td>
+                  <td>Sucesso não é obrigatório</td>
+                  <td>Funcionalidades extras</td>
+              </tr>
+              <tr>
+                  <td>include</td>
+                  <td>Inclui configurações de outro arquivo</td>
+                  <td>Reutilização de configurações</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Exemplos de configurações PAM para segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Bloqueio após tentativas</strong></code>
+auth required pam_tally2.so deny=5 unlock_time=900
+auth required pam_unix.so</pre></li>
+          <li><pre><code><strong>Senhas fortes</strong></code>
+password required pam_pwquality.so retry=3 minlen=12 dcredit=-1 ucredit=-1 ocredit=-1 lcredit=-1
+password required pam_unix.so sha512 shadow nullok use_authtok</pre></li>
+          <li><pre><code><strong>Restrição de horário</strong></code>
+account required pam_time.so</pre></li>
+          <li><pre><code><strong>Limites de recursos</strong></code>
+session required pam_limits.so</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico e correção de problemas PAM.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar sintaxe</strong></code>
+# Testar arquivo PAM
+pam_check /etc/pam.d/sshd</pre></li>
+          <li><pre><code><strong>Debug PAM</strong></code>
+# Adicionar debug a um módulo
+auth debug pam_unix.so</pre></li>
+          <li><pre><code><strong>Ver tentativas falhas</strong></code>
+sudo pam_tally2 --user username</pre></li>
+          <li><pre><code><strong>Resetar tentativas</strong></code>
+sudo pam_tally2 --user username --reset</pre></li>
+          <li><pre><code><strong>Logs PAM</strong></code>
+sudo journalctl -u ssh | grep pam
+sudo grep pam /var/log/auth.log</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração PAM segura.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup antes de modificar</strong></code> - PAM crítico para login</pre></li>
+          <li><pre><code><strong>Teste em TTY</strong></code> - Mantenha sessão aberta ao testar</pre></li>
+          <li><pre><code><strong>Use includes</strong></code> - Para configurações compartilhadas</pre></li>
+          <li><pre><code><strong>Documente mudanças</strong></code> - Comentários nos arquivos</pre></li>
+          <li><pre><code><strong>Política de bloqueio</strong></code> - Implemente pam_tally2</pre></li>
+          <li><pre><code><strong>Senhas fortes</strong></code> - Use pam_pwquality</pre></li>
+          <li><pre><code><strong>Monitore logs</strong></code> - Verifique /var/log/auth.log</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do arquivo system-auth para ambiente seguro:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/pam.d/system-auth - Exemplo Seguro</strong></code>
+#%PAM-1.0
+# This file is auto-generated.
+# User changes will be destroyed the next time authselect is run.
+auth        required      pam_env.so
+auth        required      pam_faillock.so preauth silent deny=5 unlock_time=900
+auth        sufficient    pam_unix.so nullok try_first_pass
+auth        [default=die] pam_faillock.so authfail deny=5 unlock_time=900
+auth        sufficient    pam_sss.so use_first_pass
+auth        required      pam_deny.so
+
+account     required      pam_unix.so
+account     sufficient    pam_localuser.so
+account     sufficient    pam_succeed_if.so uid < 1000 quiet
+account     [default=bad success=ok user_unknown=ignore] pam_sss.so
+account     required      pam_permit.so
+
+password    requisite     pam_pwquality.so try_first_pass local_users_only retry=3 authtok_type=
+password    sufficient    pam_unix.so sha512 shadow nullok try_first_pass use_authtok
+password    sufficient    pam_sss.so use_authtok
+password    required      pam_deny.so
+
+session     optional      pam_keyinit.so revoke
+session     required      pam_limits.so
+session     [success=1 default=ignore] pam_succeed_if.so service in crond quiet use_uid
+session     required      pam_unix.so
+session     optional      pam_sss.so</pre></li>
+          <li><pre><code><strong>/etc/pam.d/sshd - Exemplo SSH Seguro</strong></code>
+#%PAM-1.0
+auth       required     pam_sepermit.so
+auth       substack     password-auth
+auth       include      postlogin
+# Used with polkit to reauthorize users in remote sessions
+-auth      optional     pam_reauthorize.so prepare
+account    required     pam_nologin.so
+account    include      password-auth
+password   include      password-auth
+# pam_selinux.so close should be the first session rule
+session    required     pam_selinux.so close
+session    required     pam_loginuid.so
+# pam_selinux.so open should only be followed by sessions to be executed in the user context
+session    required     pam_selinux.so open env_params
+session    required     pam_namespace.so
+session    optional     pam_keyinit.so force revoke
+session    include      password-auth
+session    include      postlogin</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

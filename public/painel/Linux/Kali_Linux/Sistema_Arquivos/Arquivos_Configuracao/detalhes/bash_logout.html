@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>~/.bash_logout - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>~/.bash_logout - Comandos de Logout</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>~/.bash_logout</code> é executado automaticamente quando um usuário faz logout de uma sessão de login interativa do Bash. Ele é usado para executar comandos de limpeza, backup, logging ou qualquer outra ação que deva ocorrer quando o usuário sai do sistema.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o .bash_logout</h2>
+       <p>Este arquivo executa comandos durante o logout do usuário.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Executar comandos durante o logout</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - ~/.bash_logout (diretório home do usuário)</pre></li>
+          <li><pre><code><strong>Quando é executado</strong></code> - Durante o logout de sessões de login</pre></li>
+          <li><pre><code><strong>Escopo</strong></code> - Apenas para o usuário específico</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Quando o .bash_logout é Executado</h2>
+       <p>Condições para execução do arquivo.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Login shells</strong></code> - Apenas em sessões de login (SSH, console)</pre></li>
+          <li><pre><code><strong>Logout interativo</strong></code> - Quando usuário digita exit ou logout</pre></li>
+          <li><pre><code><strong>Não executa em</strong></code> - Sessões não-login, morte do processo</pre></li>
+          <li><pre><code><strong>Exemplo</strong></code> - SSH session: executa ao fazer logout</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Limpeza Comuns</h2>
+       <p>Ações típicas executadas durante o logout.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Limpar histórico</strong></code>
+# Limpar arquivos temporários
+rm -f ~/.bash_history
+rm -f ~/.lesshst
+rm -f ~/.viminfo</pre></li>
+          <li><pre><code><strong>Fechar processos</strong></code>
+# Matar processos do usuário
+pkill -u $USER some_process
+# Ou fechar processos específicos
+killall some_app 2>/dev/null</pre></li>
+          <li><pre><code><strong>Limpar cache</strong></code>
+# Limpar caches de aplicações
+rm -rf ~/.cache/*
+rm -f ~/.local/share/recently-used.xbel</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Backup</h2>
+       <p>Backup automático durante o logout.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup de arquivos importantes</strong></code>
+# Fazer backup de arquivos de configuração
+tar -czf ~/backups/configs-$(date +%Y%m%d).tar.gz \
+    ~/.bashrc ~/.vimrc ~/.gitconfig 2>/dev/null</pre></li>
+          <li><pre><code><strong>Backup incremental</strong></code>
+# Backup apenas se modificado recentemente
+if [ -f ~/important_file ] && [ $(find ~/important_file -mtime -1) ]; then
+    cp ~/important_file ~/backups/important_file-$(date +%H%M%S)
+fi</pre></li>
+          <li><pre><code><strong>Sincronizar com nuvem</strong></code>
+# Sincronizar diretórios específicos
+rsync -av ~/Documents/ ~/Cloud/Documents/ 2>/dev/null</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Logging e Auditoria</h2>
+       <p>Registro de atividades de logout.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Log de logout</strong></code>
+# Registrar logout
+echo "$(date): Logout de $USER em $(tty)" >> ~/.login_log</pre></li>
+          <li><pre><code><strong>Estatísticas de sessão</strong></code>
+# Calcular tempo de sessão
+if [ -f ~/.login_time ]; then
+    login_time=$(cat ~/.login_time)
+    session_duration=$(( $(date +%s) - login_time ))
+    echo "Sessão durou: $((session_duration/60)) minutos" >> ~/.session_stats
+    rm ~/.login_time
+fi</pre></li>
+          <li><pre><code><strong>Auditoria de segurança</strong></code>
+# Verificar arquivos modificados durante a sessão
+find ~ -type f -newer ~/.login_time -name "*.sh" -o -name "*.py" >> ~/.modified_files.log 2>/dev/null</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Segurança</h2>
+       <p>Ações de segurança durante o logout.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Limpar clipboard</strong></code>
+# Limpar área de transferência
+echo -n | xclip -selection clipboard 2>/dev/null
+echo -n | xclip -selection primary 2>/dev/null</pre></li>
+          <li><pre><code><strong>Fechar conexões</strong></code>
+# Fechar conexões SSH agent
+if [ -n "$SSH_AGENT_PID" ]; then
+    ssh-agent -k
+fi</pre></li>
+          <li><pre><code><strong>Limpar variáveis sensíveis</strong></code>
+# Limpar variáveis de ambiente sensíveis
+unset API_KEY
+unset DATABASE_PASSWORD
+unset SSH_PASSPHRASE</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Testar .bash_logout</h2>
+       <p>Como verificar se o arquivo está funcionando.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Testar logout</strong></code>
+# Fazer logout para testar
+exit
+# ou
+logout</pre></li>
+          <li><pre><code><strong>Verificar logs</strong></code>
+# Verificar se comandos executaram
+cat ~/.login_log
+cat ~/.session_stats</pre></li>
+          <li><pre><code><strong>Testar com SSH</strong></code>
+# Conectar via SSH e depois desconectar
+ssh localhost
+# Fazer logout para testar</pre></li>
+          <li><pre><code><strong>Debug</strong></code>
+# Adicionar echo para debug
+echo "Executando .bash_logout..." > /tmp/bash_logout_debug.log</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração do Bash.</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.bash_profile</strong></code> - Executado no login</pre></li>
+          <li><pre><code><strong>~/.bashrc</strong></code> - Executado em shells interativos</pre></li>
+          <li><pre><code><strong>~/.profile</strong></code> - Configurações de sessão</pre></li>
+          <li><pre><code><strong>/etc/bash.bash_logout</strong></code> - Logout global do sistema</pre></li>
+          <li><pre><code><strong>~/.bash_login</strong></code> - Alternativa ao bash_profile</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Comandos Úteis para .bash_logout</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Comando</th>
+                  <th>Função</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>echo</td>
+                  <td>Mensagem de despedida</td>
+                  <td>echo "Até logo, $USER!"</td>
+              </tr>
+              <tr>
+                  <td>date</td>
+                  <td>Registrar horário</td>
+                  <td>date >> ~/.logout_log</td>
+              </tr>
+              <tr>
+                  <td>rm</td>
+                  <td>Limpar arquivos</td>
+                  <td>rm -f ~/.lesshst</td>
+              </tr>
+              <tr>
+                  <td>pkill</td>
+                  <td>Matar processos</td>
+                  <td>pkill -u $USER some_app</td>
+              </tr>
+              <tr>
+                  <td>tar</td>
+                  <td>Backup</td>
+                  <td>tar -czf backup.tar.gz ~/docs</td>
+              </tr>
+              <tr>
+                  <td>rsync</td>
+                  <td>Sincronização</td>
+                  <td>rsync -av ~/work/ ~/backup/</td>
+              </tr>
+              <tr>
+                  <td>unset</td>
+                  <td>Limpar variáveis</td>
+                  <td>unset SENHA</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Arquivos Comuns para Limpar</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Arquivo</th>
+                  <th>Descrição</th>
+                  <th>Segurança</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>~/.bash_history</td>
+                  <td>Histórico de comandos</td>
+                  <td>Alta</td>
+              </tr>
+              <tr>
+                  <td>~/.mysql_history</td>
+                  <td>Histórico do MySQL</td>
+                  <td>Alta</td>
+              </tr>
+              <tr>
+                  <td>~/.psql_history</td>
+                  <td>Histórico do PostgreSQL</td>
+                  <td>Alta</td>
+              </tr>
+              <tr>
+                  <td>~/.lesshst</td>
+                  <td>Histórico do less</td>
+                  <td>Média</td>
+              </tr>
+              <tr>
+                  <td>~/.viminfo</td>
+                  <td>Informações do Vim</td>
+                  <td>Média</td>
+              </tr>
+              <tr>
+                  <td>~/.local/share/recently-used.xbel</td>
+                  <td>Arquivos recentes</td>
+                  <td>Baixa</td>
+              </tr>
+              <tr>
+                  <td>~/.cache/*</td>
+                  <td>Cache de aplicações</td>
+                  <td>Baixa</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos para Diferentes Cenários</h2>
+       <p>Configurações específicas para diferentes usos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Ambiente corporativo</strong></code>
+# Backup de documentos de trabalho
+tar -czf ~/backups/work-$(date +%Y%m%d-%H%M).tar.gz ~/Documents/work/ 2>/dev/null
+
+# Log de logout corporativo
+echo "$(date '+%Y-%m-%d %H:%M:%S') - $USER - $(who am i | awk '{print $NF}')" >> /var/log/user_logouts.log
+
+# Limpar histórico sensível
+rm -f ~/.bash_history
+rm -f ~/.mysql_history</pre></li>
+          <li><pre><code><strong>Ambiente de desenvolvimento</strong></code>
+# Backup de configurações
+cp ~/.bashrc ~/.vimrc ~/.gitconfig ~/backups/ 2>/dev/null
+
+# Limpar cache de build
+rm -rf ~/project/.cache
+rm -rf ~/project/node_modules/.cache
+
+# Estatísticas de produtividade
+if [ -f ~/.session_start ]; then
+    start_time=$(cat ~/.session_start)
+    duration=$(( $(date +%s) - start_time ))
+    echo "$(date): $((duration/3600))h $((duration%3600/60))m" >> ~/.dev_time.log
+    rm ~/.session_start
+fi</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para um .bash_logout eficiente.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comandos rápidos</strong></code> - O logout não deve demorar</pre></li>
+          <li><pre><code><strong>Silencioso</strong></code> - Evite saída excessiva para o usuário</pre></li>
+          <li><pre><code><strong>Teste completo</strong></code> - Teste com SSH e console</pre></li>
+          <li><pre><code><strong>Backup do original</strong></code> - Mantenha backup do arquivo</pre></li>
+          <li><pre><code><strong>Logging</strong></code> - Registre ações importantes</pre></li>
+          <li><pre><code><strong>Segurança</strong></code> - Limpe informações sensíveis</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do .bash_logout para ambiente de segurança:</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.bash_logout - Exemplo Completo</strong></code>
+# ~/.bash_logout: executed by bash when login shell exits.
+
+# Mensagem de despedida
+echo ""
+echo "=== Encerrando Sessão Segura ==="
+echo "Usuário: $USER"
+echo "Horário: $(date)"
+echo ""
+
+# Log de logout
+log_entry="$(date '+%Y-%m-%d %H:%M:%S') - Logout de $USER"
+echo "$log_entry" >> ~/.login_history
+
+# Calcular duração da sessão se .login_time existir
+if [ -f ~/.login_time ]; then
+    login_time=$(cat ~/.login_time)
+    session_duration=$(( $(date +%s) - login_time ))
+    hours=$((session_duration / 3600))
+    minutes=$(( (session_duration % 3600) / 60 ))
+    seconds=$((session_duration % 60))
+    
+    echo "Duração da sessão: ${hours}h ${minutes}m ${seconds}s" >> ~/.session_stats
+    echo "Tempo de sessão: ${hours}h ${minutes}m ${seconds}s"
+    rm -f ~/.login_time
+fi
+
+# Limpeza de segurança - Históricos sensíveis
+echo "Limpando históricos sensíveis..."
+rm -f ~/.bash_history
+rm -f ~/.mysql_history
+rm -f ~/.psql_history
+rm -f ~/.rediscli_history
+rm -f ~/.python_history
+
+# Limpar informações de aplicações
+rm -f ~/.lesshst
+rm -f ~/.viminfo
+rm -f ~/.local/share/recently-used.xbel
+
+# Limpar cache seletivo (mantém alguns caches para performance)
+find ~/.cache -type f -name "*.log" -delete 2>/dev/null
+find ~/.cache -type f -name "*.tmp" -delete 2>/dev/null
+
+# Fechar SSH agent se estiver rodando
+if [ -n "$SSH_AGENT_PID" ]; then
+    echo "Fechando SSH agent..."
+    ssh-agent -k >/dev/null 2>&1
+fi
+
+# Limpar área de transferência (se xclip disponível)
+if command -v xclip >/dev/null 2>&1; then
+    echo -n | xclip -selection clipboard
+    echo -n | xclip -selection primary
+fi
+
+# Backup de arquivos importantes de configuração
+echo "Fazendo backup de configurações..."
+backup_dir=~/backups/configs
+mkdir -p "$backup_dir"
+tar -czf "$backup_dir/config-$(date +%Y%m%d-%H%M%S).tar.gz" \
+    ~/.bashrc ~/.vimrc ~/.gitconfig ~/.tmux.conf 2>/dev/null
+
+# Manter apenas os últimos 10 backups
+ls -t "$backup_dir"/config-*.tar.gz 2>/dev/null | tail -n +11 | xargs -r rm
+
+# Limpar variáveis de ambiente sensíveis
+unset DATABASE_PASSWORD
+unset API_SECRET
+unset SSH_PASSPHRASE
+unset ENCRYPTION_KEY
+
+# Verificar e matar processos órfãos do usuário
+echo "Verificando processos ativos..."
+user_processes=$(pgrep -u "$USER" | wc -l)
+if [ "$user_processes" -gt 1 ]; then
+    echo "Aviso: $user_processes processos ainda ativos para $USER"
+    # Matar apenas processos específicos se necessário
+    # pkill -u "$USER" some_specific_app
+fi
+
+# Log de auditoria de segurança
+if [ -f ~/.login_time ]; then
+    echo "Audit: Arquivos modificados durante a sessão:" >> ~/security_audit.log
+    find ~ -type f -user "$USER" -newer ~/.login_time \
+        \( -name "*.sh" -o -name "*.py" -o -name "*.rb" -o -name "*.pl" \) \
+        >> ~/security_audit.log 2>/dev/null
+fi
+
+# Sincronizar com diretório de backup se configurado
+if [ -d ~/Sync ] && [ -w ~/Sync ]; then
+    echo "Sincronizando arquivos..."
+    rsync -aq --delete ~/Documents/ ~/Sync/Documents/ 2>/dev/null
+fi
+
+# Mensagem final
+echo ""
+echo "✅ Limpeza de segurança concluída"
+echo "👋 Até logo, $USER!"
+echo ""
+
+# Log final
+echo "$(date): Logout completo para $USER" >> ~/.system_log</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

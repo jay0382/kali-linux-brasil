@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comandos Termux</title>
+    <link rel="stylesheet" href="../componentes/estilo-global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+    <header class="header-container">
+        <img src="../images/Portal.jpg" class="logo">
+        <h1>Termux</h1>
+ 
+        <nav>
+             <a href="index.html">Início</a>
+             <a href="comandos.html">Comandos</a>
+             <a href="scripts.html">Scripts</a>
+        </nav>
+    </header>
+
+    <body>
+    <div class="container">
+
+        <section class="introducao">
+        <p>
+           O <strong>Termux</strong> é um emulador de terminal para Android que combina um ambiente Linux completo com acesso a pacotes de software de linha de comando. 
+           Ele foi criado por <strong>Fredrik Fornwall</strong> em <strong>2015</strong> e rapidamente se tornou popular entre desenvolvedores, profissionais de segurança e entusiastas de tecnologia que desejam executar ferramentas Linux diretamente em dispositivos móveis. 
+           Com o Termux, é possível instalar utilitários, linguagens de programação como Python e Node.js, gerenciar arquivos, rodar scripts e até configurar servidores locais, tudo sem precisar de root. 
+           Ele é uma ponte poderosa entre a portabilidade de smartphones e a flexibilidade do Linux.
+        <br><br>
+           Para baixar o Termux no Android de forma segura, você pode usar o <a href="https://f-droid.org/en/packages/com.termux/" target="_blank">F-Droid</a>, que mantém a versão mais atualizada do aplicativo.
+        </p>
+        </section>
+ 
+        <button id="togleIndice" onclick="toggleIndice()">📚 Mostrar Índice</button>
+
+        <section id="indice-section" style="display: none;">
+            <h2>Índice</h2>
+          <nav>
+            <ul class="commands">
+                <li><a href="#manipulacao-diretorios">Manipulação de Diretórios e Arquivos</a></li>
+                <li><a href="#rede">Comandos de Rede</a></li>
+                <li><a href="#apache">Tutorial: Instalar e Configurar Apache</a></li>
+                <li><a href="#ferramentas">Comandos de Ferramentas</a></li>
+                <li><a href="#permissoes">Permissões de Arquivos</a></li>
+                <li><a href="Servidores">Servidores no Termux</a></li>
+            </ul>
+          </nav>
+        </section>
+
+        <section id="manipulacao-diretorios">
+            <h2>🗂 Manipulação de Diretórios e Arquivos no Termux</h2>
+            <ul class="commands">
+               <!-- Comandos básicos -->
+               <li><pre><code><strong>ls</strong></code> – Lista arquivos e diretórios.</pre></li>
+               <li><pre><code><strong>ls -l</strong></code> – Lista com detalhes (permissões, proprietário, grupos).</pre></li>
+               <li><pre><code><strong>cd [diretório]</strong></code> – Muda para o diretório especificado.</pre></li>
+               <li><pre><code><strong>cd ../</strong></code> – Volta um diretório acima.</pre></li>
+               <li><pre><code><strong>cd ../../</strong></code> – Volta dois diretórios acima.</pre></li>
+               <li><pre><code><strong>cd ~/Novo_Diretorio</strong></code> – Muda para o diretório dentro do home do Termux.</pre></li>
+               <li><pre><code><strong>mkdir [nome]</strong></code> – Cria um novo diretório.</pre></li>
+               <li><pre><code><strong>mkdir -p [caminho/diretorio/novo]</strong></code> – Cria diretório e caminho completo.</pre></li>
+               <li><pre><code><strong>rm [arquivo]</strong></code> – Remove um arquivo.</pre></li>
+               <li><pre><code><strong>rmdir [diretório]</strong></code> – Remove um diretório vazio.</pre></li>
+               <li><pre><code><strong>rm -r [diretório]</strong></code> – Remove diretório e todo seu conteúdo.</pre></li>
+               <li><pre><code><strong>mv [arquivo] [novo_nome]</strong></code> – Renomeia arquivo ou diretório.</pre></li>
+               <li><pre><code><strong>mv [arquivo] [subdiretório]/</strong></code> – Move arquivo para subdiretório dentro do atual.</pre></li>
+               <li><pre><code><strong>mv [arquivo] /caminho/destino/</strong></code> – Move arquivo para outro diretório.</pre></li>
+               <li><pre><code><strong>cat [arquivo]</strong></code> – Exibe conteúdo de um arquivo.</pre></li>
+               <li><pre><code><strong>cat arquivo.txt</strong></code> – Exibe o conteúdo de um arquivo ou combina arquivos.</pre></li>
+               <li><pre><code><strong>cat arquivo1.txt arquivo2.txt > combinado.txt</strong></code> – Combina os conteúdos de arquivo1.txt e arquivo2.txt em um novo arquivo chamado combinado.txt.</pre></li>
+               <li><pre><code><strong>cat -n arquivo.txt</strong></code> – Exibe o conteúdo de arquivo.txt com os números das linhas.</pre></li>
+               <li><pre><code><strong>echo "mensagem" > arquivo.txt</strong></code> – Cria um arquivo .txt com conteúdo.</pre></li>
+               <li><pre><code><strong>echo "Nova linha" >> arquivo.txt</strong></code> – Adiciona "Nova linha" ao final do arquivo arquivo.txt.</pre></li>
+               <li><pre><code><strong>echo -e "1. Item\n2. Item\n3. Item" > lista.txt</strong></code> – Cria o arquivo lista.txt com uma lista numerada.</pre></li>
+               <li><pre><code><strong>echo -e "• Item 1\n• Item 2\n• Item 3" > lista.txt</strong></code> – Cria o arquivo lista.txt com itens pontuados.</pre></li>
+               <li><pre><code><strong>termux-open [arquivo]</strong></code> – Abre arquivo usando o app padrão do Android.</pre></li>
+     
+               <!-- Comandos que precisam instalar pacotes -->
+               <p>Comandos que precisam instalar pacotes</P>            
+               <li><pre><code><strong>zip nome.zip arquivo1 arquivo2</strong></code> – Compacta arquivos em um ZIP. <em>(instalar: pkg install zip)</em></pre></li>
+               <li><pre><code><strong>zip -r nome.zip pasta/</strong></code> – Compacta uma pasta inteira. <em>(pkg install zip)</em></pre></li>
+               <li><pre><code><strong>unzip nome.zip</strong></code> – Extrai um ZIP. <em>(pkg install unzip)</em></pre></li>
+               <li><pre><code><strong>ffmpeg -i video.mp4 audio.mp3</strong></code> – Converte vídeo em áudio. <em>(pkg install ffmpeg)</em></pre></li>
+               <li><pre><code><strong>ffmpeg -i entrada.mp3 saida.wav</strong></code> – Converte formatos de áudio. <em>(pkg install ffmpeg)</em></pre></li>
+               <li><pre><code><strong>ffmpeg -loop 1 -i capa.jpg -i musica.mp3 -c:v libx264 -c:a aac -b:a 192k -shortest -pix_fmt yuv420p video.mp4</strong></code> – Cria vídeo a partir de MP3 e imagem. <em>(pkg install ffmpeg)</em></pre></li>
+               <li><pre><code><strong>convert imagem.jpg imagem.png</strong></code> – Converte imagens (ImageMagick). <em>(pkg install imagemagick)</em></pre></li>
+               <li><pre><code><strong>pandoc entrada.docx -o saida.pdf</strong></code> – Converte documentos. <em>(pkg install pandoc)</em></pre></li>
+            </ul>
+        </section>
+
+            <article id="rede">
+                <h3>Comandos de Rede</h3>
+                <ul>
+                    <li><strong>ifconfig</strong>: Exibe informações de rede.</li>
+                    <li><strong>curl https://api.ipify.org</strong>: Exibe informações do IP Público, atribuído pelo provedor de Internet.</li>
+                    <li><strong>ping</strong>: Testa a conectividade com outro dispositivo.</li>
+                    <li><strong>wget</strong>: Faz o download de arquivos da internet.</li>
+                </ul>
+            </article>
+
+            <article id="apache">
+                <h3>Tutorial: Instalar e Configurar Apache</h3>
+                <ol>
+                    <li><strong>Caminho padrão do Apache2 no Termux</strong>
+                        <pre><code>/data/data/com.termux/files/usr/share/apache2/default-site/htdocs</code></pre>
+                    </li>
+                    <li><strong>Instalar o Apache:</strong></code></pre>
+                        <pre><code>pkg install apache2</code></pre>
+                    </li>
+                    <li><strong>Iniciar o Apache:</strong>
+                        <pre><code>apachectl start</code></pre>
+                    </li>
+                    <li><strong>Verificar status do Apache:</strong>
+                        <pre><code>apachectl status</code></pre>
+                    </li>
+                    <li><strong>Parar o Apache:</strong>
+                        <pre><code>apachectl stop</code></pre>
+                    </li>
+                </ol>
+            </article>
+        </section>
+
+            <section id="ferramentas">
+    <h2>Comandos de Ferramentas</h2>
+
+    <article id="nmap">
+        <h3>Comando <code>nmap</code></h3>
+        <p>O <code>nmap</code> é uma ferramenta poderosa para escanear redes e obter informações sobre hosts e serviços.</p>
+        <p>Exemplo de uso básico:</p>
+        <pre><code>nmap 192.168.1.0/24</code></pre>
+        <p>
+            Este comando escaneia todos os dispositivos na rede <code>192.168.1.0/24</code>.
+        </p>
+        <p>Outros exemplos:</p>
+        <ul>
+            <li><pre><code>nmap -sS 192.168.1.1</code></pre> Escaneia portas TCP em modo stealth.</li>
+            <li><pre><code>nmap -O 192.168.1.1</code></pre> Detecta o sistema operacional.</li>
+            <li><pre><code>nmap --script=vuln 192.168.1.1</code></pre> Busca vulnerabilidades.</li>
+        </ul>
+    </article>
+
+    <article id="curl">
+        <h3>Comando <code>curl</code></h3>
+        <p>O <code>curl</code> é usado para realizar requisições HTTP diretamente do terminal.</p>
+        <p>Exemplo:</p>
+        <pre><code>curl https://example.com</code></pre>
+        <p>
+            Este comando faz uma requisição à página <code>https://example.com</code> e exibe a resposta no terminal.
+        </p>
+    </article>
+</section>
+
+            <section id="permissoes">
+    <h2>Comandos de Permissões</h2>
+
+    <article id="chmod">
+    <h3>Comando <code>chmod</code></h3>
+    <p>O comando <code>chmod</code> é usado para alterar as permissões de arquivos e diretórios no Linux.</p>
+
+    <h4>Entendendo os Números de Permissões</h4>
+    <p>As permissões são divididas em três partes:</p>
+    <ul>
+        <li><strong>Dono</strong>: O proprietário do arquivo.</li>
+        <li><strong>Grupo</strong>: Os usuários pertencentes ao mesmo grupo do arquivo.</li>
+        <li><strong>Outros</strong>: Todos os outros usuários.</li>
+    </ul>
+
+    <h4>Exemplos de Permissões Comuns:</h4>
+    <ul>
+        <li><strong>644</strong>:
+            <ul>
+                <li><code>-rw-r--r--</code></li>
+                <li>Dono: Leitura e Escrita.</li>
+                <li>Grupo: Apenas Leitura.</li>
+                <li>Outros: Apenas Leitura.</li>
+            </ul>
+        </li>
+        <li><strong>777</strong>:
+            <ul>
+                <li><code>-rwxrwxrwx</code></li>
+                <li>Dono: Leitura, Escrita e Execução.</li>
+                <li>Grupo: Leitura, Escrita e Execução.</li>
+                <li>Outros: Leitura, Escrita e Execução.</li>
+            </ul>
+        </li>
+        <li><strong>600</strong>:
+            <ul>
+                <li><code>-rw-------</code></li>
+                <li>Dono: Leitura e Escrita.</li>
+                <li>Grupo: Sem Permissão.</li>
+                <li>Outros: Sem Permissão.</li>
+            </ul>
+        </li>
+        <li><strong>755</strong>:
+            <ul>
+                <li><code>-rwxr-xr-x</code></li>
+                <li>Dono: Leitura, Escrita e Execução.</li>
+                <li>Grupo: Leitura e Execução.</li>
+                <li>Outros: Leitura e Execução.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h4>Comandos:</h4>
+    <ul>
+        <li><pre><code>chmod 644 arquivo.txt</code></pre> Define permissão de leitura para todos, mas apenas o dono pode escrever.</li>
+        <li><pre><code>chmod 777 arquivo.txt</code></pre> Dá acesso total (leitura, escrita e execução) para todos.</li>
+        <li><pre><code>chmod 600 arquivo.txt</code></pre> Permite acesso apenas ao dono (leitura e escrita).</li>
+        <li><pre><code>chmod 755 arquivo.txt</code></pre> Permite acesso total ao dono e somente leitura/execução para outros.</li>
+    </ul>
+
+    <p>Use as permissões com cuidado, especialmente <strong>777</strong>, pois pode expor arquivos a riscos de segurança.</p>
+</article>
+ 
+
+    <article id="chown">
+        <h3>Comando <code>chown</code></h3>
+        <p>O comando <code>chown</code> altera o proprietário ou grupo de arquivos.</p>
+        <p>Exemplo:</p>
+        <pre><code>chown usuario:grupo arquivo.txt</code></pre>
+    </article>
+
+    <article id="explicacao-permissoes">
+        <h3>Entendendo as Permissões</h3>
+        <p>As permissões são representadas como:</p>
+        <pre>
+<code>
+-rwxr-xr--
+Dono: rwx (7)
+Grupo: r-x (5)
+Outros: r-- (4)
+</code>
+        </pre>
+        <p>Significado:</p>
+        <ul>
+            <li><strong>r</strong>: Leitura</li>
+            <li><strong>w</strong>: Escrita</li>
+            <li><strong>x</strong>: Execução</li>
+            <li><strong>-</strong>: Sem permissão</li>
+        </ul>
+    </article>
+</section>
+
+<section id="editores-termux" class="container mt-5">
+  <h2 class="text-primary mb-4">📝 Editores de Texto no Termux</h2>
+  <p>Em ambientes como o <strong>Termux</strong>, onde não temos interface gráfica (GUI), editores de texto em terminal são essenciais para modificar scripts, arquivos HTML, códigos de ferramentas etc.</p>
+  <p>Nesta seção, você vai aprender como instalar e utilizar os principais editores compatíveis com Termux, com foco especial em <code>vim</code> e <code>neovim</code>.</p>
+
+  <h3 class="mt-4 text-secondary">🔧 1. Instalando editores no Termux</h3>
+  <ul>
+    <li><strong>Nano (o mais simples):</strong><br>
+      <code>pkg install nano</code><br>
+      Para abrir: <code>nano arquivo.txt</code>
+    </li>
+    <li><strong>Vim:</strong><br>
+      <code>pkg install vim</code><br>
+      Para abrir: <code>vim arquivo.txt</code>
+    </li>
+    <li><strong>Neovim (versão moderna do Vim):</strong><br>
+      <code>pkg install neovim</code><br>
+      Para abrir: <code>nvim arquivo.txt</code>
+    </li>
+    <li><strong>Micro (editor moderno, estilo desktop):</strong><br>
+      <code>pkg install micro</code><br>
+      Para abrir: <code>micro arquivo.txt</code>
+    </li>
+  </ul>
+
+  <h3 class="mt-4 text-secondary">🕹️ 2. Comandos básicos do Vim/Neovim</h3>
+  <table class="table table-bordered table-sm">
+    <thead class="table-dark">
+      <tr>
+        <th>Ação</th>
+        <th>Comando</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Entrar no modo de edição</td><td><code>i</code></td></tr>
+      <tr><td>Sair do modo de edição</td><td><code>ESC</code></td></tr>
+      <tr><td>Salvar</td><td><code>:w</code></td></tr>
+      <tr><td>Sair</td><td><code>:q</code></td></tr>
+      <tr><td>Salvar e sair</td><td><code>:wq</code></td></tr>
+      <tr><td>Sair sem salvar</td><td><code>:q!</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="mt-4 text-secondary">🎯 3. Por que usar Vim/Neovim?</h3>
+  <ul>
+    <li>✅ Leve e rápido, ideal para Termux</li>
+    <li>✅ Não depende de interface gráfica</li>
+    <li>✅ Reconhecido globalmente no mundo Linux/Unix</li>
+    <li>✅ Permite automações, macros e plugins</li>
+  </ul>
+
+  <h3 class="mt-4 text-secondary">🧪 4. Exemplo prático</h3>
+  <pre><code>nvim index.html</code></pre>
+  <ul>
+    <li>Pressione <code>i</code> para editar</li>
+    <li>Faça suas mudanças</li>
+    <li>Pressione <code>ESC</code></li>
+    <li>Digite <code>:wq</code> e pressione <kbd>ENTER</kbd></li>
+  </ul>
+
+  <h3 class="mt-4 text-secondary">📎 5. Alternativa moderna com Micro</h3>
+  <pre><code>pkg install micro
+micro index.html</code></pre>
+  <p>No <strong>Micro</strong>, basta usar atalhos como <kbd>Ctrl + S</kbd> para salvar e <kbd>Ctrl + Q</kbd> para sair, como num editor gráfico.</p>
+
+  <h3 class="mt-4 text-secondary">✅ Conclusão</h3>
+  <p>Dominar editores de texto como o <strong>Vim</strong> e <strong>Neovim</strong> pode parecer complicado no início, mas é uma habilidade essencial para quem deseja evoluir no uso do Termux, hacking ético ou administração de sistemas Linux. Pratique os comandos, e editar arquivos no terminal se tornará natural.</p>
+</section>
+    </div>
+
+    <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

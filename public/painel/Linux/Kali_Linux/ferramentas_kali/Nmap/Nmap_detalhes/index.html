@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nmap Cheat Sheet — 20 parâmetros úteis</title>
+  <link rel="stylesheet" href="../../../../../componentes/estilo-global.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Nmap Cheat Sheet</h1>
+    <p class="subtitle">20 parâmetros úteis — separados por <strong>sem root</strong> e <strong>com root</strong></p>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Sem precisar de root (usuário comum)</h2>
+      <div class="table-wrap">
+        <table id="tbl-no-root">
+          <thead>
+            <tr>
+              <th style="width: 120px;">Parâmetro</th>
+              <th>Função</th>
+              <th style="width: 340px;">Exemplo</th>
+              <th style="width: 80px;">Copiar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>-sT</code></td>
+              <td>TCP Connect Scan (básico, confiável sem root)</td>
+              <td><code>nmap -sT 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="nmap -sT 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-p</code></td>
+              <td>Especificar portas (lista ou intervalo)</td>
+              <td><code>nmap -p 22,80,443 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="nmap -p 22,80,443 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-F</code></td>
+              <td>Fast scan (portas mais comuns)</td>
+              <td><code>nmap -F 192.168.0.0/24</code></td>
+              <td><button class="copy" data-cmd="nmap -F 192.168.0.0/24">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-sV</code></td>
+              <td>Detectar versão dos serviços</td>
+              <td><code>nmap -sV 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="nmap -sV 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-A</code></td>
+              <td>Agressivo (versão + SO + scripts + traceroute)</td>
+              <td><code>nmap -A 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="nmap -A 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-O</code></td>
+              <td>Tentativa de detectar o SO (melhor com root)</td>
+              <td><code>nmap -O 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="nmap -O 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-Pn</code></td>
+              <td>Ignora ping (assume host ativo)</td>
+              <td><code>nmap -Pn 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="nmap -Pn 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-R</code></td>
+              <td>Força resolução DNS reversa</td>
+              <td><code>nmap -R 8.8.8.8</code></td>
+              <td><button class="copy" data-cmd="nmap -R 8.8.8.8">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-n</code></td>
+              <td>Não resolve DNS (mais rápido)</td>
+              <td><code>nmap -n 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="nmap -n 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>--open</code></td>
+              <td>Mostra só portas abertas</td>
+              <td><code>nmap --open 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="nmap --open 192.168.0.14">Copiar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Precisam de root (sudo)</h2>
+      <div class="table-wrap">
+        <table id="tbl-root">
+          <thead>
+            <tr>
+              <th style="width: 120px;">Parâmetro</th>
+              <th>Função</th>
+              <th style="width: 340px;">Exemplo</th>
+              <th style="width: 80px;">Copiar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>-sS</code></td>
+              <td>SYN scan (stealth, rápido)</td>
+              <td><code>sudo nmap -sS 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="sudo nmap -sS 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-sU</code></td>
+              <td>UDP scan</td>
+              <td><code>sudo nmap -sU 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="sudo nmap -sU 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-sA</code></td>
+              <td>ACK scan (mapear firewall)</td>
+              <td><code>sudo nmap -sA 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="sudo nmap -sA 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-sN</code></td>
+              <td>Null scan (sem flags TCP)</td>
+              <td><code>sudo nmap -sN 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="sudo nmap -sN 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-sF</code></td>
+              <td>FIN scan</td>
+              <td><code>sudo nmap -sF 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="sudo nmap -sF 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-sX</code></td>
+              <td>Xmas scan (FIN+URG+PSH)</td>
+              <td><code>sudo nmap -sX 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="sudo nmap -sX 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-sn</code></td>
+              <td>Ping scan (só descobrir hosts ativos)</td>
+              <td><code>sudo nmap -sn 192.168.0.0/24</code></td>
+              <td><button class="copy" data-cmd="sudo nmap -sn 192.168.0.0/24">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>--traceroute</code></td>
+              <td>Executa traceroute após o scan</td>
+              <td><code>sudo nmap --traceroute 8.8.8.8</code></td>
+              <td><button class="copy" data-cmd="sudo nmap --traceroute 8.8.8.8">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>--script</code></td>
+              <td>Rodar scripts NSE (alguns exigem root)</td>
+              <td><code>sudo nmap --script http-title 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="sudo nmap --script http-title 192.168.0.14">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><code>-sC</code></td>
+              <td>Scripts básicos (default NSE)</td>
+              <td><code>sudo nmap -sC 192.168.0.14</code></td>
+              <td><button class="copy" data-cmd="sudo nmap -sC 192.168.0.14">Copiar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tips">
+      <h3>Dicas rápidas</h3>
+      <ul>
+        <li>Sem root: <code>nmap -sT -sV -A alvo</code></li>
+        <li>Com root: <code>sudo nmap -sS -sV -O -A alvo</code></li>
+        <li>Filtrar somente portas abertas: <code>--open</code></li>
+        <li>Evitar DNS para acelerar: <code>-n</code></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>Feito para estudos — use Nmap com autorização.</small>
+  </footer>
+
+  <script>
+    // filtro por texto em ambas tabelas
+    const filterInput = document.getElementById('filter');
+    const clearBtn = document.getElementById('clearFilter');
+    const tables = [document.getElementById('tbl-no-root'), document.getElementById('tbl-root')];
+
+    function applyFilter() {
+      const q = filterInput.value.toLowerCase().trim();
+      tables.forEach(tbl => {
+        [...tbl.tBodies[0].rows].forEach(row => {
+          const text = row.innerText.toLowerCase();
+          row.style.display = text.includes(q) ? '' : 'none';
+        });
+      });
+    }
+    filterInput.addEventListener('input', applyFilter);
+    clearBtn.addEventListener('click', () => {
+      filterInput.value = '';
+      applyFilter();
+      filterInput.focus();
+    });
+
+    // copiar comando
+    function copy(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        // feedback visual rápido
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = 'Comando copiado!';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'));
+        setTimeout(() => { toast.classList.remove('show'); toast.remove(); }, 1800);
+      });
+    }
+    document.querySelectorAll('button.copy').forEach(btn => {
+      btn.addEventListener('click', () => copy(btn.dataset.cmd));
+    });
+  </script>
+</body>
+</html>

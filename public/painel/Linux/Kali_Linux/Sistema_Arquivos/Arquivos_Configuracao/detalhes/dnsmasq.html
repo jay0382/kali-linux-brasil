@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/dnsmasq.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/dnsmasq.conf - Servidor DNS e DHCP Leve</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/dnsmasq.conf</code> é o arquivo de configuração principal do Dnsmasq, um servidor leve de DNS, DHCP e TFTP. Ele é amplamente usado em roteadores, redes locais e para caching DNS, oferecendo uma solução simples e eficiente para resolução de nomes e atribuição de endereços IP.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o dnsmasq.conf</h2>
+       <p>Este arquivo configura o comportamento do servidor Dnsmasq.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar servidor DNS e DHCP</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/dnsmasq.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Diretivas chave=valor</pre></li>
+          <li><pre><code><strong>Arquivos adicionais</strong></code> - /etc/dnsmasq.d/*.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação para configurações do Dnsmasq.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Diretivas</strong></code> - chave=valor</pre></li>
+          <li><pre><code><strong>Habilitar/Desabilitar</strong></code> - chave ou no-chave</pre></li>
+          <li><pre><code><strong>Incluir arquivos</strong></code> - conf-file=/caminho/arquivo</pre></li>
+          <li><pre><code><strong>Múltiplos valores</strong></code> - chave=valor1,valor2,valor3</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Básicas</h2>
+       <p>Configurações essenciais do Dnsmasq.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Interface</strong></code>
+interface=eth0
+listen-address=127.0.0.1</pre></li>
+          <li><pre><code><strong>Domínio</strong></code>
+domain=local.lan</pre></li>
+          <li><pre><code><strong>Servidores DNS</strong></code>
+server=8.8.8.8
+server=1.1.1.1</pre></li>
+          <li><pre><code><strong>Cache DNS</strong></code>
+cache-size=1000</pre></li>
+          <li><pre><code><strong>Porta</strong></code>
+port=53</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações DHCP</h2>
+       <p>Parâmetros para servidor DHCP.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Habilitar DHCP</strong></code>
+dhcp-range=192.168.1.100,192.168.1.200,12h</pre></li>
+          <li><pre><code><strong>Gateway</strong></code>
+dhcp-option=3,192.168.1.1</pre></li>
+          <li><pre><code><strong>DNS</strong></code>
+dhcp-option=6,192.168.1.1</pre></li>
+          <li><pre><code><strong>Leases</strong></code>
+dhcp-leasefile=/var/lib/dnsmasq/dnsmasq.leases</pre></li>
+          <li><pre><code><strong>Reserva IP</strong></code>
+dhcp-host=aa:bb:cc:dd:ee:ff,192.168.1.50</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações DNS</h2>
+       <p>Parâmetros para servidor DNS.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Hosts local</strong></code>
+addn-hosts=/etc/hosts.dnsmasq</pre></li>
+          <li><pre><code><strong>Domínio de pesquisa</strong></code>
+expand-hosts
+domain=local.lan</pre></li>
+          <li><pre><code><strong>Registros estáticos</strong></code>
+address=/router.local/192.168.1.1
+address=/www.example.com/1.2.3.4</pre></li>
+          <li><pre><code><strong>Wildcard DNS</strong></code>
+address=/.local.lan/192.168.1.1</pre></li>
+          <li><pre><code><strong>DNS condicional</strong></code>
+server=/internal.lan/192.168.1.10</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Parâmetros para segurança e controle.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Bloquear domínios</strong></code>
+address=/doubleclick.net/
+bogus-nxdomain=1.2.3.4</pre></li>
+          <li><pre><code><strong>Filtro de consultas</strong></code>
+domain-needed
+bogus-priv</pre></li>
+          <li><pre><code><strong>Limitar consultas</strong></code>
+dns-forward-max=150
+query-port=0</pre></li>
+          <li><pre><code><strong>Log queries</strong></code>
+log-queries
+log-dhcp</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Gerenciamento</h2>
+       <p>Comandos para trabalhar com Dnsmasq.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Iniciar serviço</strong></code>
+systemctl start dnsmasq</pre></li>
+          <li><pre><code><strong>Recarregar configuração</strong></code>
+systemctl reload dnsmasq
+kill -HUP $(pidof dnsmasq)</pre></li>
+          <li><pre><code><strong>Verificar status</strong></code>
+systemctl status dnsmasq
+ps aux | grep dnsmasq</pre></li>
+          <li><pre><code><strong>Testar DNS</strong></code>
+nslookup exemplo.com 127.0.0.1
+dig @127.0.0.1 exemplo.com</pre></li>
+          <li><pre><code><strong>Verificar leases</strong></code>
+cat /var/lib/misc/dnsmasq.leases</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração relacionados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/dnsmasq.d/</strong></code> - Configurações adicionais</pre></li>
+          <li><pre><code><strong>/etc/hosts</strong></code> - Mapeamento estático de hosts</pre></li>
+          <li><pre><code><strong>/var/lib/misc/dnsmasq.leases</strong></code> - Arquivo de leases DHCP</pre></li>
+          <li><pre><code><strong>/etc/resolv.conf</strong></code> - Configuração DNS do sistema</pre></li>
+          <li><pre><code><strong>/var/log/dnsmasq.log</strong></code> - Logs do Dnsmasq</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Configurações Básicas</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Configuração</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>interface</td>
+                  <td>Interface para escutar</td>
+                  <td>interface=eth0</td>
+              </tr>
+              <tr>
+                  <td>listen-address</td>
+                  <td>Endereços para escutar</td>
+                  <td>listen-address=127.0.0.1,192.168.1.1</td>
+              </tr>
+              <tr>
+                  <td>port</td>
+                  <td>Porta do servidor DNS</td>
+                  <td>port=53</td>
+              </tr>
+              <tr>
+                  <td>domain</td>
+                  <td>Domínio local</td>
+                  <td>domain=local.lan</td>
+              </tr>
+              <tr>
+                  <td>cache-size</td>
+                  <td>Tamanho do cache DNS</td>
+                  <td>cache-size=1000</td>
+              </tr>
+              <tr>
+                  <td>server</td>
+                  <td>Servidor DNS upstream</td>
+                  <td>server=8.8.8.8</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Configurações DHCP</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Configuração</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>dhcp-range</td>
+                  <td>Faixa de IPs DHCP</td>
+                  <td>dhcp-range=192.168.1.100,192.168.1.200,12h</td>
+              </tr>
+              <tr>
+                  <td>dhcp-option</td>
+                  <td>Opções DHCP</td>
+                  <td>dhcp-option=3,192.168.1.1</td>
+              </tr>
+              <tr>
+                  <td>dhcp-host</td>
+                  <td>Reserva estática</td>
+                  <td>dhcp-host=aa:bb:cc:dd:ee:ff,192.168.1.50</td>
+              </tr>
+              <tr>
+                  <td>dhcp-leasefile</td>
+                  <td>Arquivo de leases</td>
+                  <td>dhcp-leasefile=/var/lib/misc/dnsmasq.leases</td>
+              </tr>
+              <tr>
+                  <td>dhcp-authoritative</td>
+                  <td>Modo autoritativo</td>
+                  <td>dhcp-authoritative</td>
+              </tr>
+              <tr>
+                  <td>dhcp-boot</td>
+                  <td>Boot via rede (PXE)</td>
+                  <td>dhcp-boot=pxelinux.0</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes usos do Dnsmasq.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Roteador Doméstico</strong></code>
+interface=eth1
+listen-address=192.168.1.1
+dhcp-range=192.168.1.100,192.168.1.200,255.255.255.0,12h
+dhcp-option=3,192.168.1.1
+dhcp-option=6,192.168.1.1
+server=8.8.8.8
+server=1.1.1.1
+cache-size=1000
+log-queries
+log-dhcp</pre></li>
+          <li><pre><code><strong>Cache DNS Local</strong></code>
+listen-address=127.0.0.1
+server=8.8.8.8
+server=1.1.1.1
+cache-size=10000
+local-ttl=300
+neg-ttl=60
+domain-needed
+bogus-priv</pre></li>
+          <li><pre><code><strong>Rede de Desenvolvimento</strong></code>
+interface=eth0
+listen-address=192.168.10.1
+dhcp-range=192.168.10.50,192.168.10.150,12h
+domain=dev.local
+expand-hosts
+address=/api.dev.local/192.168.10.10
+address=/app.dev.local/192.168.10.20
+address=/db.dev.local/192.168.10.30</pre></li>
+          <li><pre><code><strong>Bloqueio de Anúncios</strong></code>
+# Bloquear domínios de anúncios
+address=/doubleclick.net/127.0.0.1
+address=/googleadservices.com/127.0.0.1
+address=/googlesyndication.com/127.0.0.1
+address=/adsystem.com/127.0.0.1
+# Usar lista externa
+conf-file=/etc/dnsmasq.d/adblock.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Performance</h2>
+       <p>Otimizações para melhor desempenho.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Cache otimizado</strong></code>
+cache-size=10000
+local-ttl=300
+neg-ttl=60</pre></li>
+          <li><pre><code><strong>Prefetching</strong></code>
+dns-forward-max=150
+no-negcache
+prefetch</pre></li>
+          <li><pre><code><strong>Minimizar logs</strong></code>
+log-facility=/var/log/dnsmasq.log
+log-async=20
+# log-queries (apenas para debug)</pre></li>
+          <li><pre><code><strong>EDNS</strong></code>
+edns-packet-max=1280
+dnssec
+trust-anchor=.,19036,8,2,49AAC11D7B6F6446702E54A1607371607A1A41855200FD2CE1CDDE32F24E8FB5</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Rede Avançadas</h2>
+       <p>Configurações para redes complexas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Múltiplas interfaces</strong></code>
+interface=eth0
+interface=wlan0
+listen-address=192.168.1.1,192.168.2.1</pre></li>
+          <li><pre><code><strong>VLANs</strong></code>
+dhcp-range=eth0.10,192.168.10.100,192.168.10.200,12h
+dhcp-range=eth0.20,192.168.20.100,192.168.20.200,12h</pre></li>
+          <li><pre><code><strong>DNS condicional</strong></code>
+server=/internal.corp/10.0.0.10
+server=/lab.local/192.168.100.10
+server=/8.8.8.8</pre></li>
+          <li><pre><code><strong>TFTP/PXE Boot</strong></code>
+enable-tftp
+tftp-root=/srv/tftp
+dhcp-boot=pxelinux.0</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança Avançadas</h2>
+       <p>Proteções adicionais para a rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Bloqueio de malware</strong></code>
+# Bloquear domínios maliciosos
+conf-file=/etc/dnsmasq.d/malware-domains.conf
+bogus-nxdomain=1.2.3.4</pre></li>
+          <li><pre><code><strong>Rate limiting</strong></code>
+dns-forward-max=150
+query-port=0
+stop-dns-rebind</pre></li>
+          <li><pre><code><strong>DNSSEC</strong></code>
+dnssec
+dnssec-check-unsigned
+trust-anchor=.,19036,8,2,49AAC11D7B6F6446702E54A1607371607A1A41855200FD2CE1CDDE32F24E8FB5</pre></li>
+          <li><pre><code><strong>Filtro por MAC</strong></code>
+# Permitir apenas MACs específicos
+dhcp-host=11:22:33:44:55:66,ignore
+dhcp-host=aa:bb:cc:dd:ee:ff,192.168.1.50</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com Dnsmasq.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Testar configuração</strong></code>
+dnsmasq --test
+dnsmasq --help</pre></li>
+          <li><pre><code><strong>Verificar logs</strong></code>
+tail -f /var/log/dnsmasq.log
+journalctl -u dnsmasq -f</pre></li>
+          <li><pre><code><strong>Testar DNS</strong></code>
+nslookup google.com 127.0.0.1
+dig @127.0.0.1 google.com A</pre></li>
+          <li><pre><code><strong>Verificar leases DHCP</strong></code>
+cat /var/lib/misc/dnsmasq.leases
+dnsmasq --dhcp-leasefile=/var/lib/misc/dnsmasq.leases --dhcp-leasefile-nowrite</pre></li>
+          <li><pre><code><strong>Debug detalhado</strong></code>
+dnsmasq --no-daemon --log-queries --log-dhcp</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do Dnsmasq.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use arquivos separados</strong></code> - Organize configurações em /etc/dnsmasq.d/</pre></li>
+          <li><pre><code><strong>Cache adequado</strong></code> - Ajuste cache-size conforme a memória disponível</pre></li>
+          <li><pre><code><strong>Logs moderados</strong></code> - Ative log-queries apenas para debug</pre></li>
+          <li><pre><code><strong>Segurança básica</strong></code> - Sempre use domain-needed e bogus-priv</pre></li>
+          <li><pre><code><strong>Backup</strong></code> - Mantenha backup da configuração</pre></li>
+          <li><pre><code><strong>Monitoramento</strong></code> - Configure alertas para falhas no serviço</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do dnsmasq.conf para roteador doméstico:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/dnsmasq.conf - Exemplo Completo</strong></code>
+# /etc/dnsmasq.conf
+# Configuração completa para roteador doméstico/profissional
+
+# ===== CONFIGURAÇÕES BÁSICAS =====
+# Interface para escutar
+interface=eth1
+
+# Endereços para escutar
+listen-address=127.0.0.1,192.168.1.1
+
+# Porta do servidor DNS
+port=53
+
+# ===== CONFIGURAÇÕES DE DOMÍNIO =====
+# Domínio local
+domain=local.lan
+
+# Expandir nomes de host com o domínio
+expand-hosts
+
+# ===== CONFIGURAÇÕES DE CACHE DNS =====
+# Tamanho do cache DNS
+cache-size=10000
+
+# TTL para registros locais
+local-ttl=300
+
+# TTL para respostas negativas
+neg-ttl=60
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA DNS =====
+# Não encaminhar nomes sem domínio
+domain-needed
+
+# Não encaminhar endereços privados reversos
+bogus-priv
+
+# Prevenir rebind DNS
+stop-dns-rebind
+
+# Rebind de domínio permitido (opcional)
+# rebind-domain-ok=local.lan
+
+# ===== SERVIDORES DNS UPSTREAM =====
+# Servidores DNS públicos
+server=8.8.8.8
+server=1.1.1.1
+server=208.67.222.222
+
+# DNS condicional para domínios internos
+server=/internal.lan/192.168.2.10
+server=/lab.local/192.168.100.1
+
+# ===== CONFIGURAÇÕES DHCP =====
+# Habilitar servidor DHCP
+dhcp-authoritative
+
+# Faixa de IPs para DHCP
+dhcp-range=192.168.1.100,192.168.1.200,255.255.255.0,12h
+
+# Gateway padrão
+dhcp-option=3,192.168.1.1
+
+# Servidores DNS
+dhcp-option=6,192.168.1.1
+
+# Máscara de rede
+dhcp-option=1,255.255.255.0
+
+# Domínio de pesquisa
+dhcp-option=15,local.lan
+
+# Servidor NTP (opcional)
+# dhcp-option=42,192.168.1.1
+
+# ===== RESERVAS ESTÁTICAS DHCP =====
+# Servidor Web
+dhcp-host=aa:bb:cc:dd:ee:01,192.168.1.10,webserver
+
+# NAS
+dhcp-host=aa:bb:cc:dd:ee:02,192.168.1.11,nas
+
+# Impressora
+dhcp-host=aa:bb:cc:dd:ee:03,192.168.1.12,printer
+
+# ===== REGISTROS DNS ESTÁTICOS =====
+# Roteador
+address=/router.local/192.168.1.1
+
+# Servidores internos
+address=/web.local/192.168.1.10
+address=/nas.local/192.168.1.11
+address=/printer.local/192.168.1.12
+
+# Wildcard para desenvolvimento
+address=/.dev.local/192.168.1.100
+
+# ===== CONFIGURAÇÕES DE LOG =====
+# Arquivo de log
+log-facility=/var/log/dnsmasq.log
+
+# Log assíncrono para performance
+log-async=20
+
+# Log de queries (apenas para debug)
+# log-queries
+
+# Log DHCP
+log-dhcp
+
+# ===== CONFIGURAÇÕES DE PERFORMANCE =====
+# Máximo de consultas encaminhadas
+dns-forward-max=150
+
+# Desabilitar porta de consulta aleatória
+query-port=0
+
+# Prefetching de registros
+prefetch
+
+# ===== CONFIGURAÇÕES AVANÇADAS =====
+# Arquivo de leases DHCP
+dhcp-leasefile=/var/lib/misc/dnsmasq.leases
+
+# Script para executar quando lease é atribuído
+# dhcp-script=/usr/local/bin/dnsmasq-dhcp-script
+
+# TFTP (opcional)
+# enable-tftp
+# tftp-root=/srv/tftp
+
+# ===== INCLUIR ARQUIVOS ADICIONAIS =====
+# Configurações específicas
+conf-dir=/etc/dnsmasq.d/,*.conf
+
+# Lista de bloqueio de anúncios
+conf-file=/etc/dnsmasq.d/adblock.conf
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - CACHE DNS LOCAL =====
+# listen-address=127.0.0.1
+# server=8.8.8.8
+# server=1.1.1.1
+# cache-size=10000
+# domain-needed
+# bogus-priv
+
+# ===== NOTAS =====
+# Para testar: dnsmasq --test
+# Para debug: dnsmasq --no-daemon --log-queries
+# Para recarregar: systemctl reload dnsmasq
+#
+# Verificar leases: cat /var/lib/misc/dnsmasq.leases
+# Testar DNS: dig @192.168.1.1 google.com
+#
+# Permissões: chmod 644 /etc/dnsmasq.conf
+
+# ===== COMANDOS ÚTEIS =====
+# Reiniciar serviço: systemctl restart dnsmasq
+# Ver status: systemctl status dnsmasq
+# Logs em tempo real: journalctl -u dnsmasq -f
+# Limpar cache: systemctl restart dnsmasq</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

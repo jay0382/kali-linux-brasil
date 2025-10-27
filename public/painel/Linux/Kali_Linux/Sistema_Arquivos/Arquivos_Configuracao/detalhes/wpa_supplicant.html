@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/wpa_supplicant/wpa_supplicant.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/wpa_supplicant/wpa_supplicant.conf - Configuração de Redes Wi-Fi</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/wpa_supplicant/wpa_supplicant.conf</code> é o arquivo de configuração principal do wpa_supplicant, o daemon responsável por gerenciar conexões Wi-Fi em sistemas Linux. Ele armazena configurações de redes sem fio, credenciais de autenticação e parâmetros de segurança.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o wpa_supplicant.conf</h2>
+       <p>Este arquivo configura o comportamento do cliente Wi-Fi.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Gerenciar conexões e autenticação Wi-Fi</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/wpa_supplicant/wpa_supplicant.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Blocos de configuração network={}</pre></li>
+          <li><pre><code><strong>Alternativas</strong></code> - ~/.wpa_supplicant/wpa_supplicant.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação para configurações do wpa_supplicant.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Bloco global</strong></code> - configurações=valor</pre></li>
+          <li><pre><code><strong>Bloco network</strong></code> - network={ ... }</pre></li>
+          <li><pre><code><strong>Strings</strong></code> - valor entre aspas se tiver espaços</pre></li>
+          <li><pre><code><strong>Múltiplas redes</strong></code> - Múltiplos blocos network</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Globais</h2>
+       <p>Configurações que afetam todo o wpa_supplicant.</p>
+       <ul class="commands">
+          <li><pre><code><strong>País</strong></code>
+country=BR</pre></li>
+          <li><pre><code><strong>Interface</strong></code>
+interface=wlan0</pre></li>
+          <li><pre><code><strong>Driver</strong></code>
+driver=nl80211,wext</pre></li>
+          <li><pre><code><strong>Ctrl interface</strong></code>
+ctrl_interface=/var/run/wpa_supplicant</pre></li>
+          <li><pre><code><strong>Update config</strong></code>
+update_config=1</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Rede</h2>
+       <p>Parâmetros específicos para cada rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>SSID</strong></code>
+ssid="MinhaRede"</pre></li>
+          <li><pre><code><strong>PSK</strong></code>
+psk="minhasenha"</pre></li>
+          <li><pre><code><strong>Priority</strong></code>
+priority=5</pre></li>
+          <li><pre><code><strong>Scan SSID</strong></code>
+scan_ssid=1</pre></li>
+          <li><pre><code><strong>Key Management</strong></code>
+key_mgmt=WPA-PSK</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Tipos de Segurança</h2>
+       <p>Diferentes métodos de autenticação suportados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>WPA-Personal</strong></code>
+key_mgmt=WPA-PSK</pre></li>
+          <li><pre><code><strong>WPA-Enterprise</strong></code>
+key_mgmt=WPA-EAP</pre></li>
+          <li><pre><code><strong>WEP</strong></code>
+key_mgmt=NONE
+wep_key0=0123456789</pre></li>
+          <li><pre><code><strong>Rede Aberta</strong></code>
+key_mgmt=NONE</pre></li>
+          <li><pre><code><strong>WPA3</strong></code>
+key_mgmt=SAE</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Gerenciamento</h2>
+       <p>Comandos para trabalhar com wpa_supplicant.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Iniciar serviço</strong></code>
+wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/wpa_supplicant.conf -B</pre></li>
+          <li><pre><code><strong>Interface CLI</strong></code>
+wpa_cli -i wlan0</pre></li>
+          <li><pre><code><strong>Scan redes</strong></code>
+wpa_cli scan
+wpa_cli scan_results</pre></li>
+          <li><pre><code><strong>Adicionar rede</strong></code>
+wpa_cli add_network
+wpa_cli set_network 0 ssid '"MinhaRede"'</pre></li>
+          <li><pre><code><strong>Serviço systemd</strong></code>
+systemctl enable wpa_supplicant
+systemctl start wpa_supplicant</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração relacionados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/network/interfaces</strong></code> - Configuração de interfaces</pre></li>
+          <li><pre><code><strong>/etc/NetworkManager/</strong></code> - Configuração do NetworkManager</pre></li>
+          <li><pre><code><strong>/var/run/wpa_supplicant/</strong></code> - Socket de controle</pre></li>
+          <li><pre><code><strong>/etc/dhcp/dhclient.conf</strong></code> - Cliente DHCP</pre></li>
+          <li><pre><code><strong>/etc/resolv.conf</strong></code> - Configuração DNS</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Configurações Globais</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Configuração</th>
+                  <th>Descrição</th>
+                  <th>Valores</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>ctrl_interface</td>
+                  <td>Diretório do socket de controle</td>
+                  <td>/var/run/wpa_supplicant</td>
+              </tr>
+              <tr>
+                  <td>update_config</td>
+                  <td>Permitir atualização do arquivo</td>
+                  <td>0 ou 1</td>
+              </tr>
+              <tr>
+                  <td>country</td>
+                  <td>Código do país para regulamentação</td>
+                  <td>BR, US, GB, etc.</td>
+              </tr>
+              <tr>
+                  <td>driver</td>
+                  <td>Driver da interface wireless</td>
+                  <td>nl80211, wext</td>
+              </tr>
+              <tr>
+                  <td>ap_scan</td>
+                  <td>Modo de scan de APs</td>
+                  <td>1 ou 2</td>
+              </tr>
+              <tr>
+                  <td>bgscan</td>
+                  <td>Scan em background</td>
+                  <td>"simple:30:-45:300"</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Configurações de Rede</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Configuração</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>ssid</td>
+                  <td>Nome da rede Wi-Fi</td>
+                  <td>ssid="MinhaCasa"</td>
+              </tr>
+              <tr>
+                  <td>psk</td>
+                  <td>Senha pré-compartilhada</td>
+                  <td>psk="minhasenha123"</td>
+              </tr>
+              <tr>
+                  <td>key_mgmt</td>
+                  <td>Método de gerenciamento de chaves</td>
+                  <td>WPA-PSK, WPA-EAP, NONE</td>
+              </tr>
+              <tr>
+                  <td>priority</td>
+                  <td>Prioridade da rede</td>
+                  <td>priority=5</td>
+              </tr>
+              <tr>
+                  <td>scan_ssid</td>
+                  <td>Scan para SSID oculto</td>
+                  <td>scan_ssid=1</td>
+              </tr>
+              <tr>
+                  <td>proto</td>
+                  <td>Protocolos suportados</td>
+                  <td>RSN, WPA</td>
+              </tr>
+              <tr>
+                  <td>pairwise</td>
+                  <td>Criptografia unicast</td>
+                  <td>CCMP, TKIP</td>
+              </tr>
+              <tr>
+                  <td>group</td>
+                  <td>Criptografia multicast</td>
+                  <td>CCMP, TKIP, WEP104</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes tipos de redes.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Rede WPA2 Doméstica</strong></code>
+network={
+    ssid="MinhaCasa"
+    psk="senhadacasa123"
+    key_mgmt=WPA-PSK
+    priority=1
+}</pre></li>
+          <li><pre><code><strong>Rede Corporativa WPA-Enterprise</strong></code>
+network={
+    ssid="Empresa"
+    key_mgmt=WPA-EAP
+    eap=PEAP
+    identity="meuusuario"
+    password="minhasenha"
+    phase2="auth=MSCHAPV2"
+}</pre></li>
+          <li><pre><code><strong>Rede Aberta</strong></code>
+network={
+    ssid="WiFi-Gratis"
+    key_mgmt=NONE
+    priority=2
+}</pre></li>
+          <li><pre><code><strong>SSID Oculto</strong></code>
+network={
+    ssid="RedeSecreta"
+    psk="senhasecreta"
+    scan_ssid=1
+    key_mgmt=WPA-PSK
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Métodos de Autenticação Enterprise</h2>
+       <p>Configurações para redes corporativas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>PEAP/MSCHAPv2</strong></code>
+network={
+    ssid="Empresa"
+    key_mgmt=WPA-EAP
+    eap=PEAP
+    identity="usuario"
+    password="senha"
+    phase2="auth=MSCHAPV2"
+}</pre></li>
+          <li><pre><code><strong>TLS</strong></code>
+network={
+    ssid="EmpresaSegura"
+    key_mgmt=WPA-EAP
+    eap=TLS
+    identity="usuario@empresa.com"
+    client_cert="/etc/ssl/user.pem"
+    private_key="/etc/ssl/user.key"
+    private_key_passwd="senhachave"
+}</pre></li>
+          <li><pre><code><strong>TTLS</strong></code>
+network={
+    ssid="Empresa"
+    key_mgmt=WPA-EAP
+    eap=TTLS
+    identity="usuario"
+    anonymous_identity="anonimo"
+    password="senha"
+    phase2="auth=PAP"
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Geração de PSK</h2>
+       <p>Métodos para gerar PSK de forma segura.</p>
+       <ul class="commands">
+          <li><pre><code><strong>wpa_passphrase</strong></code>
+wpa_passphrase "MinhaRede" "minhasenha"</pre></li>
+          <li><pre><code><strong>Saída do comando</strong></code>
+network={
+    ssid="MinhaRede"
+    #psk="minhasenha"
+    psk=5f1d7f84e4e1f9c8a3b7c6d2e8f4a1b7c8d3e2f9a4b5c6d7e8f9a0b1c2d3e4f
+}</pre></li>
+          <li><pre><code><strong>Direto no arquivo</strong></code>
+wpa_passphrase "MinhaRede" "minhasenha" >> /etc/wpa_supplicant/wpa_supplicant.conf</pre></li>
+          <li><pre><code><strong>PSK calculado</strong></code>
+# Use psk calculado em vez de senha em texto</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Performance</h2>
+       <p>Otimizações para melhor desempenho.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Bgscan</strong></code>
+bgscan="simple:30:-45:300"</pre></li>
+          <li><pre><code><strong>Disable scan</strong></code>
+bgscan="learn:0:0:0"</pre></li>
+          <li><pre><code><strong>Fast reassociate</strong></code>
+fast_reauth=1</pre></li>
+          <li><pre><code><strong>DTIM period</strong></code>
+dtim_period=3</pre></li>
+          <li><pre><code><strong>Beacon interval</strong></code>
+beacon_int=100</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com Wi-Fi.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar status</strong></code>
+wpa_cli status
+iwconfig wlan0
+iw dev wlan0 link</pre></li>
+          <li><pre><code><strong>Scan redes</strong></code>
+iwlist wlan0 scan
+wpa_cli scan
+wpa_cli scan_results</pre></li>
+          <li><pre><code><strong>Debug detalhado</strong></code>
+wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/wpa_supplicant.conf -d</pre></li>
+          <li><pre><code><strong>Verificar logs</strong></code>
+journalctl -u wpa_supplicant -f
+dmesg | grep wlan</pre></li>
+          <li><pre><code><strong>Testar reconexão</strong></code>
+wpa_cli reconfigure
+wpa_cli reassociate</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do wpa_supplicant.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use PSK calculado</strong></code> - Evite senhas em texto claro</pre></li>
+          <li><pre><code><strong>Permissões seguras</strong></code> - chmod 600 no arquivo de configuração</pre></li>
+          <li><pre><code><strong>Prioridades</strong></code> - Configure prioridades para redes preferidas</pre></li>
+          <li><pre><code><strong>Update config</strong></code> - Ative update_config apenas se necessário</pre></li>
+          <li><pre><code><strong>Backup</strong></code> - Mantenha backup da configuração</pre></li>
+          <li><pre><code><strong>Teste</strong></code> - Teste cada rede antes de adicionar múltiplas</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do wpa_supplicant.conf para múltiplas redes:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/wpa_supplicant/wpa_supplicant.conf - Exemplo Completo</strong></code>
+# /etc/wpa_supplicant/wpa_supplicant.conf
+# Configuração para cliente Wi-Fi com múltiplas redes
+
+# ===== CONFIGURAÇÕES GLOBAIS =====
+# Diretório para socket de controle
+ctrl_interface=/var/run/wpa_supplicant
+
+# Permitir atualização dinâmica do arquivo de configuração
+update_config=1
+
+# País para regulamentação de frequência (Brasil)
+country=BR
+
+# Driver da interface wireless (usar nl80211 quando disponível)
+driver=nl80211
+
+# Scan em background para melhor roaming
+bgscan="simple:30:-45:300"
+
+# ===== REDE 1 - CASA (WPA2) =====
+network={
+    ssid="Casa"
+    # PSK calculado para "senhadacasa123"
+    psk=5f1d7f84e4e1f9c8a3b7c6d2e8f4a1b7c8d3e2f9a4b5c6d7e8f9a0b1c2d3e4f
+    key_mgmt=WPA-PSK
+    # Alta prioridade - rede preferida
+    priority=10
+    # Protocolos suportados
+    proto=RSN
+    # Criptografia
+    pairwise=CCMP
+    group=CCMP
+}
+
+# ===== REDE 2 - TRABALHO (WPA-Enterprise) =====
+network={
+    ssid="Empresa-Corp"
+    key_mgmt=WPA-EAP
+    eap=PEAP
+    identity="meu.usuario"
+    anonymous_identity="anonimo"
+    password="minhasenhaempresa"
+    phase2="auth=MSCHAPV2"
+    priority=5
+}
+
+# ===== REDE 3 - VISITANTES =====
+network={
+    ssid="Visitantes"
+    psk="senhavisitantes"
+    key_mgmt=WPA-PSK
+    priority=2
+}
+
+# ===== REDE 4 - CAFÉ (REDE ABERTA) =====
+network={
+    ssid="Cafe-Gratis"
+    key_mgmt=NONE
+    priority=1
+}
+
+# ===== REDE 5 - SSID OCULTO =====
+network={
+    ssid="RedeSecreta"
+    # PSK calculado
+    psk=8a4b6c8d0e2f4a6c8e0f2a4c6e8f0a2c4e6f8a0c2e4f6a8c0e2f4a6c8e0f2a4c
+    scan_ssid=1
+    key_mgmt=WPA-PSK
+    priority=3
+}
+
+# ===== REDE 6 - UNIVERSIDADE (WPA-Enterprise TLS) =====
+network={
+    ssid="Universidade"
+    key_mgmt=WPA-EAP
+    eap=TLS
+    identity="aluno123@universidade.edu"
+    client_cert="/etc/ssl/aluno.pem"
+    private_key="/etc/ssl/aluno.key"
+    private_key_passwd="senhachave"
+    priority=4
+}
+
+# ===== REDE 7 - WPA3 =====
+network={
+    ssid="RedeWPA3"
+    key_mgmt=SAE
+    psk="senhawpa3forte"
+    priority=6
+}
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - REDE WEP =====
+# network={
+#     ssid="RedeAntiga"
+#     key_mgmt=NONE
+#     wep_key0=1234567890
+#     wep_tx_keyidx=0
+#     priority=0
+# }
+
+# ===== NOTAS =====
+# Para gerar PSK: wpa_passphrase "SSID" "SENHA"
+# Para testar: wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/wpa_supplicant.conf -B
+# Para interface interativa: wpa_cli -i wlan0
+# Comandos úteis no wpa_cli:
+#   scan | scan_results | list_networks | select_network <id> | enable_network <id>
+#
+# Para serviço systemd:
+#   systemctl enable wpa_supplicant
+#   systemctl start wpa_supplicant
+#
+# Permissões seguras:
+#   chmod 600 /etc/wpa_supplicant/wpa_supplicant.conf
+
+# ===== EXEMPLO MINIMALISTA =====
+# ctrl_interface=/var/run/wpa_supplicant
+# update_config=1
+# country=BR
+# 
+# network={
+#     ssid="MinhaRede"
+#     psk="minhasenha"
+# }</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

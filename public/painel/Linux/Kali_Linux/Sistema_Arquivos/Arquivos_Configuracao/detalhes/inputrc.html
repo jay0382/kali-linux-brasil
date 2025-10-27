@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>~/.inputrc - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>~/.inputrc - Configuração do Readline</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>~/.inputrc</code> configura o comportamento da biblioteca Readline, usada por Bash e outras aplicações para entrada de linha de comando. Ele controla teclas de atalho, completação, histórico e outros aspectos da interação com o terminal.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o .inputrc</h2>
+       <p>Este arquivo personaliza o comportamento de entrada do terminal.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar a biblioteca Readline</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - ~/.inputrc (diretório home do usuário)</pre></li>
+          <li><pre><code><strong>Aplicações</strong></code> - Bash, Python, MySQL, e outras que usam Readline</pre></li>
+          <li><pre><code><strong>Quando é carregado</strong></code> - Quando aplicação inicia</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação para configurações do inputrc.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Atribuição</strong></code> - set variavel valor</pre></li>
+          <li><pre><code><strong>Tecla de atalho</strong></code> - "sequencia": função</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Condicionais</strong></code> - $if condição / $endif</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - set show-all-if-ambiguous on</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Comportamento</h2>
+       <p>Opções que controlam como o Readline se comporta.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Completação</strong></code>
+set show-all-if-ambiguous on
+set completion-ignore-case on
+set menu-complete-display-prefix on</pre></li>
+          <li><pre><code><strong>Histórico</strong></code>
+set history-size 10000
+set history-preserve-point on
+set enable-bracketed-paste on</pre></li>
+          <li><pre><code><strong>Editing</strong></code>
+set editing-mode vi
+set keymap vi-insert
+set show-mode-in-prompt on</pre></li>
+          <li><pre><code><strong>Bell</strong></code>
+set bell-style none
+# ou
+set bell-style visible</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Teclas de Atalho Úteis</h2>
+       <p>Atalhos personalizados para produtividade.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Navegação por palavra</strong></code>
+"\e[1;5C": forward-word
+"\e[1;5D": backward-word
+"\e[1;3C": forward-word
+"\e[1;3D": backward-word</pre></li>
+          <li><pre><code><strong>Navegação no histórico</strong></code>
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+"\C-p": history-search-backward
+"\C-n": history-search-forward</pre></li>
+          <li><pre><code><strong>Edição de linha</strong></code>
+"\C-a": beginning-of-line
+"\C-e": end-of-line
+"\C-u": unix-line-discard
+"\C-k": kill-line</pre></li>
+          <li><pre><code><strong>Completação</strong></code>
+"\C-i": complete
+"\e\e": complete
+"\t": menu-complete</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Modo Vi vs Emacs</h2>
+       <p>Escolha entre os dois modos de edição principais.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Modo Vi</strong></code>
+set editing-mode vi
+set keymap vi-insert
+set show-mode-in-prompt on</pre></li>
+          <li><pre><code><strong>Modo Emacs</strong></code>
+set editing-mode emacs
+# Ou simplesmente não definir (Emacs é padrão)</pre></li>
+          <li><pre><code><strong>Híbrido</strong></code>
+set editing-mode emacs
+set keymap vi-insert
+# Teclas Emacs no modo insert do Vi</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Completação Avançada</h2>
+       <p>Configurações para melhorar a completação tab.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Completação colorida</strong></code>
+set colored-completion-prefix on
+set colored-stats on</pre></li>
+          <li><pre><code><strong>Completação em menu</strong></code>
+set menu-complete on
+# Ou para ciclo com Tab
+TAB: menu-complete</pre></li>
+          <li><pre><code><strong>Ignorar casos</strong></code>
+set completion-ignore-case on
+set completion-map-case on</pre></li>
+          <li><pre><code><strong>Mostrar ambíguos</strong></code>
+set show-all-if-ambiguous on
+set completion-query-items 100</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Testar Inputrc</h2>
+       <p>Como verificar e aplicar configurações.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Recarregar configurações</strong></code>
+bind -f ~/.inputrc</pre></li>
+          <li><pre><code><strong>Ver teclas vinculadas</strong></code>
+bind -p | grep -v "^#"
+bind -v</pre></li>
+          <li><pre><code><strong>Testar tecla específica</strong></code>
+bind -x '"\C-t": echo "Ctrl+T pressed"'</pre></li>
+          <li><pre><code><strong>Ver variáveis</strong></code>
+bind -v | grep -E "(editing-mode|keymap)"</pre></li>
+          <li><pre><code><strong>Debug</strong></code>
+set -o vi
+# Testar modo vi</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos que afetam a entrada do terminal.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/inputrc</strong></code> - Configuração global do Readline</pre></li>
+          <li><pre><code><strong>~/.bashrc</strong></code> - Pode conter bindings do Bash</pre></li>
+          <li><pre><code><strong>~/.editrc</strong></code> - Configuração do editor (alguns sistemas)</pre></li>
+          <li><pre><code><strong>~/.vimrc</strong></code> - Configurações do Vim (se usando modo vi)</pre></li>
+          <li><pre><code><strong>~/.config/readline/</strong></code> - Diretório alternativo</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Sequências de Teclas Comuns</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tecla</th>
+                  <th>Sequência</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Ctrl+A</td>
+                  <td>\C-a</td>
+                  <td>Início da linha</td>
+              </tr>
+              <tr>
+                  <td>Ctrl+E</td>
+                  <td>\C-e</td>
+                  <td>Fim da linha</td>
+              </tr>
+              <tr>
+                  <td>Ctrl+U</td>
+                  <td>\C-u</td>
+                  <td>Apagar até início</td>
+              </tr>
+              <tr>
+                  <td>Ctrl+K</td>
+                  <td>\C-k</td>
+                  <td>Apagar até fim</td>
+              </tr>
+              <tr>
+                  <td>Ctrl+W</td>
+                  <td>\C-w</td>
+                  <td>Apagar palavra anterior</td>
+              </tr>
+              <tr>
+                  <td>Ctrl+R</td>
+                  <td>\C-r</td>
+                  <td>Buscar no histórico</td>
+              </tr>
+              <tr>
+                  <td>Tab</td>
+                  <td>\t</td>
+                  <td>Completação</td>
+              </tr>
+              <tr>
+                  <td>Esc</td>
+                  <td>\e</td>
+                  <td>Escape</td>
+              </tr>
+              <tr>
+                  <td>Alt+→</td>
+                  <td>\e[1;3C</td>
+                  <td>Próxima palavra</td>
+              </tr>
+              <tr>
+                  <td>Alt+←</td>
+                  <td>\e[1;3D</td>
+                  <td>Palavra anterior</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Variáveis do Readline</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Variável</th>
+                  <th>Valores</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>editing-mode</td>
+                  <td>emacs, vi</td>
+                  <td>Modo de edição padrão</td>
+              </tr>
+              <tr>
+                  <td>keymap</td>
+                  <td>emacs, vi-insert, vi-command</td>
+                  <td>Mapa de teclas atual</td>
+              </tr>
+              <tr>
+                  <td>bell-style</td>
+                  <td>none, visible, audible</td>
+                  <td>Estilo do beep</td>
+              </tr>
+              <tr>
+                  <td>completion-ignore-case</td>
+                  <td>on, off</td>
+                  <td>Ignorar maiúsculas/minúsculas</td>
+              </tr>
+              <tr>
+                  <td>show-all-if-ambiguous</td>
+                  <td>on, off</td>
+                  <td>Mostrar todas as opções</td>
+              </tr>
+              <tr>
+                  <td>history-size</td>
+                  <td>0-∞</td>
+                  <td>Tamanho do histórico</td>
+              </tr>
+              <tr>
+                  <td>enable-bracketed-paste</td>
+                  <td>on, off</td>
+                  <td>Colar entre brackets</td>
+              </tr>
+              <tr>
+                  <td>colored-completion-prefix</td>
+                  <td>on, off</td>
+                  <td>Prefixo colorido na completação</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Produtividade</h2>
+       <p>Combinações que aumentam a eficiência.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Navegação rápida</strong></code>
+# Home/End nas setas
+"\e[1~": beginning-of-line
+"\e[4~": end-of-line
+# Page Up/Down no histórico
+"\e[5~": history-search-backward
+"\e[6~": history-search-forward</pre></li>
+          <li><pre><code><strong>Completação inteligente</strong></code>
+# Tab para completar, Shift+Tab para menu
+"\t": complete
+"\e[Z": menu-complete-backward
+# Ctrl+Space para completar arquivos
+"\C-@": complete-filename</pre></li>
+          <li><pre><code><strong>Histórico eficiente</strong></code>
+# Setas buscam no histórico baseado no que foi digitado
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+# Ctrl+Setas navegam por palavra
+"\e[1;5C": forward-word
+"\e[1;5D": backward-word</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do inputrc.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup do original</strong></code> - Mantenha backup antes de modificar</pre></li>
+          <li><pre><code><strong>Teste incremental</strong></code> - Adicione uma configuração por vez</pre></li>
+          <li><pre><code><strong>Compatibilidade</strong></code> - Teste em diferentes terminais</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - Documente configurações complexas</pre></li>
+          <li><pre><code><strong>Performance</strong></code> - Evite muitas bindings complexas</pre></li>
+          <li><pre><code><strong>Portabilidade</strong></code> - Considere usar /etc/inputrc para time</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do .inputrc para máxima produtividade:</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.inputrc - Exemplo Completo</strong></code>
+# ~/.inputrc - Readline configuration
+
+# Basic behavior
+set editing-mode emacs
+set bell-style none
+set blink-matching-paren on
+set colored-completion-prefix on
+set colored-stats on
+set comment-begin #
+
+# Completion settings
+set show-all-if-ambiguous on
+set completion-ignore-case on
+set completion-map-case on
+set completion-prefix-display-length 3
+set completion-query-items 100
+set mark-symlinked-directories on
+set skip-completed-text on
+set visible-stats on
+
+# History settings
+set history-size 10000
+set history-preserve-point on
+set history-search-backward-word on
+set enable-bracketed-paste on
+
+# Key bindings for productivity
+
+# Better word navigation (Alt+arrows and Ctrl+arrows)
+"\e[1;3C": forward-word
+"\e[1;3D": backward-word
+"\e[1;5C": forward-word
+"\e[1;5D": backward-word
+
+# Home/End keys
+"\e[1~": beginning-of-line
+"\e[4~": end-of-line
+"\e[7~": beginning-of-line
+"\e[8~": end-of-line
+"\eOH": beginning-of-line
+"\eOF": end-of-line
+
+# Page Up/Down for history navigation
+"\e[5~": history-search-backward
+"\e[6~": history-search-forward
+
+# Smart tab completion
+"\t": complete
+# Shift+Tab for backward completion
+"\e[Z": menu-complete-backward
+
+# Enhanced history search with up/down arrows
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+
+# Ctrl+Left/Ctrl+Right for word navigation
+"\e[1;5C": forward-word
+"\e[1;5D": backward-word
+
+# Delete word with Ctrl+Backspace
+"\C-h": backward-kill-word
+
+# Quick directory navigation
+"\C-xf": insert-completions
+"\C-x\C-f": complete-filename
+
+# Enhanced killing and yanking
+"\C-w": kill-region
+"\M-w": copy-region-as-kill
+"\C-y": yank
+"\M-y": yank-pop
+
+# Search history with pattern
+"\C-r": reverse-search-history
+"\C-s": forward-search-history
+
+# Quick undo
+"\C-_": undo
+"\C-x\C-u": undo
+
+# File completion shortcuts
+"\C-x/": complete-filename
+"\C-x~": complete-username
+"\C-x$": complete-variable
+"\C-x@": complete-hostname
+"\C-x!": complete-command
+
+# Toggle between vi and emacs mode (debug)
+# "\C-x\C-e": "set editing-mode vi\n"
+
+# Application-specific settings
+
+# For Bash
+$if Bash
+  # Allow ** completion
+  set mark-directories on
+  set mark-symlinked-directories on
+$endif
+
+# For Python (IPython, etc)
+$if Python
+  set editing-mode emacs
+  set show-all-if-ambiguous on
+  set completion-ignore-case on
+$endif
+
+# For MySQL
+$if MySQL
+  set editing-mode emacs
+  set completion-ignore-case on
+$endif
+
+# Conditional based on terminal type
+$if term=linux
+  # Console-specific bindings
+  "\e[1~": beginning-of-line
+  "\e[4~": end-of-line
+$else
+  # XTerm, etc
+  "\eOH": beginning-of-line
+  "\eOF": end-of-line
+$endif
+
+# Conditional for Mac (iTerm2, Terminal)
+$if Darwin
+  # Mac-specific bindings
+  "\e[3~": delete-char
+  "\e[3;5~": kill-word
+$endif
+
+# Disable some bindings in specific applications
+$if mode=emacs
+  # Allow C-q and C-s in emacs mode
+  set flow-control off
+$endif
+
+# Color settings for completion
+set colored-completion-prefix on
+set colored-stats on
+
+# Menu completion settings
+# Uncomment for menu-style completion
+# set menu-complete on
+# "\t": menu-complete
+# "\e[Z": menu-complete-backward
+
+# Vi mode settings (if using vi mode)
+$if mode=vi
+  set keymap vi-insert
+  set show-mode-in-prompt on
+  "\C-l": clear-screen
+  "\C-p": previous-history
+  "\C-n": next-history
+$endif
+
+# Final settings
+set echo-control-characters off
+set enable-keypad on
+set expand-tilde on
+set horizontal-scroll-mode off
+set input-meta on
+set output-meta on
+set convert-meta off
+set match-hidden-files on</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

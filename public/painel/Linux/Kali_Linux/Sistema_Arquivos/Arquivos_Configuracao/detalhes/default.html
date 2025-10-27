@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/default/* - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/default/* - Configurações Padrão de Serviços</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O diretório <code>/etc/default/</code> contém arquivos de configuração que definem variáveis de ambiente e opções padrão para diversos serviços e daemons do sistema. Estes arquivos permitem customizar o comportamento de serviços sem modificar seus scripts de inicialização.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que são arquivos /etc/default/*</h2>
+       <p>Arquivos no diretório /etc/default/ fornecem configurações padrão para serviços system V init e alguns serviços systemd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Definir variáveis de configuração para serviços</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/default/nome-servico</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Variáveis shell: VAR=valor</pre></li>
+          <li><pre><code><strong>Sourcing</strong></code> - Sourced por scripts de inicialização</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura padrão dos arquivos em /etc/default/.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato</strong></code> - VARIAVEL="valor"</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Exportação</strong></code> - export VARIAVEL (opcional)</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - ENABLED=1</pre></li>
+          <li><pre><code><strong>Exemplo complexo</strong></code> - OPTS="--port 8080 --host 0.0.0.0"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Comuns</h2>
+       <p>Principais arquivos encontrados em /etc/default/.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Apache2</strong></code>
+/etc/default/apache2</pre></li>
+          <li><pre><code><strong>Grub</strong></code>
+/etc/default/grub</pre></li>
+          <li><pre><code><strong>Nginx</strong></code>
+/etc/default/nginx</pre></li>
+          <li><pre><code><strong>Docker</strong></code>
+/etc/default/docker</pre></li>
+          <li><pre><code><strong>AppArmor</strong></code>
+/etc/default/apparmor</pre></li>
+          <li><pre><code><strong>UFW</strong></code>
+/etc/default/ufw</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Variáveis de Ativação</h2>
+       <p>Controle de quais serviços estão habilitados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Habilitar/Desabilitar</strong></code>
+ENABLED=1
+# ou
+ENABLED=0</pre></li>
+          <li><pre><code><strong>Inicialização</strong></code>
+START=yes
+START=no</pre></li>
+          <li><pre><code><strong>Auto-inicialização</strong></code>
+AUTO_START=1
+AUTO_START=0</pre></li>
+          <li><pre><code><strong>Runlevels</strong></code>
+RUN_LEVELS="2 3 4 5"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Variáveis de Configuração</h2>
+       <p>Parâmetros de configuração específicos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Opções de linha de comando</strong></code>
+OPTS="--verbose --daemon"
+DAEMON_OPTS="-c /etc/servico.conf"</pre></li>
+          <li><pre><code><strong>Portas e endereços</strong></code>
+PORT="8080"
+BIND_ADDR="0.0.0.0"
+HOST="localhost"</pre></li>
+          <li><pre><code><strong>Diretórios</strong></code>
+DATA_DIR="/var/lib/servico"
+LOG_DIR="/var/log/servico"
+CONF_DIR="/etc/servico"</pre></li>
+          <li><pre><code><strong>Limites</strong></code>
+MAX_CONNECTIONS=1000
+MEMORY_LIMIT="512M"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Variáveis de Ambiente</h2>
+       <p>Configurações de ambiente para serviços.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Variáveis de aplicação</strong></code>
+export NODE_ENV="production"
+export JAVA_OPTS="-Xmx512m"</pre></li>
+          <li><pre><code><strong>Paths</strong></code>
+export PATH="/usr/local/bin:$PATH"
+export PYTHONPATH="/usr/local/lib/python"</pre></li>
+          <li><pre><code><strong>Locale</strong></code>
+export LANG="en_US.UTF-8"
+export LC_ALL="en_US.UTF-8"</pre></li>
+          <li><pre><code><strong>Proxy</strong></code>
+export http_proxy="http://proxy:3128"
+export https_proxy="http://proxy:3128"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Relacionados</h2>
+       <p>Comandos úteis para trabalhar com arquivos default.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar arquivo</strong></code>
+cat /etc/default/servico</pre></li>
+          <li><pre><code><strong>Editar configuração</strong></code>
+sudo nano /etc/default/servico</pre></li>
+          <li><pre><code><strong>Recarregar serviço</strong></code>
+sudo systemctl restart servico</pre></li>
+          <li><pre><code><strong>Testar variáveis</strong></code>
+source /etc/default/servico && echo $VARIAVEL</pre></li>
+          <li><pre><code><strong>Listar arquivos</strong></code>
+ls -la /etc/default/</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros diretórios e arquivos de configuração relacionados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/init.d/</strong></code> - Scripts de inicialização</pre></li>
+          <li><pre><code><strong>/etc/systemd/system/</strong></code> - Serviços systemd</pre></li>
+          <li><pre><code><strong>/etc/environment</strong></code> - Variáveis de ambiente globais</pre></li>
+          <li><pre><code><strong>/etc/profile</strong></code> - Profile do sistema</pre></li>
+          <li><pre><code><strong>/etc/bash.bashrc</strong></code> - Bashrc global</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Arquivos Comuns e Suas Variáveis</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Arquivo</th>
+                  <th>Variáveis Principais</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>apache2</td>
+                  <td>ENABLED, APACHE2_CONF</td>
+                  <td>Configuração do Apache</td>
+              </tr>
+              <tr>
+                  <td>grub</td>
+                  <td>GRUB_DEFAULT, GRUB_TIMEOUT</td>
+                  <td>Configuração do bootloader</td>
+              </tr>
+              <tr>
+                  <td>nginx</td>
+                  <td>DAEMON_OPTS, NGINX_CONF</td>
+                  <td>Servidor web Nginx</td>
+              </tr>
+              <tr>
+                  <td>docker</td>
+                  <td>DOCKER_OPTS, HTTP_PROXY</td>
+                  <td>Container Docker</td>
+              </tr>
+              <tr>
+                  <td>ufw</td>
+                  <td>ENABLED, IPV6, DEFAULT_INPUT</td>
+                  <td>Firewall simplificado</td>
+              </tr>
+              <tr>
+                  <td>apparmor</td>
+                  <td>ENFORCE_MODE, COMPLAIN_MODE</td>
+                  <td>Sistema de segurança</td>
+              </tr>
+              <tr>
+                  <td>ssh</td>
+                  <td>SSHD_OPTS, AUTOSTART</td>
+                  <td>Servidor SSH</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Tipos de Variáveis</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tipo</th>
+                  <th>Exemplo</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Boolean</td>
+                  <td>ENABLED=1, START=yes</td>
+                  <td>Ativação/desativação</td>
+              </tr>
+              <tr>
+                  <td>String</td>
+                  <td>OPTS="--verbose"</td>
+                  <td>Opções de linha de comando</td>
+              </tr>
+              <tr>
+                  <td>Numérico</td>
+                  <td>PORT=8080, TIMEOUT=30</td>
+                  <td>Configurações numéricas</td>
+              </tr>
+              <tr>
+                  <td>Path</td>
+                  <td>CONF_DIR="/etc/app"</td>
+                  <td>Diretórios e arquivos</td>
+              </tr>
+              <tr>
+                  <td>Lista</td>
+                  <td>RUN_LEVELS="2 3 4 5"</td>
+                  <td>Múltiplos valores</td>
+              </tr>
+              <tr>
+                  <td>Export</td>
+                  <td>export JAVA_HOME</td>
+                  <td>Variáveis de ambiente</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos para Serviços Específicos</h2>
+       <p>Configurações detalhadas para serviços comuns.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Apache2</strong></code>
+# /etc/default/apache2
+# Configurações padrão do Apache
+
+# Habilitar o Apache
+ENABLED=1
+
+# Arquivo de configuração principal
+APACHE2_CONF=/etc/apache2/apache2.conf
+
+# Opções para o apache2ctl
+APACHE2CTL_OPTS=""
+
+# Variáveis de ambiente
+export LANG=C
+export PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
+# Módulos para carregar
+# APACHE2_MODULES="rewrite ssl headers"</pre></li>
+          <li><pre><code><strong>Grub</strong></code>
+# /etc/default/grub
+# Configurações do GRUB boot loader
+
+# Entrada padrão
+GRUB_DEFAULT=0
+#GRUB_DEFAULT="Ubuntu"
+
+# Timeout em segundos
+GRUB_TIMEOUT=5
+
+# Arquivo de configuração
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+GRUB_CMDLINE_LINUX=""
+
+# Habilitar suporte a terminal
+GRUB_TERMINAL=console
+
+# Resolução do menu
+GRUB_GFXMODE=640x480
+
+# Habilitar memória
+GRUB_PRELOAD_MODULES="part_gpt part_msdos"
+
+# Background personalizado
+#GRUB_BACKGROUND="/usr/share/images/grub/background.png"</pre></li>
+          <li><pre><code><strong>Docker</strong></code>
+# /etc/default/docker
+# Configurações do Docker Daemon
+
+# Opções para o daemon do Docker
+DOCKER_OPTS="--dns 8.8.8.8 --dns 8.8.4.4"
+
+# Armazenamento
+DOCKER_STORAGE_DRIVER=overlay2
+
+# Socket de comunicação
+DOCKER_SOCKET=unix:///var/run/docker.sock
+
+# Log level
+DOCKER_LOG_LEVEL=info
+
+# Proxy settings
+export HTTP_PROXY="http://proxy:3128"
+export HTTPS_PROXY="http://proxy:3128"
+export NO_PROXY="localhost,127.0.0.1"
+
+# Registry mirror
+# DOCKER_OPTS="$DOCKER_OPTS --registry-mirror=https://mirror.gcr.io"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com arquivos default.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Variáveis não carregadas</strong></code>
+# Verificar se o arquivo é sourced
+grep -r "source /etc/default" /etc/init.d/
+
+# Testar manualmente
+source /etc/default/servico
+echo $VARIAVEL</pre></li>
+          <li><pre><code><strong>Serviço não inicia</strong></code>
+# Verificar se está habilitado
+cat /etc/default/servico | grep ENABLED
+
+# Verificar logs
+journalctl -u servico
+tail -f /var/log/servico.log</pre></li>
+          <li><pre><code><strong>Problemas de sintaxe</strong></code>
+# Validar sintaxe shell
+bash -n /etc/default/servico
+
+# Verificar variáveis
+env | grep VARIAVEL</pre></li>
+          <li><pre><code><strong>Recarregar configurações</strong></code>
+# Recarregar serviço
+sudo systemctl daemon-reload
+sudo systemctl restart servico
+
+# Ou para init.d
+sudo service servico restart</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração de arquivos default.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comente as alterações</strong></code> - Documente mudanças</pre></li>
+          <li><pre><code><strong>Backup antes de modificar</strong></code> - cp arquivo arquivo.backup</pre></li>
+          <li><pre><code><strong>Use valores padrão</strong></code> - Mantenha compatibilidade</pre></li>
+          <li><pre><code><strong>Teste incrementalmente</strong></code> - Uma variável por vez</pre></li>
+          <li><pre><code><strong>Verifique sintaxe</strong></code> - bash -n arquivo</pre></li>
+          <li><pre><code><strong>Monitore logs</strong></code> - Após alterações</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Criação de Arquivos Customizados</h2>
+       <p>Como criar seu próprio arquivo de configuração default.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Exemplo de Serviço Personalizado</strong></code>
+# /etc/default/meu-servico
+# Configurações padrão para meu-servico
+#
+# Este arquivo é carregado pelo script /etc/init.d/meu-servico
+# Todas as variáveis são disponibilizadas como variáveis de ambiente
+
+# ===== ATIVAÇÃO =====
+# Habilitar o serviço (1=sim, 0=não)
+ENABLED=1
+
+# Iniciar automaticamente
+AUTO_START=yes
+
+# ===== CONFIGURAÇÕES PRINCIPAIS =====
+# Porta do serviço
+PORT="8080"
+
+# Endereço de bind
+BIND_ADDR="0.0.0.0"
+
+# Diretório de dados
+DATA_DIR="/var/lib/meu-servico"
+
+# Diretório de logs
+LOG_DIR="/var/log/meu-servico"
+
+# ===== OPÇÕES DE EXECUÇÃO =====
+# Opções de linha de comando
+OPTS="--verbose --daemon --port $PORT --bind $BIND_ADDR"
+
+# Configuração personalizada
+CONFIG_FILE="/etc/meu-servico/config.conf"
+
+# ===== VARIÁVEIS DE AMBIENTE =====
+export NODE_ENV="production"
+export APP_NAME="meu-servico"
+export LOG_LEVEL="info"
+
+# Path personalizado
+export PATH="/opt/meu-servico/bin:$PATH"
+
+# ===== LIMITES =====
+# Número máximo de conexões
+MAX_CONNECTIONS=1000
+
+# Limite de memória
+MEMORY_LIMIT="512M"
+
+# Timeout
+TIMEOUT=30
+
+# ===== SEGURANÇA =====
+# Usuário para execução
+RUN_AS_USER="meu-servico"
+
+# Grupo para execução
+RUN_AS_GROUP="meu-servico"
+
+# ===== NOTAS =====
+# Sempre execute após modificar:
+# sudo systemctl daemon-reload
+# sudo systemctl restart meu-servico
+
+# Para testar variáveis:
+# source /etc/default/meu-servico && echo $PORT</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

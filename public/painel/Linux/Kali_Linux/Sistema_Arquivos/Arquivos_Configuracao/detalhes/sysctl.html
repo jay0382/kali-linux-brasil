@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/sysctl.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/sysctl.conf - Parâmetros do Kernel</h1>
+
+    <nav>
+        <a href="../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/sysctl.conf</code> é usado para configurar parâmetros do kernel Linux em tempo de execução. Esses parâmetros controlam diversos aspectos do comportamento do sistema, incluindo rede, memória, segurança e desempenho. Alterações neste arquivo podem otimizar significativamente o sistema ou, se mal configuradas, causar instabilidade.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o sysctl.conf</h2>
+       <p>Este arquivo permite ajustar parâmetros do kernel sem recompilar o sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar parâmetros do kernel persistentemente</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/sysctl.conf</pre></li>
+          <li><pre><code><strong>Quando é carregado</strong></code> - Durante o boot do sistema</pre></li>
+          <li><pre><code><strong>Diretórios adicionais</strong></code> - /etc/sysctl.d/*.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação correta para as configurações no arquivo.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato</strong></code> - parametro = valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - Linhas começando com #</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - net.ipv4.ip_forward = 1</pre></li>
+          <li><pre><code><strong>Exemplo com comentário</strong></code> - # Segurança: desativar ping
+net.ipv4.icmp_echo_ignore_all = 1</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Parâmetros de Rede Comuns</h2>
+       <p>Configurações frequentes para otimização de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Encaminhamento IP</strong></code> - net.ipv4.ip_forward = 1</pre></li>
+          <li><pre><code><strong>Proteção SYN flood</strong></code> - net.ipv4.tcp_syncookies = 1</pre></li>
+          <li><pre><code><strong>Ignorar ping</strong></code> - net.ipv4.icmp_echo_ignore_all = 1</pre></li>
+          <li><pre><code><strong>Reutilização de portas</strong></code> - net.ipv4.tcp_tw_reuse = 1</pre></li>
+          <li><pre><code><strong>TCP keepalive</strong></code> - net.ipv4.tcp_keepalive_time = 300</pre></li>
+          <li><pre><code><strong>Buffer TCP</strong></code> - net.ipv4.tcp_rmem = 4096 87380 4194304</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Parâmetros de Segurança</h2>
+       <p>Configurações para aumentar a segurança do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Execução em stack</strong></code> - kernel.exec-shield = 1</pre></li>
+          <li><pre><code><strong>ASLR</strong></code> - kernel.randomize_va_space = 2</pre></li>
+          <li><pre><code><strong>Proteção symlinks</strong></code> - fs.protected_symlinks = 1</pre></li>
+          <li><pre><code><strong>Proteção hardlinks</strong></code> - fs.protected_hardlinks = 1</pre></li>
+          <li><pre><code><strong>Dump core restrito</strong></code> - fs.suid_dumpable = 0</pre></li>
+          <li><pre><code><strong>Log de reverse path</strong></code> - net.ipv4.conf.all.log_martians = 1</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Parâmetros de Memória e Desempenho</h2>
+       <p>Otimizações para memória e performance do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Swappiness</strong></code> - vm.swappiness = 10</pre></li>
+          <li><pre><code><strong>Dirty ratio</strong></code> - vm.dirty_ratio = 10</pre></li>
+          <li><pre><code><strong>Overcommit memory</strong></code> - vm.overcommit_memory = 1</pre></li>
+          <li><pre><code><strong>Transparent hugepages</strong></code> - vm.nr_hugepages = 1024</pre></li>
+          <li><pre><code><strong>Cache de inodes</strong></code> - vm.vfs_cache_pressure = 50</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos sysctl</h2>
+       <p>Comandos para gerenciar parâmetros do kernel.</p>
+       <ul class="commands">
+          <li><pre><code><strong>sysctl -a</strong></code> - Lista todos os parâmetros</pre></li>
+          <li><pre><code><strong>sysctl parametro</strong></code> - Mostra valor específico</pre></li>
+          <li><pre><code><strong>sysctl -w parametro=valor</strong></code> - Altera temporariamente</pre></li>
+          <li><pre><code><strong>sysctl -p</strong></code> - Recarrega /etc/sysctl.conf</pre></li>
+          <li><pre><code><strong>sysctl -p /caminho/arquivo.conf</strong></code> - Carrega arquivo específico</pre></li>
+          <li><pre><code><strong>cat /proc/sys/caminho/parametro</strong></code> - Visualiza via filesystem</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos Práticos</h2>
+       <p>Configurações comuns para diferentes cenários.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Roteador/Gateway</strong></code>
+# Ativar encaminhamento IP
+net.ipv4.ip_forward = 1
+# Otimizações TCP
+net.ipv4.tcp_fin_timeout = 30
+net.ipv4.tcp_tw_reuse = 1</pre></li>
+          <li><pre><code><strong>Servidor Web</strong></code>
+# Otimizações de rede
+net.core.somaxconn = 1024
+net.ipv4.tcp_max_syn_backlog = 2048
+# Limites de memória
+vm.swappiness = 5</pre></li>
+          <li><pre><code><strong>Estação de Trabalho</strong></code>
+# Desempenho desktop
+vm.dirty_writeback_centisecs = 1500
+vm.dirty_expire_centisecs = 3000
+# Segurança básica
+kernel.yama.ptrace_scope = 1</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos e Diretórios Relacionados</h2>
+       <p>Outros locais onde parâmetros do kernel podem ser configurados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/sysctl.d/</strong></code> - Diretório para configurações adicionais</pre></li>
+          <li><pre><code><strong>/proc/sys/</strong></code> - Interface virtual do kernel</pre></li>
+          <li><pre><code><strong>/usr/lib/sysctl.d/</strong></code> - Configurações de pacotes</pre></li>
+          <li><pre><code><strong>/run/sysctl.d/</strong></code> - Configurações de runtime</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Parâmetros de Segurança Importantes</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Parâmetro</th>
+                  <th>Valor Recomendado</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>kernel.randomize_va_space</td>
+                  <td>2</td>
+                  <td>ASLR completo (Address Space Layout Randomization)</td>
+              </tr>
+              <tr>
+                  <td>net.ipv4.icmp_echo_ignore_all</td>
+                  <td>1</td>
+                  <td>Ignorar requisições ping (stealth mode)</td>
+              </tr>
+              <tr>
+                  <td>net.ipv4.conf.all.accept_redirects</td>
+                  <td>0</td>
+                  <td>Não aceitar redirects ICMP</td>
+              </tr>
+              <tr>
+                  <td>net.ipv4.conf.all.accept_source_route</td>
+                  <td>0</td>
+                  <td>Não aceitar source routing</td>
+              </tr>
+              <tr>
+                  <td>net.ipv4.tcp_syncookies</td>
+                  <td>1</td>
+                  <td>Proteção contra SYN flood attacks</td>
+              </tr>
+              <tr>
+                  <td>fs.protected_symlinks</td>
+                  <td>1</td>
+                  <td>Proteção contra symlink attacks</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Parâmetros de Desempenho de Rede</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Parâmetro</th>
+                  <th>Valor Típico</th>
+                  <th>Função</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>net.core.rmem_max</td>
+                  <td>4194304</td>
+                  <td>Buffer máximo de recepção</td>
+              </tr>
+              <tr>
+                  <td>net.core.wmem_max</td>
+                  <td>4194304</td>
+                  <td>Buffer máximo de transmissão</td>
+              </tr>
+              <tr>
+                  <td>net.ipv4.tcp_rmem</td>
+                  <td>4096 87380 4194304</td>
+                  <td>Buffer TCP de recepção (min, default, max)</td>
+              </tr>
+              <tr>
+                  <td>net.ipv4.tcp_wmem</td>
+                  <td>4096 16384 4194304</td>
+                  <td>Buffer TCP de transmissão</td>
+              </tr>
+              <tr>
+                  <td>net.core.netdev_max_backlog</td>
+                  <td>1000</td>
+                  <td>Backlog máximo da fila de pacotes</td>
+              </tr>
+              <tr>
+                  <td>net.ipv4.tcp_max_syn_backlog</td>
+                  <td>1024</td>
+                  <td>Backlog máximo de conexões SYN</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Aplicação de Configurações</h2>
+       <p>Como aplicar mudanças no sysctl.conf.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Recarregar configurações</strong></code>
+sudo sysctl -p</pre></li>
+          <li><pre><code><strong>Recarregar arquivo específico</strong></code>
+sudo sysctl -p /etc/sysctl.d/99-custom.conf</pre></li>
+          <li><pre><code><strong>Alteração temporária</strong></code>
+sudo sysctl -w net.ipv4.ip_forward=1</pre></li>
+          <li><pre><code><strong>Verificar se aplicou</strong></code>
+sysctl net.ipv4.ip_forward</pre></li>
+          <li><pre><code><strong>Testar antes de aplicar</strong></code>
+# Teste com -w primeiro, depois adicione ao arquivo</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para trabalhar com sysctl.conf.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup obrigatório</strong></code> - Sempre backup antes de modificar</pre></li>
+          <li><pre><code><strong>Teste temporário</strong></code> - Use sysctl -w antes de tornar permanente</pre></li>
+          <li><pre><code><strong>Use /etc/sysctl.d/</strong></code> - Para configurações customizadas</pre></li>
+          <li><pre><code><strong>Documente mudanças</strong></code> - Use comentários no arquivo</pre></li>
+          <li><pre><code><strong>Conheça os defaults</strong></code> - Verifique valores padrão antes de alterar</pre></li>
+          <li><pre><code><strong>Monitore performance</strong></code> - Observe impacto após mudanças</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Um exemplo realista para servidor seguro:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/sysctl.d/99-security.conf</strong></code>
+# Segurança de Rede
+net.ipv4.ip_forward = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.default.accept_source_route = 0
+net.ipv4.conf.all.log_martians = 1
+net.ipv4.icmp_echo_ignore_broadcasts = 1
+net.ipv4.icmp_ignore_bogus_error_responses = 1
+net.ipv4.tcp_syncookies = 1
+
+# Segurança do Kernel
+kernel.exec-shield = 1
+kernel.randomize_va_space = 2
+fs.suid_dumpable = 0
+fs.protected_symlinks = 1
+fs.protected_hardlinks = 1
+
+# Desempenho
+vm.swappiness = 10
+vm.dirty_ratio = 15
+vm.dirty_background_ratio = 5</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

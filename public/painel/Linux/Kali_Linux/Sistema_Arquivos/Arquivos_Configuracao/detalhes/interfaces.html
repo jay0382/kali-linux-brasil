@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/network/interfaces - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/network/interfaces - Configuração de Rede</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/network/interfaces</code> é o arquivo de configuração principal para interfaces de rede em sistemas Debian e derivados. Ele define como as interfaces de rede são configuradas durante o boot do sistema e pelo comando ifup/ifdown.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o interfaces</h2>
+       <p>Arquivo de configuração que define o comportamento das interfaces de rede do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar interfaces de rede</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/network/interfaces</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Definições de interface com diretivas</pre></li>
+          <li><pre><code><strong>Comandos</strong></code> - ifup, ifdown, systemctl networking</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo interfaces.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Definição de interface</strong></code> - auto interface</pre></li>
+          <li><pre><code><strong>Configuração</strong></code> - iface interface inet tipo</pre></li>
+          <li><pre><code><strong>Diretivas</strong></code> - diretiva valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - iface eth0 inet dhcp</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Loopback</h2>
+       <p>Configuração da interface de loopback.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Loopback básico</strong></code>
+auto lo
+iface lo inet loopback</pre></li>
+          <li><pre><code><strong>Loopback com endereço</strong></code>
+auto lo
+iface lo inet static
+    address 127.0.0.1
+    netmask 255.0.0.0</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações DHCP</h2>
+       <p>Interfaces configuradas via DHCP.</p>
+       <ul class="commands">
+          <li><pre><code><strong>DHCP básico</strong></code>
+auto eth0
+iface eth0 inet dhcp</pre></li>
+          <li><pre><code><strong>DHCP com hostname</strong></code>
+auto eth0
+iface eth0 inet dhcp
+    hostname meuservidor</pre></li>
+          <li><pre><code><strong>DHCP com opções</strong></code>
+auto eth0
+iface eth0 inet dhcp
+    metric 100
+    pre-up /etc/network/scripts/pre-eth0.sh</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Estáticas</h2>
+       <p>Interfaces com endereçamento estático.</p>
+       <ul class="commands">
+          <li><pre><code><strong>IP estático básico</strong></code>
+auto eth0
+iface eth0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    gateway 192.168.1.1</pre></li>
+          <li><pre><code><strong>IP estático completo</strong></code>
+auto eth0
+iface eth0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    gateway 192.168.1.1
+    dns-nameservers 8.8.8.8 8.8.4.4
+    dns-search exemplo.com</pre></li>
+          <li><pre><code><strong>Múltiplos IPs</strong></code>
+auto eth0
+iface eth0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    gateway 192.168.1.1
+    up ip addr add 192.168.1.101/24 dev eth0</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Bridge</h2>
+       <p>Interfaces de bridge para virtualização.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Bridge básica</strong></code>
+auto br0
+iface br0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    gateway 192.168.1.1
+    bridge_ports eth0
+    bridge_stp off</pre></li>
+          <li><pre><code><strong>Bridge avançada</strong></code>
+auto br0
+iface br0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    bridge_ports eth0 tap0
+    bridge_fd 0
+    bridge_maxwait 0
+    bridge_stp off</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Bonding</h2>
+       <p>Agregação de links para redundância e performance.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Bonding básico</strong></code>
+auto bond0
+iface bond0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    gateway 192.168.1.1
+    slaves eth0 eth1
+    bond_mode active-backup</pre></li>
+          <li><pre><code><strong>Bonding balanceado</strong></code>
+auto bond0
+iface bond0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    slaves eth0 eth1
+    bond_mode balance-rr
+    bond_miimon 100
+    bond_downdelay 200
+    bond_updelay 200</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de VLAN</h2>
+       <p>Interfaces virtuais para segmentação de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>VLAN básica</strong></code>
+auto eth0.100
+iface eth0.100 inet static
+    address 192.168.100.100
+    netmask 255.255.255.0
+    vlan_raw_device eth0</pre></li>
+          <li><pre><code><strong>Múltiplas VLANs</strong></code>
+auto eth0.100
+iface eth0.100 inet static
+    address 192.168.100.100
+    netmask 255.255.255.0
+
+auto eth0.200
+iface eth0.200 inet static
+    address 192.168.200.100
+    netmask 255.255.255.0</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Wireless</h2>
+       <p>Interfaces de rede sem fio.</p>
+       <ul class="commands">
+          <li><pre><code><strong>WiFi com WPA</strong></code>
+auto wlan0
+iface wlan0 inet dhcp
+    wpa-ssid "MinhaRede"
+    wpa-psk "minhasenha"</pre></li>
+          <li><pre><code><strong>WiFi empresarial</strong></code>
+auto wlan0
+iface wlan0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    gateway 192.168.1.1
+    wpa-ssid "RedeEmpresa"
+    wpa-identity "usuario"
+    wpa-password "senha"
+    wpa-protocol wpa2
+    wpa-key-mgmt WPA-EAP</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Rede Relacionados</h2>
+       <p>Comandos úteis para gerenciar interfaces de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>ifup interface</strong></code> - Ativar interface</pre></li>
+          <li><pre><code><strong>ifdown interface</strong></code> - Desativar interface</pre></li>
+          <li><pre><code><strong>systemctl restart networking</strong></code> - Reiniciar rede</pre></li>
+          <li><pre><code><strong>ip addr show</strong></code> - Mostrar interfaces</pre></li>
+          <li><pre><code><strong>ip link set dev eth0 up</strong></code> - Ativar interface manualmente</pre></li>
+          <li><pre><code><strong>netstat -i</strong></code> - Estatísticas de interface</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes de configuração de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/network/interfaces.d/</strong></code> - Configurações adicionais</pre></li>
+          <li><pre><code><strong>/etc/resolv.conf</strong></code> - Configuração DNS</pre></li>
+          <li><pre><code><strong>/etc/hosts</strong></code> - Tabela de hosts local</pre></li>
+          <li><pre><code><strong>/etc/hostname</strong></code> - Nome do host</pre></li>
+          <li><pre><code><strong>/etc/dhcp/dhclient.conf</strong></code> - Cliente DHCP</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Tipos de Configuração</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tipo</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>loopback</td>
+                  <td>Interface de loopback</td>
+                  <td>Comunicação local</td>
+              </tr>
+              <tr>
+                  <td>static</td>
+                  <td>Endereço IP estático</td>
+                  <td>Servidores</td>
+              </tr>
+              <tr>
+                  <td>dhcp</td>
+                  <td>Configuração automática</td>
+                  <td>Workstations</td>
+              </tr>
+              <tr>
+                  <td>manual</td>
+                  <td>Configuração manual</td>
+                  <td>Interfaces não gerenciadas</td>
+              </tr>
+              <tr>
+                  <td>ppp</td>
+                  <td>Conexão dial-up</td>
+                  <td>Modem</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Modos de Bonding</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Modo</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>balance-rr</td>
+                  <td>Round-robin</td>
+                  <td>Load balancing</td>
+              </tr>
+              <tr>
+                  <td>active-backup</td>
+                  <td>Ativo/backup</td>
+                  <td>Redundância</td>
+              </tr>
+              <tr>
+                  <td>balance-xor</td>
+                  <td>XOR baseado em hash</td>
+                  <td>Load balancing</td>
+              </tr>
+              <tr>
+                  <td>broadcast</td>
+                  <td>Transmissão em todas</td>
+                  <td>Fault tolerance</td>
+              </tr>
+              <tr>
+                  <td>802.3ad</td>
+                  <td>Link aggregation</td>
+                  <td>LACP</td>
+              </tr>
+              <tr>
+                  <td>balance-tlb</td>
+                  <td>Adaptative load balancing</td>
+                  <td>Balanceamento adaptativo</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes ambientes de implantação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidor Web</strong></code>
+# Servidor web com IP estático
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet static
+    address 192.168.1.10
+    netmask 255.255.255.0
+    gateway 192.168.1.1
+    dns-nameservers 8.8.8.8 8.8.4.4
+    dns-search exemplo.com
+
+# Interface de backup
+auto eth1
+iface eth1 inet static
+    address 192.168.2.10
+    netmask 255.255.255.0</pre></li>
+          <li><pre><code><strong>Servidor de Banco de Dados</strong></code>
+# Servidor DB com rede dedicada
+auto lo
+iface lo inet loopback
+
+# Rede pública
+auto eth0
+iface eth0 inet static
+    address 203.0.113.100
+    netmask 255.255.255.0
+    gateway 203.0.113.1
+
+# Rede privada para DB
+auto eth1
+iface eth1 inet static
+    address 10.0.1.100
+    netmask 255.255.255.0
+
+# VLAN para backup
+auto eth0.300
+iface eth0.300 inet static
+    address 192.168.300.100
+    netmask 255.255.255.0</pre></li>
+          <li><pre><code><strong>Estacao de Trabalho</strong></code>
+# Estação de trabalho com WiFi
+auto lo
+iface lo inet loopback
+
+# Ethernet com DHCP
+auto eth0
+iface eth0 inet dhcp
+
+# WiFi
+auto wlan0
+iface wlan0 inet dhcp
+    wpa-ssid "RedeEmpresa"
+    wpa-psk "senhasecreta"
+    wpa-proto RSN
+    wpa-group CCMP
+    wpa-pairwise CCMP</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Avançadas</h2>
+       <p>Exemplos de configurações complexas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Bonding + VLAN</strong></code>
+# Bonding com VLANs
+auto bond0
+iface bond0 inet manual
+    slaves eth0 eth1
+    bond_mode 802.3ad
+    bond_miimon 100
+    bond_lacp_rate fast
+
+auto bond0.100
+iface bond0.100 inet static
+    address 192.168.100.100
+    netmask 255.255.255.0
+    gateway 192.168.100.1
+
+auto bond0.200
+iface bond0.200 inet static
+    address 192.168.200.100
+    netmask 255.255.255.0</pre></li>
+          <li><pre><code><strong>Bridge para KVM</strong></code>
+# Bridge para virtualização
+auto br0
+iface br0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    gateway 192.168.1.1
+    bridge_ports eth0
+    bridge_stp off
+    bridge_fd 0
+    bridge_maxwait 0
+
+# Interface TAP para VMs
+auto tap0
+iface tap0 inet manual
+    pre-up tunctl -t tap0 -u libvirt-qemu
+    up ip link set tap0 up
+    down ip link set tap0 down</pre></li>
+          <li><pre><code><strong>Roteamento Avançado</strong></code>
+# Configuração de roteamento
+auto eth0
+iface eth0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    up ip route add 10.0.0.0/8 via 192.168.1.254
+    up ip route add 172.16.0.0/12 via 192.168.1.254
+    down ip route del 10.0.0.0/8 via 192.168.1.254
+    down ip route del 172.16.0.0/12 via 192.168.1.254</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com interfaces de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar status</strong></code>
+# Verificar interfaces
+ip addr show
+ip link show
+
+# Verificar configuração
+cat /etc/network/interfaces
+
+# Testar conectividade
+ping -c 3 8.8.8.8
+ping -c 3 google.com</pre></li>
+          <li><pre><code><strong>Problemas de DHCP</strong></code>
+# Forçar renovação DHCP
+dhclient -r eth0  # Release
+dhclient eth0     # Renew
+
+# Verificar logs DHCP
+tail -f /var/log/syslog | grep dhclient
+
+# Testar manualmente
+ifdown eth0 && ifup eth0</pre></li>
+          <li><pre><code><strong>Problemas de sintaxe</strong></code>
+# Validar sintaxe
+ifquery --syntax-check eth0
+
+# Testar configuração
+ifup --no-act eth0
+
+# Verificar dependências
+ifquery --list eth0</pre></li>
+          <li><pre><code><strong>Problemas de bridge/bonding</strong></code>
+# Verificar status bridge
+brctl show
+
+# Verificar status bonding
+cat /proc/net/bonding/bond0
+
+# Recarregar módulos
+modprobe -r bonding && modprobe bonding</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Sempre inclua loopback</strong></code> - Interface lo é essencial</pre></li>
+          <li><pre><code><strong>Use comentários</strong></code> - Documente configurações complexas</pre></li>
+          <li><pre><code><strong>Teste antes de reiniciar</strong></code> - Use ifquery --syntax-check</pre></li>
+          <li><pre><code><strong>Backup configuração</strong></code> - Antes de modificar</pre></li>
+          <li><pre><code><strong>Use interfaces.d/</strong></code> - Para organizar configurações</pre></li>
+          <li><pre><code><strong>Monitore logs</strong></code> - Verifique /var/log/syslog</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do interfaces para servidor corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/network/interfaces - Exemplo Completo</strong></code>
+# /etc/network/interfaces
+# Configuração de rede para servidor corporativo
+#
+# Este arquivo descreve as interfaces de rede disponíveis
+# e como ativá-las. Para mais informações, veja interfaces(5).
+
+# ===== INTERFACE LOOPBACK =====
+# A interface loopback
+auto lo
+iface lo inet loopback
+
+# ===== INTERFACE DE GERENCIAMENTO =====
+# Interface dedicada para gerenciamento (iDRAC/iLO)
+auto eth0
+iface eth0 inet static
+    address 10.0.0.100
+    netmask 255.255.255.0
+    gateway 10.0.0.1
+    dns-nameservers 8.8.8.8 8.8.4.4
+    mtu 1500
+
+# ===== INTERFACES DE PRODUÇÃO =====
+# Bonding para alta disponibilidade
+auto bond0
+iface bond0 inet manual
+    bond-mode 802.3ad
+    bond-miimon 100
+    bond-lacp-rate fast
+    bond-slaves eth1 eth2
+    bond-xmit-hash-policy layer3+4
+
+# VLANs sobre o bonding
+auto bond0.10
+iface bond0.10 inet static
+    address 192.168.10.100
+    netmask 255.255.255.0
+    gateway 192.168.10.1
+    dns-nameservers 192.168.10.10 192.168.10.11
+    dns-search empresa.com
+    mtu 1500
+    # Rota estática para rede interna
+    up ip route add 172.16.0.0/12 via 192.168.10.254
+    down ip route del 172.16.0.0/12 via 192.168.10.254
+
+auto bond0.20
+iface bond0.20 inet static
+    address 192.168.20.100
+    netmask 255.255.255.0
+    mtu 1500
+    # Rede DMZ - sem gateway padrão
+
+auto bond0.30
+iface bond0.30 inet static
+    address 192.168.30.100
+    netmask 255.255.255.0
+    mtu 1500
+    # Rede de backup
+
+# ===== INTERFACE DE BACKUP =====
+# Interface separada para backup
+auto eth3
+iface eth3 inet static
+    address 10.1.1.100
+    netmask 255.255.255.0
+    mtu 9000  # Jumbo frames para backup
+    # Script pré-ativação para configurar MTU
+    pre-up /etc/network/scripts/set-mtu.sh eth3 9000
+
+# ===== BRIDGE PARA VIRTUALIZAÇÃO =====
+# Bridge para máquinas virtuais
+auto br0
+iface br0 inet static
+    address 192.168.40.100
+    netmask 255.255.255.0
+    bridge_ports bond0.40
+    bridge_stp off
+    bridge_fd 0
+    bridge_maxwait 0
+    bridge_ageing 300
+    mtu 1500
+
+# ===== CONFIGURAÇÃO WIRELESS (OPCIONAL) =====
+# WiFi como backup
+# auto wlan0
+# iface wlan0 inet dhcp
+#     wireless-essid "RedeBackup"
+#     wireless-mode managed
+#     wireless-key s:minhasenhawifi
+#     wpa-ssid "RedeBackup"
+#     wpa-psk "minhasenhawifi"
+#     wpa-proto WPA2
+#     wpa-group CCMP
+#     wpa-pairwise CCMP
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA =====
+# Interface de monitoramento
+auto eth4
+iface eth4 inet manual
+    up ip link set dev eth4 up
+    down ip link set dev eth4 down
+    # Interface em modo promíscuo para IDS/IPS
+    pre-up ip link set dev eth4 promisc on
+    post-down ip link set dev eth4 promisc off
+
+# ===== CONFIGURAÇÕES DE ROTEAMENTO =====
+# Rotas estáticas adicionais
+# up ip route add 10.10.0.0/16 via 192.168.10.254 metric 100
+# up ip route add 172.20.0.0/16 via 192.168.10.254 metric 200
+
+# ===== HOOKS E SCRIPTS PERSONALIZADOS =====
+# Executar scripts personalizados
+# iface bond0.10 inet static
+#     pre-up /etc/network/scripts/firewall-up.sh
+#     post-down /etc/network/scripts/firewall-down.sh
+
+# ===== CONFIGURAÇÃO IPV6 =====
+# Configuração IPv6 (opcional)
+# iface bond0 inet6 static
+#     address 2001:db8::100/64
+#     gateway 2001:db8::1
+#     dns-nameservers 2001:4860:4860::8888
+
+# ===== INTERFACES NÃO GERENCIADAS =====
+# Interfaces que não devem ser gerenciadas automaticamente
+# iface eth5 inet manual
+
+# ===== CONFIGURAÇÃO PPP (MODEM) =====
+# Conexão dial-up de emergência
+# auto ppp0
+# iface ppp0 inet ppp
+#     provider minhaoperadora
+#     pre-up /usr/sbin/pon minhaoperadora
+#     post-down /usr/sbin/poff minhaoperadora
+
+# ===== NOTAS =====
+#
+# Comandos úteis:
+# ifup eth0              # Ativar interface
+# ifdown eth0            # Desativar interface
+# systemctl restart networking  # Reiniciar rede
+# ip addr show           # Verificar interfaces
+# ifquery --syntax-check eth0   # Validar sintaxe
+#
+# Arquivos relacionados:
+# /etc/network/interfaces.d/    # Configurações adicionais
+# /etc/resolv.conf              # Configuração DNS
+# /etc/hosts                    # Tabela hosts local
+#
+# Sempre teste configurações em modo --no-act primeiro!
+
+# ===== FIM DO ARQUIVO =====</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

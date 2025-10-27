@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/wireguard/wg0.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/wireguard/wg0.conf - VPN Simples e Rápida</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/wireguard/wg0.conf</code> é o arquivo de configuração principal para a interface WireGuard <code>wg0</code>. WireGuard é uma VPN moderna, simples, rápida e segura que utiliza criptografia de estado-da-arte. É mais fácil de configurar e tem melhor performance que soluções VPN tradicionais como OpenVPN.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o wg0.conf</h2>
+       <p>Este arquivo configura uma interface WireGuard específica.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar interface VPN WireGuard</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/wireguard/wg0.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Seções [Interface] e [Peer]</pre></li>
+          <li><pre><code><strong>Múltiplas interfaces</strong></code> - wg0.conf, wg1.conf, etc.</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação para configurações do WireGuard.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Seção Interface</strong></code> - [Interface]</pre></li>
+          <li><pre><code><strong>Seção Peer</strong></code> - [Peer]</pre></li>
+          <li><pre><code><strong>Chaves</strong></code> - Chave = Valor</pre></li>
+          <li><pre><code><strong>Múltiplos peers</strong></code> - Múltiplas seções [Peer]</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Seção [Interface]</h2>
+       <p>Configurações do lado local da VPN.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Endereço IP</strong></code>
+Address = 10.0.0.1/24</pre></li>
+          <li><pre><code><strong>Chave privada</strong></code>
+PrivateKey = private_key_here</pre></li>
+          <li><pre><code><strong>Porta de escuta</strong></code>
+ListenPort = 51820</pre></li>
+          <li><pre><code><strong>DNS</strong></code>
+DNS = 1.1.1.1, 8.8.8.8</pre></li>
+          <li><pre><code><strong>Pré-up/Post-up</strong></code>
+PreUp = comando
+PostUp = comando</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Seção [Peer]</h2>
+       <p>Configurações dos peers/parceiros da VPN.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Chave pública</strong></code>
+PublicKey = public_key_here</pre></li>
+          <li><pre><code><strong>Endpoint</strong></code>
+Endpoint = server.com:51820</pre></li>
+          <li><pre><code><strong>IPs permitidos</strong></code>
+AllowedIPs = 10.0.0.0/24, 0.0.0.0/0</pre></li>
+          <li><pre><code><strong>Keepalive</strong></code>
+PersistentKeepalive = 25</pre></li>
+          <li><pre><code><strong>Pré-shared key</strong></code>
+PresharedKey = psk_here</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Geração de Chaves</h2>
+       <p>Comandos para gerar pares de chaves.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Chave privada</strong></code>
+wg genkey > private.key</pre></li>
+          <li><pre><code><strong>Chave pública</strong></code>
+wg pubkey < private.key > public.key</pre></li>
+          <li><pre><code><strong>Ambas de uma vez</strong></code>
+wg genkey | tee private.key | wg pubkey > public.key</pre></li>
+          <li><pre><code><strong>Pré-shared key</strong></code>
+wg genpsk > preshared.key</pre></li>
+          <li><pre><code><strong>Permissões seguras</strong></code>
+chmod 600 private.key</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Gerenciamento</h2>
+       <p>Comandos para trabalhar com WireGuard.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Iniciar interface</strong></code>
+wg-quick up wg0</pre></li>
+          <li><pre><code><strong>Parar interface</strong></code>
+wg-quick down wg0</pre></li>
+          <li><pre><code><strong>Status</strong></code>
+wg show
+wg show wg0</pre></li>
+          <li><pre><code><strong>Configuração rápida</strong></code>
+wg setconf wg0 /etc/wireguard/wg0.conf</pre></li>
+          <li><pre><code><strong>Serviço systemd</strong></code>
+systemctl enable wg-quick@wg0
+systemctl start wg-quick@wg0</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração relacionados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/wireguard/wg1.conf</strong></code> - Outras interfaces</pre></li>
+          <li><pre><code><strong>/etc/wireguard/private.key</strong></code> - Chave privada</pre></li>
+          <li><pre><code><strong>/etc/wireguard/public.key</strong></code> - Chave pública</pre></li>
+          <li><pre><code><strong>/var/log/wireguard.log</strong></code> - Logs (se configurado)</pre></li>
+          <li><pre><code><strong>/etc/systemd/system/wg-quick@.service</strong></code> - Serviço systemd</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Diretivas da Seção [Interface]</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Diretiva</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>PrivateKey</td>
+                  <td>Chave privada do peer local</td>
+                  <td>PrivateKey = ABC123...</td>
+              </tr>
+              <tr>
+                  <td>Address</td>
+                  <td>Endereço IP da interface</td>
+                  <td>Address = 10.0.0.1/24</td>
+              </tr>
+              <tr>
+                  <td>ListenPort</td>
+                  <td>Porta UDP para escutar</td>
+                  <td>ListenPort = 51820</td>
+              </tr>
+              <tr>
+                  <td>DNS</td>
+                  <td>Servidores DNS</td>
+                  <td>DNS = 1.1.1.1</td>
+              </tr>
+              <tr>
+                  <td>MTU</td>
+                  <td>Maximum Transmission Unit</td>
+                  <td>MTU = 1420</td>
+              </tr>
+              <tr>
+                  <td>PreUp/PostUp</td>
+                  <td>Scripts antes/depois de ativar</td>
+                  <td>PostUp = iptables...</td>
+              </tr>
+              <tr>
+                  <td>PreDown/PostDown</td>
+                  <td>Scripts antes/depois de desativar</td>
+                  <td>PreDown = iptables...</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Diretivas da Seção [Peer]</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Diretiva</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>PublicKey</td>
+                  <td>Chave pública do peer remoto</td>
+                  <td>PublicKey = XYZ789...</td>
+              </tr>
+              <tr>
+                  <td>Endpoint</td>
+                  <td>Endereço do peer remoto</td>
+                  <td>Endpoint = 1.2.3.4:51820</td>
+              </tr>
+              <tr>
+                  <td>AllowedIPs</td>
+                  <td>IPs roteáveis através do peer</td>
+                  <td>AllowedIPs = 0.0.0.0/0</td>
+              </tr>
+              <tr>
+                  <td>PersistentKeepalive</td>
+                  <td>Keepalive para NAT traversal</td>
+                  <td>PersistentKeepalive = 25</td>
+              </tr>
+              <tr>
+                  <td>PresharedKey</td>
+                  <td>Chave pré-compartilhada adicional</td>
+                  <td>PresharedKey = PSK123...</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para ambientes específicos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidor VPN</strong></code>
+# Configuração do servidor
+[Interface]
+PrivateKey = server_private_key
+Address = 10.0.0.1/24
+ListenPort = 51820
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+
+[Peer]
+PublicKey = client_public_key
+AllowedIPs = 10.0.0.2/32</pre></li>
+          <li><pre><code><strong>Cliente VPN</strong></code>
+# Configuração do cliente
+[Interface]
+PrivateKey = client_private_key
+Address = 10.0.0.2/24
+DNS = 1.1.1.1
+
+[Peer]
+PublicKey = server_public_key
+Endpoint = server.com:51820
+AllowedIPs = 0.0.0.0/0
+PersistentKeepalive = 25</pre></li>
+          <li><pre><code><strong>Ponto-a-Ponto</strong></code>
+# Conexão direta entre dois hosts
+[Interface]
+PrivateKey = host1_private_key
+Address = 10.0.0.1/32
+
+[Peer]
+PublicKey = host2_public_key
+Endpoint = host2.com:51820
+AllowedIPs = 10.0.0.2/32</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Rede</h2>
+       <p>Exemplos de configurações de rede comuns.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Roteamento completo</strong></code>
+# Todo tráfego pela VPN
+AllowedIPs = 0.0.0.0/0</pre></li>
+          <li><pre><code><strong>Roteamento dividido</strong></code>
+# Apenas tráfego específico
+AllowedIPs = 10.0.0.0/24, 192.168.1.0/24</pre></li>
+          <li><pre><code><strong>IPv6</strong></code>
+# Suporte a IPv6
+Address = 2001:db8::1/64
+AllowedIPs = ::/0</pre></li>
+          <li><pre><code><strong>Múltiplos IPs</strong></code>
+# Múltiplos endereços
+Address = 10.0.0.1/24, 10.0.1.1/24</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Melhores práticas de segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Pré-shared keys</strong></code>
+# Camada adicional de segurança
+PresharedKey = base64_encoded_key</pre></li>
+          <li><pre><code><strong>Firewall</strong></code>
+# Regras iptables no PostUp
+PostUp = iptables -A INPUT -p udp --dport 51820 -j ACCEPT
+PostDown = iptables -D INPUT -p udp --dport 51820 -j ACCEPT</pre></li>
+          <li><pre><code><strong>Porta não padrão</strong></code>
+# Usar porta diferente da padrão
+ListenPort = 51821</pre></li>
+          <li><pre><code><strong>IPs específicos</strong></code>
+# Restringir IPs permitidos
+AllowedIPs = 10.0.0.2/32</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Scripts de Hooks</h2>
+       <p>Scripts úteis para PreUp/PostUp/PreDown/PostDown.</p>
+       <ul class="commands">
+          <li><pre><code><strong>NAT/Masquerading</strong></code>
+PostUp = iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE</pre></li>
+          <li><pre><code><strong>Forwarding</strong></code>
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT</pre></li>
+          <li><pre><code><strong>DNS</strong></code>
+PostUp = resolvectl dns %i 1.1.1.1; resolvectl domain %i ~.
+PostDown = resolvectl revert %i</pre></li>
+          <li><pre><code><strong>Log</strong></code>
+PostUp = echo "$(date): Interface %i started" >> /var/log/wireguard.log
+PostDown = echo "$(date): Interface %i stopped" >> /var/log/wireguard.log</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com WireGuard.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar status</strong></code>
+wg show
+wg show wg0</pre></li>
+          <li><pre><code><strong>Testar conectividade</strong></code>
+ping 10.0.0.1
+traceroute 10.0.0.1</pre></li>
+          <li><pre><code><strong>Verificar portas</strong></code>
+netstat -tulpn | grep 51820
+ss -tulpn | grep 51820</pre></li>
+          <li><pre><code><strong>Debug detalhado</strong></code>
+wg-quick up wg0 --verbose
+journalctl -u wg-quick@wg0 -f</pre></li>
+          <li><pre><code><strong>Verificar roteamento</strong></code>
+ip route show
+ip route get 10.0.0.1</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do WireGuard.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup das chaves</strong></code> - Mantenha backup seguro das chaves</pre></li>
+          <li><pre><code><strong>Permissões seguras</strong></code> - chmod 600 para arquivos de chave</pre></li>
+          <li><pre><code><strong>Use PSK</strong></code> - Adicione pré-shared keys para segurança extra</pre></li>
+          <li><pre><code><strong>Firewall</strong></code> - Configure firewall adequadamente</pre></li>
+          <li><pre><code><strong>Teste</strong></code> - Teste a configuração antes de usar em produção</pre></li>
+          <li><pre><code><strong>Logs</strong></code> - Configure logs para monitoramento</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do wg0.conf para servidor VPN:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/wireguard/wg0.conf - Exemplo Completo</strong></code>
+# /etc/wireguard/wg0.conf
+# SERVIDOR WIREGUARD VPN
+# Configuração para servidor com múltiplos clientes
+
+# ===== SEÇÃO DA INTERFACE (SERVIDOR) =====
+[Interface]
+# Chave privada do servidor (gerar com: wg genkey)
+PrivateKey = server_private_key_base64_encoded_string_here
+
+# Endereço IP do servidor na VPN
+Address = 10.0.0.1/24
+
+# Porta UDP para escutar conexões
+ListenPort = 51820
+
+# Servidores DNS para os clientes
+DNS = 1.1.1.1, 8.8.8.8
+
+# MTU (opcional, ajustar conforme necessário)
+# MTU = 1420
+
+# ===== SCRIPTS DE ATIVAÇÃO =====
+# Configurar NAT e forwarding quando interface sobe
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostUp = ip6tables -A FORWARD -i %i -j ACCEPT; ip6tables -A FORWARD -o %i -j ACCEPT; ip6tables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+
+# Remover regras quando interface desce
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+PostDown = ip6tables -D FORWARD -i %i -j ACCEPT; ip6tables -D FORWARD -o %i -j ACCEPT; ip6tables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+
+# ===== CLIENTE 1 =====
+[Peer]
+# Nome: Cliente Laptop
+PublicKey = client1_public_key_base64_encoded_string_here
+# Endereço IP atribuído a este cliente
+AllowedIPs = 10.0.0.2/32
+# Pré-shared key para segurança adicional (opcional)
+PresharedKey = psk_for_client1_base64_encoded_string_here
+
+# ===== CLIENTE 2 =====
+[Peer]
+# Nome: Cliente Celular
+PublicKey = client2_public_key_base64_encoded_string_here
+AllowedIPs = 10.0.0.3/32
+PresharedKey = psk_for_client2_base64_encoded_string_here
+# Keepalive para clientes atrás de NAT
+PersistentKeepalive = 25
+
+# ===== CLIENTE 3 =====
+[Peer]
+# Nome: Servidor Remoto
+PublicKey = client3_public_key_base64_encoded_string_here
+AllowedIPs = 10.0.0.4/32
+# Endpoint fixo para servidores
+Endpoint = 203.0.113.10:51820
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - CLIENTE =====
+# [Interface]
+# PrivateKey = client_private_key
+# Address = 10.0.0.2/24
+# DNS = 1.1.1.1
+#
+# [Peer]
+# PublicKey = server_public_key
+# Endpoint = servidor.com:51820
+# AllowedIPs = 0.0.0.0/0
+# PersistentKeepalive = 25
+
+# ===== NOTAS =====
+# Para gerar chaves:
+# wg genkey | tee private.key | wg pubkey > public.key
+# wg genpsk > preshared.key
+#
+# Para iniciar:
+# wg-quick up wg0
+#
+# Para parar:
+# wg-quick down wg0
+#
+# Para serviço persistente:
+# systemctl enable wg-quick@wg0
+# systemctl start wg-quick@wg0
+#
+# Para ver status:
+# wg show
+#
+# Permissões seguras:
+# chmod 600 /etc/wireguard/wg0.conf
+# chmod 600 /etc/wireguard/*.key</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

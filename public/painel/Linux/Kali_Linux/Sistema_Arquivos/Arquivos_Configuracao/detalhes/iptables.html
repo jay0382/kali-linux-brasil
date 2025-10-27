@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/iptables/rules.v4 - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/iptables/rules.v4 - Regras do Firewall IPTables</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/iptables/rules.v4</code> (ou <code>/etc/iptables/rules.v6</code> para IPv6) armazena as regras persistentes do firewall IPTables em sistemas Debian e derivados. Este arquivo é carregado automaticamente durante o boot do sistema, garantindo que as regras de firewall sejam mantidas após reinicializações.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o rules.v4</h2>
+       <p>Este arquivo contém as regras persistentes do firewall IPTables.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Armazenar regras persistentes do firewall</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/iptables/rules.v4</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Comandos iptables-save</pre></li>
+          <li><pre><code><strong>IPv6</strong></code> - /etc/iptables/rules.v6</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação para regras do IPTables.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Tabelas</strong></code> - *table_name</pre></li>
+          <li><pre><code><strong>Cadeias</strong></code> - :CHAIN_NAME POLICY [0:0]</pre></li>
+          <li><pre><code><strong>Regras</strong></code> - [options] -j TARGET</pre></li>
+          <li><pre><code><strong>Commit</strong></code> - COMMIT</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Tabelas do IPTables</h2>
+       <p>As diferentes tabelas disponíveis.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Filtro (padrão)</strong></code>
+*filter</pre></li>
+          <li><pre><code><strong>NAT</strong></code>
+*nat</pre></li>
+          <li><pre><code><strong>Mangle</strong></code>
+*mangle</pre></li>
+          <li><pre><code><strong>Raw</strong></code>
+*raw</pre></li>
+          <li><pre><code><strong>Security</strong></code>
+*security</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Cadeias Principais</h2>
+       <p>Cadeias padrão das tabelas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>INPUT</strong></code> - Pacotes destinados ao host</pre></li>
+          <li><pre><code><strong>OUTPUT</strong></code> - Pacotes originados do host</pre></li>
+          <li><pre><code><strong>FORWARD</strong></code> - Pacotes sendo roteados</pre></li>
+          <li><pre><code><strong>PREROUTING</strong></code> - Pacotes entrando (NAT)</pre></li>
+          <li><pre><code><strong>POSTROUTING</strong></code> - Pacotes saindo (NAT)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Targets/Ações</h2>
+       <p>Ações que podem ser tomadas sobre os pacotes.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Aceitar</strong></code>
+-j ACCEPT</pre></li>
+          <li><pre><code><strong>Rejeitar</strong></code>
+-j REJECT</pre></li>
+          <li><pre><code><strong>Descartar</strong></code>
+-j DROP</pre></li>
+          <li><pre><code><strong>Log</strong></code>
+-j LOG</pre></li>
+          <li><pre><code><strong>SNAT</strong></code>
+-j SNAT</pre></li>
+          <li><pre><code><strong>DNAT</strong></code>
+-j DNAT</pre></li>
+          <li><pre><code><strong>MASQUERADE</strong></code>
+-j MASQUERADE</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Gerenciamento</h2>
+       <p>Comandos para trabalhar com IPTables.</p>
+       <ul class="commands">
+          <li><pre><code><strong>iptables-save</strong></code> - Salvar regras atuais</pre></li>
+          <li><pre><code><strong>iptables-restore</strong></code> - Carregar regras</pre></li>
+          <li><pre><code><strong>iptables -L</strong></code> - Listar regras</pre></li>
+          <li><pre><code><strong>iptables -F</strong></code> - Limpar regras</pre></li>
+          <li><pre><code><strong>netfilter-persistent</strong></code> - Gerenciar regras persistentes</pre></li>
+          <li><pre><code><strong>systemctl status netfilter-persistent</strong></code> - Verificar serviço</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração relacionados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/iptables/rules.v6</strong></code> - Regras IPv6</pre></li>
+          <li><pre><code><strong>/etc/default/iptables</strong></code> - Configurações padrão</pre></li>
+          <li><pre><code><strong>/etc/network/interfaces</strong></code> - Configuração de rede</pre></li>
+          <li><pre><code><strong>/var/log/syslog</strong></code> - Logs do firewall</pre></li>
+          <li><pre><code><strong>/var/log/kern.log</strong></code> - Logs do kernel</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Tabelas do IPTables</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tabela</th>
+                  <th>Função</th>
+                  <th>Cadeias Principais</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>filter</td>
+                  <td>Filtragem de pacotes (padrão)</td>
+                  <td>INPUT, OUTPUT, FORWARD</td>
+              </tr>
+              <tr>
+                  <td>nat</td>
+                  <td>Network Address Translation</td>
+                  <td>PREROUTING, OUTPUT, POSTROUTING</td>
+              </tr>
+              <tr>
+                  <td>mangle</td>
+                  <td>Modificação de pacotes</td>
+                  <td>PREROUTING, OUTPUT, INPUT, FORWARD, POSTROUTING</td>
+              </tr>
+              <tr>
+                  <td>raw</td>
+                  <td>Processamento antes do connection tracking</td>
+                  <td>PREROUTING, OUTPUT</td>
+              </tr>
+              <tr>
+                  <td>security</td>
+                  <td>Regras de segurança (SELinux)</td>
+                  <td>INPUT, OUTPUT, FORWARD</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Targets Comuns</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Target</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>ACCEPT</td>
+                  <td>Aceitar o pacote</td>
+                  <td>Permitir tráfego</td>
+              </tr>
+              <tr>
+                  <td>DROP</td>
+                  <td>Descartar o pacote silenciosamente</td>
+                  <td>Bloquear tráfego</td>
+              </tr>
+              <tr>
+                  <td>REJECT</td>
+                  <td>Rejeitar com mensagem de erro</td>
+                  <td>Bloquear com resposta</td>
+              </tr>
+              <tr>
+                  <td>LOG</td>
+                  <td>Registrar no log do kernel</td>
+                  <td>Auditoria e debug</td>
+              </tr>
+              <tr>
+                  <td>SNAT</td>
+                  <td>Source NAT</td>
+                  <td>Mascarar saída</td>
+              </tr>
+              <tr>
+                  <td>DNAT</td>
+                  <td>Destination NAT</td>
+                  <td>Redirecionar entrada</td>
+              </tr>
+              <tr>
+                  <td>MASQUERADE</td>
+                  <td>SNAT para IP dinâmico</td>
+                  <td>Gateway/NAT</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para ambientes específicos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidor Web Básico</strong></code>
+# Permitir SSH, HTTP, HTTPS
+-A INPUT -p tcp --dport 22 -j ACCEPT
+-A INPUT -p tcp --dport 80 -j ACCEPT
+-A INPUT -p tcp --dport 443 -j ACCEPT</pre></li>
+          <li><pre><code><strong>Gateway de Rede</strong></code>
+# NAT e forwarding
+-A FORWARD -i eth0 -o eth1 -j ACCEPT
+-A FORWARD -i eth1 -o eth0 -m state --state ESTABLISHED,RELATED -j ACCEPT
+-t nat -A POSTROUTING -o eth1 -j MASQUERADE</pre></li>
+          <li><pre><code><strong>Firewall Restritivo</strong></code>
+# Política DROP por padrão
+-P INPUT DROP
+-P FORWARD DROP
+-P OUTPUT DROP
+# Permitir apenas tráfego essencial
+-A INPUT -i lo -j ACCEPT
+-A OUTPUT -o lo -j ACCEPT</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Regras Comuns de Segurança</h2>
+       <p>Regras essenciais para segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Proteger loopback</strong></code>
+-A INPUT -i lo -j ACCEPT
+-A OUTPUT -o lo -j ACCEPT</pre></li>
+          <li><pre><code><strong>Conexões estabelecidas</strong></code>
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+-A OUTPUT -m state --state ESTABLISHED,RELATED -j ACCEPT</pre></li>
+          <li><pre><code><strong>Bloquear spoofing</strong></code>
+-A INPUT -s 10.0.0.0/8 -j DROP
+-A INPUT -s 172.16.0.0/12 -j DROP
+-A INPUT -s 192.168.0.0/16 -j DROP</pre></li>
+          <li><pre><code><strong>Proteção contra scans</strong></code>
+-A INPUT -p tcp --tcp-flags ALL NONE -j DROP
+-A INPUT -p tcp --tcp-flags ALL ALL -j DROP</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Regras de Serviços</h2>
+       <p>Portas comuns para serviços.</p>
+       <ul class="commands">
+          <li><pre><code><strong>SSH (22)</strong></code>
+-A INPUT -p tcp --dport 22 -j ACCEPT</pre></li>
+          <li><pre><code><strong>HTTP (80)</strong></code>
+-A INPUT -p tcp --dport 80 -j ACCEPT</pre></li>
+          <li><pre><code><strong>HTTPS (443)</strong></code>
+-A INPUT -p tcp --dport 443 -j ACCEPT</pre></li>
+          <li><pre><code><strong>DNS (53)</strong></code>
+-A INPUT -p udp --dport 53 -j ACCEPT
+-A INPUT -p tcp --dport 53 -j ACCEPT</pre></li>
+          <li><pre><code><strong>SMTP (25)</strong></code>
+-A INPUT -p tcp --dport 25 -j ACCEPT</pre></li>
+          <li><pre><code><strong>IMAP (143)</strong></code>
+-A INPUT -p tcp --dport 143 -j ACCEPT</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com IPTables.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar regras atuais</strong></code>
+iptables -L -n -v
+iptables -t nat -L -n -v</pre></li>
+          <li><pre><code><strong>Testar conectividade</strong></code>
+telnet host porta
+nc -v host porta</pre></li>
+          <li><pre><code><strong>Debug de regras</strong></code>
+# Adicionar regra de log temporária
+iptables -I INPUT 1 -p tcp --dport 80 -j LOG --log-prefix "HTTP: "</pre></li>
+          <li><pre><code><strong>Restaurar regras</strong></code>
+iptables-restore < /etc/iptables/rules.v4</pre></li>
+          <li><pre><code><strong>Resetar firewall</strong></code>
+iptables -F
+iptables -X
+iptables -t nat -F
+iptables -t nat -X
+iptables -P INPUT ACCEPT
+iptables -P FORWARD ACCEPT
+iptables -P OUTPUT ACCEPT</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do IPTables.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Política DROP por padrão</strong></code> - Bloqueie tudo, permita específico</pre></li>
+          <li><pre><code><strong>Backup das regras</strong></code> - Mantenha backup do arquivo</pre></li>
+          <li><pre><code><strong>Teste em VM</strong></code> - Teste regras antes de aplicar</pre></li>
+          <li><pre><code><strong>Regras específicas primeiro</strong></code> - Ordem importa</pre></li>
+          <li><pre><code><strong>Log para debug</strong></code> - Use regras de LOG para troubleshooting</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - Documente regras complexas</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do rules.v4 para servidor web:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/iptables/rules.v4 - Exemplo Completo</strong></code>
+# /etc/iptables/rules.v4 - Regras persistentes do firewall
+# Gerado por iptables-save v1.8.7
+
+# ===== TABELA FILTER =====
+*filter
+# ===== POLÍTICAS PADRÃO =====
+# Bloquear tudo por padrão (política restritiva)
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# ===== CADEIAS PERSONALIZADAS =====
+# Cadeia para logging
+:LOG_DROP - [0:0]
+
+# ===== REGRAS DE SEGURANÇA BÁSICA =====
+# Permitir interface loopback
+-A INPUT -i lo -j ACCEPT
+
+# Permitir conexões estabelecidas e relacionadas
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+# Proteção contra spoofing (endereços privados)
+-A INPUT -s 10.0.0.0/8 -j DROP
+-A INPUT -s 172.16.0.0/12 -j DROP
+-A INPUT -s 192.168.0.0/16 -j DROP
+
+# Proteção contra port scanning
+-A INPUT -p tcp --tcp-flags ALL NONE -j DROP
+-A INPUT -p tcp --tcp-flags ALL ALL -j DROP
+
+# ===== SERVIÇOS PERMITIDOS =====
+# SSH (porta 22) - Restrito a IP específico se necessário
+-A INPUT -p tcp -m state --state NEW --dport 22 -j ACCEPT
+
+# Serviços Web
+-A INPUT -p tcp -m state --state NEW --dport 80 -j ACCEPT
+-A INPUT -p tcp -m state --state NEW --dport 443 -j ACCEPT
+
+# DNS (se for servidor DNS)
+# -A INPUT -p udp --dport 53 -j ACCEPT
+# -A INPUT -p tcp --dport 53 -j ACCEPT
+
+# ===== REGRAS DE PROTEGEÇÃO ADICIONAIS =====
+# Proteção contra SYN floods
+-A INPUT -p tcp --syn -m limit --limit 1/s --limit-burst 3 -j ACCEPT
+
+# Limitar conexões SSH
+-A INPUT -p tcp --dport 22 -m state --state NEW -m recent --set
+-A INPUT -p tcp --dport 22 -m state --state NEW -m recent --update --seconds 60 --hitcount 4 -j DROP
+
+# ===== REGRAS DE LOG =====
+# Log para pacotes rejeitados (opcional)
+-A INPUT -m limit --limit 5/min -j LOG --log-prefix "iptables denied: " --log-level 7
+
+# ===== REGRAS DE OUTPUT =====
+# Permitir output (já é padrão ACCEPT)
+
+# ===== COMMIT DA TABELA FILTER =====
+COMMIT
+
+# ===== TABELA NAT =====
+*nat
+:PREROUTING ACCEPT [0:0]
+:INPUT ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:POSTROUTING ACCEPT [0:0]
+
+# ===== EXEMPLOS DE NAT =====
+# DNAT para redirecionar porta (exemplo)
+# -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination 192.168.1.100:80
+
+# SNAT para mascaramento (exemplo)
+# -A POSTROUTING -s 192.168.1.0/24 -o eth0 -j SNAT --to-source IP_PUBLICO
+
+# MASQUERADE para IP dinâmico (exemplo)
+# -A POSTROUTING -o eth0 -j MASQUERADE
+
+COMMIT
+
+# ===== TABELA MANGLE =====
+*mangle
+:PREROUTING ACCEPT [0:0]
+:INPUT ACCEPT [0:0]
+:FORWARD ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:POSTROUTING ACCEPT [0:0]
+COMMIT
+
+# ===== NOTAS =====
+# Para aplicar as regras:
+# iptables-restore < /etc/iptables/rules.v4
+#
+# Para salvar regras atuais:
+# iptables-save > /etc/iptables/rules.v4
+#
+# Para testar sem aplicar permanentemente:
+# iptables-restore -t < /etc/iptables/rules.v4
+#
+# Serviço para persistência:
+# systemctl enable netfilter-persistent
+# systemctl start netfilter-persistent
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - POLÍTICA PERMISSIVA =====
+# Para desenvolvimento ou redes internas:
+# *filter
+# :INPUT ACCEPT [0:0]
+# :FORWARD ACCEPT [0:0]
+# :OUTPUT ACCEPT [0:0]
+# COMMIT</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/apt/sources.list - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/apt/sources.list - Repositórios do Sistema</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/apt/sources.list</code> é o arquivo principal que define os repositórios de software do sistema Debian/Ubuntu/Kali. Ele especifica de onde o APT (Advanced Package Tool) deve baixar pacotes, atualizações de segurança e software adicional.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o sources.list</h2>
+       <p>Este arquivo configura as fontes de software do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Definir repositórios de pacotes APT</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/apt/sources.list</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - deb/deb-src URL distribuição componentes</pre></li>
+          <li><pre><code><strong>Alternativas</strong></code> - /etc/apt/sources.list.d/*.list</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura das linhas no sources.list.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato Binário</strong></code> - deb URL distribuição componentes</pre></li>
+          <li><pre><code><strong>Formato Código-fonte</strong></code> - deb-src URL distribuição componentes</pre></li>
+          <li><pre><code><strong>URL</strong></code> - http, https, ftp, file, cdrom</pre></li>
+          <li><pre><code><strong>Distribuição</strong></code> - kali-rolling, bullseye, focal, etc</pre></li>
+          <li><pre><code><strong>Componentes</strong></code> - main, contrib, non-free</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Repositórios Oficiais do Kali</h2>
+       <p>Configurações padrão para Kali Linux.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Repositório Principal</strong></code>
+deb http://http.kali.org/kali kali-rolling main contrib non-free</pre></li>
+          <li><pre><code><strong>Código-fonte</strong></code>
+deb-src http://http.kali.org/kali kali-rolling main contrib non-free</pre></li>
+          <li><pre><code><strong>Repositório de Segurança</strong></code>
+# Atualizações de segurança
+deb http://security.kali.org/kali-security kali-rolling/updates main contrib non-free</pre></li>
+          <li><pre><code><strong>Espelhos</strong></code>
+# Espelhos alternativos
+deb http://archive-4.kali.org/kali kali-rolling main contrib non-free
+deb http://kali.download/kali kali-rolling main contrib non-free</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Componentes dos Repositórios</h2>
+       <p>Diferentes categorias de software.</p>
+       <ul class="commands">
+          <li><pre><code><strong>main</strong></code> - Software livre e de código aberto</pre></li>
+          <li><pre><code><strong>contrib</strong></code> - Software livre que depende de non-free</pre></li>
+          <li><pre><code><strong>non-free</strong></code> - Software proprietário</pre></li>
+          <li><pre><code><strong>restricted</strong></code> - Software com restrições (Ubuntu)</pre></li>
+          <li><pre><code><strong>universe</strong></code> - Software mantido pela comunidade (Ubuntu)</pre></li>
+          <li><pre><code><strong>multiverse</strong></code> - Software não-livre (Ubuntu)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Repositórios Adicionais Comuns</h2>
+       <p>Repositórios úteis para Kali Linux.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Kali Bleeding Edge</strong></code>
+# Repositório de testes
+deb http://http.kali.org/kali kali-bleeding-edge main contrib non-free</pre></li>
+          <li><pre><code><strong>Repositório Last Snapshot</strong></code>
+# Versão estável específica
+deb http://http.kali.org/kali kali-last-snapshot main contrib non-free</pre></li>
+          <li><pre><code><strong>Debian Testing</strong></code>
+# Repositório Debian Testing (cuidado!)
+# deb http://deb.debian.org/debian testing main</pre></li>
+          <li><pre><code><strong>Debian Sid</strong></code>
+# Repositório Debian Unstable (experimental)
+# deb http://deb.debian.org/debian sid main</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Gerenciar Repositórios</h2>
+       <p>Comandos APT para trabalhar com sources.list.</p>
+       <ul class="commands">
+          <li><pre><code><strong>apt update</strong></code> - Atualizar lista de pacotes</pre></li>
+          <li><pre><code><strong>apt upgrade</strong></code> - Atualizar pacotes instalados</pre></li>
+          <li><pre><code><strong>apt dist-upgrade</strong></code> - Atualizar distribuição</pre></li>
+          <li><pre><code><strong>apt-cache policy pacote</strong></code> - Verificar versões disponíveis</pre></li>
+          <li><pre><code><strong>apt edit-sources</strong></code> - Editar sources.list (editor padrão)</pre></li>
+          <li><pre><code><strong>grep -h ^deb /etc/apt/sources.list*</strong></code> - Listar todos repositórios</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração do APT.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/apt/sources.list.d/</strong></code> - Repositórios adicionais</pre></li>
+          <li><pre><code><strong>/etc/apt/apt.conf.d/</strong></code> - Configurações do APT</pre></li>
+          <li><pre><code><strong>/etc/apt/preferences.d/</strong></code> - Preferências de pacotes</pre></li>
+          <li><pre><code><strong>/etc/apt/trusted.gpg</strong></code> - Chaves GPG confiáveis</pre></li>
+          <li><pre><code><strong>/etc/apt/trusted.gpg.d/</strong></code> - Chaves GPG adicionais</pre></li>
+          <li><pre><code><strong>/var/lib/apt/lists/</strong></code> - Cache de listas de pacotes</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Distribuições Debian/Ubuntu</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Distribuição</th>
+                  <th>Código</th>
+                  <th>Tipo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Kali Rolling</td>
+                  <td>kali-rolling</td>
+                  <td>Rolling Release</td>
+              </tr>
+              <tr>
+                  <td>Debian Stable</td>
+                  <td>bullseye</td>
+                  <td>Stable</td>
+              </tr>
+              <tr>
+                  <td>Debian Testing</td>
+                  <td>bookworm</td>
+                  <td>Testing</td>
+              </tr>
+              <tr>
+                  <td>Debian Unstable</td>
+                  <td>sid</td>
+                  <td>Unstable</td>
+              </tr>
+              <tr>
+                  <td>Ubuntu LTS</td>
+                  <td>focal</td>
+                  <td>LTS</td>
+              </tr>
+              <tr>
+                  <td>Ubuntu Interim</td>
+                  <td>impish</td>
+                  <td>Interim</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Protocolos Suportados</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Protocolo</th>
+                  <th>Formato</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>HTTP</td>
+                  <td>http://</td>
+                  <td>Repositórios web padrão</td>
+              </tr>
+              <tr>
+                  <td>HTTPS</td>
+                  <td>https://</td>
+                  <td>Repositórios seguros</td>
+              </tr>
+              <tr>
+                  <td>FTP</td>
+                  <td>ftp://</td>
+                  <td>Repositórios FTP</td>
+              </tr>
+              <tr>
+                  <td>File</td>
+                  <td>file://</td>
+                  <td>Repositórios locais</td>
+              </tr>
+              <tr>
+                  <td>CDROM</td>
+                  <td>cdrom:</td>
+                  <td>CD/DVD de instalação</td>
+              </tr>
+              <tr>
+                  <td>Copy</td>
+                  <td>copy://</td>
+                  <td>Cópias locais</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Considerações importantes para repositórios.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Repositórios oficiais apenas</strong></code>
+# Use apenas repositórios oficiais do Kali
+# Evite repositórios de terceiros não confiáveis</pre></li>
+          <li><pre><code><strong>Verificar assinaturas</strong></code>
+# APT verifica automaticamente assinaturas GPG
+# Certifique-se de ter as chaves oficiais</pre></li>
+          <li><pre><code><strong>Repositórios HTTPS</strong></code>
+# Prefira repositórios HTTPS quando disponíveis
+deb https://http.kali.org/kali kali-rolling main contrib non-free</pre></li>
+          <li><pre><code><strong>Backup da configuração</strong></code>
+# Sempre faça backup antes de modificar
+sudo cp /etc/apt/sources.list /etc/apt/sources.list.backup</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com repositórios.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar conexão</strong></code>
+# Testar conexão com repositório
+ping http.kali.org
+curl -I http://http.kali.org/kali</pre></li>
+          <li><pre><code><strong>Verificar chaves GPG</strong></code>
+# Listar chaves GPG
+apt-key list
+# Ou método moderno
+apt update 2>&1 | grep -i gpg</pre></li>
+          <li><pre><code><strong>Limpar cache</strong></code>
+# Limpar cache do APT
+sudo apt clean
+sudo apt autoclean
+sudo rm -rf /var/lib/apt/lists/*</pre></li>
+          <li><pre><code><strong>Verificar syntax</strong></code>
+# Verificar syntax do sources.list
+apt update
+# Erros comuns: URLs inválidas, distribuição errada</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para gerenciamento de repositórios.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup regular</strong></code> - Mantenha backup do sources.list</pre></li>
+          <li><pre><code><strong>Repositórios mínimos</strong></code> - Use apenas os necessários</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - Documente repositórios customizados</pre></li>
+          <li><pre><code><strong>Teste</strong></code> - Teste repositórios novos em VM primeiro</pre></li>
+          <li><pre><code><strong>Atualizações</strong></code> - Mantenha repositórios atualizados</pre></li>
+          <li><pre><code><strong>Segurança</strong></code> - Use repositórios oficiais e assinados</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do sources.list para Kali Linux:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/apt/sources.list - Exemplo Completo</strong></code>
+# /etc/apt/sources.list
+#
+# Repositórios oficiais do Kali Linux
+# Edite com cuidado - mudanças podem afetar a estabilidade do sistema
+
+# ===== REPOSITÓRIOS PRINCIPAIS =====
+
+# Repositório principal - Kali Rolling
+deb http://http.kali.org/kali kali-rolling main contrib non-free
+
+# Código-fonte do repositório principal
+# deb-src http://http.kali.org/kali kali-rolling main contrib non-free
+
+# Repositório de segurança
+deb http://security.kali.org/kali-security kali-rolling/updates main contrib non-free
+
+# Código-fonte de segurança
+# deb-src http://security.kali.org/kali-security kali-rolling/updates main contrib non-free
+
+# ===== ESPELHOS ALTERNATIVOS =====
+# Descomente se o espelho principal estiver lento
+
+# Espelho EUA
+# deb http://archive-4.kali.org/kali kali-rolling main contrib non-free
+
+# Espelho Global
+# deb http://kali.download/kali kali-rolling main contrib non-free
+
+# Espelho Ásia
+# deb http://mirrors.ocf.berkeley.edu/kali kali-rolling main contrib non-free
+
+# ===== REPOSITÓRIOS DE TESTE (USE COM CUIDADO) =====
+
+# Kali Bleeding Edge - pacotes mais recentes
+# deb http://http.kali.org/kali kali-bleeding-edge main contrib non-free
+
+# Último snapshot estável
+# deb http://http.kali.org/kali kali-last-snapshot main contrib non-free
+
+# ===== REPOSITÓRIOS DE TERCEIROS (NÃO OFICIAIS) =====
+# Adicione apenas se necessário e de fontes confiáveis
+
+# Google Chrome (se necessário)
+# deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main
+
+# Docker CE
+# deb [arch=amd64] https://download.docker.com/linux/debian bullseye stable
+
+# Visual Studio Code
+# deb [arch=amd64] https://packages.microsoft.com/repos/code stable main
+
+# ===== REPOSITÓRIOS LOCAIS/CUSTOMIZADOS =====
+
+# Repositório local (exemplo)
+# deb file:/path/to/local/repository ./
+
+# Repositório interno da empresa (exemplo)
+# deb https://repo.empresa.com/debian/ stable main
+
+# ===== CONFIGURAÇÕES ESPECIAIS =====
+
+# Para sistemas com arquitetura diferente
+# deb [arch=i386,amd64] http://http.kali.org/kali kali-rolling main contrib non-free
+
+# Repositório com prioridade baixa
+# deb [priority=100] http://repo.example.com/debian stable main
+
+# ===== NOTAS =====
+# - Sempre execute 'apt update' após modificar este arquivo
+# - Use 'apt edit-sources' para editar de forma segura
+# - Mantenha backup: /etc/apt/sources.list.backup
+# - Repositórios comentados (#) são ignorados</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Permissões de Arquivos no Linux</title>
+   <link rel="stylesheet" href="../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<header class="header-container">
+    <img src="../../../images/Portal.jpg" class="logo">
+    <h1>Permissões de Arquivos no Linux</h1>
+
+    <nav>
+        <a href="../../../index.html">Início</a>
+        <a href="comandos.html">Comandos</a>
+        <a href="scripts.html">Scripts</a>
+    </nav>
+</header>
+
+<body>
+<div class="container">
+
+    <!-- Introdução -->
+    <section class="introducao">
+       <p>O sistema de permissões do Linux é um dos pilares da sua segurança.  
+       Ele controla quem pode <strong>ler</strong>, <strong>escrever</strong> ou <strong>executar</strong> um arquivo ou diretório.  
+       Entender como funcionam as permissões é essencial para administradores, desenvolvedores e profissionais de segurança.</p>
+    </section>
+
+    <!-- Estrutura das permissões -->
+    <section class="tables">
+       <h2>Estrutura das permissões</h2>
+       <p>Cada arquivo ou diretório possui um conjunto de permissões associado. O comando <code>ls -l</code> exibe essas permissões:</p>
+       <pre><code><strong>-rwxr-xr--  1 usuario grupo   1024 set  6 12:30 exemplo.sh</strong></code></pre>
+       <table>
+          <thead>
+              <tr>
+                  <th>Caractere</th>
+                  <th>Significado</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>-</td>
+                  <td>Tipo do arquivo (- = arquivo comum, d = diretório, l = link)</td>
+              </tr>
+              <tr>
+                  <td>r</td>
+                  <td>Permissão de leitura (read)</td>
+              </tr>
+              <tr>
+                  <td>w</td>
+                  <td>Permissão de escrita (write)</td>
+              </tr>
+              <tr>
+                  <td>x</td>
+                  <td>Permissão de execução (execute)</td>
+              </tr>
+              <tr>
+                  <td>-</td>
+                  <td>Ausência de permissão</td>
+              </tr>
+          </tbody>
+       </table>
+       <p>Essas permissões são exibidas em blocos de três:</p>
+       <ul>
+          <li><strong>Usuário (u)</strong> - dono do arquivo</li>
+          <li><strong>Grupo (g)</strong> - grupo associado</li>
+          <li><strong>Outros (o)</strong> - todos os demais usuários</li>
+       </ul>
+    </section>
+
+    <!-- Seção completa de chmod -->
+<section id="chmod">
+    <h2>Comandos chmod</h2>
+    <ul class="commands">
+        <li><pre><code><strong>chmod +x [arquivo]</strong></code> - Torna o arquivo executável (adiciona permissão de execução)</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rwxr-xr-x</span></p>
+
+        <li><pre><code><strong>chmod -x [arquivo]</strong></code> - Remove a permissão de execução do arquivo</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rw-r--r--</span></p>
+
+        <li><pre><code><strong>chmod 600 [arquivo]</strong></code> - Permissão apenas para o dono do arquivo (leitura e escrita)</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rw-------</span></p>
+
+        <li><pre><code><strong>chmod 700 [arquivo]</strong></code> - Permissão total para o dono do arquivo, ninguém mais acessa</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rwx------</span></p>
+
+        <li><pre><code><strong>chmod 644 [arquivo]</strong></code> - Leitura para todos, escrita apenas para o dono</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rw-r--r--</span></p>
+
+        <li><pre><code><strong>chmod 755 [arquivo]</strong></code> - Total para dono, leitura e execução para outros</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rwxr-xr-x</span></p>
+
+        <li><pre><code><strong>chmod 777 [arquivo]</strong></code> - Permissão total para todos (não recomendado)</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rwxrwxrwx</span></p>
+
+        <li><pre><code><strong>chmod a+x [arquivo]</strong></code> - Adiciona permissão de execução para todos</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rwxr-xr-x</span></p>
+
+        <li><pre><code><strong>chmod g+r [arquivo]</strong></code> - Adiciona permissão de leitura para o grupo</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rw-r--r--</span></p>
+
+        <li><pre><code><strong>chmod o-w [arquivo]</strong></code> - Remove permissão de escrita de outros usuários</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rw-r--r--</span></p>
+
+        <li><pre><code><strong>chmod u+x [arquivo]</strong></code> - Adiciona permissão de execução apenas para o dono</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rwx------</span></p>
+
+        <li><pre><code><strong>chmod 644 *.[extensão]</strong></code> - Aplica permissão 644 a todos os arquivos com a mesma extensão</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rw-r--r--</span></p>
+
+        <li><pre><code><strong>chmod -R 755 [diretório]</strong></code> - Aplica permissões recursivamente em diretórios e arquivos</pre></li>
+        <p class="permissao">Permissão : <span class="espacado">rwxr-xr-x</span></p>
+    </ul>
+</section>
+
+<!-- Seção completa de chown -->
+<section id="chown">
+    <h2>Comandos chown</h2>
+    <ul class="commands">
+        <li><pre><code><strong>chown usuario arquivo</strong></code> - Altera o dono do arquivo</pre></li>
+        <p class="permissao">Exemplo : dono alterado</p>
+
+        <li><pre><code><strong>chown usuario:grupo arquivo</strong></code> - Altera dono e grupo</pre></li>
+        <p class="permissao">Exemplo : dono "jay", grupo "hackers"</p>
+
+        <li><pre><code><strong>chown -R usuario:grupo diretório</strong></code> - Aplica dono e grupo recursivamente em todos os arquivos do diretório</pre></li>
+        <p class="permissao">Exemplo : dono "jay", grupo "hackers" em todos os arquivos</p>
+
+        <li><pre><code><strong>/bin/chown jay:hackers script.sh</strong></code> - Exemplo prático de uso</pre></li>
+    </ul>
+
+    <!-- Parágrafo na seção chown com link para o modal -->
+        <p>Se você tiver dúvidas sobre o uso do comando <strong>chown</strong>, clique no link <a href="#" id="chownLink">Tirando Dúvidas</a> para esclarecer.</p>
+
+    <!-- Modal Tirando Dúvidas -->
+    <div id="modalChown" class="modal-hardware">
+       <div class="modal-content">
+          <span class="close" id="closeChown">&times;</span>
+          <h2>Tirando Dúvidas sobre chown</h2>
+          <p>O comando <strong>chown</strong> muda o dono e/ou grupo de arquivos e diretórios. Aqui estão algumas dúvidas frequentes:</p>
+       <ul>
+          <li><strong>Preciso estar no diretório?</strong> Não. Você pode usar caminhos relativos ou absolutos.</li>
+          <li><strong>O que significa usuario:grupo?</strong> O primeiro é o dono do arquivo, e o segundo é o grupo ao qual o arquivo pertence. Eles não precisam ter o mesmo nome, você pode ter, por exemplo, <code>alice:developers</code>.</li>
+          <li><strong>É necessário usar sudo?</strong> Sim, se você não for dono do arquivo original ou estiver mudando arquivos do sistema.</li>
+          <li><strong>Afeta as permissões do arquivo?</strong> Não. Só muda dono e grupo, não altera rwx.</li>
+          <li><strong>Como mudar recursivamente?</strong> Use a opção <strong>-R</strong> em diretórios: <code>sudo chown -R jaison:jaison /caminho/do/diretorio</code></li>
+      </ul>
+      <p>Essas informações ajudam a entender melhor o comando antes de aplicá-lo.</p>
+      </div>
+   </div>
+</section>
+
+<!-- Seção completa de chgrp -->
+<section id="chgrp">
+    <h2>Comandos chgrp</h2>
+    <ul class="commands">
+        <li><pre><code><strong>chgrp grupo arquivo</strong></code> - Altera apenas o grupo de um arquivo</pre></li>
+        <p class="permissao">Exemplo : grupo "hackers"</p>
+
+        <li><pre><code><strong>chgrp -R grupo diretório</strong></code> - Aplica grupo recursivamente em diretórios e arquivos</pre></li>
+        <p class="permissao">Exemplo : grupo "hackers" em todos os arquivos do diretório</p>
+
+        <li><pre><code><strong>/bin/chgrp hackers script.sh</strong></code> - Exemplo prático de uso</pre></li>
+    </ul>
+</section>
+    
+
+    <!-- Boas práticas -->
+    <section class="alias">
+       <h2>Boas práticas de permissões</h2>
+       <ul>
+          <li>Evite usar <code>chmod 777</code>, pois dá acesso total a todos os usuários.</li>
+          <li>Para scripts pessoais, use <code>chmod 700</code>.</li>
+          <li>Para arquivos de configuração do sistema, prefira <code>chmod 600</code>.</li>
+          <li>Use <code>-R</code> com cuidado, pois pode abrir permissões demais sem querer.</li>
+          <li>Combine permissões restritivas com <code>sudo</code> para segurança.</li>
+       </ul>
+    </section>
+
+    <!-- Exemplo prático -->
+    <section class="alias">
+       <h2>Exemplo prático</h2>
+       <p>Proteger um arquivo de senhas pessoais:</p>
+       <pre><code><strong># Criar arquivo
+echo "minha_senha=123456" > segredos.txt
+
+# Permitir acesso apenas ao dono
+chmod 600 segredos.txt
+
+# Confirmar permissões
+ls -l segredos.txt
+-rw-------  1 usuario usuario 20 set 6 14:00 segredos.txt</strong></code></pre>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>

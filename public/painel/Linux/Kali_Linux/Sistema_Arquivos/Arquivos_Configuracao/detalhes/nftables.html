@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/nftables.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/nftables.conf - Firewall Moderno com NFTables</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/nftables.conf</code> é o arquivo de configuração principal do NFTables, o sucessor moderno do IPTables. O NFTables oferece sintaxe mais limpa, melhor performance e suporte unificado para IPv4 e IPv6, sendo a solução recomendada para firewalls em sistemas Linux modernos.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o nftables.conf</h2>
+       <p>Este arquivo contém as regras persistentes do firewall NFTables.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Armazenar regras persistentes do NFTables</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/nftables.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Linguagem nft</pre></li>
+          <li><pre><code><strong>Vantagens</strong></code> - Sintaxe única para IPv4/IPv6, melhor performance</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação para regras do NFTables.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Tabelas</strong></code> - table &lt;family&gt; &lt;table_name&gt;</pre></li>
+          <li><pre><code><strong>Cadeias</strong></code> - chain &lt;chain_name&gt; { ... }</pre></li>
+          <li><pre><code><strong>Regras</strong></code> - &lt;match&gt; &lt;action&gt;</pre></li>
+          <li><pre><code><strong>Incluir arquivos</strong></code> - include "/path/to/file"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Famílias de Protocolo</h2>
+       <p>As diferentes famílias suportadas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>IPv4</strong></code>
+table inet filter</pre></li>
+          <li><pre><code><strong>IPv6</strong></code>
+table ip6 filter</pre></li>
+          <li><pre><code><strong>IPv4 específico</strong></code>
+table ip filter</pre></li>
+          <li><pre><code><strong>Bridge</strong></code>
+table bridge filter</pre></li>
+          <li><pre><code><strong>ARP</strong></code>
+table arp filter</pre></li>
+          <li><pre><code><strong>Inet (dual stack)</strong></code>
+table inet filter</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Tipos de Cadeias</h2>
+       <p>Diferentes tipos de cadeias disponíveis.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Filter</strong></code> - chain input { type filter hook input priority 0; }</pre></li>
+          <li><pre><code><strong>NAT</strong></code> - chain prerouting { type nat hook prerouting priority -100; }</pre></li>
+          <li><pre><code><strong>Route</strong></code> - chain output { type route hook output priority 0; }</pre></li>
+          <li><pre><code><strong>Customizada</strong></code> - chain custom_chain { }</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Ações/Verdicts</h2>
+       <p>Ações que podem ser tomadas sobre os pacotes.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Aceitar</strong></code>
+accept</pre></li>
+          <li><pre><code><strong>Descartar</strong></code>
+drop</pre></li>
+          <li><pre><code><strong>Rejeitar</strong></code>
+reject</pre></li>
+          <li><pre><code><strong>Continuar</strong></code>
+continue</pre></li>
+          <li><pre><code><strong>Retornar</strong></code>
+return</pre></li>
+          <li><pre><code><strong>Jump</strong></code>
+jump custom_chain</pre></li>
+          <li><pre><code><strong>Goto</strong></code>
+goto custom_chain</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Gerenciamento</h2>
+       <p>Comandos para trabalhar com NFTables.</p>
+       <ul class="commands">
+          <li><pre><code><strong>nft list ruleset</strong></code> - Listar todas as regras</pre></li>
+          <li><pre><code><strong>nft flush ruleset</strong></code> - Limpar todas as regras</pre></li>
+          <li><pre><code><strong>nft -f /etc/nftables.conf</strong></code> - Carregar regras do arquivo</pre></li>
+          <li><pre><code><strong>nft add rule</strong></code> - Adicionar regra</pre></li>
+          <li><pre><code><strong>nft delete rule</strong></code> - Remover regra</pre></li>
+          <li><pre><code><strong>systemctl status nftables</strong></code> - Verificar serviço</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração relacionados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/nftables/</strong></code> - Diretório para includes</pre></li>
+          <li><pre><code><strong>/etc/sysconfig/nftables.conf</strong></code> - Configurações em RedHat</pre></li>
+          <li><pre><code><strong>/etc/modprobe.d/nftables.conf</strong></code> - Módulos do kernel</pre></li>
+          <li><pre><code><strong>/var/log/nftables/</strong></code> - Logs (se configurado)</pre></li>
+          <li><pre><code><strong>/etc/iptables/</strong></code> - Configurações legadas do IPTables</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Famílias de Protocolo</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Família</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>ip</td>
+                  <td>IPv4 apenas</td>
+                  <td>Firewall IPv4</td>
+              </tr>
+              <tr>
+                  <td>ip6</td>
+                  <td>IPv6 apenas</td>
+                  <td>Firewall IPv6</td>
+              </tr>
+              <tr>
+                  <td>inet</td>
+                  <td>IPv4 e IPv6 (dual stack)</td>
+                  <td>Firewall unificado</td>
+              </tr>
+              <tr>
+                  <td>arp</td>
+                  <td>Protocolo ARP</td>
+                  <td>Filtro ARP</td>
+              </tr>
+              <tr>
+                  <td>bridge</td>
+                  <td>Bridge Ethernet</td>
+                  <td>Filtro em bridges</td>
+              </tr>
+              <tr>
+                  <td>netdev</td>
+                  <td>Dispositivos de rede</td>
+                  <td>Filtro ingress</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Hooks e Prioridades</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Hook</th>
+                  <th>Descrição</th>
+                  <th>Prioridade</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>prerouting</td>
+                  <td>Antes do roteamento</td>
+                  <td>-300 a -150</td>
+              </tr>
+              <tr>
+                  <td>input</td>
+                  <td>Pacotes destinados ao host</td>
+                  <td>-200 a 0</td>
+              </tr>
+              <tr>
+                  <td>forward</td>
+                  <td>Pacotes sendo roteados</td>
+                  <td>-150 a 50</td>
+              </tr>
+              <tr>
+                  <td>output</td>
+                  <td>Pacotes originados do host</td>
+                  <td>-100 a 100</td>
+              </tr>
+              <tr>
+                  <td>postrouting</td>
+                  <td>Após o roteamento</td>
+                  <td>50 a 300</td>
+              </tr>
+              <tr>
+                  <td>ingress</td>
+                  <td>Pacotes recebidos (netdev)</td>
+                  <td>-300 a -200</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para ambientes específicos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidor Web Básico</strong></code>
+# Permitir SSH, HTTP, HTTPS
+tcp dport { 22, 80, 443 } accept</pre></li>
+          <li><pre><code><strong>Gateway de Rede</strong></code>
+# NAT e forwarding
+ip saddr 192.168.1.0/24 oifname "eth1" masquerade
+iifname "eth0" oifname "eth1" accept
+iifname "eth1" oifname "eth0" ct state established,related accept</pre></li>
+          <li><pre><code><strong>Firewall Restritivo</strong></code>
+# Política drop por padrão
+type filter hook input priority 0; policy drop;
+type filter hook forward priority 0; policy drop;
+# Permitir apenas tráfego essencial
+iifname "lo" accept</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Regras Comuns de Segurança</h2>
+       <p>Regras essenciais para segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Proteger loopback</strong></code>
+iifname "lo" accept
+oifname "lo" accept</pre></li>
+          <li><pre><code><strong>Conexões estabelecidas</strong></code>
+ct state established,related accept</pre></li>
+          <li><pre><code><strong>Bloquear spoofing</strong></code>
+ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } drop</pre></li>
+          <li><pre><code><strong>Proteção contra scans</strong></code>
+tcp flags & (fin|syn|rst|ack) == syn limit rate 1/second burst 3 packets accept
+tcp flags & (fin|syn|rst|ack) == fin|syn|rst|ack drop</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Regras de Serviços</h2>
+       <p>Portas comuns para serviços.</p>
+       <ul class="commands">
+          <li><pre><code><strong>SSH (22)</strong></code>
+tcp dport 22 accept</pre></li>
+          <li><pre><code><strong>HTTP/HTTPS</strong></code>
+tcp dport { 80, 443 } accept</pre></li>
+          <li><pre><code><strong>DNS (53)</strong></code>
+udp dport 53 accept
+tcp dport 53 accept</pre></li>
+          <li><pre><code><strong>Múltiplas portas</strong></code>
+tcp dport { 20, 21, 25, 110, 143, 993, 995 } accept</pre></li>
+          <li><pre><code><strong>Faixa de portas</strong></code>
+tcp dport 8000-8080 accept</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Conjuntos (Sets)</h2>
+       <p>Usando conjuntos para melhor organização.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Conjunto de portas</strong></code>
+set web_ports {
+    type inet_service
+    elements = { 80, 443, 8080 }
+}
+tcp dport @web_ports accept</pre></li>
+          <li><pre><code><strong>Conjunto de IPs</strong></code>
+set trusted_ips {
+    type ipv4_addr
+    elements = { 192.168.1.100, 192.168.1.200 }
+}
+ip saddr @trusted_ips accept</pre></li>
+          <li><pre><code><strong>Conjunto dinâmico</strong></code>
+set ssh_attackers {
+    type ipv4_addr
+    size 65535
+    flags dynamic,timeout
+}
+tcp dport 22 ip saddr @ssh_attackers drop</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com NFTables.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar regras atuais</strong></code>
+nft list ruleset
+nft list tables</pre></li>
+          <li><pre><code><strong>Testar sintaxe</strong></code>
+nft -c -f /etc/nftables.conf</pre></li>
+          <li><pre><code><strong>Monitorar tráfego</strong></code>
+nft monitor
+nft monitor trace</pre></li>
+          <li><pre><code><strong>Debug de regras</strong></code>
+# Adicionar regra de log
+meta nftrace set 1
+log prefix "nftables: " level debug</pre></li>
+          <li><pre><code><strong>Resetar firewall</strong></code>
+nft flush ruleset
+nft delete table inet filter</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Migração do IPTables</h2>
+       <p>Conversão de regras do IPTables para NFTables.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Conversão automática</strong></code>
+iptables-translate -A INPUT -p tcp --dport 22 -j ACCEPT</pre></li>
+          <li><pre><code><strong>Arquivo completo</strong></code>
+iptables-restore-translate -f /etc/iptables/rules.v4</pre></li>
+          <li><pre><code><strong>Equivalente INPUT</strong></code>
+# IPTables: -A INPUT -p tcp --dport 80 -j ACCEPT
+# NFTables: tcp dport 80 accept</pre></li>
+          <li><pre><code><strong>Equivalente FORWARD</strong></code>
+# IPTables: -A FORWARD -i eth0 -o eth1 -j ACCEPT
+# NFTables: iifname "eth0" oifname "eth1" accept</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do NFTables.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use família inet</strong></code> - IPv4 e IPv6 com uma configuração</pre></li>
+          <li><pre><code><strong>Conjuntos para múltiplos valores</strong></code> - Melhor performance e organização</pre></li>
+          <li><pre><code><strong>Backup das regras</strong></code> - Mantenha backup do arquivo</pre></li>
+          <li><pre><code><strong>Teste de sintaxe</strong></code> - Sempre teste com -c antes de aplicar</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - Documente regras complexas</pre></li>
+          <li><pre><code><strong>Includes</strong></code> - Use includes para organizar regras grandes</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do nftables.conf para servidor web:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/nftables.conf - Exemplo Completo</strong></code>
+#!/usr/sbin/nft -f
+
+# /etc/nftables.conf - Configuração NFTables para Servidor Web
+# NFTables - Firewall moderno para Linux
+
+# ===== LIMPAR REGRAS EXISTENTES =====
+flush ruleset
+
+# ===== DEFINIR CONJUNTOS =====
+# Conjunto de portas web
+set web_ports {
+    type inet_service
+    elements = { 80, 443, 8080 }
+}
+
+# Conjunto de portas SSH (para rate limiting)
+set ssh_ports {
+    type inet_service
+    elements = { 22 }
+}
+
+# Conjunto de IPs confiáveis
+set trusted_ips {
+    type ipv4_addr
+    elements = { 192.168.1.0/24, 10.0.0.100 }
+}
+
+# Conjunto dinâmico para bloqueio de ataques
+set blacklist {
+    type ipv4_addr
+    size 65535
+    flags dynamic,timeout
+    timeout 1h
+}
+
+# ===== TABELA PRINCIPAL (INET - DUAL STACK) =====
+table inet filter {
+    
+    # ===== CADEIA INPUT =====
+    chain input {
+        type filter hook input priority 0; policy drop;
+        
+        # ===== PROTEÇÕES BÁSICAS =====
+        # Interface loopback
+        iifname "lo" accept
+        ct state invalid drop
+        
+        # Conexões estabelecidas e relacionadas
+        ct state established,related accept
+        
+        # ===== PROTEÇÕES DE SEGURANÇA =====
+        # Bloquear endereços privados spoofing
+        ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } drop comment "Bloquear spoofing"
+        
+        # Proteção contra port scanning
+        tcp flags & (fin|syn|rst|ack) == fin|syn|rst|ack drop comment "Port scanning protection"
+        
+        # ===== SERVIÇOS =====
+        # SSH com rate limiting
+        tcp dport @ssh_ports ct state new limit rate 3/minute burst 5 packets accept comment "SSH rate limited"
+        
+        # Serviços web
+        tcp dport @web_ports ct state new accept comment "Serviços web"
+        
+        # ICMP (ping)
+        ip protocol icmp accept comment "ICMP"
+        ip6 nexthdr ipv6-icmp accept comment "ICMPv6"
+        
+        # ===== LOG E BLOQUEIO =====
+        # Log para pacotes rejeitados (opcional)
+        # log prefix "nftables-denied: " group 0
+    }
+    
+    # ===== CADEIA FORWARD =====
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+        
+        # Exemplo: permitir forwarding entre interfaces
+        # iifname "eth0" oifname "eth1" accept
+        # iifname "eth1" oifname "eth0" ct state established,related accept
+    }
+    
+    # ===== CADEIA OUTPUT =====
+    chain output {
+        type filter hook output priority 0; policy accept;
+        
+        # Log para saída suspeita (opcional)
+        # tcp dport != { 80, 443, 53 } log prefix "output-suspicious: "
+    }
+    
+    # ===== CADEIA PERSONALIZADA PARA BLOQUEIO =====
+    chain blacklist_chain {
+        # Adicionar IP à blacklist e dropar
+        add @blacklist { ip saddr }
+        drop
+    }
+}
+
+# ===== TABELA NAT (PARA GATEWAY) =====
+table ip nat {
+    chain prerouting {
+        type nat hook prerouting priority -100; policy accept;
+        
+        # Exemplo: DNAT para servidor web interno
+        # iifname "eth0" tcp dport 80 dnat to 192.168.1.100:80
+    }
+    
+    chain postrouting {
+        type nat hook postrouting priority 100; policy accept;
+        
+        # Exemplo: MASQUERADE para internet
+        # oifname "eth1" masquerade
+    }
+}
+
+# ===== INCLUIR ARQUIVOS ADICIONAIS =====
+# include "/etc/nftables/ssh.conf"
+# include "/etc/nftables/web.conf"
+
+# ===== NOTAS =====
+# Para aplicar as regras:
+# nft -f /etc/nftables.conf
+#
+# Para testar sintaxe:
+# nft -c -f /etc/nftables.conf
+#
+# Para listar regras:
+# nft list ruleset
+#
+# Para monitorar:
+# nft monitor
+#
+# Serviço para persistência:
+# systemctl enable nftables
+# systemctl start nftables
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - POLÍTICA PERMISSIVA =====
+# table inet filter {
+#     chain input {
+#         type filter hook input priority 0; policy accept;
+#     }
+#     chain forward {
+#         type filter hook forward priority 0; policy accept;
+#     }
+#     chain output {
+#         type filter hook output priority 0; policy accept;
+#     }
+# }</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware – Componentes do Computador</title>
+  <link rel="stylesheet" href="../../../componentes/estilo-global.css" />
+  <link rel="stylesheet" href="modais.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+  <header class="header-container">
+    <img src="../../../images/Portal.jpg" class="logo">
+    <h1>Hardware: Conhecer Componentes</h1>
+  
+     <nav>
+        <a href="../../../index.html">Início</a> 
+        <a href="comandos.html">Comandos</a> 
+        <a href="scripts.html">Scripts</a> 
+    </nav>
+  </header>
+
+<body>
+  <div class="container">
+    <section>
+      <h2>Introdução</h2>
+      <p>
+        Hardware é o conjunto físico de componentes eletrônicos que formam um computador. Entender suas funções e como se conectam é fundamental para qualquer profissional de TI e cibersegurança.
+      </p>
+    </section>
+
+    <section>
+  <h2>Principais Componentes</h2>
+
+  <h3>Placa-mãe (Motherboard)</h3>
+  <div class="componente">
+    <img src="images/Placa.jpeg" alt="Imagem de uma Placa-mãe" class="imagem-hardware">
+    <p>
+      A placa-mãe conecta todos os componentes do computador. Possui slots para CPU, memória RAM, HD/SSD, além de portas de entrada e saída.
+    </p>
+  </div>
+
+  <h3>CPU (Processador)</h3>
+  <div class="componente">
+    <img src="images/CPU.jpg" alt="Imagem de um Processador" class="imagem-hardware">
+    <p>
+      A CPU é o cérebro do computador. Ela realiza cálculos, executa instruções e comanda as operações do sistema.
+    </p>
+  </div>
+
+  <h3>RAM (Memória de Acesso Aleatório)</h3>
+  <div class="componente">
+    <img src="images/RAM.jpg" alt="Imagem de uma Memória RAM" class="imagem-hardware">
+    <p>
+      A RAM armazena dados temporariamente enquanto programas estão em execução. Quanto mais RAM, mais tarefas o computador consegue realizar ao mesmo tempo.
+    </p>
+  </div>
+
+  <h3>HD/SSD (Armazenamento)</h3>
+  <div class="componente">
+    <img src="images/HD_SSD.webp" alt="Imagem de um SSD" class="imagem-hardware">
+    <p>
+      HDs (discos rígidos) e SSDs (unidades de estado sólido) armazenam dados permanentemente. SSDs são mais rápidos e duráveis que HDs.
+    </p>
+  </div>
+
+  <h3>Exemplo de Comando (Verificar Hardware no Linux e Windows)</h3>
+      <p><strong>Linux</strong></p>
+      <pre><code>lshw -short</code></pre>
+      <p><strong>Windows</strong></p>
+      <pre><code>systeminfo</code></pre>
+  </section>
+
+
+    <section>
+      <h2>Dicas para Montar sua Máquina</h2>
+
+      <h3>Combinações de Hardware</h3>
+      <p>
+        Ao montar um computador, é importante que os componentes sejam compatíveis entre si. Aqui estão algumas sugestões:
+      </p>
+
+      <ul>
+        <li><p>Verifique a compatibilidade entre CPU e Placa-mãe <a href="#" id="soqueteLink">soquete</a> e <a href="#" id="chipsetLink">chipset</a>).</p>
+            <!-- Modal Soquete -->
+            <div id="modalSoquete" class="modal-hardware">
+              <div class="modal-content">
+                <span class="close" id="closeSoquete">&times;</span>
+                <h2>Soquete</h2>
+                <p>O soquete (ou socket) é o encaixe físico onde o processador é instalado na placa-mãe.</p>
+                   <img src="images/soquete.jpg" alt="soquete" width="250" height="175" class="image-soquete"> 
+                <p>Exemplo:</p>
+                <ul>
+                   <li>Intel LGA 1151, LGA 1200, LGA 1700.</li>
+                   <li>AMD AM4, AM5, TR4.</li>
+                </ul>
+                <p>A CPU só encaixa se for do mesmo soquete que a placa-mãe.</p>
+              </div>
+            </div>
+
+            <!-- Modal Chipset -->
+            <div id="modalChipset" class="modal-hardware">
+              <div class="modal-content">
+                <span class="close" id="closeChipset">&times;</span>
+                <h2>Chipset</h2>
+                <p>O chipset controla a comunicação entre CPU, RAM, placa de vídeo e demais dispositivos.</p>
+                <p>Cada geração de processadores tem chipsets compatíveis.</p>
+                    <img src="images/Chipset.jpg" alt="chipset" width="250" height="175" class="image-chipset">
+                <p>Exemplo:</p>
+                <ul>
+                   <li>Para Intel 10ª geração (Comet Lake) → chipsets Z490, B460, H410.</li>
+                   <li>Para AMD Ryzen série 5000 → chipsets B550, X570.</li>
+                </ul>
+                <p>Mesmo que o soquete seja compatível, a placa-mãe pode precisar de<br>
+                   atualização de BIOS para suportar CPUs mais novas no mesmo soquete.</p>
+              </div>
+            </div>
+        </li>
+
+        <li><p>Verifique a compatibilidade entre a memória <a href="#" id="ramLink">RAM</a> e a placa-mãe (tipo e frequência suportados).</p>
+
+             <!-- Modal RAM -->
+             <div id="modalRAM" class="modal-hardware">
+               <div class="modal-content">
+                 <span class="close" id="closeRAM">&times;</span>
+                 <h2>Memória RAM</h2>
+                 <p>A memória RAM (Random Access Memory) é responsável por armazenar temporariamente os dados utilizados pelo sistema e pelos programas enquanto estão em execução.</p>
+                   <img src="images/mem_ram.jpg" alt="ram" width="250" height="175" class="image-ram">
+                 <p>Antes de comprar, verifique:</p>
+                 <ul>
+                   <li><strong>Tipo:</strong> DDR3, DDR4 ou DDR5, conforme a placa-mãe suporta.</li>
+                   <li><strong>Frequência:</strong> A velocidade suportada pela placa-mãe (ex.: 2400 MHz, 3200 MHz).</li>
+                   <li><strong>Capacidade máxima:</strong> Limite de GB que a placa-mãe aceita e quantidade de slots disponíveis.</li>
+                 </ul>
+                 <p>Usar RAM compatível garante estabilidade e desempenho no seu computador.</p>
+               </div>
+             </div>
+        </li>
+
+        <li><p>Escolha <a href="#" id="nvmeLink">SSDs NVMe</a> ou <a href="#" id="sataLink">SSDs SATA</a> para melhor desempenho.</p>
+            
+            <!-- Modal SSD NVMe -->
+            <div id="modalNVMe" class="modal-hardware">
+              <div class="modal-content">
+                <span class="close" id="closeNVMe">&times;</span>
+                <h2>SSDs NVMe</h2>
+                <p>Os SSDs NVMe (Non-Volatile Memory Express) são unidades de armazenamento de alta velocidade que utilizam o barramento PCIe para transferências de dados muito mais rápidas do que os SSDs SATA tradicionais.</p>
+                   <img src="images/nvme.jpg" alt="nvme" width="250" height="175" class="image-nvme">
+                <p>Principais vantagens:</p>
+                <ul>
+                  <li>Velocidade de leitura e gravação muito superior aos SSDs SATA.</li>
+                  <li>Redução do tempo de boot e carregamento de aplicativos.</li>
+                  <li>Melhor desempenho em tarefas pesadas e em jogos.</li>
+                  <li>Menor latência no acesso a dados.</li>
+                </ul>
+                <p>Ao montar seu computador, opte por placas-mãe que possuem slot M.2 compatível com NVMe para utilizar todo o potencial destes SSDs.</p>
+              </div>
+            </div>
+
+            <!-- Modal SSD SATA -->
+            <div id="modalSATA" class="modal-hardware">
+              <div class="modal-content">
+                <span class="close" id="closeSATA">&times;</span>
+                <h2>SSDs SATA</h2>
+                <p>Os SSDs SATA utilizam a interface SATA III, oferecendo velocidades muito superiores aos HDs convencionais.</p>
+                    <img src="images/ssd_sata.jpg" alt="ssd" width="250" height="175" class="image-ssd">
+                <p>Principais vantagens:</p>
+                <ul>
+                   <li>Melhoria significativa na velocidade de inicialização e carregamento de programas.</li>
+                   <li>Maior confiabilidade e menor risco de falhas físicas comparado a HDs mecânicos.</li>
+                   <li>Preço mais acessível que SSDs NVMe.</li>
+                </ul>
+                   <p>São ideais para quem busca desempenho superior gastando menos, sendo compatíveis com a maioria das placas-mãe.</p>
+              </div>
+            </div>
+        </li>
+
+        <li><p>Tenha uma boa fonte de alimentação (certificação 80 Plus).</p></li>
+        <li><p>Use gabinetes com boa ventilação.</p></li>
+      </ul>
+    </section>
+  
+    <section>
+      <h2>Onde Comprar Componentes</h2>
+         <p>
+            Confira algumas lojas confiáveis para adquirir hardware e montar seu computador:
+         </p>
+         <ul>
+            <li><p><a href="https://www.pichau.com.br" target="_blank">Pichau Informática</a></p></li>
+            <li><p><a href="https://www.kabum.com.br" target="_blank">Kabum!</a></p></li>
+            <li><p><a href="https://www.terabyteshop.com.br" target="_blank">Terabyte Shop</a></p></li>
+         </ul>
+         <p><em>Nota:</em> Compare preços e verifique avaliações antes de comprar.</p>
+    </section>
+ </div>
+
+  <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

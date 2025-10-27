@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>~/.ssh/config - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>~/.ssh/config - Configuração do Cliente SSH</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>~/.ssh/config</code> é o arquivo de configuração personalizado do cliente SSH para um usuário específico. Ele permite definir configurações específicas para diferentes hosts, criando aliases, configurando opções de conexão e automatizando autenticação.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o ~/.ssh/config</h2>
+       <p>Arquivo de configuração do usuário para o cliente SSH que permite personalizar conexões por host.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar conexões SSH de forma personalizada</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - ~/.ssh/config</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Blocos Host com diretivas específicas</pre></li>
+          <li><pre><code><strong>Permissões</strong></code> - 600 (recomendado para segurança)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo SSH config.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Bloco Host</strong></code> - Host apelido</pre></li>
+          <li><pre><code><strong>Diretivas</strong></code> - Diretiva valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Herança</strong></code> - Configurações são cumulativas</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - Host meuservidor</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Conexão</h2>
+       <p>Diretivas básicas para estabelecimento de conexão.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Hostname</strong></code>
+HostName servidor.exemplo.com</pre></li>
+          <li><pre><code><strong>Porta</strong></code>
+Port 2222</pre></li>
+          <li><pre><code><strong>Usuário</strong></code>
+User meuusuario</pre></li>
+          <li><pre><code><strong>IdentityFile</strong></code>
+IdentityFile ~/.ssh/chave_especifica</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Autenticação</h2>
+       <p>Diretivas relacionadas à autenticação SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Métodos de autenticação</strong></code>
+PreferredAuthentications publickey,password</pre></li>
+          <li><pre><code><strong>Chaves de identidade</strong></code>
+IdentityFile ~/.ssh/id_rsa
+IdentityFile ~/.ssh/id_ed25519</pre></li>
+          <li><pre><code><strong>Agent forwarding</strong></code>
+ForwardAgent yes</pre></li>
+          <li><pre><code><strong>Password authentication</strong></code>
+PasswordAuthentication no</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Diretivas para aumentar a segurança das conexões.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Strict host key checking</strong></code>
+StrictHostKeyChecking yes</pre></li>
+          <li><pre><code><strong>User known hosts file</strong></code>
+UserKnownHostsFile ~/.ssh/known_hosts</pre></li>
+          <li><pre><code><strong>Hash known hosts</strong></code>
+HashKnownHosts yes</pre></li>
+          <li><pre><code><strong>Verificação de IP</strong></code>
+CheckHostIP yes</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Tunelamento</h2>
+       <p>Diretivas para forwarding e túneis SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Local forwarding</strong></code>
+LocalForward 8080 localhost:80</pre></li>
+          <li><pre><code><strong>Remote forwarding</strong></code>
+RemoteForward 2222 localhost:22</pre></li>
+          <li><pre><code><strong>Dynamic forwarding</strong></code>
+DynamicForward 1080</pre></li>
+          <li><pre><code><strong>X11 forwarding</strong></code>
+ForwardX11 yes
+ForwardX11Trusted yes</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Performance</h2>
+       <p>Otimizações para melhor desempenho das conexões.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Compressão</strong></code>
+Compression yes
+CompressionLevel 6</pre></li>
+          <li><pre><code><strong>ControlMaster</strong></code>
+ControlMaster auto
+ControlPath ~/.ssh/control:%h:%p:%r
+ControlPersist 10m</pre></li>
+          <li><pre><code><strong>Server alive</strong></code>
+ServerAliveInterval 60
+ServerAliveCountMax 3</pre></li>
+          <li><pre><code><strong>Connect timeout</strong></code>
+ConnectTimeout 30</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Proxy</h2>
+       <p>Configurações para conexões através de proxy/jump hosts.</p>
+       <ul class="commands">
+          <li><pre><code><strong>ProxyJump</strong></code>
+ProxyJump usuario@bastion:22</pre></li>
+          <li><pre><code><strong>ProxyCommand</strong></code>
+ProxyCommand ssh bastion -W %h:%p</pre></li>
+          <li><pre><code><strong>Proxy via netcat</strong></code>
+ProxyCommand nc -X connect -x proxy:8080 %h %p</pre></li>
+          <li><pre><code><strong>SSH através de HTTP proxy</strong></code>
+ProxyCommand corkscrew proxy 8080 %h %p</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos SSH Relacionados</h2>
+       <p>Comandos úteis para trabalhar com a configuração SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>ssh apelido</strong></code> - Conectar usando apelido do config</pre></li>
+          <li><pre><code><strong>ssh -G apelido</strong></code> - Mostrar configuração resolvida</pre></li>
+          <li><pre><code><strong>ssh -F /caminho/config</strong></code> - Usar arquivo config alternativo</pre></li>
+          <li><pre><code><strong>ssh -v apelido</strong></code> - Modo verbose para debug</pre></li>
+          <li><pre><code><strong>man ssh_config</strong></code> - Documentação completa</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/ssh/ssh_config</strong></code> - Configuração global do SSH</pre></li>
+          <li><pre><code><strong>~/.ssh/known_hosts</strong></code> - Hosts conhecidos</pre></li>
+          <li><pre><code><strong>~/.ssh/authorized_keys</strong></code> - Chaves autorizadas</pre></li>
+          <li><pre><code><strong>~/.ssh/id_rsa</strong></code> - Chave privada RSA</pre></li>
+          <li><pre><code><strong>~/.ssh/id_ed25519</strong></code> - Chave privada Ed25519</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Diretivas de Conexão Comuns</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Diretiva</th>
+                  <th>Valor Padrão</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>HostName</td>
+                  <td>-</td>
+                  <td>Nome real do host para conexão</td>
+              </tr>
+              <tr>
+                  <td>Port</td>
+                  <td>22</td>
+                  <td>Porta do servidor SSH</td>
+              </tr>
+              <tr>
+                  <td>User</td>
+                  <td>Usuário local</td>
+                  <td>Nome de usuário no servidor remoto</td>
+              </tr>
+              <tr>
+                  <td>IdentityFile</td>
+                  <td>~/.ssh/id_rsa</td>
+                  <td>Arquivo de chave privada</td>
+              </tr>
+              <tr>
+                  <td>ConnectTimeout</td>
+                  <td>0 (sem timeout)</td>
+                  <td>Timeout de conexão em segundos</td>
+              </tr>
+              <tr>
+                  <td>ServerAliveInterval</td>
+                  <td>0 (desativado)</td>
+                  <td>Intervalo para keepalive</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Padrões de Host</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Padrão</th>
+                  <th>Exemplo</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Nome específico</td>
+                  <td>Host meuservidor</td>
+                  <td>Apelido exato</td>
+              </tr>
+              <tr>
+                  <td>Curinga *</td>
+                  <td>Host *.exemplo.com</td>
+                  <td>Todos os subdomínios</td>
+              </tr>
+              <tr>
+                  <td>? curinga único</td>
+                  <td>Host server?</td>
+                  <td>Um caractere curinga</td>
+              </tr>
+              <tr>
+                  <td>Negation !</td>
+                  <td>Host * !excecao</td>
+                  <td>Todos exceto exceção</td>
+              </tr>
+              <tr>
+                  <td>Padrão IP</td>
+                  <td>Host 192.168.1.*</td>
+                  <td>Range de IPs</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes casos de uso.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Desenvolvimento Local</strong></code>
+# Servidores de desenvolvimento
+Host dev
+    HostName dev.exemplo.com
+    User developer
+    Port 2222
+    IdentityFile ~/.ssh/dev_key
+
+Host staging
+    HostName staging.exemplo.com
+    User deploy
+    IdentityFile ~/.ssh/deploy_key
+
+# Vagrant
+Host vagrant
+    HostName 127.0.0.1
+    Port 2222
+    User vagrant
+    IdentityFile ~/.vagrant.d/insecure_private_key
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null</pre></li>
+          <li><pre><code><strong>Infraestrutura Corporativa</strong></code>
+# Bastion host
+Host bastion
+    HostName bastion.exemplo.com
+    User meuusuario
+    IdentityFile ~/.ssh/bastion_key
+
+# Servidores internos via bastion
+Host *.interno.exemplo.com
+    User admin
+    IdentityFile ~/.ssh/internal_key
+    ProxyJump bastion
+
+# Servidores de produção
+Host prod-*
+    User deploy
+    IdentityFile ~/.ssh/prod_key
+    ServerAliveInterval 10
+    ServerAliveCountMax 12
+
+# Database servers
+Host db-*
+    User dba
+    IdentityFile ~/.ssh/db_key
+    LocalForward 3306 localhost:3306</pre></li>
+          <li><pre><code><strong>Cloud e Serviços Externos</strong></code>
+# AWS EC2
+Host *.compute.amazonaws.com
+    User ec2-user
+    IdentityFile ~/.ssh/aws_key
+
+# DigitalOcean
+Host *.digitalocean.com
+    User root
+    IdentityFile ~/.ssh/do_key
+
+# GitHub
+Host github.com
+    User git
+    IdentityFile ~/.ssh/github_key
+    IdentitiesOnly yes
+
+# Serviços pessoais
+Host meu VPS
+    HostName vps.exemplo.com
+    User admin
+    Port 2222
+    IdentityFile ~/.ssh/vps_key</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Proxy e Jump Hosts</h2>
+       <p>Exemplos avançados de configuração de proxy.</p>
+       <ul class="commands">
+          <li><pre><code><strong>ProxyJump simples</strong></code>
+Host servidor-interno
+    HostName 10.0.1.10
+    User admin
+    ProxyJump usuario@bastion:22</pre></li>
+          <li><pre><code><strong>ProxyCommand com SSH</strong></code>
+Host servidor-rede-interna
+    HostName 192.168.1.100
+    User meuusuario
+    ProxyCommand ssh bastion -W %h:%p</pre></li>
+          <li><pre><code><strong>Múltiplos saltos</strong></code>
+Host servidor-dmz
+    HostName 172.16.1.50
+    User admin
+    ProxyJump jump1,jump2,jump3</pre></li>
+          <li><pre><code><strong>Proxy via HTTP</strong></code>
+Host servidor-atras-proxy
+    HostName destino.exemplo.com
+    User meuusuario
+    ProxyCommand corkscrew proxy.exemplo.com 8080 %h %p ~/.ssh/proxy-auth</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com a configuração SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar configuração</strong></code>
+# Mostrar configuração resolvida
+ssh -G apelido
+
+# Testar conexão com verbose
+ssh -vvv apelido
+
+# Verificar se o config está sendo lido
+ssh -F /dev/null apelido  # Ignorar config</pre></li>
+          <li><pre><code><strong>Problemas de permissão</strong></code>
+# Verificar permissões do arquivo
+ls -la ~/.ssh/config
+
+# Corrigir permissões
+chmod 600 ~/.ssh/config
+chmod 700 ~/.ssh</pre></li>
+          <li><pre><code><strong>Problemas de sintaxe</strong></code>
+# Verificar sintaxe (SSH não reporta erros)
+# Testar cada host individualmente
+
+# Verificar se há caracteres inválidos
+cat -A ~/.ssh/config</pre></li>
+          <li><pre><code><strong>Problemas de conexão</strong></code>
+# Debug detalhado
+ssh -vvv apelido
+
+# Testar sem config
+ssh -F /dev/null usuario@hostname
+
+# Verificar DNS
+nslookup hostname</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração eficiente do SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use IdentityFile absoluto</strong></code> - Caminhos completos para chaves</pre></li>
+          <li><pre><code><strong>Organize por projetos</strong></code> - Agrupe hosts relacionados</pre></li>
+          <li><pre><code><strong>Use comentários</strong></code> - Documente hosts complexos</pre></li>
+          <li><pre><code><strong>Mantenha permissões</strong></code> - 600 para config, 700 para .ssh</pre></li>
+          <li><pre><code><strong>Teste configurações</strong></code> - Use ssh -G antes de usar</pre></li>
+          <li><pre><code><strong>Backup regular</strong></code> - Faça backup do arquivo config</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do ~/.ssh/config para desenvolvedor/administrador:</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.ssh/config - Exemplo Completo</strong></code>
+# ~/.ssh/config
+# Configuração pessoal do cliente SSH
+#
+# Este arquivo contém configurações específicas para diferentes hosts
+# e ambientes que eu acesso regularmente.
+
+# ===== CONFIGURAÇÕES GLOBAIS =====
+# Configurações aplicadas a todos os hosts
+Host *
+    # Segurança
+    StrictHostKeyChecking accept-new
+    HashKnownHosts yes
+    CheckHostIP yes
+    
+    # Performance
+    Compression yes
+    CompressionLevel 6
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    ConnectTimeout 30
+    
+    # Reutilização de conexão
+    ControlMaster auto
+    ControlPath ~/.ssh/control:%h:%p:%r
+    ControlPersist 10m
+    
+    # Autenticação
+    PreferredAuthentications publickey,keyboard-interactive,password
+    IdentitiesOnly yes
+    
+    # Forwarding (desativado por padrão por segurança)
+    ForwardAgent no
+    ForwardX11 no
+    
+    # Logging
+    LogLevel INFO
+
+# ===== SERVIDORES PESSOAIS =====
+
+# Meu VPS principal
+Host vps
+    HostName vps.meudominio.com
+    User admin
+    Port 2222
+    IdentityFile ~/.ssh/vps_ed25519
+    # Configurações específicas
+    ServerAliveInterval 30
+    ServerAliveCountMax 6
+
+# Servidor de backup
+Host backup
+    HostName backup.meudominio.com
+    User backup
+    IdentityFile ~/.ssh/backup_key
+
+# NAS caseiro
+Host nas
+    HostName 192.168.1.100
+    User admin
+    IdentityFile ~/.ssh/nas_key
+
+# ===== TRABALHO - INFRAESTRUTURA =====
+
+# Bastion host corporativo
+Host bastion
+    HostName bastion.empresa.com
+    User meu.usuario
+    IdentityFile ~/.ssh/empresa_bastion
+    # Conexões mais persistentes para bastion
+    ControlPersist 1h
+
+# Servidores de desenvolvimento via bastion
+Host dev-*
+    User deploy
+    IdentityFile ~/.ssh/empresa_dev
+    ProxyJump bastion
+    # Configurações de dev
+    ForwardAgent yes
+    LocalForward 3306 localhost:3306
+    LocalForward 5432 localhost:5432
+
+# Servidores de staging
+Host staging-*
+    User deploy
+    IdentityFile ~/.ssh/empresa_staging
+    ProxyJump bastion
+    ServerAliveInterval 15
+
+# Servidores de produção (configurações restritas)
+Host prod-*
+    User deploy
+    IdentityFile ~/.ssh/empresa_prod
+    ProxyJump bastion
+    # Segurança extra para produção
+    ForwardAgent no
+    ServerAliveInterval 10
+    ServerAliveCountMax 12
+
+# Servidores de banco de dados
+Host db-*
+    User dba
+    IdentityFile ~/.ssh/empresa_dba
+    ProxyJump bastion
+    LocalForward 3306 localhost:3306
+
+# ===== TRABALHO - SERVIÇOS DE CLOUD =====
+
+# AWS EC2 instances
+Host *.compute.amazonaws.com
+    User ec2-user
+    IdentityFile ~/.ssh/aws_key
+    IdentitiesOnly yes
+
+# AWS via Session Manager
+Host i-*
+    ProxyCommand aws ssm start-session --target %h --document-name AWS-StartSSHSession --parameters 'portNumber=%p'
+
+# DigitalOcean droplets
+Host *.digitalocean.com
+    User root
+    IdentityFile ~/.ssh/do_key
+
+# Google Cloud Platform
+Host *.googleusercontent.com
+    User meu_usuario
+    IdentityFile ~/.ssh/gcp_key
+
+# ===== SERVIÇOS EXTERNOS =====
+
+# GitHub
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/github_ed25519
+    IdentitiesOnly yes
+
+# GitLab
+Host gitlab.com
+    HostName gitlab.com
+    User git
+    IdentityFile ~/.ssh/gitlab_ed25519
+
+# Bitbucket
+Host bitbucket.org
+    HostName bitbucket.org
+    User git
+    IdentityFile ~/.ssh/bitbucket_rsa
+
+# ===== PROJETOS DE CLIENTES =====
+
+# Cliente A - Infraestrutura
+Host clientea-*
+    User admin
+    IdentityFile ~/.ssh/cliente_a_key
+
+Host clientea-bastion
+    HostName bastion.clientea.com
+    User meu.usuario
+    IdentityFile ~/.ssh/cliente_a_bastion
+
+Host clientea-interno
+    HostName 10.10.1.50
+    User deploy
+    IdentityFile ~/.ssh/cliente_a_key
+    ProxyJump clientea-bastion
+
+# Cliente B - Desenvolvimento
+Host clienteb-*
+    User developer
+    IdentityFile ~/.ssh/cliente_b_ed25519
+
+# ===== DESENVOLVIMENTO LOCAL =====
+
+# Vagrant VMs
+Host vagrant-*
+    User vagrant
+    IdentityFile ~/.vagrant.d/insecure_private_key
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+
+# Docker containers
+Host docker-*
+    User root
+    Port 2222
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+
+# Kubernetes pods (via kubectl)
+Host kube-*
+    ProxyCommand kubectl exec -it $(echo %h | sed 's/kube-//') -- nc localhost 22
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+
+# ===== CONFIGURAÇÕES ESPECIAIS =====
+
+# Conexões através de rede com restrições
+Host *-restrito
+    ServerAliveInterval 10
+    TCPKeepAlive yes
+    ConnectTimeout 60
+
+# Conexões para redes não confiáveis
+Host *-publico
+    ForwardAgent no
+    ForwardX11 no
+    # Cifras mais seguras
+    Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
+
+# ===== TÚNEIS E FORWARDING ESPECÍFICOS =====
+
+# Tunnel para acesso web interno
+Host tunnel-web
+    HostName interno.empresa.com
+    User tunnel
+    IdentityFile ~/.ssh/tunnel_key
+    LocalForward 8080 192.168.1.10:80
+    LocalForward 8443 192.168.1.10:443
+    RemoteForward 2222 localhost:22
+    ExitOnForwardFailure yes
+
+# SOCKS proxy para navegação segura
+Host proxy-socks
+    HostName vps.meudominio.com
+    User admin
+    IdentityFile ~/.ssh/vps_ed25519
+    DynamicForward 1080
+    ServerAliveInterval 30
+
+# ===== ATALHOS PARA COMANDOS FREQUENTES =====
+
+# Execução remota rápida
+Host comando-*
+    RequestTTY force
+    RemoteCommand bash -i
+
+# SCP/SFTP otimizado
+Host transfer-*
+    Compression yes
+    CompressionLevel 9
+
+# ===== CONFIGURAÇÕES DE REDE =====
+
+# Para redes lentas
+Host *-lento
+    Compression yes
+    CompressionLevel 9
+    ServerAliveInterval 10
+    ConnectTimeout 120
+
+# Para redes locais
+Host 192.168.* 10.0.*
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+
+# ===== NOTAS =====
+#
+# Permissões recomendadas:
+# chmod 700 ~/.ssh
+# chmod 600 ~/.ssh/config
+# chmod 600 ~/.ssh/*_key
+#
+# Testar configuração: ssh -G apelido
+# Debug: ssh -vvv apelido
+#
+# Manter backup deste arquivo!
+
+# ===== FIM DO ARQUIVO =====</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

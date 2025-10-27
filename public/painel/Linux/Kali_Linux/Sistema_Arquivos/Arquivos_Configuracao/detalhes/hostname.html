@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/hostname - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/hostname - Nome do Host do Sistema</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/hostname</code> é um arquivo de configuração simples, mas essencial, que armazena o nome do host (hostname) do sistema. O hostname é o identificador único da máquina na rede e é usado para diversos propósitos no sistema operacional.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o Hostname</h2>
+       <p>O hostname é o nome que identifica seu computador na rede local e no sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Armazenar o nome do host do sistema</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/hostname</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Texto simples, uma única linha</pre></li>
+          <li><pre><code><strong>Quando é lido</strong></code> - Durante o boot do sistema</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Convenções de Nomenclatura</h2>
+       <p>Boas práticas para escolher um hostname adequado.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Caracteres permitidos</strong></code> - Letras (a-z), números (0-9), hífen (-)</pre></li>
+          <li><pre><code><strong>Evitar</strong></code> - Underlines, espaços, caracteres especiais</pre></li>
+          <li><pre><code><strong>Tamanho máximo</strong></code> - 63 caracteres (padrão DNS)</pre></li>
+          <li><pre><code><strong>Case sensitive</strong></code> - Normalmente usa-se minúsculas</pre></li>
+          <li><pre><code><strong>Exemplos bons</strong></code> - kali-linux, servidor-web, meu-pc</pre></li>
+          <li><pre><code><strong>Exemplos ruins</strong></code> - meu_pc, "servidor web", máquina@1</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos de Conteúdo</h2>
+       <p>O arquivo hostname contém apenas uma linha com o nome do host.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Hostname simples</strong></code>
+kali</pre></li>
+          <li><pre><code><strong>Com domínio local</strong></code>
+kali.local</pre></li>
+          <li><pre><code><strong>Para servidor</strong></code>
+webserver-prod</pre></li>
+          <li><pre><code><strong>Com identificação</strong></code>
+kali-security-lab</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Gerenciar Hostname</h2>
+       <p>Comandos para visualizar e modificar o hostname do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>hostname</strong></code> - Exibe o hostname atual</pre></li>
+          <li><pre><code><strong>hostnamectl</strong></code> - Gerencia o hostname (systemd)</pre></li>
+          <li><pre><code><strong>cat /etc/hostname</strong></code> - Mostra o conteúdo do arquivo</pre></li>
+          <li><pre><code><strong>uname -n</strong></code> - Alternativa para ver o hostname</pre></li>
+          <li><pre><code><strong>sudo hostnamectl set-hostname novo-nome</strong></code> - Altera o hostname</pre></li>
+          <li><pre><code><strong>echo "novo-nome" | sudo tee /etc/hostname</strong></code> - Método manual</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Alterando o Hostname</h2>
+       <p>Métodos corretos para modificar o hostname do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Método Recomendado (systemd)</strong></code>
+sudo hostnamectl set-hostname novo-hostname</pre></li>
+          <li><pre><code><strong>Método Manual</strong></code>
+echo "novo-hostname" | sudo tee /etc/hostname
+sudo hostname novo-hostname</pre></li>
+          <li><pre><code><strong>Editando o arquivo</strong></code>
+sudo nano /etc/hostname
+# Reinicie o sistema ou execute: sudo systemctl restart systemd-hostnamed</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos que interagem com o hostname do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/hosts</strong></code> - Mapeamento local de nomes para IPs</pre></li>
+          <li><pre><code><strong>/etc/mailname</strong></code> - Nome do host para serviços de email</pre></li>
+          <li><pre><code><strong>/proc/sys/kernel/hostname</strong></code> - Hostname atual do kernel</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Hostname Transiente vs Estático</h2>
+       <p>Diferença entre os tipos de hostname no systemd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Static</strong></code> - Armazenado em /etc/hostname, persistente</pre></li>
+          <li><pre><code><strong>Transient</strong></code> - Temporário, pode ser alterado em runtime</pre></li>
+          <li><pre><code><strong>Pretty</strong></code> - Nome descritivo para exibição</pre></li>
+          <li><pre><code><strong>Ver todos</strong></code> - hostnamectl status</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Resumo dos Comandos Hostnamectl</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Comando</th>
+                  <th>Função</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>hostnamectl status</td>
+                  <td>Mostra status completo</td>
+                  <td>hostnamectl</td>
+              </tr>
+              <tr>
+                  <td>set-hostname</td>
+                  <td>Altera hostname estático</td>
+                  <td>sudo hostnamectl set-hostname kali-linux</td>
+              </tr>
+              <tr>
+                  <td>set-icon-name</td>
+                  <td>Define ícone (opcional)</td>
+                  <td>sudo hostnamectl set-icon-name computer</td>
+              </tr>
+              <tr>
+                  <td>set-chassis</td>
+                  <td>Define tipo de hardware</td>
+                  <td>sudo hostnamectl set-chassis laptop</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Tipos de Chassis no Hostnamectl</h2>
+       <p>Classificação do tipo de hardware do sistema:</p>
+       <table>
+          <thead>
+              <tr>
+                  <th>Chassis</th>
+                  <th>Descrição</th>
+                  <th>Uso Típico</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>desktop</td>
+                  <td>Computador de mesa</td>
+                  <td>Workstations</td>
+              </tr>
+              <tr>
+                  <td>laptop</td>
+                  <td>Notebook</td>
+                  <td>Laptops, ultrabooks</td>
+              </tr>
+              <tr>
+                  <td>server</td>
+                  <td>Servidor</td>
+                  <td>Servidores dedicados</td>
+              </tr>
+              <tr>
+                  <td>tablet</td>
+                  <td>Tablet</td>
+                  <td>Dispositivos móveis</td>
+              </tr>
+              <tr>
+                  <td>vm</td>
+                  <td>Máquina virtual</td>
+                  <td>VirtualBox, VMware</td>
+              </tr>
+              <tr>
+                  <td>container</td>
+                  <td>Container</td>
+                  <td>Docker, LXC</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para gerenciar hostnames em diferentes cenários.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Rede local</strong></code> - Use nomes únicos e descritivos</pre></li>
+          <li><pre><code><strong>Produção</strong></code> - Padronize nomes por função/serviço</pre></li>
+          <li><pre><code><strong>Desenvolvimento</strong></code> - Use prefixos como dev-, test-</pre></li>
+          <li><pre><code><strong>Segurança</strong></code> - Evite nomes que revelem informações sensíveis</pre></li>
+          <li><pre><code><strong>DNS</strong></code> - Mantenha compatibilidade com resolução DNS</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo Completo com Hostnamectl</h2>
+       <p>Saída típica do comando hostnamectl status:</p>
+       <ul class="commands">
+          <li><pre><code><strong>Exemplo de Saída</strong></code>
+   Static hostname: kali-linux
+         Icon name: computer-laptop
+           Chassis: laptop
+        Machine ID: 1234567890abcdef
+           Boot ID: 9876543210fedcba
+  Operating System: Kali GNU/Linux Rolling
+            Kernel: Linux 6.1.0-kali5-amd64
+      Architecture: x86-64</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

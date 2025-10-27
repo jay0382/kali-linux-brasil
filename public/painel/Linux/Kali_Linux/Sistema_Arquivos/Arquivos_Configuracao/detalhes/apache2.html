@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/apache2/apache2.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/apache2/apache2.conf - Configuração Principal do Apache</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/apache2/apache2.conf</code> é o arquivo de configuração principal do servidor web Apache em sistemas Debian/Ubuntu. Ele define configurações globais, módulos carregados, e inclui outros arquivos de configuração do diretório.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o apache2.conf</h2>
+       <p>Arquivo de configuração principal que controla o comportamento global do servidor Apache.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configuração global do servidor Apache</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/apache2/apache2.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Diretivas Apache, seções &lt;Directory&gt;</pre></li>
+          <li><pre><code><strong>Arquivos relacionados</strong></code> - ports.conf, sites-available/, mods-enabled/</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo de configuração do Apache.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Diretivas</strong></code> - Diretiva Valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Seções</strong></code> - &lt;Seção&gt; ... &lt;/Seção&gt;</pre></li>
+          <li><pre><code><strong>Includes</strong></code> - Include /caminho/arquivo.conf</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - ServerName localhost</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Globais</h2>
+       <p>Diretivas que afetam todo o servidor Apache.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Timeout</strong></code>
+Timeout 300</pre></li>
+          <li><pre><code><strong>KeepAlive</strong></code>
+KeepAlive On
+MaxKeepAliveRequests 100
+KeepAliveTimeout 5</pre></li>
+          <li><pre><code><strong>User/Grupo</strong></code>
+User ${APACHE_RUN_USER}
+Group ${APACHE_RUN_GROUP}</pre></li>
+          <li><pre><code><strong>Server</strong></code>
+ServerName localhost
+ServerAdmin webmaster@localhost
+ServerTokens Prod</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Módulos</h2>
+       <p>Carregamento e configuração de módulos Apache.</p>
+       <ul class="commands">
+          <li><pre><code><strong>LoadModule</strong></code>
+LoadModule mpm_event_module modules/mod_mpm_event.so
+LoadModule authn_core_module modules/mod_authn_core.so</pre></li>
+          <li><pre><code><strong>Módulos essenciais</strong></code>
+LoadModule rewrite_module modules/mod_rewrite.so
+LoadModule ssl_module modules/mod_ssl.so
+LoadModule headers_module modules/mod_headers.so</pre></li>
+          <li><pre><code><strong>Includes</strong></code>
+Include mods-enabled/*.load
+Include mods-enabled/*.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Log</h2>
+       <p>Diretivas para logging e monitoramento.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Error log</strong></code>
+ErrorLog ${APACHE_LOG_DIR}/error.log
+LogLevel warn</pre></li>
+          <li><pre><code><strong>Access log</strong></code>
+LogFormat "%h %l %u %t \"%r\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" combined
+CustomLog ${APACHE_LOG_DIR}/access.log combined</pre></li>
+          <li><pre><code><strong>Log levels</strong></code>
+LogLevel debug
+LogLevel info
+LogLevel notice
+LogLevel warn
+LogLevel error
+LogLevel crit</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Diretivas de segurança e proteção.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Server tokens</strong></code>
+ServerTokens Prod
+ServerSignature Off</pre></li>
+          <li><pre><code><strong>Trace</strong></code>
+TraceEnable Off</pre></li>
+          <li><pre><code><strong>File ETag</strong></code>
+FileETag None</pre></li>
+          <li><pre><code><strong>Headers de segurança</strong></code>
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options DENY
+Header always set X-XSS-Protection "1; mode=block"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Seções Directory</h2>
+       <p>Configurações específicas por diretório.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Root</strong></code>
+&lt;Directory /&gt;
+    Options FollowSymLinks
+    AllowOverride None
+    Require all denied
+&lt;/Directory&gt;</pre></li>
+          <li><pre><code><strong>WWW</strong></code>
+&lt;Directory /var/www/&gt;
+    Options Indexes FollowSymLinks
+    AllowOverride None
+    Require all granted
+&lt;/Directory&gt;</pre></li>
+          <li><pre><code><strong>CGI</strong></code>
+&lt;Directory /usr/lib/cgi-bin&gt;
+    AllowOverride None
+    Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
+    Require all granted
+&lt;/Directory&gt;</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Performance</h2>
+       <p>Otimizações para melhor desempenho.</p>
+       <ul class="commands">
+          <li><pre><code><strong>MPM Event</strong></code>
+&lt;IfModule mpm_event_module&gt;
+    StartServers 2
+    MinSpareThreads 25
+    MaxSpareThreads 75
+    ThreadLimit 64
+    ThreadsPerChild 25
+    MaxRequestWorkers 150
+    MaxConnectionsPerChild 0
+&lt;/IfModule&gt;</pre></li>
+          <li><pre><code><strong>Cache</strong></code>
+LoadModule cache_module modules/mod_cache.so
+LoadModule cache_disk_module modules/mod_cache_disk.so</pre></li>
+          <li><pre><code><strong>Compressão</strong></code>
+LoadModule deflate_module modules/mod_deflate.so</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Apache Relacionados</h2>
+       <p>Comandos úteis para gerenciar o Apache.</p>
+       <ul class="commands">
+          <li><pre><code><strong>systemctl status apache2</strong></code> - Status do serviço</pre></li>
+          <li><pre><code><strong>apache2ctl configtest</strong></code> - Testar configuração</pre></li>
+          <li><pre><code><strong>apache2ctl -S</strong></code> - Mostrar configuração</pre></li>
+          <li><pre><code><strong>apache2ctl -M</strong></code> - Listar módulos</pre></li>
+          <li><pre><code><strong>systemctl reload apache2</strong></code> - Recarregar configuração</pre></li>
+          <li><pre><code><strong>systemctl restart apache2</strong></code> - Reiniciar serviço</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do Apache.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/apache2/ports.conf</strong></code> - Configuração de portas</pre></li>
+          <li><pre><code><strong>/etc/apache2/sites-available/</strong></code> - Sites disponíveis</pre></li>
+          <li><pre><code><strong>/etc/apache2/sites-enabled/</strong></code> - Sites ativos</pre></li>
+          <li><pre><code><strong>/etc/apache2/mods-available/</strong></code> - Módulos disponíveis</pre></li>
+          <li><pre><code><strong>/etc/apache2/mods-enabled/</strong></code> - Módulos ativos</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Módulos Apache Comuns</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Módulo</th>
+                  <th>Função</th>
+                  <th>Importância</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>mod_rewrite</td>
+                  <td>Rewrite URLs</td>
+                  <td>Alta</td>
+              </tr>
+              <tr>
+                  <td>mod_ssl</td>
+                  <td>SSL/TLS</td>
+                  <td>Alta</td>
+              </tr>
+              <tr>
+                  <td>mod_security</td>
+                  <td>Firewall web</td>
+                  <td>Alta</td>
+              </tr>
+              <tr>
+                  <td>mod_deflate</td>
+                  <td>Compressão GZIP</td>
+                  <td>Média</td>
+              </tr>
+              <tr>
+                  <td>mod_cache</td>
+                  <td>Cache de conteúdo</td>
+                  <td>Média</td>
+              </tr>
+              <tr>
+                  <td>mod_headers</td>
+                  <td>Manipulação de headers</td>
+                  <td>Média</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Diretivas de Segurança</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Diretiva</th>
+                  <th>Valor Seguro</th>
+                  <th>Proteção</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>ServerTokens</td>
+                  <td>Prod</td>
+                  <td>Oculta versão</td>
+              </tr>
+              <tr>
+                  <td>ServerSignature</td>
+                  <td>Off</td>
+                  <td>Oculta informações</td>
+              </tr>
+              <tr>
+                  <td>TraceEnable</td>
+                  <td>Off</td>
+                  <td>Previne TRACE attacks</td>
+              </tr>
+              <tr>
+                  <td>FileETag</td>
+                  <td>None</td>
+                  <td>Remove ETags</td>
+              </tr>
+              <tr>
+                  <td>LimitRequestBody</td>
+                  <td>10485760</td>
+                  <td>Limita uploads</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes ambientes de implantação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidor de Produção</strong></code>
+# Configuração segura para produção
+ServerTokens Prod
+ServerSignature Off
+TraceEnable Off
+FileETag None
+
+# Headers de segurança
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options DENY
+Header always set X-XSS-Protection "1; mode=block"
+Header always set Strict-Transport-Security "max-age=31536000"
+
+# Performance
+Timeout 30
+KeepAlive On
+MaxKeepAliveRequests 100
+KeepAliveTimeout 5
+
+# MPM Event para performance
+&lt;IfModule mpm_event_module&gt;
+    StartServers 2
+    MinSpareThreads 25
+    MaxSpareThreads 75
+    ThreadsPerChild 25
+    MaxRequestWorkers 150
+&lt;/IfModule&gt;</pre></li>
+          <li><pre><code><strong>Servidor de Desenvolvimento</strong></code>
+# Configuração para desenvolvimento
+ServerTokens Full
+ServerSignature On
+LogLevel debug
+
+# Desenvolvimento
+EnableSendfile Off
+EnableMMAP Off
+
+# Headers para dev
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+Header always set Access-Control-Allow-Headers "Content-Type"
+
+# Diretório de desenvolvimento
+&lt;Directory /var/www/dev/&gt;
+    Options All
+    AllowOverride All
+    Require all granted
+&lt;/Directory&gt;</pre></li>
+          <li><pre><code><strong>Servidor com SSL</strong></code>
+# Configuração SSL
+LoadModule ssl_module modules/mod_ssl.so
+LoadModule socache_shmcb_module modules/mod_socache_shmcb.so
+
+# SSL Engine
+SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
+SSLCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256
+SSLHonorCipherOrder on
+SSLCompression off
+SSLSessionTickets off
+
+# Headers HSTS
+Header always set Strict-Transport-Security "max-age=63072000"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Virtual Host</h2>
+       <p>Exemplos de configuração de hosts virtuais.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Virtual Host HTTP</strong></code>
+&lt;VirtualHost *:80&gt;
+    ServerName exemplo.com
+    ServerAlias www.exemplo.com
+    ServerAdmin admin@exemplo.com
+    
+    DocumentRoot /var/www/exemplo.com/public_html
+    
+    ErrorLog ${APACHE_LOG_DIR}/exemplo.com_error.log
+    CustomLog ${APACHE_LOG_DIR}/exemplo.com_access.log combined
+    
+    &lt;Directory /var/www/exemplo.com/public_html&gt;
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+&lt;/VirtualHost&gt;</pre></li>
+          <li><pre><code><strong>Virtual Host HTTPS</strong></code>
+&lt;VirtualHost *:443&gt;
+    ServerName exemplo.com
+    ServerAlias www.exemplo.com
+    
+    DocumentRoot /var/www/exemplo.com/public_html
+    
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/certs/exemplo.com.crt
+    SSLCertificateKeyFile /etc/ssl/private/exemplo.com.key
+    
+    # Redirect HTTP to HTTPS
+    &lt;IfModule mod_rewrite.c&gt;
+        RewriteEngine On
+        RewriteCond %{HTTPS} off
+        RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    &lt;/IfModule&gt;
+&lt;/VirtualHost&gt;</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com o Apache.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Testar configuração</strong></code>
+# Verificar syntax
+apache2ctl configtest
+
+# Verificar módulos
+apache2ctl -M
+
+# Verificar configuração
+apache2ctl -S</pre></li>
+          <li><pre><code><strong>Problemas de permissão</strong></code>
+# Verificar dono dos arquivos
+ls -la /var/www/
+
+# Corrigir permissões
+chown -R www-data:www-data /var/www/
+chmod -R 755 /var/www/</pre></li>
+          <li><pre><code><strong>Erros de módulo</strong></code>
+# Verificar módulos carregados
+apache2ctl -M | grep modulo
+
+# Habilitar módulo
+a2enmod modulo
+systemctl reload apache2</pre></li>
+          <li><pre><code><strong>Logs de erro</strong></code>
+# Verificar erros
+tail -f /var/log/apache2/error.log
+
+# Logs de acesso
+tail -f /var/log/apache2/access.log</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do Apache.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Security headers</strong></code> - Implemente headers de segurança</pre></li>
+          <li><pre><code><strong>Server tokens</strong></code> - Oculte informações da versão</pre></li>
+          <li><pre><code><strong>MPM otimizado</strong></code> - Configure MPM para seu hardware</pre></li>
+          <li><pre><code><strong>SSL/TLS moderno</strong></code> - Use cifras seguras</pre></li>
+          <li><pre><code><strong>Logging adequado</strong></code> - Configure logs para monitoramento</pre></li>
+          <li><pre><code><strong>Backup configuração</strong></code> - Mantenha backup dos arquivos</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do apache2.conf para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/apache2/apache2.conf - Exemplo Completo</strong></code>
+# /etc/apache2/apache2.conf
+# Configuração principal do Apache para ambiente corporativo
+#
+# Baseado na configuração do Debian/Ubuntu com melhorias de segurança
+
+# ===== CONFIGURAÇÕES GLOBAIS =====
+# Configurações globais do servidor
+
+# Timeout
+Timeout 300
+
+# KeepAlive
+KeepAlive On
+MaxKeepAliveRequests 100
+KeepAliveTimeout 5
+
+# User/Grupo
+User ${APACHE_RUN_USER}
+Group ${APACHE_RUN_GROUP}
+
+# Server
+ServerName localhost
+ServerAdmin webmaster@localhost
+ServerTokens Prod
+ServerSignature Off
+
+# HostnameLookups
+HostnameLookups Off
+
+# ===== MÓDULOS =====
+# Incluir módulos
+Include mods-enabled/*.load
+Include mods-enabled/*.conf
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA =====
+# Segurança básica
+TraceEnable Off
+FileETag None
+
+# Headers de segurança
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options DENY
+Header always set X-XSS-Protection "1; mode=block"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+# Limites
+LimitRequestBody 10485760
+LimitXMLRequestBody 10485760
+
+# ===== CONFIGURAÇÕES DE LOG =====
+# Error log
+ErrorLog ${APACHE_LOG_DIR}/error.log
+LogLevel warn
+
+# Access log
+LogFormat "%v:%p %h %l %u %t \"%r\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" vhost_combined
+LogFormat "%h %l %u %t \"%r\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" combined
+LogFormat "%h %l %u %t \"%r\" %>s %O" common
+LogFormat "%{Referer}i -> %U" referer
+LogFormat "%{User-agent}i" agent
+
+CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+# ===== SEÇÕES DE DIRETÓRIO =====
+
+# Configuração para diretório raiz
+&lt;Directory /&gt;
+    Options FollowSymLinks
+    AllowOverride None
+    Require all denied
+&lt;/Directory&gt;
+
+# Diretório /var/www
+&lt;Directory /var/www/&gt;
+    Options Indexes FollowSymLinks
+    AllowOverride None
+    Require all granted
+&lt;/Directory&gt;
+
+# Diretório de documentos padrão
+&lt;Directory /var/www/html&gt;
+    Options -Indexes +FollowSymLinks +MultiViews
+    AllowOverride All
+    Require all granted
+&lt;/Directory&gt;
+
+# Diretório CGI
+&lt;Directory /usr/lib/cgi-bin&gt;
+    AllowOverride None
+    Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
+    Require all granted
+&lt;/Directory&gt;
+
+# ===== CONFIGURAÇÕES DE ARQUIVOS =====
+# Arquivos de acesso
+&lt;Files ".ht*"&gt;
+    Require all denied
+&lt;/Files&gt;
+
+# Indexes
+DirectoryIndex index.html index.cgi index.pl index.php index.xhtml index.htm
+
+# ===== CONFIGURAÇÕES DE MIME =====
+# Types config
+TypesConfig /etc/mime.types
+AddType application/x-compress .Z
+AddType application/x-gzip .gz .tgz
+
+# ===== CONFIGURAÇÕES DE PERFORMANCE =====
+# Sendfile
+EnableSendfile On
+
+# MPM Event Configuration
+&lt;IfModule mpm_event_module&gt;
+    StartServers 2
+    MinSpareThreads 25
+    MaxSpareThreads 75
+    ThreadLimit 64
+    ThreadsPerChild 25
+    MaxRequestWorkers 150
+    MaxConnectionsPerChild 10000
+&lt;/IfModule&gt;
+
+# MPM Prefork (para mod_php)
+&lt;IfModule mpm_prefork_module&gt;
+    StartServers 5
+    MinSpareServers 5
+    MaxSpareServers 10
+    MaxRequestWorkers 150
+    MaxConnectionsPerChild 10000
+&lt;/IfModule&gt;
+
+# ===== CONFIGURAÇÕES DE SSL =====
+# SSL Session Cache
+SSLSessionCache shmcb:${APACHE_RUN_DIR}/ssl_scache(512000)
+SSLSessionCacheTimeout 300
+
+# ===== INCLUDES =====
+# Include ports config
+Include ports.conf
+
+# Include configurações específicas
+Include conf-enabled/*.conf
+
+# Include sites virtuais
+Include sites-enabled/*.conf
+
+# ===== CONFIGURAÇÕES ADICIONAIS =====
+# Default configurações de charset
+AddDefaultCharset UTF-8
+
+# ===== CONFIGURAÇÕES DE PROXY =====
+# Proxy settings
+&lt;IfModule mod_proxy.c&gt;
+    ProxyRequests Off
+    ProxyPreserveHost On
+    ProxyVia On
+&lt;/IfModule&gt;
+
+# ===== CONFIGURAÇÕES DE REWRITE =====
+# Rewrite engine
+&lt;IfModule mod_rewrite.c&gt;
+    RewriteEngine On
+    RewriteOptions Inherit
+&lt;/IfModule&gt;
+
+# ===== CONFIGURAÇÕES DE CACHE =====
+# Cache configuration
+&lt;IfModule mod_cache.c&gt;
+    CacheDefaultExpire 3600
+    CacheMaxExpire 86400
+    CacheLastModifiedFactor 0.5
+&lt;/IfModule&gt;
+
+# ===== CONFIGURAÇÕES DE COMPRESSÃO =====
+# Deflate configuration
+&lt;IfModule mod_deflate.c&gt;
+    DeflateCompressionLevel 6
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+&lt;/IfModule&gt;
+
+# ===== NOTAS =====
+# - Sempre teste: apache2ctl configtest
+# - Recarregue: systemctl reload apache2
+# - Verifique logs: tail -f /var/log/apache2/error.log
+# - Backup: cp /etc/apache2/apache2.conf /etc/apache2/apache2.conf.backup
+# - Documentação: https://httpd.apache.org/docs/</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/sudoers - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/sudoers - Configuração de Privilégios Sudo</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/sudoers</code> controla quais usuários e grupos podem executar comandos com privilégios de superusuário através do comando <code>sudo</code>. É um dos arquivos mais sensíveis do sistema por controlar o acesso root.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o sudoers</h2>
+       <p>Arquivo de configuração que define políticas de acesso para o comando sudo.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Controlar acesso a privilégios elevados</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/sudoers</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Regras de usuário/grupo com permissões</pre></li>
+          <li><pre><code><strong>Edição segura</strong></code> - visudo (nunca edite diretamente)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo sudoers.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato básico</strong></code> - usuário host=(usuário_alvo) comando</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Aliases</strong></code> - User_Alias, Host_Alias, Cmnd_Alias</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - john ALL=(ALL) ALL</pre></li>
+          <li><pre><code><strong>Edição segura</strong></code> - sudo visudo</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Usuário</h2>
+       <p>Definição de permissões para usuários individuais.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Acesso completo</strong></code>
+root ALL=(ALL:ALL) ALL
+%admin ALL=(ALL) ALL</pre></li>
+          <li><pre><code><strong>Usuário específico</strong></code>
+john ALL=(ALL) ALL</pre></li>
+          <li><pre><code><strong>Sem password</strong></code>
+mike ALL=(ALL) NOPASSWD: ALL</pre></li>
+          <li><pre><code><strong>Comandos específicos</strong></code>
+sara ALL=(ALL) /usr/bin/systemctl, /usr/bin/apt</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Grupo</h2>
+       <p>Definição de permissões para grupos de usuários.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Grupo admin</strong></code>
+%admin ALL=(ALL) ALL</pre></li>
+          <li><pre><code><strong>Grupo sudo</strong></code>
+%sudo ALL=(ALL:ALL) ALL</pre></li>
+          <li><pre><code><strong>Grupo wheel</strong></code>
+%wheel ALL=(ALL) ALL</pre></li>
+          <li><pre><code><strong>Grupo específico</strong></code>
+%developers ALL=(ALL) /usr/bin/git, /usr/bin/docker</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Aliases de Usuário</h2>
+       <p>Agrupamento de usuários para facilitar a administração.</p>
+       <ul class="commands">
+          <li><pre><code><strong>User_Alias básico</strong></code>
+User_Alias ADMINS = john, mike, sara</pre></li>
+          <li><pre><code><strong>User_Alias com grupos</strong></code>
+User_Alias DEVOPS = %devops, %docker</pre></li>
+          <li><pre><code><strong>User_Alias múltiplo</strong></code>
+User_Alias WEBMASTERS = web1, web2, web3
+User_Alias DBAS = dba1, dba2</pre></li>
+          <li><pre><code><strong>Uso de aliases</strong></code>
+ADMINS ALL=(ALL) ALL
+DEVOPS ALL=(ALL) /usr/bin/docker, /usr/bin/kubectl</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Aliases de Host</h2>
+       <p>Definição de grupos de hosts para políticas específicas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Host_Alias básico</strong></code>
+Host_Alias WEBSERVERS = 192.168.1.10, 192.168.1.11</pre></li>
+          <li><pre><code><strong>Host_Alias com rede</strong></code>
+Host_Alias DMZ = 10.0.0.0/24</pre></li>
+          <li><pre><code><strong>Host_Alias múltiplo</strong></code>
+Host_Alias SERVERS = server1, server2, 192.168.1.0/24
+Host_Alias WORKSTATIONS = pc1, pc2, pc3</pre></li>
+          <li><pre><code><strong>Uso de host aliases</strong></code>
+john WEBSERVERS=(ALL) ALL
+%admin SERVERS=(ALL) ALL</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Aliases de Comando</h2>
+       <p>Agrupamento de comandos para políticas granulares.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Cmnd_Alias básico</strong></code>
+Cmnd_Alias SERVICES = /usr/bin/systemctl, /usr/sbin/service</pre></li>
+          <li><pre><code><strong>Cmnd_Alias com parâmetros</strong></code>
+Cmnd_Alias SHUTDOWN = /usr/bin/systemctl poweroff, /usr/bin/systemctl reboot</pre></li>
+          <li><pre><code><strong>Cmnd_Alias negado</strong></code>
+Cmnd_Alias DANGEROUS = /usr/bin/passwd, /usr/bin/chsh</pre></li>
+          <li><pre><code><strong>Cmnd_Alias múltiplo</strong></code>
+Cmnd_Alias NETWORKING = /sbin/route, /sbin/ifconfig, /bin/ping
+Cmnd_Alias SOFTWARE = /usr/bin/apt, /usr/bin/dpkg</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Opções de segurança e políticas restritivas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Timestamp timeout</strong></code>
+Defaults timestamp_timeout=15</pre></li>
+          <li><pre><code><strong>Password timeout</strong></code>
+Defaults passwd_timeout=5</pre></li>
+          <li><pre><code><strong>Logging</strong></code>
+Defaults logfile="/var/log/sudo.log"
+Defaults log_input, log_output</pre></li>
+          <li><pre><code><strong>Restrições</strong></code>
+Defaults requiretty
+Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Sudo Relacionados</h2>
+       <p>Comandos úteis para trabalhar com sudo.</p>
+       <ul class="commands">
+          <li><pre><code><strong>sudo comando</strong></code> - Executar comando como root</pre></li>
+          <li><pre><code><strong>sudo -i</strong></code> - Login interativo como root</pre></li>
+          <li><pre><code><strong>sudo -u usuario comando</strong></code> - Executar como outro usuário</pre></li>
+          <li><pre><code><strong>sudo -l</strong></code> - Listar comandos permitidos</pre></li>
+          <li><pre><code><strong>visudo</strong></code> - Editar arquivo sudoers com segurança</pre></li>
+          <li><pre><code><strong>sudo -k</strong></code> - Invalidar timestamp atual</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do sudo.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/sudoers.d/</strong></code> - Configurações adicionais</pre></li>
+          <li><pre><code><strong>/var/log/auth.log</strong></code> - Logs de autenticação</pre></li>
+          <li><pre><code><strong>/var/log/sudo.log</strong></code> - Logs específicos do sudo</pre></li>
+          <li><pre><code><strong>~/.sudo_as_admin_successful</strong></code> - Flag de admin</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Opções de Defaults Comuns</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Opção</th>
+                  <th>Valor Padrão</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>timestamp_timeout</td>
+                  <td>15</td>
+                  <td>Minutos até reautenticação</td>
+              </tr>
+              <tr>
+                  <td>passwd_timeout</td>
+                  <td>5</td>
+                  <td>Minutos para digitar senha</td>
+              </tr>
+              <tr>
+                  <td>secure_path</td>
+                  <td>PATH seguro</td>
+                  <td>PATH para comandos sudo</td>
+              </tr>
+              <tr>
+                  <td>requiretty</td>
+                  <td>Off</td>
+                  <td>Exige TTY para sudo</td>
+              </tr>
+              <tr>
+                  <td>logfile</td>
+                  <td>/var/log/sudo.log</td>
+                  <td>Arquivo de log do sudo</td>
+              </tr>
+              <tr>
+                  <td>mail_badpass</td>
+                  <td>Off</td>
+                  <td>Email em senha incorreta</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Tags de Comando</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tag</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>NOPASSWD</td>
+                  <td>Não pede senha</td>
+                  <td>NOPASSWD: ALL</td>
+              </tr>
+              <tr>
+                  <td>PASSWD</td>
+                  <td>Pede senha (padrão)</td>
+                  <td>PASSWD: /usr/bin/apt</td>
+              </tr>
+              <tr>
+                  <td>NOEXEC</td>
+                  <td>Impede execução de subshell</td>
+                  <td>NOEXEC: /usr/bin/vi</td>
+              </tr>
+              <tr>
+                  <td>SETENV</td>
+                  <td>Permite setar variáveis</td>
+                  <td>SETENV: /usr/bin/python</td>
+              </tr>
+              <tr>
+                  <td>! (negação)</td>
+                  <td>Nega comando</td>
+                  <td>!/usr/bin/passwd root</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes ambientes e necessidades.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Ambiente Corporativo</strong></code>
+# Configuração corporativa segura
+Defaults env_reset
+Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Defaults logfile="/var/log/sudo.log"
+Defaults log_input, log_output
+Defaults requiretty
+Defaults timestamp_timeout=30
+
+# Administradores
+User_Alias ADMINS = john, mike, sara
+ADMINS ALL=(ALL) ALL
+
+# Desenvolvedores
+User_Alias DEVS = dev1, dev2, dev3
+DEVS ALL=(ALL) /usr/bin/git, /usr/bin/docker, /usr/bin/systemctl
+
+# Operadores
+User_Alias OPS = op1, op2
+OPS ALL=(ALL) /usr/bin/systemctl, /usr/sbin/service, /usr/bin/apt update</pre></li>
+          <li><pre><code><strong>Servidor Web</strong></code>
+# Configuração para servidor web
+Defaults !requiretty
+Defaults env_keep += "DB_HOST DB_USER DB_PASS"
+
+# Web administrators
+User_Alias WEBADMINS = webadmin1, webadmin2
+WEBADMINS ALL=(ALL) /usr/bin/systemctl reload nginx, /usr/bin/systemctl restart nginx
+
+# Deploy users
+User_Alias DEPLOY = deployuser
+DEPLOY ALL=(ALL) NOPASSWD: /usr/bin/git pull, /usr/bin/npm install
+
+# Database access
+User_Alias DBAS = dba1
+DBAS ALL=(ALL) /usr/bin/mysql, /usr/bin/mysqldump</pre></li>
+          <li><pre><code><strong>Ambiente de Desenvolvimento</strong></code>
+# Configuração relaxada para dev
+Defaults !requiretty
+Defaults timestamp_timeout=120
+
+# Todos no grupo dev têm acesso
+%dev ALL=(ALL) NOPASSWD: ALL
+
+# Comandos perigosos ainda restritos
+Cmnd_Alias DANGEROUS = /usr/bin/passwd root, /usr/bin/chsh, /usr/sbin/visudo
+%dev ALL=(ALL) ALL, !DANGEROUS</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Runas</h2>
+       <p>Especificação de usuários alvo para execução.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Runas específico</strong></code>
+john ALL=(www-data) ALL</pre></li>
+          <li><pre><code><strong>Múltiplos runas</strong></code>
+mike ALL=(root, www-data) ALL</pre></li>
+          <li><pre><code><strong>Runas com grupo</strong></code>
+sara ALL=(:docker) ALL</pre></li>
+          <li><pre><code><strong>Runas ALL</strong></code>
+admin ALL=(ALL:ALL) ALL</pre></li>
+          <li><pre><code><strong>Runas com comando específico</strong></code>
+deploy ALL=(www-data) /usr/bin/git, /usr/bin/npm</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com sudo.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar permissões</strong></code>
+# Listar comandos permitidos
+sudo -l
+
+# Verificar usuário específico
+sudo -U john -l
+
+# Testar sintaxe do sudoers
+visudo -c</pre></li>
+          <li><pre><code><strong>Problemas de sintaxe</strong></code>
+# Verificar erros no sudoers
+visudo -c
+
+# Verificar arquivos incluídos
+sudo cat /etc/sudoers.d/*
+
+# Logs de autenticação
+sudo tail -f /var/log/auth.log | grep sudo</pre></li>
+          <li><pre><code><strong>Problemas de TTY</strong></code>
+# Desabilitar requiretty se necessário
+Defaults !requiretty
+
+# Ou forçar TTY no comando
+sudo -S comando</pre></li>
+          <li><pre><code><strong>Problemas de PATH</strong></code>
+# Verificar secure_path
+sudo sudo -V | grep PATH
+
+# Usar PATH completo nos comandos
+usuario ALL=(ALL) /usr/bin/comando_exato</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração segura do sudo.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use visudo sempre</strong></code> - Nunca edite diretamente</pre></li>
+          <li><pre><code><strong>Princípio do menor privilégio</strong></code> - Dê apenas o necessário</pre></li>
+          <li><pre><code><strong>Use aliases</strong></code> - Para organização e manutenção</pre></li>
+          <li><pre><code><strong>Evite NOPASSWD</strong></code> - Use apenas quando necessário</pre></li>
+          <li><pre><code><strong>Monitore logs</strong></code> - Revise logs regularmente</pre></li>
+          <li><pre><code><strong>Use sudoers.d/</strong></code> - Para configurações adicionais</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do sudoers para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/sudoers - Exemplo Completo</strong></code>
+# /etc/sudoers
+# Configuração de segurança e privilégios para ambiente corporativo
+#
+# IMPORTANTE: Sempre edite este arquivo com o comando 'visudo'
+# para evitar erros de sintaxe que podem quebrar o sudo.
+
+# ===== CONFIGURAÇÕES GLOBAIS (DEFAULTS) =====
+# Reset de ambiente para segurança
+Defaults env_reset
+
+# Path seguro para comandos
+Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# Configurações de logging
+Defaults logfile="/var/log/sudo.log"
+Defaults log_input, log_output
+Defaults iolog_dir="/var/log/sudo-io"
+
+# Configurações de segurança
+Defaults requiretty
+Defaults pwfeedback
+Defaults timestamp_timeout=15
+Defaults passwd_timeout=5
+Defaults mail_always
+Defaults mail_badpass
+Defaults mail_no_user, mail_no_host, mail_no_perms
+
+# Configurações de TTY
+Defaults lecture="always"
+Defaults lecture_file="/etc/sudo.lecture"
+
+# Preservar algumas variáveis de ambiente
+Defaults env_keep += "LANG LANGUAGE LINGUAS LC_* _XKB_CHARSET"
+Defaults env_keep += "HOME USER USERNAME"
+Defaults env_keep += "XAUTHORIZATION XAUTHORITY TZ"
+Defaults env_keep += "DISPLAY XAUTHORS"
+Defaults env_keep += "COLORTERM"
+Defaults env_keep += "HTTP_PROXY HTTPS_PROXY FTP_PROXY NO_PROXY"
+
+# ===== ALIASES DE USUÁRIO =====
+# Grupos de administradores
+User_Alias SUPERADMINS = root, john, sara
+User_Alias SYSADMINS = mike, alex, %sysadmin
+User_Alias DBAS = dba1, dba2, %dba
+User_Alias DEVOPS = devops1, devops2, %devops
+User_Alias DEVELOPERS = dev1, dev2, dev3, %developers
+User_Alias WEBADMINS = web1, web2, %webadmin
+User_Alias NETADMINS = net1, net2, %network
+
+# ===== ALIASES DE HOST =====
+# Grupos de servidores
+Host_Alias WEBSERVERS = web1, web2, 192.168.1.10, 192.168.1.11
+Host_Alias DBSERVERS = db1, db2, 192.168.1.20, 192.168.1.21
+Host_Alias APPSERVERS = app1, app2, 192.168.1.30, 192.168.1.31
+Host_Alias ALLSERVERS = WEBSERVERS, DBSERVERS, APPSERVERS
+
+# ===== ALIASES DE COMANDO =====
+# Comandos de sistema
+Cmnd_Alias SYSTEMCTL = /usr/bin/systemctl, /usr/sbin/service
+Cmnd_Alias PROCESSMGMT = /bin/nice, /bin/kill, /usr/bin/kill, /usr/bin/killall
+Cmnd_Alias PRINTING = /usr/sbin/lpc, /usr/bin/lprm
+Cmnd_Alias DRIVERS = /sbin/modprobe
+
+# Comandos de rede
+Cmnd_Alias NETWORKING = /sbin/route, /sbin/ifconfig, /bin/ping, /sbin/dhclient
+Cmnd_Alias NETMANAGER = /usr/bin/nmcli, /usr/bin/nmtui
+
+# Comandos de software
+Cmnd_Alias SOFTWARE = /usr/bin/apt, /usr/bin/apt-get, /usr/bin/dpkg
+Cmnd_Alias PACKAGE_MGMT = SOFTWARE, /usr/bin/rpm, /usr/bin/yum
+
+# Comandos de storage
+Cmnd_Alias STORAGE = /sbin/fdisk, /sbin/sfdisk, /sbin/parted, /sbin/mkfs*
+
+# Comandos de serviço
+Cmnd_Alias SERVICES = SYSTEMCTL, /usr/sbin/update-rc.d
+
+# Comandos de deploy
+Cmnd_Alias DEPLOYMENT = /usr/bin/git, /usr/bin/npm, /usr/bin/composer
+Cmnd_Alias DOCKER = /usr/bin/docker, /usr/bin/docker-compose
+
+# Comandos de banco de dados
+Cmnd_Alias DATABASE = /usr/bin/mysql, /usr/bin/mysqldump, /usr/bin/psql
+
+# Comandos perigosos (restritos)
+Cmnd_Alias DANGEROUS = /usr/bin/passwd root, /usr/bin/chsh, /usr/sbin/visudo
+Cmnd_Alias SUICIDE = /bin/su, /usr/bin/sudo su
+
+# Comandos de monitoramento
+Cmnd_Alias MONITORING = /usr/bin/top, /usr/bin/htop, /usr/bin/iotop
+
+# ===== REGRAS DE ACESSO =====
+
+# Super administradores - acesso completo
+SUPERADMINS ALL=(ALL:ALL) ALL
+
+# Administradores de sistema
+SYSADMINS ALL=(ALL) ALL, !DANGEROUS, !SUICIDE
+
+# Administradores de banco de dados
+DBAS DBSERVERS=(ALL) DATABASE, SYSTEMCTL
+DBAS ALL=(ALL) /usr/bin/mysqladmin
+
+# Time de DevOps
+DEVOPS ALL=(ALL) SOFTWARE, DOCKER, SYSTEMCTL, NETWORKING
+DEVOPS APPSERVERS=(ALL) DEPLOYMENT
+
+# Desenvolvedores
+DEVELOPERS ALL=(ALL) DEPLOYMENT, DOCKER
+DEVELOPERS APPSERVERS=(ALL) NOPASSWD: /usr/bin/git pull
+
+# Administradores web
+WEBADMINS WEBSERVERS=(www-data) /usr/bin/git, /usr/bin/npm
+WEBADMINS WEBSERVERS=(root) SYSTEMCTL
+
+# Administradores de rede
+NETADMINS ALL=(ALL) NETWORKING, NETMANAGER
+
+# ===== CONFIGURAÇÕES ESPECÍFICAS POR HOST =====
+
+# Regras para servidores web
+WEBSERVERS DEVOPS=(ALL) NOPASSWD: SYSTEMCTL reload nginx, SYSTEMCTL restart nginx
+
+# Regras para servidores de aplicação
+APPSERVERS DEVELOPERS=(ALL) NOPASSWD: /usr/bin/composer install
+
+# ===== CONFIGURAÇÕES DE BACKUP =====
+
+# Usuário de backup
+User_Alias BACKUP_USER = backup
+BACKUP_USER ALL=(ALL) NOPASSWD: /usr/bin/rsync, /usr/bin/tar
+
+# ===== CONFIGURAÇÕES DE MONITORAMENTO =====
+
+# Usuário de monitoramento
+User_Alias MONITOR_USER = nagios, zabbix
+MONITOR_USER ALL=(ALL) NOPASSWD: MONITORING, SYSTEMCTL status *
+
+# ===== CONFIGURAÇÕES DE EMERGÊNCIA =====
+
+# Acesso de emergência (com senha sempre)
+User_Alias EMERGENCY = emergency1, emergency2
+EMERGENCY ALL=(ALL) ALL, !NOPASSWD: ALL
+
+# ===== INCLUSÃO DE ARQUIVOS ADICIONAIS =====
+# Incluir configurações adicionais do diretório sudoers.d
+#includedir /etc/sudoers.d
+
+# ===== NOTAS DE SEGURANÇA =====
+# - Sempre use 'visudo' para editar este arquivo
+# - Teste configurações com 'sudo -l -U username'
+# - Monitore logs em /var/log/sudo.log
+# - Backup: cp /etc/sudoers /etc/sudoers.backup
+# - Documentação: man sudoers
+
+# ===== CONFIGURAÇÃO PADRÃO DO SISTEMA =====
+# Permite que membros do grupo sudo executem qualquer comando
+%sudo ALL=(ALL:ALL) ALL
+
+# Permite que membros do grupo admin executem qualquer comando
+%admin ALL=(ALL) ALL</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

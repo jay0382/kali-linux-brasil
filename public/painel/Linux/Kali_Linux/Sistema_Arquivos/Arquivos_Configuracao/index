@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>Arquivos de Configuração</h1>
+
+    <nav>
+        <a href="../../../index.html">Início</a>
+        <a href="comandos.html">Comandos</a>
+        <a href="scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>Arquivos de configuração são arquivos de texto que informam ao sistema e aos serviços <strong>como operar</strong>: quais interfaces ativar, quais usuários têm privilégios, como o daemon deve inicializar, quais repositórios usar, entre outras definições. São o principal meio de personalização e administração em sistemas Linux. Alterações são poderosas, portanto faça backups, use editores seguros (ex.: <code>visudo</code> para o sudoers) e verifique logs após mudanças.</p>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações essenciais (categoria: Sistema)</h2>
+       <p>Arquivos que controlam o comportamento global do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/hosts</strong></code> - associa nomes a IPs localmente (ex: 127.0.0.1 localhost)</pre></li>
+          <li><pre><code><strong>/etc/fstab</strong></code> - pontos de montagem persistentes (discos/partições).</pre></li>
+          <li><pre><code><strong>/etc/hostname</strong></code> - nome do host da máquina.</pre></li>
+          <li><pre><code><strong>/etc/issue</strong></code> - mensagem exibida no login (texto do sistema).</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Shell e ambiente (categoria: Usuário)</h2>
+       <p>Configurações que afetam shells e ambientes por usuário ou globalmente.</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.bashrc</strong></code> - aliases, funções e export de variáveis para sessões interativas bash.</pre></li>
+          <li><pre><code><strong>~/.profile</strong> / <strong>~/.bash_profile</strong></code> - inicialização de sessão de login (PATH, variáveis).</pre></li>
+          <li><pre><code><strong>/etc/environment</strong></code> - variáveis de ambiente globais (formato KEY=value).</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Rede (categoria: Rede)</h2>
+       <p>Arquivos que definem interfaces, DNS, DHCP e gerenciadores de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/network/interfaces</strong></code> - configuração tradicional de interfaces (ifup/ifdown).</pre></li>
+          <li><pre><code><strong>/etc/NetworkManager/NetworkManager.conf</strong></code> - configurações do NetworkManager.</pre></li>
+          <li><pre><code><strong>/etc/resolv.conf</strong></code> - servidores DNS (geralmente gerado automaticamente).</pre></li>
+          <li><pre><code><strong>/etc/dhcp/dhclient.conf</strong></code> - configuração do cliente DHCP.</pre></li>
+          <li><pre><code><strong>/etc/hosts</strong></code> - (repetido propositalmente) resolução local de nomes.</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Pacotes e repositórios (categoria: Pacotes)</h2>
+       <p>Onde o sistema aponta para obter e atualizar software.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/apt/sources.list</strong></code> - repositórios APT (adicionar repos oficiais ou customizados).</pre></li>
+          <li><pre><code><strong>/etc/apt/apt.conf.d/*</strong></code> - configurações APT (proxy, políticas, caches).</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Serviços e inicialização (categoria: Serviços)</h2>
+       <p>Configurações do systemd, scripts init e unidades de serviço.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/systemd/system/*.service</strong></code> - unidades systemd custom (iniciar/parar serviços).</pre></li>
+          <li><pre><code><strong>/lib/systemd/system/*.service</strong></code> - unidades instaladas por pacotes.</pre></li>
+          <li><pre><code><strong>/etc/default/*</strong></code> - variáveis padrão usadas por scripts de inicialização (ex.: /etc/default/keyboard).</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Segurança e autenticação (categoria: Segurança)</h2>
+       <p>Arquivos que controlam acesso, sudo, autenticação e chaves.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/passwd</strong></code> - usuários do sistema (dados públicos).</pre></li>
+          <li><pre><code><strong>/etc/shadow</strong></code> - hashes de senha (acesso restrito).</pre></li>
+          <li><pre><code><strong>/etc/group</strong></code> - grupos do sistema.</pre></li>
+          <li><pre><code><strong>/etc/sudoers</strong></code> - regras sudo (editar com visudo!).</pre></li>
+          <li><pre><code><strong>/etc/ssh/sshd_config</strong></code> - servidor SSH (permitrootlogin, portas, auth).</pre></li>
+          <li><pre><code><strong>~/.ssh/authorized_keys</strong></code> - chaves públicas autorizadas para login sem senha.</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Logs e rotação (categoria: Logs)</h2>
+       <p>Onde encontrar logs e como está configurada a rotação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/var/log/syslog</strong></code> - log principal do sistema (Debian-based).</pre></li>
+          <li><pre><code><strong>/etc/logrotate.conf</strong></code> - regras de rotação de logs.</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Rede avançada e firewall (categoria: Rede Avançada)</h2>
+       <p>Ferramentas de filtragem e encaminhamento relevantes para pentest.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/iptables/rules.v4</strong></code> - regras iptables persistentes (se usadas).</pre></li>
+          <li><pre><code><strong>/etc/nftables.conf</strong></code> - regras nftables (sintaxe moderna).</pre></li>
+          <li><pre><code><strong>/etc/proxychains.conf</strong></code> - configuração do proxychains (usar em pentesting).</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Rede sem fio e roaming (categoria: Wireless)</h2>
+       <p>Configurações de wpa_supplicant, hostapd e conexões sem fio.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/wpa_supplicant/wpa_supplicant.conf</strong></code> - redes WPA/WPA2 gerenciadas pelo supplicant.</pre></li>
+          <li><pre><code><strong>/etc/hostapd/hostapd.conf</strong></code> - configuração de pontos de acesso (hostapd).</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Agendadores e jobs (categoria: Automação)</h2>
+       <p>Cron, at e systemd timers para tarefas agendadas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/crontab</strong></code> - crontab do sistema.</pre></li>
+          <li><pre><code><strong>/var/spool/cron/crontabs/</strong></code> - crontabs por usuário.</pre></li>
+          <li><pre><code><strong>/etc/cron.*/*</strong></code> - scripts em /etc/cron.daily, hourly, weekly.</pre></li>
+       </ul>
+    </section>
+
+    <!-- outras sections se tiver -->
+
+    <section class="tables">
+       <h2>Resumo rápido: categorias × exemplos</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Categoria</th>
+                  <th>Arquivos-chave</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Sistema</td>
+                  <td>/etc/hosts, /etc/fstab, /etc/hostname</td>
+              </tr>
+              <tr>
+                  <td>Rede</td>
+                  <td>/etc/network/interfaces, /etc/resolv.conf, /etc/NetworkManager/</td>
+              </tr>
+              <tr>
+                  <td>Segurança</td>
+                  <td>/etc/ssh/sshd_config, /etc/sudoers, /etc/shadow</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

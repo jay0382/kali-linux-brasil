@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title>Portas USB e Hubs no Kali Linux</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1 style="text-align: center;">Portas USB e Hubs no Kali Linux</h1>
+    <nav style="text-align: center;">
+      <a href="/">Início</a> |
+      <a href="/quem-somos">Quem somos</a> |
+      <a href="/sobre">Sobre</a>
+      <img src="/imagens/logo.png" alt="Logo Portal Hackers Brasil" style="float: left; height: 40px;">
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <section id="introducao">
+      <h2>🧠 Como funcionam as portas USB e hubs no Kali Linux</h2>
+      <p>Nesta página, você aprenderá como o Kali Linux reconhece dispositivos USB, como interpretar a saída do comando <code>lsusb</code> e por que certos dispositivos, como celulares Android, podem não ser reconhecidos corretamente.</p>
+    </section>
+
+    <section id="subintroducao">
+      <h2>📊 Diferença entre lsusb e lsblk</h2>
+      <p>Esses dois comandos servem para propósitos diferentes no sistema:</p>
+      <ul class="commands">
+        <li><pre><code><strong>lsusb</strong></code> - Lista todos os dispositivos USB conectados, como hubs, teclados, webcams, celulares, etc.</pre></li>
+        <li><pre><code><strong>lsblk</strong></code> - Lista apenas dispositivos de armazenamento (block devices), como HDs, SSDs, pendrives e cartões SD.</pre></li>
+      </ul>
+      <p>Celulares Android conectados via MTP aparecem no <code>lsusb</code>, mas não no <code>lsblk</code>.</p>
+    </section>
+
+    <section id="saidas">
+      <h2>🔍 Exemplo real da saída do lsusb</h2>
+       <pre><code><strong>Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 003: ID 04f2:b044 Chicony Electronics Co., Ltd Acer CrystalEye Webcam
+Bus 002 Device 006: ID 1a40:0101 Terminus Technology Inc. Hub
+Bus 002 Device 007: ID 1a40:0101 Terminus Technology Inc. Hub
+Bus 002 Device 008: ID 148f:3070 Ralink Technology, Corp. RT2870/RT3070 Wireless Adapter
+Bus 002 Device 009: ID 0bc2:231a Seagate RSS LLC Expansion Portable
+Bus 003 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 003 Device 002: ID c0f4:01b0 USB usb keyboard
+Bus 004 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 005 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 005 Device 002: ID 3151:3020 YICHIP Wireless Device
+Bus 006 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 007 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 008 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub</strong></code></pre>
+
+      <ul>
+        <li>🟢 <strong>Bus 001 / 002 Device 001</strong>: Controladores USB 2.0 internos.</li>
+        <li>📸 <strong>Device 003</strong>: Webcam integrada (Chicony).</li>
+        <li>🧩 <strong>Device 006/007</strong>: Hub USB externo (Terminus Technology).</li>
+        <li>📶 <strong>Device 008</strong>: Adaptador Wi-Fi USB (Ralink).</li>
+        <li>💾 <strong>Device 009</strong>: HD externo Seagate.</li>
+        <li>⌨️ <strong>Bus 003 Device 002</strong>: Teclado USB.</li>
+        <li>🖱️ <strong>Bus 005 Device 002</strong>: Mouse ou dongle sem fio (YICHIP).</li>
+      </ul>
+    </section>
+
+    <section class="final">
+      <h2>📱 Por que o celular Android não aparece no Kali?</h2>
+      <p>Quando conectado por hubs limitados, o celular pode apenas carregar e não ativar o modo MTP. Nestes casos:</p>
+      <ul>
+        <li>O Android não oferece a opção "Transferência de Arquivos".</li>
+        <li>O comando <code><strong>lsusb</strong></code> pode não mostrar o dispositivo.</li>
+        <li>Use a porta USB direta do notebook para garantir o funcionamento.</li>
+      </ul>
+      <p>Hubs de má qualidade não oferecem suporte a dados, apenas carregamento.</p>
+    </section>
+
+  </div>
+
+  <footer>
+    <p style="text-align: center; color: #0f0;">
+      &copy; 2025 Portal Hacker Brasil — Sistemas, Redes e Segurança.
+    </p>
+  </footer>
+
+</body>
+</html>

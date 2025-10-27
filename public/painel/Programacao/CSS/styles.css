@@ -1,0 +1,213 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos Base */
+  body {
+    background-color: #000;
+    color: #FFF;
+    font-family: 'Courier New', monospace;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+/* Cabeçalho */
+header {
+    background-color: #00005A;
+    padding: 25px 0;
+    text-align: center;
+    border-bottom: 3px solid #00FFFF;
+    margin-bottom: 15px;
+}
+
+header h1 {
+    color: #00FFFF;
+    margin: 0;
+    font-size: 2.2em;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+}
+
+/* Contêiner principal */
+.container {
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 1px solid #00ffff;
+    border-radius: 8px;
+}
+
+/* Seções principais */
+.category, .banco-cores {
+    background-color: #000000;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #00ffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-width: 950px;
+}
+
+/* Textos */
+h2 {
+    text-align: center;
+    color: #00ffff;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #00ffff;
+    margin-bottom: 10px;
+}
+
+p, ul {
+    color: #F5F5F5;
+    margin-bottom: 15px;
+}
+
+/* Código e pré-formatado */
+pre {
+    background-color: #222;
+    border: 1px solid #FFFFFF;
+    border-radius: 8px;
+    padding: 10px;
+    overflow-x: auto;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+code {
+    color: #00FF00;
+    font-family: "Courier New", Courier, monospace;
+}
+
+/* Listas */
+ul {
+    list-style: square;
+    margin-left: 20px;
+    padding-left: 20px;
+}
+
+ul.commands {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.categoria ul {
+    list-style: none;
+    padding: 0;
+}
+
+.categoria li {
+    margin: 5px 0;
+}
+
+/* Layout base */
+.banco-cores ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.banco-cores li {
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: inline-block;
+    margin: 5px;
+    font-weight: bold;
+}
+
+/* === AZUL === */
+.cor-azul-profundo { background-color: #0A1F44; color: #FFFFFF; }
+.cor-azul-marinho { background-color: #000080; color: #FFFFFF; }
+.cor-azul-marinho-escuro { background-color: #191970; color: #FFFFFF; }
+.cor-azul-noite { background-color: #1B2A58; color: #FFFFFF; }
+.cor-azul-tempestade { background-color: #243B6A; color: #FFFFFF; }
+.cor-azul-brilhante { background-color: #007ACC; color: #FFFFFF; }
+.cor-azul-ceu { background-color: #3399FF; color: #000000; }
+.cor-azul-gelo { background-color: #66B2FF; color: #000000; }
+.cor-azul-claro { background-color: #ADD8E6; color: #000000; }
+.cor-azul-neon { background-color: #00FFFF; color: #000000; }
+
+/* === VERMELHO === */
+.cor-vermelho-escuro { background-color: #8B0000; color: #FFFFFF; }
+.cor-vermelho { background-color: #FF0000; color: #FFFFFF; }
+
+/* === ROSA === */
+.cor-rosa { background-color: #FFC0CB; color: #000000; }
+.cor-rosa-claro { background-color: #FFB6C1; color: #000000; }
+.cor-rosa-neon { background-color: #FF6EC7; color: #000000; }
+
+/* === VERDE === */
+.cor-verde-escuro { background-color: #006400; color: #FFFFFF; }
+.cor-verde-floresta { background-color: #2E8B57; color: #FFFFFF; }
+.cor-verde { background-color: #00FF00; color: #000000; }
+.cor-verde-claro { background-color: #D3FFCE; color: #000000; }
+.cor-menta { background-color: #B2F2BB; color: #000000; }
+.cor-verde-neon { background-color: #39FF14; color: #000000; }
+
+/* === AMARELO === */
+.cor-amarelo { background-color: #FFFF00; color: #000000; }
+.cor-amarelo-pastel { background-color: #FFFACD; color: #000000; }
+.cor-amarelo-neon { background-color: #FFFF00; color: #000000; }
+.cor-dourado { background-color: #FFD700; color: #000000; }
+
+/* === LARANJA === */
+.cor-laranja { background-color: #FFA500; color: #000000; }
+.cor-laranja-neon { background-color: #FF5F00; color: #000000; }
+.cor-pessego { background-color: #FFDAB9; color: #000000; }
+
+/* === ROXO === */
+.cor-roxo-escuro { background-color: #301934; color: #FFFFFF; }
+.cor-indigo { background-color: #4B0082; color: #FFFFFF; }
+.cor-roxo { background-color: #800080; color: #FFFFFF; }
+.cor-lilás { background-color: #C8A2C8; color: #000000; }
+.cor-lavanda { background-color: #E6E6FA; color: #000000; }
+.cor-roxo-neon { background-color: #FF5FFF; color: #000000; }
+
+/* === CINZA === */
+.cor-cinza-escuro { background-color: #2F4F4F; color: #FFFFFF; }
+.cor-grafite { background-color: #383838; color: #FFFFFF; }
+.cor-cinza { background-color: #808080; color: #FFFFFF; }
+.cor-latim { background-color: #BEBEBE; color: #000000; }
+
+/* === CORES NEUTRAS E METÁLICAS === */
+.cor-preto { background-color: #000000; color: #FFFFFF; outline: 2px solid #FFFFFF; }
+.cor-branco { background-color: #FFFFFF; color: #000000; }
+.cor-ouro { background-color: #D4AF37; color: #000000; }
+.cor-prata { background-color: #C0C0C0; color: #000000; }
+.cor-bronze { background-color: #CD7F32; color: #000000; }
+.cor-cobre { background-color: #B87333; color: #000000; }
+.cor-platina { background-color: #E5E4E2; color: #000000; }
+.cor-niquel { background-color: #727272; color: #FFFFFF; }
+
+/* === GRADIENTES === */
+.banco-cores .gradiente-laranja-verde {
+    background: linear-gradient(to right, #FF5733, #33FF57);
+    color: #FFFFFF;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin: 5px;
+    font-weight: bold;
+}
+
+.banco-cores .gradiente-azul-rosa {
+    background: linear-gradient(to right, #3357FF, #FF33A6);
+    color: #FFFFFF;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin: 5px;
+    font-weight: bold;
+}
+
+.banco-cores .gradiente-ouro-vermelho {
+    background: linear-gradient(to right, #FFD700, #FF4500);
+    color: #FFFFFF;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin: 5px;
+    font-weight: bold;
+}

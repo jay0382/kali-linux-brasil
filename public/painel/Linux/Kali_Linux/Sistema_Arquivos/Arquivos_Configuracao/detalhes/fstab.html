@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/fstab - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/fstab - Tabela de Sistemas de Arquivos</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/fstab</code> (File System Table) é um dos arquivos de configuração mais críticos do sistema Linux. Ele define como e onde os sistemas de arquivos (discos, partições, dispositivos) devem ser montados automaticamente durante o boot do sistema. Um erro neste arquivo pode impedir o sistema de inicializar corretamente.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é e sua importância</h2>
+       <p>O fstab contém informações essenciais sobre todos os sistemas de arquivos que o sistema deve montar automaticamente.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Definir montagem automática de sistemas de arquivos</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/fstab (acesso requer privilégios de root)</pre></li>
+          <li><pre><code><strong>Quando é lido</strong></code> - Durante o boot e pelo comando mount -a</pre></li>
+          <li><pre><code><strong>Impacto</strong></code> - Erros podem impedir o boot do sistema</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Estrutura dos Campos</h2>
+       <p>Cada linha representa um sistema de arquivos e contém 6 campos separados por espaços ou tabs.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato Completo</strong></code> - device mountpoint fstype options dump pass</pre></li>
+          <li><pre><code><strong>Campo 1 - Device</strong></code> - Dispositivo ou partição a ser montada</pre></li>
+          <li><pre><code><strong>Campo 2 - Mountpoint</strong></code> - Diretório onde será montado</pre></li>
+          <li><pre><code><strong>Campo 3 - Fstype</strong></code> - Tipo do sistema de arquivos</pre></li>
+          <li><pre><code><strong>Campo 4 - Options</strong></code> - Opções de montagem</pre></li>
+          <li><pre><code><strong>Campo 5 - Dump</strong></code> - Backup pelo dump (0=desativado)</pre></li>
+          <li><pre><code><strong>Campo 6 - Pass</strong></code> - Verificação pelo fsck (0=desativado)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos Práticos</h2>
+       <p>Configurações comuns encontradas em sistemas Linux.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Configuração Básica</strong></code>
+# <device>    <mount>    <type>    <options>    <dump>  <pass>
+UUID=1234-5678 /          ext4    errors=remount-ro 0       1
+UUID=abcd-efgh /boot/efi  vfat    umask=0077        0       1
+UUID=9876-5432 none       swap    sw                0       0</pre></li>
+          <li><pre><code><strong>Montagem de Partições</strong></code>
+/dev/sdb1   /mnt/dados   ext4    defaults        0       2
+/dev/sdc1   /mnt/backup  ntfs-3g permissions    0       0</pre></li>
+          <li><pre><code><strong>Recursos de Rede</strong></code>
+//192.168.1.100/share /mnt/nas cifs username=user,password=pass 0 0
+nas:/storage    /mnt/nfs   nfs    rw,hard,intr   0       0</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Tipos de Sistemas de Arquivos</h2>
+       <p>Principais sistemas de arquivos suportados no Linux.</p>
+       <ul class="commands">
+          <li><pre><code><strong>ext4</strong></code> - Sistema nativo Linux mais comum</pre></li>
+          <li><pre><code><strong>xfs</strong></code> - Alto desempenho para grandes arquivos</pre></li>
+          <li><pre><code><strong>btrfs</strong></code> - Com recursos avançados e snapshots</pre></li>
+          <li><pre><code><strong>vfat/fat32</strong></code> - Compatibilidade com Windows</pre></li>
+          <li><pre><code><strong>ntfs-3g</strong></code> - Leitura/escrita em partições NTFS</pre></li>
+          <li><pre><code><strong>swap</strong></code> - Área de swap/memória virtual</pre></li>
+          <li><pre><code><strong>nfs</strong></code> - Network File System</pre></li>
+          <li><pre><code><strong>cifs/smb</strong></code> - Compartilhamentos Windows</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Opções de Montagem Comuns</h2>
+       <p>As opções mais utilizadas no campo options do fstab.</p>
+       <ul class="commands">
+          <li><pre><code><strong>defaults</strong></code> - rw,suid,dev,exec,auto,nouser,async</pre></li>
+          <li><pre><code><strong>rw/ro</strong></code> - Leitura e escrita / Somente leitura</pre></li>
+          <li><pre><code><strong>auto/noauto</strong></code> - Montar automaticamente / manualmente</pre></li>
+          <li><pre><code><strong>user/nouser</strong></code> - Permitir usuários montarem / apenas root</pre></li>
+          <li><pre><code><strong>exec/noexec</strong></code> - Permitir / negar execução de binários</pre></li>
+          <li><pre><code><strong>sync/async</strong></code> - Síncrono / Assíncrono</pre></li>
+          <li><pre><code><strong>errors=remount-ro</strong></code> - Remontar como read-only em erros</pre></li>
+          <li><pre><code><strong>uid/gid</strong></code> - Definir dono/grupo específico</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Relacionados</h2>
+       <p>Comandos essenciais para trabalhar com o fstab e sistemas de arquivos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>mount -a</strong></code> - Montar todos os sistemas do fstab</pre></li>
+          <li><pre><code><strong>umount /ponto/montagem</strong></code> - Desmontar sistema de arquivos</pre></li>
+          <li><pre><code><strong>blkid</strong></code> - Listar UUIDs de dispositivos</pre></li>
+          <li><pre><code><strong>lsblk</strong></code> - Listar dispositivos de bloco</pre></li>
+          <li><pre><code><strong>df -h</strong></code> - Mostrar espaço em disco</pre></li>
+          <li><pre><code><strong>sudo nano /etc/fstab</strong></code> - Editar o arquivo</pre></li>
+          <li><pre><code><strong>sudo mount -o remount /ponto</strong></code> - Remontar com novas opções</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas e Cuidados</h2>
+       <p>Precauções importantes ao editar o arquivo fstab.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup obrigatório</strong></code> - Sempre faça backup antes de modificar</pre></li>
+          <li><pre><code><strong>Use UUID</strong></code> - Prefira UUID em vez de /dev/sdX para evitar problemas</pre></li>
+          <li><pre><code><strong>Teste primeiro</strong></code> - Monte manualmente antes de adicionar ao fstab</pre></li>
+          <li><pre><code><strong>Comente linhas</strong></code> - Use # para desativar entradas temporariamente</pre></li>
+          <li><pre><code><strong>Modo de emergência</strong></code> - Saiba como bootar em modo de recuperação</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Resumo dos Campos do Fstab</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Campo</th>
+                  <th>Descrição</th>
+                  <th>Valores Comuns</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Device</td>
+                  <td>Dispositivo a ser montado</td>
+                  <td>/dev/sda1, UUID=..., LABEL=...</td>
+              </tr>
+              <tr>
+                  <td>Mount Point</td>
+                  <td>Diretório de montagem</td>
+                  <td>/, /home, /mnt/dados, swap</td>
+              </tr>
+              <tr>
+                  <td>File System Type</td>
+                  <td>Tipo do sistema de arquivos</td>
+                  <td>ext4, xfs, ntfs, nfs, swap</td>
+              </tr>
+              <tr>
+                  <td>Options</td>
+                  <td>Opções de montagem</td>
+                  <td>defaults, rw, noauto, user</td>
+              </tr>
+              <tr>
+                  <td>Dump</td>
+                  <td>Backup com dump</td>
+                  <td>0 (desativado), 1 (ativado)</td>
+              </tr>
+              <tr>
+                  <td>Pass</td>
+                  <td>Verificação com fsck</td>
+                  <td>0 (não verificar), 1 (raiz), 2 (outros)</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>UUID vs Device</h2>
+       <p>Comparação entre usar UUID e caminho de dispositivo:</p>
+       <table>
+          <thead>
+              <tr>
+                  <th>Método</th>
+                  <th>Vantagens</th>
+                  <th>Desvantagens</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>UUID</td>
+                  <td>Estável, não muda com hardware</td>
+                  <td>Mais longo, menos legível</td>
+              </tr>
+              <tr>
+                  <td>/dev/sdX</td>
+                  <td>Curto e legível</td>
+                  <td>Pode mudar com hardware</td>
+              </tr>
+              <tr>
+                  <td>LABEL</td>
+                  <td>Legível e estável</td>
+                  <td>Requer labels únicos</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Comandos para diagnosticar e corrigir problemas no fstab.</p>
+       <ul class="commands">
+          <li><pre><code><strong>sudo mount -a</strong></code> - Testar se o fstab está correto</pre></li>
+          <li><pre><code><strong>dmesg | grep -i error</strong></code> - Verificar erros do kernel</pre></li>
+          <li><pre><code><strong>systemctl --failed</strong></code> - Verificar serviços com falha</pre></li>
+          <li><pre><code><strong>journalctl -xe</strong></code> - Logs detalhados do systemd</pre></li>
+          <li><pre><code><strong>fsck /dev/sdX</strong></code> - Verificar e reparar sistema de arquivos</pre></li>
+       </ul>
+    </section>
+
+        <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa para sistema com múltiplas partições e recursos de rede:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/fstab - Configuração Completa</strong></code>
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+
+# Sistema principal
+UUID=12345678-1234-1234-1234-123456789012 /               ext4    errors=remount-ro 0       1
+
+# Boot EFI
+UUID=ABCD-EFGH  /boot/efi       vfat    umask=0077      0       1
+
+# Swap
+UUID=98765432-4321-4321-4321-210987654321 none            swap    sw              0       0
+
+# Partições locais
+UUID=11111111-2222-3333-4444-555555555555 /home           ext4    defaults        0       2
+UUID=22222222-3333-4444-5555-666666666666 /var            ext4    defaults        0       2
+UUID=33333333-4444-5555-6666-777777777777 /opt            ext4    defaults        0       2
+
+# Discos secundários
+/dev/sdb1       /mnt/dados      ext4    defaults,nofail  0       2
+/dev/sdc1       /mnt/backup     xfs     defaults,nofail  0       2
+
+# Partições Windows (NTFS)
+/dev/sdd1       /mnt/windows    ntfs-3g permissions,uid=1000,gid=1000 0       0
+
+# Recursos de rede
+//192.168.1.100/public   /mnt/nas-public cifs    credentials=/root/.smbcredentials,uid=1000,gid=1000 0       0
+//192.168.1.100/private  /mnt/nas-private cifs    credentials=/root/.smbcredentials,uid=1000,gid=1000 0       0
+nas-server:/export/data  /mnt/nfs-data   nfs     rw,hard,intr,noauto   0       0
+
+# Dispositivos temporários
+/dev/sr0        /media/cdrom0   udf,iso9660 user,noauto,exec,utf8 0       0
+/dev/fd0        /media/floppy   auto    rw,user,noauto,exec,utf8 0       0
+
+# RAM disk temporário
+tmpfs           /tmp            tmpfs   defaults,noatime,mode=1777,size=2G 0       0
+tmpfs           /var/tmp        tmpfs   defaults,noatime,mode=1777,size=1G 0       0</pre></li>
+       </ul>
+    </section>
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>ImageJ - Portal Hackers Brasil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tradução automática -->
+  <meta name="google" content="notranslate">
+  <link rel="stylesheet" href="style.css"> <!-- Ajuste o caminho se necessário -->
+</head>
+<body>
+
+  <!-- Header fora do container -->
+  <header>
+    <h1 style="text-align: center;">Portal Hackers Brasil</h1>
+    <nav style="text-align: center;">
+      <a href="../index.html">Início</a> |
+      <a href="../quem-somos.html">Quem somos</a> |
+      <a href="../sobre.html">Sobre</a>
+    </nav>
+  </header>
+
+  <!-- Container -->
+  <div class="container">
+
+    <section class="assunto1">
+      <h2>ImageJ</h2>
+      <p>O <strong>ImageJ</strong> é um software open source especializado em <strong>processamento e análise de imagens</strong>, amplamente utilizado em áreas como forense digital, biomedicina, ciência e engenharia.</p>
+
+      <h3>História</h3>
+      <p>Desenvolvido pelo <strong>NIH (National Institutes of Health)</strong>, o ImageJ é escrito em Java e mantido pela comunidade científica. Seu foco sempre foi permitir análises precisas em imagens de alta complexidade, como as geradas por microscópios e sensores digitais.</p>
+
+      <h3>Para que serve</h3>
+      <p>O ImageJ permite aplicar filtros, medir áreas, contagens e realizar análises detalhadas de imagens 2D e 3D. No contexto de <strong>cibersegurança forense</strong>, ele pode ser utilizado para análise de metadados, manipulação de imagens, comparação de evidências visuais e visualização de padrões ocultos.</p>
+    </section>
+
+    <section class="assunto2">
+      <h3>Como instalar o ImageJ no Kali Linux</h3>
+
+      <p>Você pode optar entre instalar pelos repositórios do sistema ou baixar a versão mais recente do site oficial.</p>
+
+      <h4>Método 1: Instalar via APT</h4>
+      <ul class="commands">
+        <li><pre><code><strong>sudo apt update</strong></code> - Atualiza os repositórios do sistema.</pre></li>
+        <li><pre><code><strong>sudo apt install imagej</strong></code> - Instala o ImageJ pelo repositório padrão.</pre></li>
+        <li><pre><code><strong>imagej</strong></code> - Comando para abrir o ImageJ.</pre></li>
+      </ul>
+
+      <h4>Método 2: Baixar a versão mais recente</h4>
+      <ul class="commands">
+        <li><pre><code><strong>wget https://wsr.imagej.net/distros/cross-platform/ImageJ.zip</strong></code> - Baixa o pacote oficial do site.</pre></li>
+        <li><pre><code><strong>unzip ImageJ.zip -d imagej</strong></code> - Extrai os arquivos em uma pasta.</pre></li>
+        <li><pre><code><strong>cd imagej</strong></code> - Acessa o diretório extraído.</pre></li>
+        <li><pre><code><strong>chmod +x ImageJ-linux64</strong></code> - Torna o programa executável.</pre></li>
+        <li><pre><code><strong>./ImageJ-linux64</strong></code> - Executa o ImageJ.</pre></li>
+        <li><pre><code><strong>sudo ln -s "$(pwd)/ImageJ-linux64" /usr/local/bin/imagej</strong></code> - Cria um atalho global para o terminal.</pre></li>
+      </ul>
+
+      <h4>Executando novamente:</h4>
+      <ul class="commands">
+        <li><pre><code><strong>imagej</strong></code> - Executa o ImageJ de qualquer diretório.</pre></li>
+      </ul>
+
+      <h3>Exemplo de uso</h3>
+      <p>Após abrir uma imagem no ImageJ, você pode aplicar filtros, binarizações e medir áreas utilizando o menu superior. A ferramenta suporta plugins para leitura de metadados (EXIF, DICOM) e comparação forense.</p>
+
+      <h4>Automação com macro</h4>
+      <p>Você pode automatizar ações com pequenos scripts. Exemplo:</p>
+      <pre><code>// Macro para converter imagem em escala de cinza e aplicar threshold
+open("exemplo.jpg");
+run("8-bit");
+setAutoThreshold("Default");
+run("Convert to Mask");
+saveAs("JPG", "exemplo_processado.jpg");</code></pre>
+    </section>
+
+  </div>
+
+  <!-- Footer fora do container -->
+  <footer style="text-align: center;">
+    <p>&copy; 2025 Portal Hackers Brasil. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/environment - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/environment - Variáveis de Ambiente Globais</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/environment</code> é um arquivo de configuração do sistema que define variáveis de ambiente globais para todos os usuários e processos. Diferente de outros arquivos de configuração, ele é lido muito cedo no processo de boot, antes mesmo do login dos usuários.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o /etc/environment</h2>
+       <p>Este arquivo define variáveis de ambiente em nível de sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Definir variáveis de ambiente globais</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/environment</pre></li>
+          <li><pre><code><strong>Quando é carregado</strong></code> - Durante o boot, pelo PAM</pre></li>
+          <li><pre><code><strong>Escopo</strong></code> - Afeta todos os usuários e processos</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação simples e direta para variáveis de ambiente.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato</strong></code> - VARIAVEL="valor"</pre></li>
+          <li><pre><code><strong>Sem export</strong></code> - Não use a palavra-chave export</pre></li>
+          <li><pre><code><strong>Sem espaços</strong></code> - Não use espaços around do =</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - PATH="/usr/local/bin:/usr/bin:/bin"</pre></li>
+          <li><pre><code><strong>Exemplo com espaços</strong></code> - JAVA_OPTS="-Xmx512m -Xms256m"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Variáveis de Ambiente Comuns</h2>
+       <p>Configurações frequentes no environment.</p>
+       <ul class="commands">
+          <li><pre><code><strong>PATH</strong></code> - PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"</pre></li>
+          <li><pre><code><strong>Linguagem</strong></code> - LANG="pt_BR.UTF-8"</pre></li>
+          <li><pre><code><strong>Timezone</strong></code> - TZ="America/Sao_Paulo"</pre></li>
+          <li><pre><code><strong>Editor</strong></code> - EDITOR="/usr/bin/vim"</pre></li>
+          <li><pre><code><strong>Pager</strong></code> - PAGER="/usr/bin/less"</pre></li>
+          <li><pre><code><strong>Browser</strong></code> - BROWSER="/usr/bin/firefox"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Variáveis para Desenvolvimento</h2>
+       <p>Configurações úteis para ambientes de desenvolvimento.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Java</strong></code> - JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64"</pre></li>
+          <li><pre><code><strong>Go</strong></code> - GOPATH="/home/shared/go"</pre></li>
+          <li><pre><code><strong>Python</strong></code> - PYTHONPATH="/usr/local/lib/python3.9/site-packages"</pre></li>
+          <li><pre><code><strong>Node.js</strong></code> - NODE_PATH="/usr/local/lib/node_modules"</pre></li>
+          <li><pre><code><strong>Ruby</strong></code> - GEM_HOME="/usr/local/lib/ruby/gems/3.0.0"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Variáveis para Segurança</h2>
+       <p>Configurações relacionadas a ferramentas de segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Metasploit</strong></code> - MSF_DATABASE_CONFIG="/etc/metasploit/database.yml"</pre></li>
+          <li><pre><code><strong>Proxy</strong></code> - http_proxy="http://proxy.corporativo.com:3128"</pre></li>
+          <li><pre><code><strong>SSL</strong></code> - SSL_CERT_FILE="/etc/ssl/certs/ca-certificates.crt"</pre></li>
+          <li><pre><code><strong>Nmap</strong></code> - NMAP_PRIVILEGED="1"</pre></li>
+          <li><pre><code><strong>Debug</strong></code> - GDB_OPTS="-q"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Trabalhar com Environment</h2>
+       <p>Comandos para visualizar e gerenciar variáveis de ambiente.</p>
+       <ul class="commands">
+          <li><pre><code><strong>cat /etc/environment</strong></code> - Ver conteúdo do arquivo</pre></li>
+          <li><pre><code><strong>printenv</strong></code> - Listar todas as variáveis de ambiente</pre></li>
+          <li><pre><code><strong>echo $VARIAVEL</strong></code> - Ver valor de variável específica</pre></li>
+          <li><pre><code><strong>env</strong></code> - Listar variáveis e executar comando</pre></li>
+          <li><pre><code><strong>sudo nano /etc/environment</strong></code> - Editar o arquivo</pre></li>
+          <li><pre><code><strong>systemctl --user show-environment</strong></code> - Ver environment do systemd user</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Quando Usar /etc/environment</h2>
+       <p>Casos onde este arquivo é a melhor escolha.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Variáveis globais</strong></code> - Para todos os usuários</pre></li>
+          <li><pre><code><strong>Serviços systemd</strong></code> - Afeta serviços do sistema</pre></li>
+          <li><pre><code><strong>Early boot</strong></code> - Processos que rodam antes do login</pre></li>
+          <li><pre><code><strong>Daemons</strong></code> - Processos que não têm shell</pre></li>
+          <li><pre><code><strong>Configurações corporativas</strong></code> - Políticas da organização</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros locais onde variáveis de ambiente podem ser definidas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/profile</strong></code> - Script de login global</pre></li>
+          <li><pre><code><strong>/etc/bash.bashrc</strong></code> - Configuração global do Bash</pre></li>
+          <li><pre><code><strong>/etc/profile.d/</strong></code> - Scripts de inicialização</pre></li>
+          <li><pre><code><strong>~/.profile</strong></code> - Configurações de usuário</pre></li>
+          <li><pre><code><strong>~/.bashrc</strong></code> - Configurações do shell</pre></li>
+          <li><pre><code><strong>/etc/systemd/system.conf</strong></code> - Environment do systemd</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Variáveis de Ambiente do Sistema</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Variável</th>
+                  <th>Função</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>PATH</td>
+                  <td>Diretórios para procurar executáveis</td>
+                  <td>/usr/local/bin:/usr/bin:/bin</td>
+              </tr>
+              <tr>
+                  <td>LANG</td>
+                  <td>Idioma e codificação padrão</td>
+                  <td>pt_BR.UTF-8</td>
+              </tr>
+              <tr>
+                  <td>HOME</td>
+                  <td>Diretório home do usuário</td>
+                  <td>/home/usuario</td>
+              </tr>
+              <tr>
+                  <td>USER</td>
+                  <td>Nome do usuário atual</td>
+                  <td>usuario</td>
+              </tr>
+              <tr>
+                  <td>SHELL</td>
+                  <td>Shell padrão do usuário</td>
+                  <td>/bin/bash</td>
+              </tr>
+              <tr>
+                  <td>EDITOR</td>
+                  <td>Editor de texto padrão</td>
+                  <td>/usr/bin/vim</td>
+              </tr>
+              <tr>
+                  <td>PAGER</td>
+                  <td>Programa para visualizar texto</td>
+                  <td>/usr/bin/less</td>
+              </tr>
+              <tr>
+                  <td>TZ</td>
+                  <td>Fuso horário do sistema</td>
+                  <td>America/Sao_Paulo</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Ordem de Carregamento</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Ordem</th>
+                  <th>Arquivo</th>
+                  <th>Quando</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>1</td>
+                  <td>/etc/environment</td>
+                  <td>Boot (PAM)</td>
+              </tr>
+              <tr>
+                  <td>2</td>
+                  <td>/etc/profile</td>
+                  <td>Login shell</td>
+              </tr>
+              <tr>
+                  <td>3</td>
+                  <td>/etc/bash.bashrc</td>
+                  <td>Shell interativo</td>
+              </tr>
+              <tr>
+                  <td>4</td>
+                  <td>~/.profile</td>
+                  <td>Login do usuário</td>
+              </tr>
+              <tr>
+                  <td>5</td>
+                  <td>~/.bashrc</td>
+                  <td>Shell interativo do usuário</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Corporativas</h2>
+       <p>Exemplos de uso em ambientes empresariais.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Proxy corporativo</strong></code>
+http_proxy="http://proxy.empresa.com:8080"
+https_proxy="https://proxy.empresa.com:8080"
+ftp_proxy="ftp://proxy.empresa.com:8080"
+no_proxy="localhost,127.0.0.1,.empresa.com"</pre></li>
+          <li><pre><code><strong>Diretórios padrão</strong></code>
+PROJECT_HOME="/opt/projects"
+LOG_DIR="/var/log/applications"
+BACKUP_DIR="/backup"</pre></li>
+          <li><pre><code><strong>Configurações de rede</strong></code>
+DNS_SERVER="192.168.1.1"
+NTP_SERVER="ntp.empresa.com"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com variáveis de ambiente.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar se variável está definida</strong></code>
+printenv | grep VARIAVEL</pre></li>
+          <li><pre><code><strong>Testar syntax do arquivo</strong></code>
+# Verificar syntax básica
+sudo bash -n /etc/environment</pre></li>
+          <li><pre><code><strong>Recarregar environment</strong></code>
+# Para serviços systemd
+sudo systemctl daemon-reload
+
+# Para usuário atual (limitações)
+source /etc/environment</pre></li>
+          <li><pre><code><strong>Logs do PAM</strong></code>
+sudo journalctl -u systemd-user-sessions</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para uso do /etc/environment.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup antes de modificar</strong></code> - Arquivo crítico do sistema</pre></li>
+          <li><pre><code><strong>Syntax simples</strong></code> - Apenas VAR=valor, sem comandos</pre></li>
+          <li><pre><code><strong>Variáveis globais apenas</strong></code> - Não use para configurações de usuário</pre></li>
+          <li><pre><code><strong>Documente mudanças</strong></code> - Use arquivo de changelog</pre></li>
+          <li><pre><code><strong>Teste em VM</strong></code> - Antes de aplicar em produção</pre></li>
+          <li><pre><code><strong>Permissões corretas</strong></code> - root:root 644</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do /etc/environment para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/environment - Exemplo Corporativo</strong></code>
+# /etc/environment - Variáveis de ambiente globais
+# Este arquivo é lido pelo PAM durante o login
+
+# Configurações básicas do sistema
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games"
+LANG="pt_BR.UTF-8"
+LC_ALL="pt_BR.UTF-8"
+TZ="America/Sao_Paulo"
+
+# Editores e visualizadores
+EDITOR="/usr/bin/vim"
+VISUAL="/usr/bin/vim"
+PAGER="/usr/bin/less"
+BROWSER="/usr/bin/firefox"
+
+# Configurações corporativas
+COMPANY_NAME="Empresa XYZ"
+DOMAIN="empresa.com"
+DNS_SERVER="192.168.1.1"
+NTP_SERVER="ntp.empresa.com"
+
+# Proxy corporativo
+http_proxy="http://proxy.empresa.com:3128"
+https_proxy="https://proxy.empresa.com:3128"
+ftp_proxy="ftp://proxy.empresa.com:3128"
+no_proxy="localhost,127.0.0.1,.empresa.com,.local"
+
+# Diretórios padrão da empresa
+PROJECT_HOME="/opt/projects"
+SHARED_HOME="/home/shared"
+BACKUP_DIR="/backup"
+LOG_DIR="/var/log/applications"
+
+# Configurações de desenvolvimento
+JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64"
+GOPATH="/home/shared/go"
+PYTHONPATH="/usr/local/lib/python3.9/site-packages"
+NODE_PATH="/usr/local/lib/node_modules"
+
+# Configurações de segurança
+MSF_DATABASE_CONFIG="/etc/metasploit/database.yml"
+NMAP_PRIVILEGED="1"
+SSL_CERT_FILE="/etc/ssl/certs/ca-certificates.crt"
+
+# Configurações de performance
+JAVA_OPTS="-Xmx512m -Xms256m"
+NODE_OPTIONS="--max-old-space-size=4096"
+
+# Configurações de rede
+RSYNC_PROXY="proxy.empresa.com:3128"
+WGETRC="/etc/wgetrc"
+
+# Variáveis de sistema
+SYSTEM_TYPE="production"
+ENVIRONMENT="prod"</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/nsswitch.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/nsswitch.conf - Name Service Switch</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/nsswitch.conf</code> (Name Service Switch configuration) é um arquivo de configuração fundamental em sistemas Linux e Unix que determina a ordem e as fontes de consulta para diferentes tipos de informações do sistema, como usuários, grupos, hosts e serviços de rede.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o nsswitch.conf</h2>
+       <p>Este arquivo controla como o sistema consulta diferentes fontes de informação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Definir ordem de consulta a serviços de nomes</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/nsswitch.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Nome do banco de dados: fontes [ação]</pre></li>
+          <li><pre><code><strong>Histórico</strong></code> - Substituiu o /etc/hosts.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação para configurações do NSS.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato</strong></code> - database: service [action]</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Múltiplos serviços</strong></code> - Separados por espaço</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - hosts: files dns</pre></li>
+          <li><pre><code><strong>Exemplo com ação</strong></code> - hosts: files dns [NOTFOUND=return]</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Bancos de Dados Principais</h2>
+       <p>Tipos de informações que podem ser configuradas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Usuários</strong></code>
+passwd: files systemd</pre></li>
+          <li><pre><code><strong>Grupos</strong></code>
+group: files systemd</pre></li>
+          <li><pre><code><strong>Hosts</strong></code>
+hosts: files dns myhostname</pre></li>
+          <li><pre><code><strong>Serviços</strong></code>
+services: files</pre></li>
+          <li><pre><code><strong>Protocolos</strong></code>
+protocols: files</pre></li>
+          <li><pre><code><strong>Redes</strong></code>
+networks: files</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Fontes de Consulta</h2>
+       <p>Fontes disponíveis para consulta de informações.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Arquivos locais</strong></code>
+files</pre></li>
+          <li><pre><code><strong>DNS</strong></code>
+dns</pre></li>
+          <li><pre><code><strong>NIS</strong></code>
+nis</pre></li>
+          <li><pre><code><strong>LDAP</strong></code>
+ldap</pre></li>
+          <li><pre><code><strong>Systemd</strong></code>
+systemd</pre></li>
+          <li><pre><code><strong>Winbind</strong></code>
+winbind</pre></li>
+          <li><pre><code><strong>SSS</strong></code>
+sss</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Ações de Controle</h2>
+       <p>Comportamentos condicionais para as consultas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Sucesso</strong></code>
+SUCCESS</pre></li>
+          <li><pre><code><strong>Não encontrado</strong></code>
+NOTFOUND</pre></li>
+          <li><pre><code><strong>Indisponível</strong></code>
+UNAVAIL</pre></li>
+          <li><pre><code><strong>Tentar novamente</strong></code>
+TRYAGAIN</pre></li>
+          <li><pre><code><strong>Retornar</strong></code>
+return</pre></li>
+          <li><pre><code><strong>Continuar</strong></code>
+continue</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Relacionados</h2>
+       <p>Comandos úteis para trabalhar com NSS.</p>
+       <ul class="commands">
+          <li><pre><code><strong>getent</strong></code> - Obter entradas do banco de dados</pre></li>
+          <li><pre><code><strong>getent passwd</strong></code> - Listar usuários</pre></li>
+          <li><pre><code><strong>getent group</strong></code> - Listar grupos</pre></li>
+          <li><pre><code><strong>getent hosts</strong></code> - Listar hosts</pre></li>
+          <li><pre><code><strong>getent services</strong></code> - Listar serviços</pre></li>
+          <li><pre><code><strong>nscd</strong></code> - Daemon de cache do NSS</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração relacionados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/passwd</strong></code> - Informações de usuários</pre></li>
+          <li><pre><code><strong>/etc/group</strong></code> - Informações de grupos</pre></li>
+          <li><pre><code><strong>/etc/hosts</strong></code> - Mapeamento estático de hosts</pre></li>
+          <li><pre><code><strong>/etc/services</strong></code> - Nomes de serviços de rede</pre></li>
+          <li><pre><code><strong>/etc/protocols</strong></code> - Protocolos de internet</pre></li>
+          <li><pre><code><strong>/etc/networks</strong></code> - Nomes de redes</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Bancos de Dados do NSS</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Banco de Dados</th>
+                  <th>Descrição</th>
+                  <th>Arquivo Local</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>passwd</td>
+                  <td>Informações de usuários</td>
+                  <td>/etc/passwd</td>
+              </tr>
+              <tr>
+                  <td>group</td>
+                  <td>Informações de grupos</td>
+                  <td>/etc/group</td>
+              </tr>
+              <tr>
+                  <td>hosts</td>
+                  <td>Nomes de hosts</td>
+                  <td>/etc/hosts</td>
+              </tr>
+              <tr>
+                  <td>services</td>
+                  <td>Nomes de serviços de rede</td>
+                  <td>/etc/services</td>
+              </tr>
+              <tr>
+                  <td>protocols</td>
+                  <td>Protocolos de internet</td>
+                  <td>/etc/protocols</td>
+              </tr>
+              <tr>
+                  <td>networks</td>
+                  <td>Nomes de redes</td>
+                  <td>/etc/networks</td>
+              </tr>
+              <tr>
+                  <td>shadow</td>
+                  <td>Senhas shadow</td>
+                  <td>/etc/shadow</td>
+              </tr>
+              <tr>
+                  <td>gshadow</td>
+                  <td>Grupos shadow</td>
+                  <td>/etc/gshadow</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Fontes de Serviço</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Serviço</th>
+                  <th>Descrição</th>
+                  <th>Uso Comum</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>files</td>
+                  <td>Arquivos locais (/etc)</td>
+                  <td>Sistemas locais</td>
+              </tr>
+              <tr>
+                  <td>dns</td>
+                  <td>Sistema de Nomes de Domínio</td>
+                  <td>Resolução de nomes</td>
+              </tr>
+              <tr>
+                  <td>nis</td>
+                  <td>Network Information Service</td>
+                  <td>Redes corporativas</td>
+              </tr>
+              <tr>
+                  <td>ldap</td>
+                  <td>Lightweight Directory Access Protocol</td>
+                  <td>Diretórios corporativos</td>
+              </tr>
+              <tr>
+                  <td>systemd</td>
+                  <td>Systemd user/group management</td>
+                  <td>Sistemas com systemd</td>
+              </tr>
+              <tr>
+                  <td>winbind</td>
+                  <td>Integração com Windows</td>
+                  <td>Ambientes mistos</td>
+              </tr>
+              <tr>
+                  <td>sss</td>
+                  <td>System Security Services</td>
+                  <td>Autenticação centralizada</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para ambientes específicos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Sistema local simples</strong></code>
+# Configuração mínima para sistema local
+passwd:     files
+group:      files
+shadow:     files
+hosts:      files dns
+networks:   files
+protocols:  files
+services:   files</pre></li>
+          <li><pre><code><strong>Estação de trabalho corporativa</strong></code>
+# Integração com LDAP corporativo
+passwd:     files ldap
+group:      files ldap
+shadow:     files ldap
+hosts:      files dns
+networks:   files
+protocols:  files
+services:   files</pre></li>
+          <li><pre><code><strong>Servidor em nuvem</strong></code>
+# Configuração otimizada para nuvem
+passwd:     files systemd
+group:      files systemd
+shadow:     files
+gshadow:    files
+hosts:      files dns myhostname
+networks:   files
+protocols:  files
+services:   files</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configuração Avançada de Hosts</h2>
+       <p>Exemplos específicos para resolução de nomes.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Configuração padrão</strong></code>
+hosts: files dns</pre></li>
+          <li><pre><code><strong>DNS com fallback</strong></code>
+hosts: files dns [NOTFOUND=return]</pre></li>
+          <li><pre><code><strong>Múltiplos DNS</strong></code>
+hosts: files dns mdns4_minimal [NOTFOUND=return]</pre></li>
+          <li><pre><code><strong>Com myhostname</strong></code>
+hosts: files dns myhostname</pre></li>
+          <li><pre><code><strong>Com NIS</strong></code>
+hosts: files nis dns</pre></li>
+          <li><pre><code><strong>Cache com nscd</strong></code>
+hosts: cache files dns</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com NSS.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar configuração</strong></code>
+# Testar configuração de hosts
+getent hosts exemplo.com</pre></li>
+          <li><pre><code><strong>Problemas de usuários</strong></code>
+# Verificar se usuário existe
+getent passwd usuario</pre></li>
+          <li><pre><code><strong>Debug de resolução</strong></code>
+# Verificar ordem de resolução
+getent -s files hosts exemplo.com
+getent -s dns hosts exemplo.com</pre></li>
+          <li><pre><code><strong>Problemas de cache</strong></code>
+# Limpar cache do nscd
+nscd -i hosts
+nscd -i passwd
+nscd -i group</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do NSS.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Sempre inclua files</strong></code> - Mantenha arquivos locais primeiro</pre></li>
+          <li><pre><code><strong>Teste mudanças</strong></code> - Teste configurações antes de aplicar</pre></li>
+          <li><pre><code><strong>Backup da configuração</strong></code> - Mantenha backup do arquivo</pre></li>
+          <li><pre><code><strong>Documentação</strong></code> - Comente configurações complexas</pre></li>
+          <li><pre><code><strong>Performance</strong></code> - Coloque fontes rápidas primeiro</pre></li>
+          <li><pre><code><strong>Segurança</strong></code> - Use [NOTFOUND=return] para serviços críticos</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do nsswitch.conf para servidor corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/nsswitch.conf - Exemplo Completo</strong></code>
+# /etc/nsswitch.conf - Configuração do Name Service Switch
+#
+# Este arquivo controla como o sistema consulta diferentes fontes
+# de informação como usuários, grupos, hosts, etc.
+
+# ===== CONFIGURAÇÃO DE USUÁRIOS E GRUPOS =====
+# Consultar arquivos locais primeiro, depois LDAP
+passwd:     files ldap
+group:      files ldap
+shadow:     files ldap
+gshadow:    files
+
+# ===== RESOLUÇÃO DE NOMES =====
+# Arquivos locais, depois DNS
+# [NOTFOUND=return] para não tentar outros serviços se DNS falhar
+hosts:      files dns [NOTFOUND=return] myhostname
+
+# ===== INFORMAÇÕES DE REDE =====
+networks:   files
+
+# ===== SERVIÇOS E PROTOCOLOS =====
+services:   files
+protocols:  files
+
+# ===== CONFIGURAÇÕES AVANÇADAS =====
+# Configuração de grupos para sudo
+sudoers:    files ldap
+
+# Serviços RPC
+rpc:        files
+
+# Chaves públicas para autenticação
+publickey:  files
+
+# Aliases de email (sendmail)
+aliases:    files
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA =====
+# Configuração de netgroup
+netgroup:   files ldap
+
+# ===== CONFIGURAÇÕES DE SISTEMA =====
+# Configuração de initgroups
+initgroups: files
+
+# ===== CONFIGURAÇÕES ESPECIAIS =====
+# Configuração para ethers (MAC addresses)
+ethers:     files
+
+# Configuração para bootparams
+bootparams: files
+
+# ===== NOTAS =====
+# - Sempre teste configurações: getent passwd usuario_teste
+# - Para debug: getent -s ldap passwd usuario
+# - Limpe cache se necessário: nscd -i passwd
+# - Consulte man nsswitch.conf para documentação completa
+
+# ===== EXEMPLOS DE CONFIGURAÇÃO ALTERNATIVA =====
+# Para sistema apenas local:
+# passwd:    files
+# group:     files
+# shadow:    files
+# hosts:     files dns
+
+# Para integração com Windows (Samba):
+# passwd:    files winbind
+# group:     files winbind
+# shadow:    files winbind
+
+# Para sistema com systemd:
+# passwd:    files systemd
+# group:     files systemd</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

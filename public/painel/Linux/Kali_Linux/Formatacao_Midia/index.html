@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Formatação de Mídia | Portal Hackers Brasil</title>
+   <link rel="stylesheet" href="../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<header class="header-container">
+    <img src="../../../images/Portal.jpg" class="logo">
+    <h1>Formatação de Mídia</h1>
+
+    <nav>
+        <a href="../../../index.html">Início</a> 
+        <a href="comandos.html">Comandos</a> 
+        <a href="scripts.html">Scripts</a> 
+    </nav>
+</header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>Formatar um pendrive ou qualquer outro dispositivo de armazenamento removível no Linux pode ser feito de maneira simples através de comandos no terminal ou utilizando ferramentas gráficas. Esta página reúne os principais métodos e comandos para formatação de mídias no ambiente Linux.</p>
+    </section>  
+
+    <section class="identificacao-dispositivo">
+       <h2>🔍 1. Identificar o Dispositivo</h2>
+         <p>Primeiro, é necessário identificar qual é o dispositivo correspondente ao seu pendrive. Para isso, você pode usar o comando <code>lsblk</code> ou <code>fdisk -l</code> para listar todos os dispositivos de armazenamento conectados ao sistema:</p>
+           <ul class="commands">
+              <li><pre><code><strong>lsblk</strong></code> - Mostra todos os discos e partições de forma hierárquica e legível.</pre></li>
+              <li><pre><code><strong>fdisk -l</strong></code> - Lista detalhadamente todos os dispositivos de armazenamento e suas partições.</pre></li>
+              <li><pre><code><strong>lsblk -f</strong></code> - Exibe informações sobre sistemas de arquivos das partições.</pre></li>
+           </ul>
+        <p>Estes comandos vão mostrar todos os discos e partições. Encontre o seu dispositivo removível (normalmente será algo como <code>/dev/sdb</code>, <code>/dev/sdc</code>, etc.).</p>
+    </section>
+
+    <section class="desmontagem-dispositivo">
+       <h2>📤 2. Desmontar o Dispositivo</h2>
+         <p>Antes de formatar, o dispositivo deve ser desmontado. Use o comando <code>umount</code> seguido do caminho do dispositivo:</p>
+           <ul class="commands">
+              <li><pre><code><strong>sudo umount /dev/sdb1</strong></code> - Desmonta uma partição específica.</pre></li>
+              <li><pre><code><strong>sudo umount /dev/sdb*</strong></code> - Desmonta todas as partições do dispositivo.</pre></li>
+              <li><pre><code><strong>sudo umount -l /dev/sdb1</strong></code> - Desmonta com modo "lazy" (útil se estiver ocupado).</pre></li>
+           </ul>
+        <p>Se houver múltiplas partições, você pode desmontar cada uma delas com <code>umount</code>.</p>
+    </section>
+
+    <section class="formatacao-dispositivo">
+       <h2>💾 3. Formatando o Dispositivo</h2>
+         <p>Agora que o dispositivo está desmontado, você pode usar o <code>mkfs</code> (make filesystem) para formatá-lo. Você pode escolher o sistema de arquivos desejado:</p>
+           <ul class="commands">
+              <li><pre><code><strong>sudo mkfs.vfat -F 32 /dev/sdb1</strong></code> - Formata em FAT32 (compatível com maioria dos sistemas).</pre></li>
+              <li><pre><code><strong>sudo mkfs.ext4 /dev/sdb1</strong></code> - Formata em ext4 (ideal para uso no Linux).</pre></li>
+              <li><pre><code><strong>sudo mkfs.ntfs /dev/sdb1</strong></code> - Formata em NTFS (compatível com Windows).</pre></li>
+              <li><pre><code><strong>sudo mkfs.exfat /dev/sdb1</strong></code> - Formata em exFAT (ideal para dispositivos grandes).</pre></li>
+              <li><pre><code><strong>sudo mkfs.fat -F 32 /dev/sdb1</strong></code> - Alternativa para formatação FAT32.</pre></li>
+           </ul>
+        <p>Certifique-se de substituir <code>/dev/sdb1</code> pelo caminho correto do seu dispositivo. Para saber o tipo de sistema de arquivos que deseja utilizar, verifique se ele é compatível com o seu sistema ou dispositivo onde será utilizado.</p>
+    </section>
+
+    <section class="etiquetacao-dispositivo">
+       <h2>🏷️ 4. Criar uma Nova Etiqueta (Opcional)</h2>
+         <p>Se você quiser criar uma nova etiqueta (nome) para o dispositivo, use os seguintes comandos:</p>
+           <ul class="commands">
+              <li><pre><code><strong>sudo e2label /dev/sdb1 MeuPendrive</strong></code> - Define etiqueta para sistemas de arquivos ext.</pre></li>
+              <li><pre><code><strong>sudo mlabel -i /dev/sdb1 ::MeuPendrive</strong></code> - Define etiqueta para sistemas FAT.</pre></li>
+              <li><pre><code><strong>sudo ntfslabel /dev/sdb1 MeuPendrive</strong></code> - Define etiqueta para sistemas NTFS.</pre></li>
+              <li><pre><code><strong>sudo tune2fs -L MeuPendrive /dev/sdb1</strong></code> - Alternativa para definir etiqueta em sistemas ext.</pre></li>
+           </ul>
+    </section>
+
+    <section class="montagem-dispositivo">
+       <h2>📂 5. Montar o Dispositivo Novamente</h2>
+         <p>Depois de formatado, você pode montar o dispositivo novamente no sistema:</p>
+           <ul class="commands">
+              <li><pre><code><strong>sudo mount /dev/sdb1 /mnt</strong></code> - Monta no diretório /mnt.</pre></li>
+              <li><pre><code><strong>sudo mount /dev/sdb1 /media/usb</strong></code> - Monta em diretório personalizado.</pre></li>
+              <li><pre><code><strong>sudo mount -t vfat /dev/sdb1 /mnt</strong></code> - Especifica o tipo de sistema de arquivos.</pre></li>
+              <li><pre><code><strong>sudo umount /dev/sdb1</strong></code> - Para desmontar quando terminar de usar.</pre></li>
+           </ul>
+        <p>Ou, se você estiver usando um ambiente gráfico, o dispositivo geralmente será montado automaticamente.</p>
+    </section>
+
+    <section class="ferramentas-graficas">
+       <h2>🖥️ Usando Ferramentas Gráficas</h2>
+         <p>Se preferir uma interface gráfica para facilitar o processo, você pode utilizar as seguintes ferramentas:</p>
+           <ul class="commands">
+              <li><pre><code><strong>sudo apt install gparted</strong></code> - Instala o GParted (editor de partições gráfico).</pre></li>
+              <li><pre><code><strong>sudo apt install gnome-disk-utility</strong></code> - Instala o utilitário "Discos" do GNOME.</pre></li>
+              <li><pre><code><strong>gparted</strong></code> - Executa o GParted (requer privilégios de administrador).</pre></li>
+              <li><pre><code><strong>gnome-disks</strong></code> - Executa o utilitário Discos do GNOME.</pre></li>
+           </ul>
+        <p>Para usar o <strong>GParted</strong>, por exemplo:</p>
+        <ul>
+           <li>Abra o GParted (se não estiver instalado, instale com <code>sudo apt install gparted</code>).</li>
+           <li>Selecione o seu dispositivo removível na lista de dispositivos.</li>
+           <li>Escolha a opção de formatação e siga as instruções na tela.</li>
+        </ul>
+    </section>
+
+    <section class="comandos-adicionais">
+       <h2>⚙️ Comandos Adicionais Úteis</h2>
+         <p>Outros comandos úteis para gerenciamento de dispositivos de armazenamento:</p>
+           <ul class="commands">
+              <li><pre><code><strong>sudo fdisk /dev/sdb</strong></code> - Utilitário para criar e gerenciar partições.</pre></li>
+              <li><pre><code><strong>sudo cfdisk /dev/sdb</strong></code> - Interface mais amigável para gerenciar partições.</pre></li>
+              <li><pre><code><strong>sudo parted /dev/sdb print</strong></code> - Exibe informações sobre partições.</pre></li>
+              <li><pre><code><strong>sudo blkid /dev/sdb1</strong></code> - Mostra UUID e tipo do sistema de arquivos.</pre></li>
+              <li><pre><code><strong>sudo fsck /dev/sdb1</strong></code> - Verifica e repara o sistema de arquivos.</pre></li>
+              <li><pre><code><strong>sudo dd if=/dev/zero of=/dev/sdb bs=4M status=progress</strong></code> - Apaga completamente o dispositivo (cuidado!).</pre></li>
+           </ul>
+    </section>
+
+    <section class="consideracoes-finais">
+       <h2>⚠️ Considerações Finais</h2>
+         <p>Esses passos são bastante diretos e funcionam na maioria das distribuições Linux. Lembre-se de ter cuidado ao identificar o dispositivo para evitar formatar o disco errado. Sempre faça backup dos dados antes de formatar qualquer mídia de armazenamento!</p>
+           <ul class="commands">
+              <li><pre><code><strong>lsblk</strong></code> - Sempre verifique duas vezes o dispositivo antes de formatar.</pre></li>
+              <li><pre><code><strong>sudo dmesg | tail</strong></code> - Útil para verificar dispositivos recém-conectados.</pre></li>
+              <li><pre><code><strong>sudo fdisk -l | grep sd</strong></code> - Filtra apenas dispositivos de armazenamento.</pre></li>
+           </ul>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Cron no Kali Linux</title>
+   <link rel="stylesheet" href="../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<header class="header-container">
+    <img src="../../../images/Portal.jpg" class="logo">
+    <h1>Cron no Kali Linux</h1>
+
+    <nav>
+        <a href="../../../index.html">Início</a>
+        <a href="comandos.html">Comandos</a>
+        <a href="scripts.html">Scripts</a>
+    </nav>
+</header>
+
+<body>
+<div class="container">
+
+    <section class="introducao">
+       <p>O <strong>cron</strong> é um agendador de tarefas no Linux que permite automatizar comandos e scripts para rodarem em horários específicos. 
+       No Kali Linux, ele é essencial para automatizar processos de segurança, como varreduras e backups.</p>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos básicos do cron</h2>
+       <p>Principais comandos para gerenciar tarefas agendadas:</p>
+       <ul class="commands">
+          <li><pre><code><strong>crontab -e</strong></code> - editar a tabela de tarefas do usuário</pre></li>
+          <li><pre><code><strong>crontab -l</strong></code> - listar tarefas agendadas</pre></li>
+          <li><pre><code><strong>crontab -r</strong></code> - remover todas as tarefas</pre></li>
+          <li><pre><code><strong>systemctl status cron</strong></code> - verificar se o serviço cron está ativo</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Estrutura da Crontab</h2>
+       <p>Cada linha na crontab segue o formato abaixo:</p>
+       <table>
+          <thead>
+              <tr>
+                  <th>Campo</th>
+                  <th>Valores possíveis</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>MIN</td>
+                  <td>0–59</td>
+              </tr>
+              <tr>
+                  <td>HORA</td>
+                  <td>0–23</td>
+              </tr>
+              <tr>
+                  <td>DIA</td>
+                  <td>1–31</td>
+              </tr>
+              <tr>
+                  <td>MÊS</td>
+                  <td>1–12</td>
+              </tr>
+              <tr>
+                  <td>DIA-DA-SEMANA</td>
+                  <td>0–7 (0 e 7 = domingo)</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos práticos</h2>
+       <p>Alguns agendamentos úteis no dia a dia:</p>
+       <p><strong>Importante:</strong> sempre use o <em>caminho completo</em> até o script ou programa, pois o cron não reconhece variáveis de ambiente como <code>$PATH</code> automaticamente.</p>
+       <pre><code><strong># Rodar um script a cada 5 minutos
+*/5 * * * * /home/usuario/scripts/monitor.sh
+
+# Rodar todos os dias às 22h
+0 22 * * * /usr/bin/python3 /home/usuario/scripts/checker.py
+
+# Rodar todo domingo às 3 da manhã
+0 3 * * 0 /home/usuario/scripts/limpeza.sh</strong></code></pre>
+    </section>
+
+    <section class="alias">
+       <h2>Logs do cron</h2>
+       <p>Para verificar se uma tarefa foi executada corretamente:</p>
+       <ul class="commands">
+          <li><pre><code><strong>grep CRON /var/log/syslog</strong></code> - filtra logs relacionados ao cron</pre></li>
+          <li><pre><code><strong>journalctl -u cron</strong></code> - exibe logs do serviço cron</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas práticas para usar scripts no cron</h2>
+       <p>Antes de agendar qualquer script no cron, siga estas recomendações para evitar erros:</p>
+       <ul class="commands">
+          <li><pre><code><strong>#!/bin/bash</strong></code> - sempre coloque o interpretador correto na primeira linha do script (ex: bash, python3, perl).</pre></li>
+          <li><pre><code><strong>chmod +x script.sh</strong></code> - dê permissão de execução ao script.</pre></li>
+          <li><pre><code><strong>/caminho/completo/script.sh</strong></code> - use sempre o caminho absoluto até o arquivo.</pre></li>
+          <li><pre><code><strong>> /caminho/log.txt 2>&1</strong></code> - redirecione saída e erros para um log, útil para depuração.</pre></li>
+       </ul>
+
+       <p>Exemplo de script configurado corretamente:</p>
+       <pre><code><strong>#!/bin/bash
+# backup.sh - script de backup automático
+
+DATA=$(date +%F)
+tar -czf /home/usuario/backups/backup-$DATA.tar.gz /home/usuario/documentos
+</strong></code></pre>
+
+       <p>Agendamento no cron (executa todo dia às 23h):</p>
+       <pre><code><strong>0 23 * * * /home/usuario/scripts/backup.sh >> /home/usuario/logs/backup.log 2>&1</strong></code></pre>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>

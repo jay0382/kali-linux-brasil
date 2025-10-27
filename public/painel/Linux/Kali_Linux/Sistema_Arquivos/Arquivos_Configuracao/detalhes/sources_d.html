@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/apt/sources.list.d/ - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/apt/sources.list.d/ - Repositórios Adicionais</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O diretório <code>/etc/apt/sources.list.d/</code> contém arquivos adicionais de repositórios APT, permitindo uma organização modular das fontes de software. Cada arquivo <code>.list</code> neste diretório é tratado como uma extensão do arquivo principal <code>sources.list</code>.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o sources.list.d</h2>
+       <p>Este diretório organiza repositórios adicionais de forma modular.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Armazenar repositórios APT adicionais em arquivos separados</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/apt/sources.list.d/</pre></li>
+          <li><pre><code><strong>Arquivos</strong></code> - *.list (cada arquivo contém linhas de repositórios)</pre></li>
+          <li><pre><code><strong>Vantagem</strong></code> - Organização, facilidade de gerenciamento</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Por que Usar sources.list.d</h2>
+       <p>Vantagens de usar arquivos separados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Organização</strong></code> - Cada software/rep em arquivo separado</pre></li>
+          <li><pre><code><strong>Backup fácil</strong></code> - Backup/restore de repositórios específicos</pre></li>
+          <li><pre><code><strong>Gerenciamento</strong></code> - Fácil adicionar/remover repositórios</pre></li>
+          <li><pre><code><strong>Pacotes</strong></code> - Pacotes DEB podem adicionar seus próprios .list</pre></li>
+          <li><pre><code><strong>Debug</strong></code> - Fácil identificar repositórios problemáticos</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Estrutura do Diretório</h2>
+       <p>Como os arquivos são organizados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Arquivos .list</strong></code> - Cada um contém entradas de repositório</pre></li>
+          <li><pre><code><strong>Nomes sugestivos</strong></code> - google-chrome.list, docker.list, etc</pre></li>
+          <li><pre><code><strong>Ordem alfabética</strong></code> - Arquivos são processados em ordem</pre></li>
+          <li><pre><code><strong>Arquivos .save</strong></code> - Backups automáticos</pre></li>
+          <li><pre><code><strong>Arquivos .distUpgrade</strong></code> - Configurações de upgrade</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos de Arquivos Comuns</h2>
+       <p>Arquivos típicos encontrados no diretório.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Google Chrome</strong></code> - google-chrome.list
+deb [arch=amd64] https://dl.google.com/linux/chrome/deb/ stable main</pre></li>
+          <li><pre><code><strong>Docker</strong></code> - docker.list
+deb [arch=amd64] https://download.docker.com/linux/debian bullseye stable</pre></li>
+          <li><pre><code><strong>VSCode</strong></code> - vscode.list
+deb [arch=amd64] https://packages.microsoft.com/repos/code/ stable main</pre></li>
+          <li><pre><code><strong>Node.js</strong></code> - nodesource.list
+deb https://deb.nodesource.com/node_16.x bullseye main
+deb-src https://deb.nodesource.com/node_16.x bullseye main</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Como Adicionar Repositórios</h2>
+       <p>Métodos para adicionar repositórios ao sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Método Manual</strong></code>
+# Criar arquivo manualmente
+sudo nano /etc/apt/sources.list.d/nome-do-repo.list</pre></li>
+          <li><pre><code><strong>Comando add-apt-repository</strong></code>
+# Adicionar repositório PPA (Ubuntu)
+sudo add-apt-repository ppa:nome/ppa</pre></li>
+          <li><pre><code><strong>Via echo</strong></code>
+# Adicionar via comando
+echo "deb http://repo.example.com/debian stable main" | sudo tee /etc/apt/sources.list.d/exemplo.list</pre></li>
+          <li><pre><code><strong>Instalação de pacote</strong></code>
+# Alguns pacotes adicionam repositórios automaticamente
+sudo dpkg -i pacote.deb</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Gerenciar</h2>
+       <p>Comandos úteis para trabalhar com sources.list.d.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Listar repositórios</strong></code>
+ls /etc/apt/sources.list.d/</pre></li>
+          <li><pre><code><strong>Ver todos repositórios</strong></code>
+grep -r "^deb" /etc/apt/sources.list*</pre></li>
+          <li><pre><code><strong>Remover repositório</strong></code>
+sudo rm /etc/apt/sources.list.d/repo-problematico.list</pre></li>
+          <li><pre><code><strong>Atualizar após mudanças</strong></code>
+sudo apt update</pre></li>
+          <li><pre><code><strong>Verificar repositório específico</strong></code>
+apt-cache policy | grep -A5 "reponame"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros diretórios e arquivos do APT.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/apt/sources.list</strong></code> - Arquivo principal de repositórios</pre></li>
+          <li><pre><code><strong>/etc/apt/trusted.gpg.d/</strong></code> - Chaves GPG de repositórios</pre></li>
+          <li><pre><code><strong>/etc/apt/preferences.d/</strong></code> - Preferências de pacotes</pre></li>
+          <li><pre><code><strong>/var/lib/apt/lists/</strong></code> - Cache das listas de pacotes</pre></li>
+          <li><pre><code><strong>/usr/share/keyrings/</strong></code> - Chaves GPG do sistema</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Extensões de Arquivos Comuns</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Extensão</th>
+                  <th>Propósito</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>.list</td>
+                  <td>Repositórios ativos</td>
+                  <td>google-chrome.list</td>
+              </tr>
+              <tr>
+                  <td>.save</td>
+                  <td>Backup automático</td>
+                  <td>google-chrome.list.save</td>
+              </tr>
+              <tr>
+                  <td>.distUpgrade</td>
+                  <td>Configurações de upgrade</td>
+                  <td>google-chrome.list.distUpgrade</td>
+              </tr>
+              <tr>
+                  <td>.disabled</td>
+                  <td>Repositórios desativados</td>
+                  <td>repo-antigo.list.disabled</td>
+              </tr>
+              <tr>
+                  <td>.bak</td>
+                  <td>Backup manual</td>
+                  <td>docker.list.bak</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Repositórios Populares para Kali</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Software</th>
+                  <th>Arquivo</th>
+                  <th>Repositório</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Google Chrome</td>
+                  <td>google-chrome.list</td>
+                  <td>dl.google.com/linux/chrome/deb</td>
+              </tr>
+              <tr>
+                  <td>Docker CE</td>
+                  <td>docker.list</td>
+                  <td>download.docker.com/linux/debian</td>
+              </tr>
+              <tr>
+                  <td>VSCode</td>
+                  <td>vscode.list</td>
+                  <td>packages.microsoft.com/repos/code</td>
+              </tr>
+              <tr>
+                  <td>Node.js</td>
+                  <td>nodesource.list</td>
+                  <td>deb.nodesource.com/node_16.x</td>
+              </tr>
+              <tr>
+                  <td>Spotify</td>
+                  <td>spotify.list</td>
+                  <td>repository.spotify.com</td>
+              </tr>
+              <tr>
+                  <td>Brave Browser</td>
+                  <td>brave-browser.list</td>
+                  <td>brave-browser-apt-release.s3.brave.com</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Melhores Práticas</h2>
+       <p>Como gerenciar repositórios de forma eficiente.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Nomes descritivos</strong></code> - Use nomes que identifiquem o software</pre></li>
+          <li><pre><code><strong>Um repositório por arquivo</strong></code> - Mantenha a organização</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - Documente a origem do repositório</pre></li>
+          <li><pre><code><strong>Backup antes de modificar</strong></code> - cp arquivo.list arquivo.list.bak</pre></li>
+          <li><pre><code><strong>Verificar chaves GPG</strong></code> - Certifique-se de ter as chaves necessárias</pre></li>
+          <li><pre><code><strong>Limpeza regular</strong></code> - Remova repositórios não utilizados</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com repositórios.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Repositório não encontrado</strong></code>
+# Verificar URL e conectividade
+curl -I https://repo.example.com
+ping repo.example.com</pre></li>
+          <li><pre><code><strong>Erro de assinatura GPG</strong></code>
+# Verificar/adiocionar chave GPG
+sudo apt-key list
+wget -qO- https://repo.example.com/KEY.gpg | sudo apt-key add -</pre></li>
+          <li><pre><code><strong>Repositório desatualizado</strong></code>
+# Verificar se a distribuição ainda é suportada
+# Muitos repositórios param de suportar versões antigas</pre></li>
+          <li><pre><code><strong>Conflito de repositórios</strong></code>
+# Verificar se há repositórios duplicados
+grep -r "repo.example.com" /etc/apt/sources.list*</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos Completos de Arquivos</h2>
+       <p>Exemplos práticos de arquivos .list.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Docker CE</strong></code> - /etc/apt/sources.list.d/docker.list
+# Docker CE Repository
+# Added by Docker installation script
+deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian bullseye stable
+
+# Docker CE Source (optional)
+# deb-src [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian bullseye stable</pre></li>
+          <li><pre><code><strong>Google Chrome</strong></code> - /etc/apt/sources.list.d/google-chrome.list
+# Google Chrome Browser
+# Stable channel
+deb [arch=amd64] https://dl.google.com/linux/chrome/deb/ stable main</pre></li>
+          <li><pre><code><strong>Visual Studio Code</strong></code> - /etc/apt/sources.list.d/vscode.list
+# Visual Studio Code
+# Microsoft official repository
+deb [arch=amd64] https://packages.microsoft.com/repos/code/ stable main</pre></li>
+          <li><pre><code><strong>NodeSource</strong></code> - /etc/apt/sources.list.d/nodesource.list
+# Node.js v18 LTS
+# NodeSource official repository
+deb [signed-by=/usr/share/keyrings/nodesource.gpg] https://deb.nodesource.com/node_18.x bullseye main
+deb-src [signed-by=/usr/share/keyrings/nodesource.gpg] https://deb.nodesource.com/node_18.x bullseye main</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Visão geral de um diretório sources.list.d bem organizado:</p>
+       <ul class="commands">
+          <li><pre><code><strong>Estrutura do Diretório</strong></code>
+/etc/apt/sources.list.d/
+├── brave-browser-release.list          # Brave Browser
+├── docker.list                         # Docker CE
+├── google-chrome.list                  # Google Chrome
+├── nodesource.list                     # Node.js
+├── spotify.list                        # Spotify
+├── vscode.list                         # Visual Studio Code
+├── yarn.list                           # Yarn package manager
+└── zoom.list                           # Zoom Client
+
+# Comando para ver todos os repositórios ativos:
+grep -r "^deb" /etc/apt/sources.list.d/ | cut -d: -f2-
+
+# Saída esperada:
+deb [arch=amd64] https://brave-browser-apt-release.s3.brave.com/ stable main
+deb [arch=amd64] https://download.docker.com/linux/debian bullseye stable
+deb [arch=amd64] https://dl.google.com/linux/chrome/deb/ stable main
+deb [signed-by=/usr/share/keyrings/nodesource.gpg] https://deb.nodesource.com/node_18.x bullseye main
+deb http://repository.spotify.com stable non-free
+deb [arch=amd64] https://packages.microsoft.com/repos/code/ stable main
+deb https://dl.yarnpkg.com/debian/ stable main
+deb https://zoom.us/linux/repo/amd64/</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

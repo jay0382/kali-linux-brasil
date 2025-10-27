@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/localtime - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/localtime - Fuso Horário do Sistema</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/localtime</code> é um link simbólico que define o fuso horário do sistema. Ele aponta para um arquivo de banco de dados de fuso horário localizado em <code>/usr/share/zoneinfo/</code> que contém as regras de fuso horário específicas para uma região.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o /etc/localtime</h2>
+       <p>Este arquivo controla o fuso horário do sistema operacional.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Definir o fuso horário do sistema</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/localtime</pre></li>
+          <li><pre><code><strong>Tipo</strong></code> - Link simbólico</pre></li>
+          <li><pre><code><strong>Destino</strong></code> - /usr/share/zoneinfo/Região/Cidade</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Estrutura de Zoneinfo</h2>
+       <p>O diretório /usr/share/zoneinfo/ contém todos os fusos horários disponíveis.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Estrutura Hierárquica</strong></code> - Continente/País/Cidade</pre></li>
+          <li><pre><code><strong>Exemplos Comuns</strong></code> - America/Sao_Paulo, Europe/London</pre></li>
+          <li><pre><code><strong>Fusos UTC</strong></code> - UTC, UTC+1, UTC-3, etc</pre></li>
+          <li><pre><code><strong>Listar disponíveis</strong></code> - ls /usr/share/zoneinfo/</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Gerenciar Fuso Horário</h2>
+       <p>Comandos para visualizar e alterar o fuso horário do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>timedatectl</strong></code> - Comando principal para gerenciar data/hora</pre></li>
+          <li><pre><code><strong>date</strong></code> - Mostra data e hora atual</pre></li>
+          <li><pre><code><strong>ls -l /etc/localtime</strong></code> - Verifica para onde o link aponta</pre></li>
+          <li><pre><code><strong>timedatectl list-timezones</strong></code> - Lista todos os fusos disponíveis</pre></li>
+          <li><pre><code><strong>sudo timedatectl set-timezone America/Sao_Paulo</strong></code> - Altera o fuso horário</pre></li>
+          <li><pre><code><strong>cat /etc/timezone</strong></code> - Mostra o fuso horário em texto (Debian)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Métodos de Configuração</h2>
+       <p>Diferentes formas de configurar o fuso horário no sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Método Recomendado (systemd)</strong></code>
+sudo timedatectl set-timezone America/Sao_Paulo</pre></li>
+          <li><pre><code><strong>Método Manual (link simbólico)</strong></code>
+sudo ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime</pre></li>
+          <li><pre><code><strong>Método Debian (arquivo timezone)</strong></code>
+echo "America/Sao_Paulo" | sudo tee /etc/timezone
+sudo dpkg-reconfigure -f noninteractive tzdata</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Fusos Horários Comuns para Brasil</h2>
+       <p>Principais fusos horários utilizados no Brasil.</p>
+       <ul class="commands">
+          <li><pre><code><strong>America/Sao_Paulo</strong></code> - Horário de Brasília (BRT/BRST)</pre></li>
+          <li><pre><code><strong>America/Manaus</strong></code> - Horário do Amazonas (AMT)</pre></li>
+          <li><pre><code><strong>America/Recife</strong></code> - Horário de Fernando de Noronha (FNT)</pre></li>
+          <li><pre><code><strong>America/Rio_Branco</strong></code> - Horário do Acre (ACT)</pre></li>
+          <li><pre><code><strong>America/Bahia</strong></code> - Horário da Bahia</pre></li>
+          <li><pre><code><strong>America/Fortaleza</strong></code> - Horário do Nordeste</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos de Saída do timedatectl</h2>
+       <p>Como interpretar a saída do comando timedatectl.</p>
+       <ul class="commands">
+          <li><pre><code><strong>timedatectl status</strong></code>
+               Local time: Qui 2024-01-15 14:30:25 -03
+           Universal time: Qui 2024-01-15 17:30:25 UTC
+                 RTC time: Qui 2024-01-15 17:30:25
+                Time zone: America/Sao_Paulo (-03, -0300)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos que interagem com a configuração de tempo do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/timezone</strong></code> - Arquivo de texto com o fuso horário (Debian)</pre></li>
+          <li><pre><code><strong>/usr/share/zoneinfo/</strong></code> - Banco de dados de fusos horários</pre></li>
+          <li><pre><code><strong>/etc/adjtime</strong></code> - Ajustes de hardware clock</pre></li>
+          <li><pre><code><strong>/etc/systemd/timesyncd.conf</strong></code> - Configuração do NTP</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Fusos Horários Principais do Mundo</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Fuso Horário</th>
+                  <th>Região</th>
+                  <th>UTC Offset</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>America/New_York</td>
+                  <td>Nova York, EUA</td>
+                  <td>UTC-5 (EST)</td>
+              </tr>
+              <tr>
+                  <td>America/Los_Angeles</td>
+                  <td>Los Angeles, EUA</td>
+                  <td>UTC-8 (PST)</td>
+              </tr>
+              <tr>
+                  <td>Europe/London</td>
+                  <td>Londres, Reino Unido</td>
+                  <td>UTC+0 (GMT)</td>
+              </tr>
+              <tr>
+                  <td>Europe/Paris</td>
+                  <td>Paris, França</td>
+                  <td>UTC+1 (CET)</td>
+              </tr>
+              <tr>
+                  <td>Asia/Tokyo</td>
+                  <td>Tóquio, Japão</td>
+                  <td>UTC+9 (JST)</td>
+              </tr>
+              <tr>
+                  <td>Australia/Sydney</td>
+                  <td>Sydney, Austrália</td>
+                  <td>UTC+10 (AEST)</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Fusos Horários do Brasil</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Fuso Horário</th>
+                  <th>Estados</th>
+                  <th>UTC Offset</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>America/Sao_Paulo</td>
+                  <td>SP, RJ, MG, RS, PR, SC, ES, GO, DF, MS, MT</td>
+                  <td>UTC-3 (BRT)</td>
+              </tr>
+              <tr>
+                  <td>America/Manaus</td>
+                  <td>AM, RO, RR</td>
+                  <td>UTC-4 (AMT)</td>
+              </tr>
+              <tr>
+                  <td>America/Recife</td>
+                  <td>PE, PB, RN, CE, AL, SE, MA, PI, PA, AP, TO</td>
+                  <td>UTC-3 (BRT)</td>
+              </tr>
+              <tr>
+                  <td>America/Rio_Branco</td>
+                  <td>AC</td>
+                  <td>UTC-5 (ACT)</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Sincronização de Tempo</h2>
+       <p>Configuração de NTP para manter o horário sincronizado.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar status NTP</strong></code>
+timedatectl status</pre></li>
+          <li><pre><code><strong>Ativar NTP</strong></code>
+sudo timedatectl set-ntp true</pre></li>
+          <li><pre><code><strong>Desativar NTP</strong></code>
+sudo timedatectl set-ntp false</pre></li>
+          <li><pre><code><strong>Configurar NTP manual</strong></code>
+sudo timedatectl set-time "2024-01-15 14:30:00"</pre></li>
+          <li><pre><code><strong>Forçar sincronização</strong></code>
+sudo systemctl restart systemd-timesyncd</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Comandos para diagnosticar problemas com fuso horário.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar link localtime</strong></code>
+ls -la /etc/localtime</pre></li>
+          <li><pre><code><strong>Verificar timezone</strong></code>
+cat /etc/timezone</pre></li>
+          <li><pre><code><strong>Logs do timesyncd</strong></code>
+journalctl -u systemd-timesyncd</pre></li>
+          <li><pre><code><strong>Testar com date</strong></code>
+date
+date -u</pre></li>
+          <li><pre><code><strong>Verificar RTC</strong></code>
+sudo hwclock --show</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para gerenciamento de fuso horário.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use timedatectl</strong></code> - Prefira o comando systemd</pre></li>
+          <li><pre><code><strong>Mantenha NTP ativo</strong></code> - Para servidores e estações críticas</pre></li>
+          <li><pre><code><strong>Consistência</strong></code> - Use o mesmo fuso em todos os servidores</pre></li>
+          <li><pre><code><strong>UTC para servidores</strong></code> - Considere UTC para servidores globais</pre></li>
+          <li><pre><code><strong>Documente mudanças</strong></code> - Registre alterações de fuso horário</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa para servidor no horário de Brasília:</p>
+       <ul class="commands">
+          <li><pre><code><strong>Configuração do Fuso Horário</strong></code>
+# Verificar fuso atual
+timedatectl status
+
+# Listar fusos disponíveis (filtrar para Brasil)
+timedatectl list-timezones | grep -i america
+
+# Configurar para horário de Brasília
+sudo timedatectl set-timezone America/Sao_Paulo
+
+# Verificar configuração
+ls -la /etc/localtime
+cat /etc/timezone
+
+# Ativar sincronização NTP
+sudo timedatectl set-ntp true
+
+# Verificar status final
+timedatectl
+
+# Saída esperada:
+#                Local time: Qui 2024-01-15 14:30:25 -03
+#            Universal time: Qui 2024-01-15 17:30:25 UTC
+#                  RTC time: Qui 2024-01-15 17:30:25
+#                 Time zone: America/Sao_Paulo (-03, -0300)
+# System clock synchronized: yes
+#               NTP service: active
+#           RTC in local TZ: no</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

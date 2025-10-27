@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/apparmor.d/ - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/apparmor.d/ - Perfis do AppArmor</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O diretório <code>/etc/apparmor.d/</code> contém os perfis de segurança do AppArmor, um sistema de segurança de acesso obrigatório (MAC) para Linux. Estes perfis definem quais recursos do sistema cada aplicação pode acessar.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é /etc/apparmor.d/</h2>
+       <p>Diretório que armazena perfis de segurança do AppArmor para aplicações do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Armazenar perfis de segurança do AppArmor</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/apparmor.d/</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Perfis em linguagem AppArmor</pre></li>
+          <li><pre><code><strong>Extensão</strong></code> - Arquivos sem extensão ou .sd</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação dos perfis AppArmor.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Cabeçalho do perfil</strong></code> - #include &lt;tunables/global&gt;</pre></li>
+          <li><pre><code><strong>Definição do perfil</strong></code> - /usr/bin/program flags=(complain) {</pre></li>
+          <li><pre><code><strong>Regras de acesso</strong></code> - capability, network, file,</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Fechamento</strong></code> - }</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Estrutura do Perfil</h2>
+       <p>Componentes principais de um perfil AppArmor.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Includes</strong></code>
+#include &lt;tunables/global&gt;</pre></li>
+          <li><pre><code><strong>Path do binário</strong></code>
+/usr/bin/apache2 flags=(complain) {</pre></li>
+          <li><pre><code><strong>Capabilities</strong></code>
+capability setuid,</pre></li>
+          <li><pre><code><strong>Network rules</strong></code>
+network inet stream,</pre></li>
+          <li><pre><code><strong>File access</strong></code>
+/etc/passwd r,</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Modos de Operação</h2>
+       <p>Diferentes modos de execução do AppArmor.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Modo enforce</strong></code>
+/usr/bin/program flags=(enforce) {</pre></li>
+          <li><pre><code><strong>Modo complain</strong></code>
+/usr/bin/program flags=(complain) {</pre></li>
+          <li><pre><code><strong>Modo audit</strong></code>
+/usr/bin/program flags=(complain,audit) {</pre></li>
+          <li><pre><code><strong>Modo attach_disconnected</strong></code>
+flags=(attach_disconnected) {</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Regras de Arquivo</h2>
+       <p>Controle de acesso a arquivos e diretórios.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Leitura</strong></code>
+/etc/passwd r,</pre></li>
+          <li><pre><code><strong>Escrita</strong></code>
+/var/log/program.log w,</pre></li>
+          <li><pre><code><strong>Execução</strong></code>
+/bin/bash ix,</pre></li>
+          <li><pre><code><strong>Leitura e escrita</strong></code>
+/tmp/program.* rw,</pre></li>
+          <li><pre><code><strong>Recursivo</strong></code>
+/var/lib/program/** rw,</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Capabilities do Linux</h2>
+       <p>Controle de capacidades do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>setuid/setgid</strong></code>
+capability setuid,
+capability setgid,</pre></li>
+          <li><pre><code><strong>Network</strong></code>
+capability net_bind_service,</pre></li>
+          <li><pre><code><strong>System admin</strong></code>
+capability sys_admin,
+capability sys_chroot,</pre></li>
+          <li><pre><code><strong>All capabilities</strong></code>
+capability,</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Regras de Rede</h2>
+       <p>Controle de acesso à rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>TCP</strong></code>
+network inet tcp,</pre></li>
+          <li><pre><code><strong>UDP</strong></code>
+network inet udp,</pre></li>
+          <li><pre><code><strong>Raw sockets</strong></code>
+network inet raw,</pre></li>
+          <li><pre><code><strong>IPv6</strong></code>
+network inet6 stream,</pre></li>
+          <li><pre><code><strong>Todos os protocolos</strong></code>
+network,</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Includes e Abstrações</h2>
+       <p>Reutilização de regras comuns.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Includes globais</strong></code>
+#include &lt;tunables/global&gt;</pre></li>
+          <li><pre><code><strong>Abstrações comuns</strong></code>
+#include &lt;abstractions/base&gt;
+#include &lt;abstractions/nameservice&gt;</pre></li>
+          <li><pre><code><strong>Abstrações específicas</strong></code>
+#include &lt;abstractions/apache2-common&gt;
+#include &lt;abstractions/ssl-keys&gt;</pre></li>
+          <li><pre><code><strong>Includes locais</strong></code>
+#include "local/myperfil"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos AppArmor Relacionados</h2>
+       <p>Comandos úteis para gerenciar o AppArmor.</p>
+       <ul class="commands">
+          <li><pre><code><strong>apparmor_status</strong></code> - Status dos perfis</pre></li>
+          <li><pre><code><strong>aa-complain</strong></code> - Colocar perfil em modo complain</pre></li>
+          <li><pre><code><strong>aa-enforce</strong></code> - Colocar perfil em modo enforce</pre></li>
+          <li><pre><code><strong>aa-logprof</strong></code> - Gerar perfil baseado em logs</pre></li>
+          <li><pre><code><strong>aa-genprof</strong></code> - Gerar perfil interativamente</pre></li>
+          <li><pre><code><strong>systemctl reload apparmor</strong></code> - Recarregar perfis</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do AppArmor.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/apparmor/</strong></code> - Configuração do AppArmor</pre></li>
+          <li><pre><code><strong>/etc/apparmor.d/tunables/</strong></code> - Variáveis tunáveis</pre></li>
+          <li><pre><code><strong>/etc/apparmor.d/abstractions/</strong></code> - Abstrações comuns</pre></li>
+          <li><pre><code><strong>/var/log/syslog</strong></code> - Logs do AppArmor</pre></li>
+          <li><pre><code><strong>/sys/kernel/security/apparmor/</strong></code> - Interface do kernel</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Modos de Acesso a Arquivos</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Modo</th>
+                  <th>Símbolo</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Leitura</td>
+                  <td>r</td>
+                  <td>Permite leitura do arquivo</td>
+              </tr>
+              <tr>
+                  <td>Escrita</td>
+                  <td>w</td>
+                  <td>Permite escrita no arquivo</td>
+              </tr>
+              <tr>
+                  <td>Append</td>
+                  <td>a</td>
+                  <td>Permite append no arquivo</td>
+              </tr>
+              <tr>
+                  <td>Execução</td>
+                  <td>ix, px, ux, cx</td>
+                  <td>Diferentes modos de execução</td>
+              </tr>
+              <tr>
+                  <td>Link</td>
+                  <td>l</td>
+                  <td>Permite criação de links</td>
+              </tr>
+              <tr>
+                  <td>Lock</td>
+                  <td>k</td>
+                  <td>Permite lock de arquivo</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Modos de Execução</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Modo</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>ix (inherit)</td>
+                  <td>Herdar perfil do pai</td>
+                  <td>Binários confiáveis</td>
+              </tr>
+              <tr>
+                  <td>px (profile execute)</td>
+                  <td>Executar com perfil específico</td>
+                  <td>Binários com perfil próprio</td>
+              </tr>
+              <tr>
+                  <td>ux (unconfined execute)</td>
+                  <td>Executar sem confinamento</td>
+                  <td>Binários muito confiáveis</td>
+              </tr>
+              <tr>
+                  <td>cx (child execute)</td>
+                  <td>Executar filho com perfil</td>
+                  <td>Processos filhos</td>
+              </tr>
+              <tr>
+                  <td>Px (Profile execute clean env)</td>
+                  <td>Executar com ambiente limpo</td>
+                  <td>Segurança extra</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Perfis para Diferentes Serviços</h2>
+       <p>Exemplos de perfis para serviços comuns.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Apache2</strong></code>
+#include &lt;tunables/global&gt;
+
+/usr/sbin/apache2 flags=(complain) {
+  #include &lt;abstractions/base&gt;
+  #include &lt;abstractions/nameservice&gt;
+  
+  capability setgid,
+  capability setuid,
+  capability net_bind_service,
+  
+  /etc/apache2/** r,
+  /var/log/apache2/** w,
+  /var/run/apache2/** rw,
+  
+  network inet stream,
+  network inet6 stream,
+}</pre></li>
+          <li><pre><code><strong>Nginx</strong></code>
+#include &lt;tunables/global&gt;
+
+/usr/sbin/nginx flags=(complain) {
+  #include &lt;abstractions/base&gt;
+  #include &lt;abstractions/nameservice&gt;
+  
+  capability setgid,
+  capability setuid,
+  capability net_bind_service,
+  
+  /etc/nginx/** r,
+  /var/log/nginx/** w,
+  /var/lib/nginx/** rw,
+  
+  network inet stream,
+}</pre></li>
+          <li><pre><code><strong>MySQL</strong></code>
+#include &lt;tunables/global&gt;
+
+/usr/sbin/mysqld flags=(complain) {
+  #include &lt;abstractions/base&gt;
+  #include &lt;abstractions/nameservice&gt;
+  
+  capability dac_override,
+  capability setgid,
+  capability setuid,
+  
+  /etc/mysql/** r,
+  /var/lib/mysql/** rwk,
+  /var/log/mysql/** w,
+  
+  network inet stream,
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Perfis para Aplicações Personalizadas</h2>
+       <p>Exemplos de perfis para aplicações customizadas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Aplicação Web</strong></code>
+#include &lt;tunables/global&gt;
+
+/usr/local/bin/myapp flags=(complain) {
+  #include &lt;abstractions/base&gt;
+  #include &lt;abstractions/nameservice&gt;
+  
+  # Arquivos da aplicação
+  /usr/local/bin/myapp r,
+  /usr/local/lib/myapp/** mr,
+  
+  # Configuração
+  /etc/myapp.conf r,
+  
+  # Dados
+  /var/lib/myapp/** rw,
+  
+  # Logs
+  /var/log/myapp.log w,
+  
+  # Rede
+  network inet stream,
+  
+  # Capacidades
+  capability setuid,
+}</pre></li>
+          <li><pre><code><strong>Script Python</strong></code>
+#include &lt;tunables/global&gt;
+
+/usr/bin/python3.9 flags=(complain) {
+  #include &lt;abstractions/base&gt;
+  #include &lt;abstractions/python&gt;
+  
+  /usr/bin/python3.9 mr,
+  /usr/lib/python3.9/** mr,
+  
+  # Script específico
+  /opt/myscript.py r,
+  
+  # Dados
+  /tmp/myscript-* rw,
+  
+  # Rede
+  network inet stream,
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com perfis AppArmor.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar status</strong></code>
+# Status geral
+apparmor_status
+
+# Perfis carregados
+cat /sys/kernel/security/apparmor/profiles
+
+# Logs de negação
+grep DENIED /var/log/syslog
+journalctl | grep apparmor</pre></li>
+          <li><pre><code><strong>Problemas de sintaxe</strong></code>
+# Validar perfil
+apparmor_parser /etc/apparmor.d/usr.bin.program
+
+# Testar com parser
+apparmor_parser -Q /etc/apparmor.d/usr.bin.program
+
+# Debug detalhado
+apparmor_parser -d /etc/apparmor.d/usr.bin.program</pre></li>
+          <li><pre><code><strong>Problemas de acesso</strong></code>
+# Colocar em modo complain
+aa-complain /usr/bin/program
+
+# Gerar perfil baseado em logs
+aa-logprof
+
+# Recarregar perfis
+systemctl reload apparmor</pre></li>
+          <li><pre><code><strong>Desabilitar perfil</strong></code>
+# Desabilitar temporariamente
+aa-disable /usr/bin/program
+
+# Recarregar para aplicar
+systemctl reload apparmor
+
+# Reabilitar
+aa-enforce /usr/bin/program</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para criação de perfis AppArmor.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comece com complain mode</strong></code> - Colete logs antes de enforcement</pre></li>
+          <li><pre><code><strong>Use abstrações</strong></code> - Reutilize regras comuns</pre></li>
+          <li><pre><code><strong>Princípio do menor privilégio</strong></code> - Dê apenas o necessário</pre></li>
+          <li><pre><code><strong>Teste completamente</strong></code> - Valide todas as funcionalidades</pre></li>
+          <li><pre><code><strong>Monitore logs</strong></code> - Ajuste perfis baseado em logs</pre></li>
+          <li><pre><code><strong>Documente perfis</strong></code> - Comente regras complexas</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Perfil Completo</h2>
+       <p>Perfil AppArmor completo para um servidor web personalizado:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/apparmor.d/usr.local.bin.mywebserver - Exemplo Completo</strong></code>
+# =============================================================================
+# Perfil AppArmor para mywebserver
+# Aplicação: Servidor web personalizado
+# Autor: Administrador do Sistema
+# Data: 2024
+# =============================================================================
+
+#include <tunables/global>
+
+# ===== PERFIL PRINCIPAL =====
+/usr/local/bin/mywebserver flags=(complain) {
+  # ===== INCLUDES E ABSTRAÇÕES =====
+  # Regras básicas do sistema
+  #include <abstractions/base>
+  #include <abstractions/nameservice>
+  
+  # Abstrações para aplicações web
+  #include <abstractions/apache2-common>
+  #include <abstractions/ssl-keys>
+  #include <abstractions/php5>
+  
+  # ===== CAPACIDADES DO SISTEMA =====
+  # Capacidades necessárias
+  capability setuid,
+  capability setgid,
+  capability net_bind_service,
+  capability sys_chroot,
+  capability dac_override,
+  capability dac_read_search,
+  
+  # ===== ACESSO A ARQUIVOS DO SISTEMA =====
+  # Binário principal
+  /usr/local/bin/mywebserver mr,
+  
+  # Bibliotecas do sistema
+  /usr/lib/** rm,
+  /lib/** rm,
+  /lib64/** rm,
+  
+  # Arquivos de configuração
+  /etc/mywebserver/** r,
+  /etc/passwd r,
+  /etc/group r,
+  /etc/nsswitch.conf r,
+  /etc/hosts r,
+  /etc/resolv.conf r,
+  /etc/ssl/** r,
+  
+  # ===== DIRETÓRIOS DE DADOS =====
+  # Diretório de dados da aplicação
+  /var/lib/mywebserver/** rw,
+  /var/lib/mywebserver/lock/** rwk,
+  
+  # Cache
+  /var/cache/mywebserver/** rw,
+  
+  # ===== LOGS =====
+  # Arquivos de log
+  /var/log/mywebserver/** w,
+  /var/log/mywebserver/access.log w,
+  /var/log/mywebserver/error.log w,
+  
+  # Logs do sistema (apenas leitura)
+  /var/log/syslog r,
+  /var/log/auth.log r,
+  
+  # ===== DIRETÓRIOS TEMPORÁRIOS =====
+  # Arquivos temporários
+  /tmp/mywebserver-* rw,
+  /tmp/.mywebserver-* rw,
+  /var/tmp/mywebserver/** rw,
+  
+  # ===== ACESSO A REDE =====
+  # Regras de rede
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+  
+  # Portas específicas
+  network tcp port 80,
+  network tcp port 443,
+  network tcp port 8080,
+  
+  # ===== PROCESSOS E SINAIS =====
+  # Sinais do sistema
+  signal (receive) peer=unconfined,
+  signal (send) peer=unconfined,
+  
+  # PTY para logs interativos
+  /dev/pts/* rw,
+  
+  # ===== REGRAS ESPECÍFICAS DA APLICAÇÃO =====
+  # Upload de arquivos
+  /var/www/uploads/** rw,
+  /var/www/uploads/*.jpg rw,
+  /var/www/uploads/*.png rw,
+  /var/www/uploads/*.pdf rw,
+  
+  # Templates
+  /var/www/templates/** r,
+  /var/www/templates/*.html r,
+  /var/www/templates/*.css r,
+  
+  # Arquivos estáticos
+  /var/www/static/** r,
+  /var/www/static/*.js r,
+  /var/www/static/*.css r,
+  /var/www/static/images/** r,
+  
+  # ===== REGRAS PARA SUBPROCESSOS =====
+  # Processos filhos
+  /bin/bash ix,
+  /usr/bin/curl px,
+  /usr/bin/wget px,
+  
+  # Scripts de manutenção
+  /usr/local/bin/backup-script ix,
+  /usr/local/bin/cleanup-script ix,
+  
+  # ===== REGRAS DE MONTAGEM =====
+  # Filesystems
+  mount fstype=proc -> /proc/,
+  mount fstype=sysfs -> /sys/,
+  mount fstype=tmpfs -> /tmp/,
+  
+  # ===== REGRAS DE HARDENING =====
+  # Prevenção de execução em áreas perigosas
+  deny /etc/shadow rw,
+  deny /root/** rw,
+  deny /home/*/.* w,
+  
+  # Prevenção de execução de binários sensíveis
+  deny /bin/su mx,
+  deny /usr/bin/sudo mx,
+  
+  # ===== REGRAS DE AUDITORIA =====
+  # Auditoria para operações sensíveis
+  audit /etc/passwd w,
+  audit /etc/group w,
+  audit /var/lib/mywebserver/database.db w,
+  
+  # ===== REGRAS CONDICIONAIS =====
+  # Acesso condicional baseado em owner
+  owner /home/*/.mywebserver/** rw,
+  
+  # ===== FIM DO PERFIL =====
+}
+
+# ===== PERFIL ALTERNATIVO PARA MODO DEBUG =====
+/usr/local/bin/mywebserver-debug flags=(complain) {
+  #include <abstractions/base>
+  #include <abstractions/debug>
+  
+  /usr/local/bin/mywebserver-debug mr,
+  /tmp/debug-mywebserver-* rw,
+  
+  # Acesso amplo para debugging
+  /var/lib/mywebserver/** rw,
+  /var/log/** w,
+  
+  network,
+}
+
+# ===== VARIÁVEIS TUNABLES PERSONALIZADAS =====
+# Definidas em /etc/apparmor.d/tunables/mywebserver
+@{MYWEBSERVER_LOGDIR} = /var/log/mywebserver
+@{MYWEBSERVER_DATADIR} = /var/lib/mywebserver
+
+# ===== NOTAS =====
+#
+# Comandos úteis:
+# apparmor_parser -r /etc/apparmor.d/usr.local.bin.mywebserver  # Recarregar
+# aa-complain /usr/local/bin/mywebserver                        # Modo complain
+# aa-enforce /usr/local/bin/mywebserver                         # Modo enforce
+# aa-logprof                                                    # Ajustar perfil
+#
+# Logs: /var/log/syslog, journalctl | grep apparmor
+#
+# Sempre teste em modo complain antes de enforce!</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

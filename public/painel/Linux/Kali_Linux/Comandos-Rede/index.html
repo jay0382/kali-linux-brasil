@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Comandos de Rede | Portal Hackers Brasil</title>
+   <link rel="stylesheet" href="../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<header class="header-container">
+    <img src="../../../images/Portal.jpg" class="logo">
+    <h1>Comandos de Rede</h1>
+
+    <nav>
+        <a href="../../../index.html">Início</a> 
+        <a href="comandos.html">Comandos</a> 
+        <a href="scripts.html">Scripts</a> 
+    </nav>
+</header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O domínio dos utilitários de rede é fundamental para administração e segurança em sistemas Linux. Esta página reúne os principais comandos para diagnóstico de conectividade, configuração de interfaces wireless, análise de tráfego, auditoria de segurança e monitoramento de redes, essenciais para troubleshooting e operação em ambientes corporativos e de pentesting.</p>
+    </section>  
+
+    <section class="configuracao-interface">
+       <h2>🌐 Configuração de Interface</h2>
+         <p>Comandos para visualizar e configurar interfaces de rede</p>
+           <ul class="commands">
+              <li><pre><code><strong>ifconfig</strong></code> - Exibe as configurações de rede das interfaces, incluindo endereços IP, máscaras de sub-rede, status das interfaces e estatísticas de pacotes transmitidos/recebidos.</pre></li>
+              <li><pre><code><strong>ip a</strong></code> - Lista todas as interfaces de rede com detalhes abrangentes (endereços IPv4 e IPv6, status da interface, MTU, etc.), de forma estruturada e com suporte a cores em alguns terminais.</pre></li>
+              <li><pre><code><strong>ip route</strong></code> - Exibe a tabela de roteamento do sistema, mostrando rotas para redes específicas e a rota padrão (default via), usada para determinar o gateway através do qual o tráfego de saída é enviado.</pre></li>
+              <li><pre><code><strong>dhclient -v wlan0</strong></code> - Solicita um endereço IP via DHCP para a interface especificada (`wlan0`) e exibe detalhes do processo de concessão, incluindo requisições, respostas do servidor, lease obtido e tempo de expiração. Útil para troubleshooting de conectividade e verificação de configuração dinâmica de rede.</pre></li>
+              <li><pre><code><strong>ip link set [interface] up/down</strong></code> - Ativa ou desativa uma interface de rede.</pre></li>
+              <li><pre><code><strong>ip addr add [IP]/[mask] dev [interface]</strong></code> - Adiciona endereço IP estático à interface.</pre></li>
+           </ul>
+    </section>
+
+    <section class="comandos-iw">
+       <h2>📡 Comandos Iw (Wireless)</h2>
+         <p>Comandos específicos para interfaces wireless</p>
+           <ul class="commands">
+              <li><pre><code><strong>iw list | grep -A 20 'valid interface combinations'</strong></code> - Listar interfaces disponíveis e ver o limite de APs simultâneos suportados em cada interface.</pre></li>
+              <li><pre><code><strong>iw dev</strong></code> - Lista dispositivos wireless e interfaces associadas, mostrando estado da interface (UP/DOWN), modo de operação (managed, monitor, AP), endereço MAC, frequência/canal, largura de banda, TX/RX rates e status da conexão. Essencial para monitoramento avançado de Wi-Fi e troubleshooting.</pre></li>
+              <li><pre><code><strong>iw list</strong></code> - Exibe capacidades do hardware wireless e limitações do driver, incluindo bandas suportadas, canais disponíveis, modos de operação, taxa máxima de transmissão, tipos de criptografia e recursos de monitoramento. Útil para entender restrições do adaptador e compatibilidade com redes.</pre></li>
+              <li><pre><code><strong>iw phy</strong></code> - Exibe informações detalhadas sobre a camada física do adaptador wireless, incluindo bandas suportadas, canais, potência máxima de transmissão, taxas de dados e recursos do driver. Indicado para análise avançada de capacidades do hardware.</pre></li>
+              <li><pre><code><strong>iw dev wlan0 link</strong></code> - Mostra o estado atual da conexão da interface wireless especificada (`wlan0`), incluindo SSID conectado, BSSID, frequência, taxa de transmissão, sinal e bitrate. Importante para verificar a qualidade da conexão em tempo real.</pre></li>
+              <li><pre><code><strong>iw dev [interface] set type monitor</strong></code> - Altera o tipo da interface para modo monitor.</pre></li>
+              <li><pre><code><strong>iw dev [interface] set channel [canal] [HT20|HT40+]</strong></code> - Define canal e largura de banda.</pre></li>
+              <li><pre><code><strong>iw reg set [código]</strong></code> - Altera a região regulatória para potência máxima.</pre></li>
+           </ul>
+    </section>
+
+    <section class="comandos-iwconfig">
+       <h2>📶 Comandos Iwconfig</h2>
+         <p>Comandos para configuração de interfaces wireless</p>
+           <ul class="commands">
+              <li><pre><code><strong>iwconfig</strong></code> - Exibe e configura parâmetros das interfaces wireless, como SSID, modo (managed/ad-hoc), frequência/canal, potência de transmissão, taxa de dados, sensibilidade e status de ligação. Ainda usado para configuração rápida e diagnóstico de conectividade Wi-Fi.</pre></li>
+              <li><pre><code><strong>iwlist scan</strong></code> - Realiza varredura detalhada de redes sem fio disponíveis, mostrando SSID, BSSID, canal, qualidade do sinal, potência e tipo de criptografia. Essencial para análise de cobertura e escolha de canal em troubleshooting ou otimização de Wi-Fi.</pre></li>
+           </ul>
+    </section>
+
+    <section class="comandos-nmcli">
+       <h2>🔧 Comandos NetworkManager (nmcli)</h2>
+         <p>Comandos para gerenciamento de redes via NetworkManager</p>
+           <ul class="commands">
+              <li><pre><code><strong>nmcli device wifi list</strong></code> - Lista redes Wi-Fi visíveis usando NetworkManager, mostrando SSID, BSSID, sinal, segurança e canal. Útil em scripts e automação de gerenciamento de conexões wireless.</pre></li>
+              <li><pre><code><strong>nmcli -s -g 802-11-wireless-security.psk connection show "NOME_REDE"</strong></code> - Exibe a senha (PSK) da conexão Wi-Fi especificada à qual o dispositivo está conectado. Útil para recuperar credenciais salvas e para troubleshooting de autenticação em redes gerenciadas.</pre></li>
+              <li><pre><code><strong>nmcli device wifi show</strong></code> - Exibe informações detalhadas da rede Wi-Fi à qual o dispositivo está conectado, incluindo SSID, BSSID, frequência, segurança, força do sinal e senha (se disponível). Pode gerar QRCode para fácil compartilhamento da rede.</pre></li>
+           </ul>
+    </section>
+
+    <section class="diagnostico-rede">
+       <h2>🔍 Diagnóstico de Rede</h2>
+         <p>Comandos para verificar conectividade e diagnosticar problemas</p>
+           <ul class="commands">
+              <li><pre><code><strong>ping [endereço]</strong></code> - Verifica a conectividade de rede com um host remoto, medindo tempo de resposta (latência) e taxa de perda de pacotes. Essencial para diagnóstico de falhas de comunicação e análise de desempenho de rede.</pre></li>
+              <li><pre><code><strong>netstat</strong></code> - Exibe informações sobre conexões de rede ativas (TCP/UDP), portas abertas, tabelas de roteamento, interfaces de rede e estatísticas de tráfego. Útil para monitoramento de serviços, análise de conexões suspeitas e troubleshooting de rede.</pre></li>
+              <li><pre><code><strong>curl [URL]</strong></code> - Realiza requisições HTTP/HTTPS a um servidor, exibindo conteúdo, cabeçalhos e códigos de status. Útil para testar APIs, depurar respostas de servidores web e verificar conectividade com serviços web.</pre></li>
+              <li><pre><code><strong>curl ifconfig.me</strong></code> - Faz uma requisição HTTP ao serviço externo ifconfig.me para exibir o endereço IP público do sistema. Útil para verificar qual IP está sendo usado na internet.</pre></li>
+              <li><pre><code><strong>curl icanhazip.com</strong></code> - Similar ao comando anterior, consulta o serviço icanhazip.com para retornar o IP público da máquina. Prático para automação e scripts de verificação de rede.</pre></li>
+              <li><pre><code><strong>wget -qO- ipecho.net/plain</strong></code> - Recupera o IP público da máquina via HTTP usando wget, exibindo apenas o endereço em formato plano. Alternativa leve para scripts e monitoramento de conectividade externa.</pre></li>
+              <li><pre><code><strong>tcptraceroute [alvo] [porta]</strong></code> - Traça rota usando TCP (evita bloqueio ICMP).</pre></li>
+              <li><pre><code><strong>hping3 [alvo]</strong></code> - Ferramenta avançada para teste de rede e segurança.</pre></li>
+              <li><pre><code><strong>ncat [alvo] [porta]</strong></code> - Ferramenta de rede versátil para conexões TCP/UDP.</pre></li>
+              <li><pre><code><strong>iperf3 -c [servidor]</strong></code> - Teste de velocidade e largura de banda.</pre></li>
+              <li><pre><code><strong>arping [IP]</strong></code> - Envia requisições ARP para verificar conectividade local.</pre></li>
+           </ul>
+    </section>
+
+    <section class="seguranca-rede">
+       <h2>🛡️ Segurança e Auditoria de Rede</h2>
+         <p>Comandos para análise de segurança e auditoria de redes</p>
+           <ul class="commands">
+              <li><pre><code><strong>nmap [alvo]</strong></code> - Realiza varredura de portas e descoberta de hosts em uma rede, identificando serviços ativos, versões de software e sistemas operacionais. Ferramenta avançada para auditoria de segurança, mapeamento de rede e detecção de vulnerabilidades.</pre></li>
+              <li><pre><code><strong>tcpdump -i wlan0 -n</strong></code> - Captura e exibe pacotes de rede em tempo real na interface especificada (`wlan0`), mostrando endereços IP, portas e protocolos. Permite análise detalhada de tráfego, diagnóstico de problemas de rede e monitoramento de ataques.</pre></li>
+              <li><pre><code><strong>airmon-ng start wlan0</strong></code> - Coloca a interface wireless especificada (`wlan0`) em modo monitor, permitindo captura de pacotes, análise de tráfego e auditoria de redes Wi-Fi. Essencial para pentesting e monitoramento avançado de redes sem fio.</pre></li>
+              <li><pre><code><strong>airmon-ng stop wlan()mon</strong></code> - Desativa a interface wireless que está em modo monitor, restaurando seu estado normal de operação (managed). Usado para encerrar sessões de captura de pacotes ou ataques de teste em redes Wi-Fi.</pre></li>
+              <li><pre><code><strong>airbase-ng -a [BSSID] -c [canal] [interface]</strong></code> - Cria ponto de acesso falso.</pre></li>
+              <li><pre><code><strong>aireplay-ng --deauth [número] -a [BSSID] [interface]</strong></code> - Realiza ataque de deautenticação.</pre></li>
+              <li><pre><code><strong>aircrack-ng -w [wordlist] [arquivo.cap]</strong></code> - Quebra senhas WPA/WPA2.</pre></li>
+              <li><pre><code><strong>reaver -i [interface] -b [BSSID]</strong></code> - Ataque WPS PIN.</pre></li>
+           </ul>
+    </section>
+
+    <section class="descoberta-rede">
+       <h2>🔎 Descoberta de Rede</h2>
+         <p>Comandos para mapeamento e descoberta de dispositivos na rede</p>
+           <ul class="commands">
+              <li><pre><code><strong>netdiscover -r [IP ROTEADOR]/24</strong></code> - Descobre hosts ativos na sub-rede especificada, mapeando endereços IP e MAC. Útil para inventário de dispositivos e mapeamento de rede local.</pre></li>
+              <li><pre><code><strong>netdiscover -i [INTERFACE REDE] -r [IP ROTEADOR]/24</strong></code> - Executa a varredura usando a interface de rede indicada, permitindo direcionar a análise em máquinas com múltiplas interfaces.</pre></li>
+              <li><pre><code><strong>netdiscover -r [INTERFACE REDE] [IP ROTEADOR]/24 -c 0</strong></code> - Realiza varredura contínua, monitorando em tempo real a entrada e saída de dispositivos na rede local. Ideal para monitoramento ativo de rede.</pre></li>
+              <li><pre><code><strong>netdiscover -P</strong></code> - Ativa o modo passivo, onde o netdiscover apenas escuta o tráfego ARP sem enviar pacotes de descoberta. Útil para detecção discreta de dispositivos sem gerar tráfego na rede.</pre></li>
+              <li><pre><code><strong>netdiscover -s [IP_INICIAL-IP_FINAL]</strong></code> - Define um intervalo específico de IPs para varredura, ao invés de toda a sub-rede. Permite foco em segmentos específicos da rede.</pre></li>
+              <li><pre><code><strong>netdiscover -f</strong></code> - Exibe resultados completos incluindo vendor/manufacturer do MAC. Facilita identificação de fabricantes dos dispositivos conectados.</pre></li>
+              <li><pre><code><strong>netdiscover -n</strong></code> - Desativa a resolução de nomes (DNS) para acelerar a varredura, mostrando apenas endereços IP e MAC. Útil em redes grandes ou em varreduras rápidas.</pre></li>
+           </ul>
+    </section>
+
+    <section class="gerenciamento-servicos">
+       <h2>⚙️ Gerenciamento de Serviços</h2>
+         <p>Comandos para controle de serviços de rede</p>
+           <ul class="commands">
+              <li><pre><code><strong>systemctl restart networking</strong></code> - Reinicia os serviços de rede do sistema, recarregando todas as interfaces e aplicando novas configurações. Útil para restaurar conectividade após alterações em arquivos de configuração ou resolver problemas de rede.</pre></li>
+           </ul>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

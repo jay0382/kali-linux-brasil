@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>~/.tmux.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>~/.tmux.conf - Configuração do Tmux</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>~/.tmux.conf</code> configura o Tmux, um multiplexador de terminal que permite executar várias sessões, janelas e painéis em uma única tela. Esta configuração personaliza atalhos, aparência e comportamento do Tmux para melhor produtividade.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o .tmux.conf</h2>
+       <p>Este arquivo personaliza o comportamento do Tmux.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar o multiplexador de terminal Tmux</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - ~/.tmux.conf (diretório home do usuário)</pre></li>
+          <li><pre><code><strong>Quando é carregado</strong></code> - Quando Tmux inicia ou com reload</pre></li>
+          <li><pre><code><strong>Recarregar</strong></code> - Prefix + : source-file ~/.tmux.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Básicas</h2>
+       <p>Configurações essenciais para começar.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Prefix personalizado</strong></code>
+# Mudar prefix padrão (Ctrl+b) para Ctrl+a
+unbind C-b
+set -g prefix C-a
+bind C-a send-prefix</pre></li>
+          <li><pre><code><strong>Tempo de escape</strong></code>
+# Tempo mais rápido para comandos
+set -sg escape-time 0</pre></li>
+          <li><pre><code><strong>Base index</strong></code>
+# Começar índices em 1 (ao invés de 0)
+set -g base-index 1
+setw -g pane-base-index 1</pre></li>
+          <li><pre><code><strong>Monitor de atividade</strong></code>
+# Monitorar atividade nas janelas
+setw -g monitor-activity on
+set -g visual-activity on</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Atalhos Personalizados</h2>
+       <p>Teclas de atalho para operações comuns.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Recarregar configuração</strong></code>
+# Recarregar tmux.conf
+bind r source-file ~/.tmux.conf \; display "Reloaded!"</pre></li>
+          <li><pre><code><strong>Dividir painéis</strong></code>
+# Dividir painéis com teclas mais fáceis
+bind | split-window -h
+bind - split-window -v
+unbind '"'
+unbind %</pre></li>
+          <li><pre><code><strong>Navegação entre painéis</strong></code>
+# Navegar entre painéis com Alt+arrow
+bind -n M-Left select-pane -L
+bind -n M-Right select-pane -R
+bind -n M-Up select-pane -U
+bind -n M-Down select-pane -D</pre></li>
+          <li><pre><code><strong>Redimensionar painéis</strong></code>
+# Redimensionar com Ctrl+arrow
+bind -n C-Left resize-pane -L 5
+bind -n C-Right resize-pane -R 5
+bind -n C-Up resize-pane -U 5
+bind -n C-Down resize-pane -D 5</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Aparência e Cores</h2>
+       <p>Personalização visual do Tmux.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Cores do status bar</strong></code>
+# Cores para status bar
+set -g status-style bg=black,fg=white
+set -g status-left-style fg=green
+set -g status-right-style fg=cyan</pre></li>
+          <li><pre><code><strong>Status bar personalizado</strong></code>
+# Status bar customizado
+set -g status-left "#[fg=green]#S #[fg=white]• "
+set -g status-right "#[fg=cyan]%d/%m %H:%M"</pre></li>
+          <li><pre><code><strong>Cores dos painéis</strong></code>
+# Borda dos painéis ativos/inativos
+set -g pane-border-style fg=colour8
+set -g pane-active-border-style fg=colour4</pre></li>
+          <li><pre><code><strong>Modo mouse</strong></code>
+# Suporte a mouse
+set -g mouse on</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Janelas</h2>
+       <p>Comportamento e aparência das janelas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Renomear janelas automaticamente</strong></code>
+# Renomear janela baseado no comando atual
+set -g automatic-rename on
+set -g automatic-rename-format '#{b:pane_current_path}'</pre></li>
+          <li><pre><code><strong>Índices de janelas</strong></code>
+# Renumerar janelas quando uma é fechada
+set -g renumber-windows on</pre></li>
+          <li><pre><code><strong>Status das janelas</strong></code>
+# Formato do status das janelas
+set -g window-status-format "#I:#W#F"
+set -g window-status-current-format "#[reverse]#I:#W#F"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Plugins e Extensões</h2>
+       <p>Configuração do TPM (Tmux Plugin Manager).</p>
+       <ul class="commands">
+          <li><pre><code><strong>Instalar TPM</strong></code>
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm</pre></li>
+          <li><pre><code><strong>Lista de plugins</strong></code>
+# Lista de plugins no tmux.conf
+set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'tmux-plugins/tmux-sensible'
+set -g @plugin 'tmux-plugins/tmux-resurrect'
+set -g @plugin 'tmux-plugins/tmux-continuum'</pre></li>
+          <li><pre><code><strong>Inicializar TPM</strong></code>
+# Inicializar gerenciador de plugins
+run '~/.tmux/plugins/tpm/tpm'</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Úteis do Tmux</h2>
+       <p>Comandos para trabalhar com Tmux.</p>
+       <ul class="commands">
+          <li><pre><code><strong>tmux new -s nome</strong></code> - Nova sessão nomeada</pre></li>
+          <li><pre><code><strong>tmux attach -t nome</strong></code> - Anexar à sessão</pre></li>
+          <li><pre><code><strong>tmux ls</strong></code> - Listar sessões</pre></li>
+          <li><pre><code><strong>tmux kill-session -t nome</strong></code> - Encerrar sessão</pre></li>
+          <li><pre><code><strong>prefix + d</strong></code> - Desanexar da sessão</pre></li>
+          <li><pre><code><strong>prefix + ?</strong></code> - Lista de atalhos</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração relacionados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/tmux.conf</strong></code> - Configuração global do Tmux</pre></li>
+          <li><pre><code><strong>~/.tmux/plugins/</strong></code> - Diretório de plugins</pre></li>
+          <li><pre><code><strong>~/.local/share/tmux/</strong></code> - Dados do Tmux</pre></li>
+          <li><pre><code><strong>~/.bashrc</strong></code> - Pode iniciar Tmux automaticamente</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Atalhos Comuns do Tmux</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Atalho</th>
+                  <th>Função</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Prefix + c</td>
+                  <td>Nova janela</td>
+                  <td>Cria nova janela</td>
+              </tr>
+              <tr>
+                  <td>Prefix + n</td>
+                  <td>Próxima janela</td>
+                  <td>Vai para próxima janela</td>
+              </tr>
+              <tr>
+                  <td>Prefix + p</td>
+                  <td>Janela anterior</td>
+                  <td>Vai para janela anterior</td>
+              </tr>
+              <tr>
+                  <td>Prefix + %</td>
+                  <td>Dividir vertical</td>
+                  <td>Divide painel verticalmente</td>
+              </tr>
+              <tr>
+                  <td>Prefix + "</td>
+                  <td>Dividir horizontal</td>
+                  <td>Divide painel horizontalmente</td>
+              </tr>
+              <tr>
+                  <td>Prefix + seta</td>
+                  <td>Mover entre painéis</td>
+                  <td>Navega entre painéis</td>
+              </tr>
+              <tr>
+                  <td>Prefix + z</td>
+                  <td>Zoom painel</td>
+                  <td>Maximiza/restaura painel</td>
+              </tr>
+              <tr>
+                  <td>Prefix + d</td>
+                  <td>Desanexar</td>
+                  <td>Sai da sessão sem fechar</td>
+              </tr>
+              <tr>
+                  <td>Prefix + [</td>
+                  <td>Modo cópia</td>
+                  <td>Entra no modo de cópia</td>
+              </tr>
+              <tr>
+                  <td>Prefix + ]</td>
+                  <td>Colar</td>
+                  <td>Cola do buffer</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Variáveis de Configuração</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Variável</th>
+                  <th>Valores</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>prefix</td>
+                  <td>C-a, C-b, M-a</td>
+                  <td>Tecla prefix</td>
+              </tr>
+              <tr>
+                  <td>base-index</td>
+                  <td>0, 1</td>
+                  <td>Índice inicial das janelas</td>
+              </tr>
+              <tr>
+                  <td>pane-base-index</td>
+                  <td>0, 1</td>
+                  <td>Índice inicial dos painéis</td>
+              </tr>
+              <tr>
+                  <td>escape-time</td>
+                  <td>0-1000</td>
+                  <td>Tempo de escape em ms</td>
+              </tr>
+              <tr>
+                  <td>mouse</td>
+                  <td>on, off</td>
+                  <td>Suporte a mouse</td>
+              </tr>
+              <tr>
+                  <td>status</td>
+                  <td>on, off</td>
+                  <td>Barra de status</td>
+              </tr>
+              <tr>
+                  <td>visual-activity</td>
+                  <td>on, off</td>
+                  <td>Mostrar atividade</td>
+              </tr>
+              <tr>
+                  <td>automatic-rename</td>
+                  <td>on, off</td>
+                  <td>Renomear janelas automaticamente</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Desenvolvimento</h2>
+       <p>Otimizações para programadores.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Sessões por projeto</strong></code>
+# Atalhos para projetos específicos
+bind P command-prompt -p "Project name:" "new-session -A -s %1"</pre></li>
+          <li><pre><code><strong>Layouts predefinidos</strong></code>
+# Layout para desenvolvimento
+bind D split-window -h -c "#{pane_current_path}"\; split-window -v -c "#{pane_current_path}"\; select-pane -t 0</pre></li>
+          <li><pre><code><strong>Integração com Git</strong></code>
+# Status com branch Git
+set -g status-right "#[fg=cyan]#(cd #{pane_current_path}; git branch --show-current 2>/dev/null) | %d/%m %H:%M"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do Tmux.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup da configuração</strong></code> - Mantenha backup do arquivo</pre></li>
+          <li><pre><code><strong>Teste incremental</strong></code> - Adicione uma configuração por vez</pre></li>
+          <li><pre><code><strong>Atalhos mnemônicos</strong></code> - Use teclas que façam sentido</pre></li>
+          <li><pre><code><strong>Compatibilidade</strong></code> - Teste em diferentes sistemas</pre></li>
+          <li><pre><code><strong>Documentação</strong></code> - Comente configurações complexas</pre></li>
+          <li><pre><code><strong>Performance</strong></code> - Evite muitos plugins pesados</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do .tmux.conf para produtividade:</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.tmux.conf - Exemplo Completo</strong></code>
+# ~/.tmux.conf - Tmux configuration for productivity
+
+# ===== BASIC SETTINGS =====
+# Change prefix from Ctrl+b to Ctrl+a
+unbind C-b
+set -g prefix C-a
+bind C-a send-prefix
+
+# Faster escape time
+set -sg escape-time 0
+
+# Start window and pane numbering at 1
+set -g base-index 1
+setw -g pane-base-index 1
+
+# Renumber windows when one is closed
+set -g renumber-windows on
+
+# Mouse support
+set -g mouse on
+
+# Monitor activity
+setw -g monitor-activity on
+set -g visual-activity on
+
+# ===== KEY BINDINGS =====
+# Reload configuration
+bind r source-file ~/.tmux.conf \; display "Configuração recarregada!"
+
+# Split panes with easier keys
+bind | split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
+unbind '"'
+unbind %
+
+# Pane navigation with Alt+arrows
+bind -n M-Left select-pane -L
+bind -n M-Right select-pane -R
+bind -n M-Up select-pane -U
+bind -n M-Down select-pane -D
+
+# Resize panes with Ctrl+arrows
+bind -n C-Left resize-pane -L 5
+bind -n C-Right resize-pane -R 5
+bind -n C-Up resize-pane -U 5
+bind -n C-Down resize-pane -D 5
+
+# Quick window selection
+bind -r C-h select-window -t :-
+bind -r C-l select-window -t :+
+
+# Kill pane/window without confirmation
+bind x kill-pane
+bind X kill-window
+
+# ===== APPEARANCE =====
+# Status bar colors
+set -g status-style bg=colour234,fg=colour255
+set -g status-left-style fg=colour46
+set -g status-right-style fg=colour51
+
+# Status bar content
+set -g status-left "#[fg=colour46]#S #[fg=colour255]• "
+set -g status-right "#[fg=colour51]#(cd #{pane_current_path}; git branch --show-current 2>/dev/null) | %d/%m %H:%M"
+
+# Window status
+set -g window-status-format "#[fg=colour250]#I:#W#F"
+set -g window-status-current-format "#[fg=colour51]#I:#W#F"
+set -g window-status-separator " "
+
+# Pane borders
+set -g pane-border-style fg=colour8
+set -g pane-active-border-style fg=colour4
+
+# Message style
+set -g message-style bg=colour234,fg=colour255
+
+# ===== PLUGINS =====
+# List of plugins
+set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'tmux-plugins/tmux-sensible'
+set -g @plugin 'tmux-plugins/tmux-resurrect'
+set -g @plugin 'tmux-plugins/tmux-continuum'
+
+# Resurrect settings
+set -g @resurrect-capture-pane-contents 'on'
+set -g @resurrect-strategy-nvim 'session'
+
+# Continuum settings
+set -g @continuum-restore 'on'
+set -g @continuum-save-interval '15'
+
+# Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
+run '~/.tmux/plugins/tpm/tpm'
+
+# ===== ADVANCED SETTINGS =====
+# Set terminal colors
+set -g default-terminal "screen-256color"
+set -ga terminal-overrides ",xterm-256color:Tc"
+
+# Increase history limit
+set -g history-limit 10000
+
+# Focus events for Vim/Neovim
+set -g focus-events on
+
+# Automatic window renaming
+set -g automatic-rename on
+set -g automatic-rename-format '#{b:pane_current_path}'
+
+# Aggressive resize for slower systems
+setw -g aggressive-resize on
+
+# ===== CUSTOM SHORTCUTS =====
+# Quick project sessions
+bind P command-prompt -p "Nome do projeto:" "new-session -A -s %1"
+
+# Development layout (editor + terminal)
+bind D split-window -h -c "#{pane_current_path}"\; \
+         split-window -v -c "#{pane_current_path}"\; \
+         select-pane -t 0
+
+# Monitoring layout (multiple terminals)
+bind M split-window -v -c "#{pane_current_path}"\; \
+         split-window -h -c "#{pane_current_path}"\; \
+         split-window -h -c "#{pane_current_path}"\; \
+         select-pane -t 0
+
+# Quick file manager
+bind F new-window -n "ranger" "ranger"
+
+# System monitoring
+bind S new-window -n "htop" "htop"
+
+# ===== COPY MODE ENHANCEMENTS =====
+# Use vim keybindings in copy mode
+setw -g mode-keys vi
+
+# Copy to system clipboard
+bind -T copy-mode-vi v send -X begin-selection
+bind -T copy-mode-vi y send -X copy-pipe-and-cancel 'xclip -in -selection clipboard'
+bind -T copy-mode-vi MouseDragEnd1Pane send -X copy-pipe-and-cancel 'xclip -in -selection clipboard'
+
+# ===== SESSION MANAGEMENT =====
+# Quick session switcher
+bind s choose-tree -Zw
+
+# Save session manually
+bind S run-shell '~/.tmux/plugins/tmux-resurrect/scripts/save.sh'
+
+# ===== PERFORMANCE =====
+# Disable unused features for better performance
+# set -g visual-bell off
+# set -g bell-action none
+
+# ===== SECURITY =====
+# Secure session (optional)
+# set -g lock-command "vlock"</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Usando ADB no Kali Linux — Portal Hackers Brasil</title>
+  <meta name="description" content="Tutorial completo sobre como instalar e usar o ADB no Kali Linux para depuração e testes com dispositivos Android.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🔧 Usando ADB no Kali Linux</h1>
+</header>
+
+<div class="container">
+  <p><strong>ADB (Android Debug Bridge)</strong> é uma ferramenta poderosa que permite a comunicação entre um dispositivo Android e um computador via terminal. É muito usada em desenvolvimento, testes, forense digital e cibersegurança.</p>
+
+  <hr>
+<section id="instalando">
+  <h2>✅ Instalando o ADB no Kali Linux</h2>
+  <pre><code><strong>sudo apt update
+sudo apt install android-tools-adb android-tools-fastboot -y</strong></code></pre>
+
+  <h2>✅ Passo 2: Verificando a instalação</h2>
+  <pre><code><strong>adb version</strong></code></pre>
+  <p>Você deve ver algo como:</p>
+  <pre><code><strong>Android Debug Bridge version 1.0.xx</strong></code></pre>
+
+  <h2>✅ Passo 3: Ativar a Depuração USB no Android</h2>
+  <ol>
+    <li>Abra <strong>Configurações &gt; Sobre o telefone</strong></li>
+    <li>Toque <strong>7 vezes</strong> em <strong>Número da versão</strong> para ativar o modo desenvolvedor</li>
+    <li>Vá em <strong>Opções do desenvolvedor</strong> e ative <strong>Depuração USB</strong></li>
+  </ol>
+
+  <h2>✅ Passo 4: Conectar o Dispositivo</h2>
+  <p>Com o celular conectado via USB, execute:</p>
+  <pre><code><strong>adb devices</strong></code></pre>
+  <p>Saída esperada:</p>
+  <pre><code><strong>List of devices attached
+0123456789ABCDEF	device</strong></code></pre>
+</section>
+
+<section id="Comandos">
+   <h2>📚 Comandos Úteis do ADB</h2>
+<ul class="commands">
+   <li><pre><code><strong>adb devices</strong></code> → Lista os dispositivos conectados</pre></li>
+   <li><pre><code><strong>adb shell</strong></code> → Abre um terminal dentro do Android</pre></li>
+   <li><pre><code><strong>adb pull /sdcard/DCIM foto.jpg</strong></code> → Transfere arquivos do Android para o Kali</pre></li>
+   <li><pre><code><strong>adb push arquivo.txt /sdcard/</strong></code> → Transfere arquivos do Kali para o Android</pre></li>
+   <li><pre><code><strong>adb install meuapp.apk</strong></code> → Instala um APK no Android</pre></li>
+   <li><pre><code><strong>adb uninstall com.exemplo.app</strong></code> → Remove um app</pre></li>
+   <li><pre><code><strong>adb logcat</strong></code> → Exibe os logs do sistema Android</pre></li>
+   <li><pre><code><strong>adb reboot</strong></code> → Reinicia o dispositivo</pre></li>
+</ul>  
+</section>
+
+<section id="Adb_por_WIFI">
+ <h2>📡 Usando o ADB por Wi-Fi</h2>
+  <p>Você pode usar o ADB sem cabo USB:</p>
+  <ol>
+    <li>Conecte via USB e execute:</li>
+    <pre><code><strong>adb tcpip 5555</strong></code></pre>
+    <li>Descubra o IP do celular (por exemplo: 192.168.0.102)</li>
+    <li>Conecte ao dispositivo:</li>
+    <pre><code><strong>adb connect 192.168.0.102:5555</strong></code></pre>
+  </ol>
+  <p>Agora você pode remover o cabo USB e continuar o controle via rede.</p
+</section>
+
+  <p><strong>📌 Dica final:</strong> Você pode usar <code><strong>adb shell</strong></code> para executar comandos diretamente no Android, como <code><strong>pm list packages</strong></code>, <code><strong>getprop</strong></code> e muitos outros que ajudam na auditoria e análise forense.</p>
+</div>
+  <footer>
+    <p><small>&copy; 2025 Portal Hackers Brasil — Todos os direitos reservados.</small></p>
+  </footer>
+
+</body>
+</html>

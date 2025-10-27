@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/shadow - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/shadow - Senhas dos Usuários</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/shadow</code> é um dos arquivos mais sensíveis do sistema Linux. Ele armazena as senhas criptografadas dos usuários e informações relacionadas à política de senhas. Por questões de segurança, este arquivo só pode ser lido pelo usuário root.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o /etc/shadow</h2>
+       <p>Este arquivo armazena senhas criptografadas e políticas de segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Armazenar senhas criptografadas dos usuários</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/shadow</pre></li>
+          <pre><code><strong>Permissões</strong></code> - Apenas root pode ler (640 ou 400)</pre></li>
+          <li><pre><code><strong>Segurança</strong></code> - Separa senhas do arquivo público /etc/passwd</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Estrutura dos Campos</h2>
+       <p>Cada linha contém 9 campos separados por dois pontos (:).</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato Completo</strong></code> - username:password:lastchg:min:max:warn:inactive:expire:reserved</pre></li>
+          <li><pre><code><strong>Campo 1 - username</strong></code> - Nome do usuário (deve match com /etc/passwd)</pre></li>
+          <li><pre><code><strong>Campo 2 - password</strong></code> - Senha criptografada ou indicadores especiais</pre></li>
+          <li><pre><code><strong>Campo 3 - lastchg</strong></code> - Data da última alteração (dias desde 1/1/1970)</pre></li>
+          <li><pre><code><strong>Campo 4 - min</strong></code> - Dias mínimos entre alterações</pre></li>
+          <li><pre><code><strong>Campo 5 - max</strong></code> - Dias máximos de validade da senha</pre></li>
+          <li><pre><code><strong>Campo 6 - warn</strong></code> - Dias de aviso antes de expirar</pre></li>
+          <li><pre><code><strong>Campo 7 - inactive</strong></code> - Dias de inatividade após expiração</pre></li>
+          <li><pre><code><strong>Campo 8 - expire</strong></code> - Data de expiração da conta</pre></li>
+          <li><pre><code><strong>Campo 9 - reserved</strong></code> - Reservado para uso futuro</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos Práticos</h2>
+       <p>Linhas típicas encontradas no arquivo /etc/shadow.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Usuário com senha</strong></code>
+root:$6$rounds=656000$V5a9...:19179:0:99999:7:::</pre></li>
+          <li><pre><code><strong>Usuário sem senha (login direto)</strong></code>
+kali:!:19179:0:99999:7:::</pre></li>
+          <li><pre><code><strong>Conta bloqueada</strong></code>
+www-data:*:19179:0:99999:7:::</pre></li>
+          <li><pre><code><strong>Conta expirada</strong></code>
+john:!!:19179:0:99999:7:::</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Formatos de Senha</h2>
+       <p>Diferentes formatos e indicadores no campo password.</p>
+       <ul class="commands">
+          <li><pre><code><strong>SHA-512</strong></code> - $6$rounds=... (criptografia forte)</pre></li>
+          <li><pre><code><strong>SHA-256</strong></code> - $5$rounds=... (criptografia média)</pre></li>
+          <li><pre><code><strong>MD5</strong></code> - $1$... (criptografia fraca, obsoleta)</pre></li>
+          <li><pre><code><strong>DES</strong></code> - Sem $ (muito fraca, não usar)</pre></li>
+          <li><pre><code><strong>!</strong></code> - Conta bloqueada</pre></li>
+          <li><pre><code><strong>*</strong></code> - Conta desativada</pre></li>
+          <li><pre><code><strong>vazio</strong></code> - Sem senha (login direto)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Gerenciar Senhas</h2>
+       <p>Comandos seguros para trabalhar com senhas de usuários.</p>
+       <ul class="commands">
+          <li><pre><code><strong>sudo cat /etc/shadow</strong></code> - Visualizar arquivo (apenas root)</pre></li>
+          <li><pre><code><strong>sudo passwd username</strong></code> - Alterar senha de usuário</pre></li>
+          <li><pre><code><strong>sudo chage -l username</strong></code> - Ver política de senha</pre></li>
+          <li><pre><code><strong>sudo chage username</strong></code> - Modificar política de senha</pre></li>
+          <li><pre><code><strong>sudo usermod -L username</strong></code> - Bloquear conta</pre></li>
+          <li><pre><code><strong>sudo usermod -U username</strong></code> - Desbloquear conta</pre></li>
+          <li><pre><code><strong>sudo passwd -l username</strong></code> - Travar senha</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Políticas de Senha com chage</h2>
+       <p>Configuração de políticas de expiração e segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Ver política atual</strong></code>
+sudo chage -l kali</pre></li>
+          <li><pre><code><strong>Definir expiração</strong></code>
+sudo chage -M 90 kali</pre></li>
+          <li><pre><code><strong>Forçar alteração</strong></code>
+sudo chage -d 0 kali</pre></li>
+          <li><pre><code><strong>Configurar aviso</strong></code>
+sudo chage -W 7 kali</pre></li>
+          <li><pre><code><strong>Definir inatividade</strong></code>
+sudo chage -I 30 kali</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos que trabalham com autenticação e senhas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/passwd</strong></code> - Informações básicas dos usuários</pre></li>
+          <li><pre><code><strong>/etc/login.defs</strong></code> - Configurações padrão de login</pre></li>
+          <li><pre><code><strong>/etc/pam.d/</strong></code> - Módulos PAM (autenticação)</pre></li>
+          <li><pre><code><strong>/etc/security/</strong></code> - Configurações de segurança</pre></li>
+          <li><pre><code><strong>/etc/default/passwd</strong></code> - Configurações do comando passwd</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Campos do /etc/shadow</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Campo</th>
+                  <th>Descrição</th>
+                  <th>Valor Vazio</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>username</td>
+                  <td>Nome do usuário</td>
+                  <td>-</td>
+              </tr>
+              <tr>
+                  <td>password</td>
+                  <td>Senha criptografada</td>
+                  <td>! ou * (bloqueado)</td>
+              </tr>
+              <tr>
+                  <td>lastchg</td>
+                  <td>Última alteração (dias)</td>
+                  <td>0 (deve alterar)</td>
+              </tr>
+              <tr>
+                  <td>min</td>
+                  <td>Dias mínimos entre mudanças</td>
+                  <td>0 (sem mínimo)</td>
+              </tr>
+              <tr>
+                  <td>max</td>
+                  <td>Dias máximos de validade</td>
+                  <td>99999 (nunca expira)</td>
+              </tr>
+              <tr>
+                  <td>warn</td>
+                  <td>Dias de aviso prévio</td>
+                  <td>0 (sem aviso)</td>
+              </tr>
+              <tr>
+                  <td>inactive</td>
+                  <td>Dias de inatividade p/expiração</td>
+                  <td>-1 (desativado)</td>
+              </tr>
+              <tr>
+                  <td>expire</td>
+                  <td>Data de expiração da conta</td>
+                  <td>vazio (nunca)</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Indicadores do Campo Password</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Indicador</th>
+                  <th>Significado</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>$6$...</td>
+                  <td>SHA-512 (recomendado)</td>
+                  <td>Sistemas modernos</td>
+              </tr>
+              <tr>
+                  <td>$5$...</td>
+                  <td>SHA-256</td>
+                  <td>Sistemas legados</td>
+              </tr>
+              <tr>
+                  <td>$1$...</td>
+                  <td>MD5 (inseguro)</td>
+                  <td>Não usar</td>
+              </tr>
+              <tr>
+                  <td>!</td>
+                  <td>Conta bloqueada</td>
+                  <td>Senha inválida</td>
+              </tr>
+              <tr>
+                  <td>*</td>
+                  <td>Conta desativada</td>
+                  <td>Serviços do sistema</td>
+              </tr>
+              <tr>
+                  <td>vazio</td>
+                  <td>Sem senha</td>
+                  <td>Login automático</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Segurança e Auditoria</h2>
+       <p>Comandos para verificar segurança das senhas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar contas sem senha</strong></code>
+sudo awk -F: '($2 == "") {print $1}' /etc/shadow</pre></li>
+          <li><pre><code><strong>Contas bloqueadas</strong></code>
+sudo awk -F: '($2 ~ /^[!*]/) {print $1}' /etc/shadow</pre></li>
+          <li><pre><code><strong>Política de senhas</strong></code>
+sudo grep "^PASS" /etc/login.defs</pre></li>
+          <li><pre><code><strong>Força da criptografia</strong></code>
+sudo authconfig --test | grep hashing</pre></li>
+          <li><pre><code><strong>Última alteração</strong></code>
+sudo chage -l root</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas de Segurança</h2>
+       <p>Recomendações importantes para segurança do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Permissões corretas</strong></code> - shadow deve ser 640 (root:shadow)</pre></li>
+          <li><pre><code><strong>Use SHA-512</strong></code> - Para criptografia forte</pre></li>
+          <li><pre><code><strong>Política de expiração</strong></code> - Defina max para 90 dias</pre></li>
+          <li><pre><code><strong>Bloqueie contas do sistema</strong></code> - Use * ou !</pre></li>
+          <li><pre><code><strong>Audite regularmente</strong></code> - Verifique contas sem senha</pre></li>
+          <li><pre><code><strong>Não edite manualmente</strong></code> - Use comandos oficiais</pre></li>
+          <li><pre><code><strong>Backup seguro</strong></code> - Mantenha backup criptografado</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Trecho completo do arquivo /etc/shadow em um sistema seguro:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/shadow - Exemplo Completo</strong></code>
+root:$6$rounds=656000$V5a9p3rS7d8f1g2h...:19179:0:90:7:30::
+daemon:*:19179:0:99999:7:::
+bin:*:19179:0:99999:7:::
+sys:*:19179:0:99999:7:::
+sync:*:19179:0:99999:7:::
+games:*:19179:0:99999:7:::
+man:*:19179:0:99999:7:::
+lp:*:19179:0:99999:7:::
+mail:*:19179:0:99999:7:::
+news:*:19179:0:99999:7:::
+uucp:*:19179:0:99999:7:::
+proxy:*:19179:0:99999:7:::
+www-data:*:19179:0:99999:7:::
+backup:*:19179:0:99999:7:::
+list:*:19179:0:99999:7:::
+irc:*:19179:0:99999:7:::
+gnats:*:19179:0:99999:7:::
+nobody:*:19179:0:99999:7:::
+systemd-timesync:!:19179:0:99999:7:::
+messagebus:!:19179:0:99999:7:::
+kali:$6$rounds=656000$J3k8l2m9n0p1q2r3...:19179:0:90:7:30:19475
+john:$6$rounds=656000$S4t5u6v7w8x9y0z1...:19179:0:60:5:15::
+mysql:!:19179:0:99999:7:::
+postgres:!:19179:0:99999:7:::
+guest:!!:19179:0:99999:7:::</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

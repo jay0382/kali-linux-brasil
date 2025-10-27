@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/ssh/ssh_config - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/ssh/ssh_config - Configuração do Cliente SSH</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/ssh/ssh_config</code> contém configurações padrão para o cliente SSH em sistemas Linux. Ele define opções de conexão, autenticação, criptografia e comportamento do cliente SSH para todas as conexões realizadas a partir do sistema.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o ssh_config</h2>
+       <p>Arquivo de configuração global do cliente SSH que aplica configurações padrão para todas as conexões SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar comportamento do cliente SSH</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/ssh/ssh_config</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Chave-Valor, com seções Host</pre></li>
+          <li><pre><code><strong>Alternativas</strong></code> - ~/.ssh/config (usuário)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo ssh_config.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato</strong></code> - Chave Valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Seções Host</strong></code> - Host nome-padrão</pre></li>
+          <li><pre><code><strong>Valores múltiplos</strong></code> - Valores separados por espaço</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - Port 22</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Conexão</h2>
+       <p>Opções relacionadas à estabelecimento de conexão.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Porta padrão</strong></code>
+Port 22</pre></li>
+          <li><pre><code><strong>Endereço de bind</strong></code>
+BindAddress 192.168.1.100</pre></li>
+          <li><pre><code><strong>Timeout de conexão</strong></code>
+ConnectTimeout 30</pre></li>
+          <li><pre><code><strong>Tentativas de conexão</strong></code>
+ConnectionAttempts 3</pre></li>
+          <li><pre><code><strong>Keepalive</strong></code>
+ServerAliveInterval 60
+ServerAliveCountMax 3</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Autenticação</h2>
+       <p>Opções relacionadas à autenticação do usuário.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Métodos de auth</strong></code>
+PreferredAuthentications publickey,password</pre></li>
+          <li><pre><code><strong>Chaves públicas</strong></code>
+IdentityFile ~/.ssh/id_rsa
+IdentityFile ~/.ssh/id_ed25519</pre></li>
+          <li><pre><code><strong>Agent forwarding</strong></code>
+ForwardAgent yes</pre></li>
+          <li><pre><code><strong>Password authentication</strong></code>
+PasswordAuthentication yes</pre></li>
+          <li><pre><code><strong>Keyboard interactive</strong></code>
+KbdInteractiveAuthentication yes</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Opções relacionadas à segurança e criptografia.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Algoritmos de host</strong></code>
+HostKeyAlgorithms ecdsa-sha2-nistp256</pre></li>
+          <li><pre><code><strong>Ciphers</strong></code>
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com</pre></li>
+          <li><pre><code><strong>MAC algorithms</strong></code>
+MACs hmac-sha2-512-etm@openssh.com</pre></li>
+          <li><pre><code><strong>Verificação de host</strong></code>
+StrictHostKeyChecking ask
+CheckHostIP yes</pre></li>
+          <li><pre><code><strong>Known hosts</strong></code>
+UserKnownHostsFile ~/.ssh/known_hosts</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Tunelamento</h2>
+       <p>Opções para forwarding e tunelamento.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Local forwarding</strong></code>
+LocalForward 8080 localhost:80</pre></li>
+          <li><pre><code><strong>Remote forwarding</strong></code>
+RemoteForward 2222 localhost:22</pre></li>
+          <li><pre><code><strong>Dynamic forwarding</strong></code>
+DynamicForward 1080</pre></li>
+          <li><pre><code><strong>X11 forwarding</strong></code>
+ForwardX11 yes
+ForwardX11Trusted yes</pre></li>
+          <li><pre><code><strong>Gateway ports</strong></code>
+GatewayPorts no</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Performance</h2>
+       <p>Otimizações para melhor desempenho.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Compressão</strong></code>
+Compression yes
+CompressionLevel 6</pre></li>
+          <li><pre><code><strong>ControlMaster</strong></code>
+ControlMaster auto
+ControlPath ~/.ssh/control:%h:%p:%r
+ControlPersist 10m</pre></li>
+          <li><pre><code><strong>TCP KeepAlive</strong></code>
+TCPKeepAlive yes</pre></li>
+          <li><pre><code><strong>Batch mode</strong></code>
+BatchMode no</pre></li>
+          <li><pre><code><strong>Hash known hosts</strong></code>
+HashKnownHosts yes</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos SSH Relacionados</h2>
+       <p>Comandos úteis para trabalhar com SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>ssh user@host</strong></code> - Conexão básica</pre></li>
+          <li><pre><code><strong>ssh -p porta user@host</strong></code> - Porta customizada</pre></li>
+          <li><pre><code><strong>ssh -i chave user@host</strong></code> - Chave específica</pre></li>
+          <li><pre><code><strong>ssh -v user@host</strong></code> - Modo verbose</pre></li>
+          <li><pre><code><strong>ssh -L local:remote user@host</strong></code> - Local forwarding</pre></li>
+          <li><pre><code><strong>ssh -R remote:local user@host</strong></code> - Remote forwarding</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/ssh/sshd_config</strong></code> - Servidor SSH</pre></li>
+          <li><pre><code><strong>~/.ssh/config</strong></code> - Configuração do usuário</pre></li>
+          <li><pre><code><strong>~/.ssh/known_hosts</strong></code> - Hosts conhecidos</pre></li>
+          <li><pre><code><strong>~/.ssh/authorized_keys</strong></code> - Chaves autorizadas</pre></li>
+          <li><pre><code><strong>/etc/ssh/ssh_host_*</strong></code> - Chaves do host</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Algoritmos de Criptografia</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tipo</th>
+                  <th>Algoritmos Recomendados</th>
+                  <th>Segurança</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Ciphers</td>
+                  <td>chacha20-poly1305, aes256-gcm</td>
+                  <td>Alta</td>
+              </tr>
+              <tr>
+                  <td>Kex</td>
+                  <td>curve25519-sha256, ecdh-sha2-nistp521</td>
+                  <td>Alta</td>
+              </tr>
+              <tr>
+                  <td>MAC</td>
+                  <td>hmac-sha2-512, hmac-sha2-256</td>
+                  <td>Alta</td>
+              </tr>
+              <tr>
+                  <td>HostKey</td>
+                  <td>ed25519, ecdsa-sha2-nistp384</td>
+                  <td>Alta</td>
+              </tr>
+              <tr>
+                  <td>Legacy</td>
+                  <td>aes256-cbc, hmac-sha1</td>
+                  <td>Baixa</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Opções de Host Matching</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Padrão</th>
+                  <th>Exemplo</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Host nome</td>
+                  <td>Host webserver</td>
+                  <td>Host específico</td>
+              </tr>
+              <tr>
+                  <td>Host *</td>
+                  <td>Host *</td>
+                  <td>Todos os hosts</td>
+              </tr>
+              <tr>
+                  <td>Host *.domínio</td>
+                  <td>Host *.example.com</td>
+                  <td>Domínio específico</td>
+              </tr>
+              <tr>
+                  <td>Host 192.168.*</td>
+                  <td>Host 192.168.*</td>
+                  <td>Rede específica</td>
+              </tr>
+              <tr>
+                  <td>Host ????</td>
+                  <td>Host host?</td>
+                  <td>Curinga único caractere</td>
+              </tr>
+              <tr>
+                  <td>Negation !</td>
+                  <td>Host * !exclude</td>
+                  <td>Exceção</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes casos de uso.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Conexão Segura Corporativa</strong></code>
+# Configurações corporativas seguras
+Host *
+    # Autenticação
+    PreferredAuthentications publickey
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+    
+    # Criptografia
+    Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com
+    MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
+    KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org
+    
+    # Segurança
+    StrictHostKeyChecking yes
+    CheckHostIP yes
+    HashKnownHosts yes
+    
+    # Performance
+    Compression yes
+    ControlMaster auto
+    ControlPersist 10m</pre></li>
+          <li><pre><code><strong>Desenvolvimento Local</strong></code>
+# Configurações para desenvolvimento
+Host dev-*
+    User developer
+    IdentityFile ~/.ssh/dev_key
+    Port 2222
+    ForwardAgent yes
+    LocalForward 3306 localhost:3306
+    LocalForward 5432 localhost:5432
+    
+Host localhost
+    User vagrant
+    IdentityFile ~/.ssh/vagrant
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null</pre></li>
+          <li><pre><code><strong>Gateway e Jump Hosts</strong></code>
+# Configuração para acesso através de jump host
+Host bastion
+    HostName bastion.company.com
+    User myuser
+    IdentityFile ~/.ssh/bastion_key
+    
+Host internal-*
+    ProxyJump bastion
+    User admin
+    IdentityFile ~/.ssh/internal_key
+    
+Host *.internal.company.com
+    ProxyCommand ssh bastion -W %h:%p
+    User admin</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com conexões SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Conexão recusada</strong></code>
+# Verificar porta e servidor
+ssh -v user@host
+ssh -p 2222 user@host
+
+# Testar conectividade
+telnet host 22
+nc -v host 22</pre></li>
+          <li><pre><code><strong>Problemas de autenticação</strong></code>
+# Verificar permissões de chave
+chmod 600 ~/.ssh/id_rsa
+
+# Testar com password
+ssh -o PreferredAuthentications=password user@host
+
+# Debug detalhado
+ssh -vvv user@host</pre></li>
+          <li><pre><code><strong>Host key changed</strong></code>
+# Remover host do known_hosts
+ssh-keygen -R hostname
+
+# Ou editar manualmente
+nano ~/.ssh/known_hosts</pre></li>
+          <li><pre><code><strong>Problemas de forwarding</strong></code>
+# Verificar se forwarding está habilitado no servidor
+grep AllowTcpForwarding /etc/ssh/sshd_config
+
+# Testar com verbose
+ssh -v -L 8080:localhost:80 user@host</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração segura do SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use chaves criptográficas modernas</strong></code> - Ed25519, ECDSA</pre></li>
+          <li><pre><code><strong>Desabilite métodos inseguros</strong></code> - Password auth em produção</pre></li>
+          <li><pre><code><strong>Use algoritmos strong</strong></code> - ChaCha20, AES-GCM</pre></li>
+          <li><pre><code><strong>Configure timeouts</strong></code> - ServerAliveInterval</pre></li>
+          <li><pre><code><strong>Use Host sections</strong></code> - Configurações específicas</pre></li>
+          <li><pre><code><strong>Monitore conexões</strong></code> - Logs de autenticação</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do ssh_config para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/ssh/ssh_config - Exemplo Completo</strong></code>
+# /etc/ssh/ssh_config
+# Configuração global do cliente SSH
+#
+# Este arquivo fornece configurações padrão para todas as conexões SSH
+# do sistema. Configurações por usuário em ~/.ssh/config têm precedência.
+
+# ===== CONFIGURAÇÕES GLOBAIS =====
+# Configurações aplicadas a todos os hosts
+Host *
+    # ===== CONEXÃO =====
+    # Porta padrão
+    Port 22
+    
+    # Timeout de conexão (segundos)
+    ConnectTimeout 30
+    
+    # Tentativas de conexão
+    ConnectionAttempts 3
+    
+    # Keepalive
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    TCPKeepAlive yes
+    
+    # ===== AUTENTICAÇÃO =====
+    # Métodos preferidos (ordem de tentativa)
+    PreferredAuthentications publickey,keyboard-interactive,password
+    
+    # Arquivos de identidade
+    IdentityFile ~/.ssh/id_ed25519
+    IdentityFile ~/.ssh/id_ecdsa
+    IdentityFile ~/.ssh/id_rsa
+    IdentityFile ~/.ssh/id_dsa
+    
+    # Configurações de auth
+    PasswordAuthentication yes
+    KbdInteractiveAuthentication yes
+    ChallengeResponseAuthentication yes
+    GSSAPIAuthentication yes
+    GSSAPIDelegateCredentials no
+    
+    # Agent forwarding
+    ForwardAgent no
+    
+    # ===== SEGURANÇA =====
+    # Verificação de host key
+    StrictHostKeyChecking ask
+    CheckHostIP yes
+    
+    # Arquivo de hosts conhecidos
+    UserKnownHostsFile ~/.ssh/known_hosts
+    
+    # Hash de known hosts
+    HashKnownHosts yes
+    
+    # Algoritmos de criptografia (ordem de preferência)
+    Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+    
+    # Algoritmos de KEX
+    KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group-exchange-sha256
+    
+    # Algoritmos de MAC
+    MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160
+    
+    # Algoritmos de host key
+    HostKeyAlgorithms ssh-ed25519-cert-v01@openssh.com,ssh-rsa-cert-v01@openssh.com,ssh-ed25519,ssh-rsa,ecdsa-sha2-nistp521-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp521,ecdsa-sha2-nistp384,ecdsa-sha2-nistp256
+    
+    # ===== PERFORMANCE =====
+    # Compressão
+    Compression yes
+    CompressionLevel 6
+    
+    # Multiplexação
+    ControlMaster auto
+    ControlPath ~/.ssh/control:%h:%p:%r
+    ControlPersist 10m
+    
+    # Batch mode (para scripts)
+    BatchMode no
+    
+    # ===== LOGGING =====
+    # Nível de log
+    LogLevel INFO
+    
+    # ===== TUNELAMENTO =====
+    # X11 forwarding
+    ForwardX11 no
+    ForwardX11Trusted no
+    
+    # Gateway ports
+    GatewayPorts no
+
+# ===== CONFIGURAÇÕES ESPECÍFICAS POR HOST =====
+
+# Servidores internos da empresa
+Host *.internal.company.com
+    User admin
+    Port 2222
+    IdentityFile ~/.ssh/company_key
+    StrictHostKeyChecking yes
+    
+# Servidores de produção
+Host prod-*
+    User deploy
+    IdentityFile ~/.ssh/prod_key
+    ServerAliveInterval 10
+    ServerAliveCountMax 12
+    
+# Servidores de desenvolvimento
+Host dev-*
+    User developer
+    IdentityFile ~/.ssh/dev_key
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+    ForwardAgent yes
+    
+# Bastion host
+Host bastion
+    HostName bastion.company.com
+    User jumper
+    IdentityFile ~/.ssh/bastion_key
+    ControlMaster yes
+    ControlPersist 1h
+    
+# Acesso através de bastion
+Host *.secure.company.com
+    ProxyJump bastion
+    User admin
+    IdentityFile ~/.ssh/secure_key
+    
+# Servidores AWS
+Host *.compute.amazonaws.com
+    User ec2-user
+    IdentityFile ~/.ssh/aws_key
+    
+# Servidores Azure
+Host *.cloudapp.azure.com
+    User azureuser
+    IdentityFile ~/.ssh/azure_key
+    
+# Conexões locais para Vagrant
+Host 127.0.0.1 localhost
+    User vagrant
+    Port 2222
+    IdentityFile ~/.ssh/vagrant
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+    
+# ===== CONFIGURAÇÕES DE REDE =====
+# Para redes não confiáveis (cafés, aeroportos)
+Host * !*.company.com !*.internal.com
+    # Segurança extra em redes públicas
+    Ciphers aes256-gcm@openssh.com,aes128-gcm@openssh.com
+    MACs hmac-sha2-512-etm@openssh.com
+    # Não reutilizar conexões
+    ControlMaster no
+    
+# ===== ALIAS ÚTEIS =====
+# Alias para servidores comuns
+Host db1
+    HostName database1.internal.company.com
+    User dba
+
+Host web1
+    HostName webserver1.internal.company.com
+    User www-data
+
+Host lb1
+    HostName loadbalancer1.internal.company.com
+    User admin
+
+# ===== NOTAS =====
+# - Configurações do usuário em ~/.ssh/config sobrepõem este arquivo
+# - Sempre verifique permissões: chmod 600 ~/.ssh/*
+# - Para debug use: ssh -vvv user@host
+# - Recarregue configurações: não necessário, lido a cada conexão
+# - Consulte: man ssh_config para todas as opções</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

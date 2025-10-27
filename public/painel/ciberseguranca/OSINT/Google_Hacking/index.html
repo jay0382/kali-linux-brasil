@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <title>Google Hacking e Dorks Avançados</title>
+</head>
+<body>
+    <div class="header">
+        <h1>Google Hacking e Google Dorks Avançados</h1>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2>🔎 O que é Google Hacking?</h2>
+            <p>É o uso avançado do Google Search para encontrar <strong>informações sensíveis</strong> ou <strong>vulnerabilidades expostas</strong> em sites e servidores, utilizando comandos chamados de <strong>Google Dorks</strong>. Hackers éticos usam isso para identificar falhas. Hackers maliciosos usam para explorar.</p>
+        </div>
+
+        <div class="section">
+            <h2>💻 Sintaxe Avançada – Comandos Google Dorks Profundos</h2>
+            <table>
+                <tr>
+                    <th>Dork</th>
+                    <th>O que faz</th>
+                </tr>
+                <tr>
+                    <td><code>site:</code></td>
+                    <td>Restringe a busca a um domínio específico. Ex: <code>site:gov.br</code></td>
+                </tr>
+                <tr>
+                    <td><code>inurl:</code></td>
+                    <td>Busca por uma string específica na URL. Ex: <code>inurl:login.php</code></td>
+                </tr>
+                <tr>
+                    <td><code>intitle:</code></td>
+                    <td>Busca por títulos específicos. Ex: <code>intitle:"Index of"</code></td>
+                </tr>
+                <tr>
+                    <td><code>filetype:</code></td>
+                    <td>Busca arquivos com extensão específica. Ex: <code>filetype:pdf</code></td>
+                </tr>
+                <tr>
+                    <td><code>intext:</code></td>
+                    <td>Busca por termos no conteúdo da página. Ex: <code>intext:"senha"</code></td>
+                </tr>
+                <tr>
+                    <td><code>cache:</code></td>
+                    <td>Exibe a versão em cache da página.</td>
+                </tr>
+                <tr>
+                    <td><code>ext:</code></td>
+                    <td>Mesmo que <code>filetype:</code>.</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>🧨 Exemplos Avançados para Uso Real</h2>
+            <p><strong>Busca de Câmeras IP Desprotegidas:</strong></p>
+            <pre><code>inurl:/view.shtml</code></pre>
+
+            <p><strong>Arquivos de Backup Expostos:</strong></p>
+            <pre><code>intitle:"index of" "backup" OR ".bak" OR ".sql"</code></pre>
+
+            <p><strong>Painéis de Login Admin:</strong></p>
+            <pre><code>inurl:admin intitle:login</code></pre>
+
+            <p><strong>Documentos com senhas:</strong></p>
+            <pre><code>filetype:txt intext:"senha" OR "password"</code></pre>
+
+            <p><strong>Sites com erro de SQL visível:</strong></p>
+            <pre><code>inurl:".php?id=" intext:"mysql_fetch"</code></pre>
+        </div>
+
+        <div class="section">
+            <h2>⚠️ Filtros e Combinações Ninja (Avançado de Verdade)</h2>
+            <p><strong>Combinar múltiplos dorks:</strong></p>
+            <pre><code>site:gov.br inurl:login filetype:asp</code></pre>
+
+            <p><strong>Excluir resultados:</strong></p>
+            <pre><code>intitle:"index of" "backup" -github.com</code></pre>
+
+            <p><strong>Busca de Câmeras Web Inseguras por Marca:</strong></p>
+            <pre><code>intitle:"IP Camera" inurl:view.shtml</code></pre>
+
+            <p><strong>Encontrar Routers expostos:</strong></p>
+            <pre><code>inurl:8080 intitle:"Router Configuration"</code></pre>
+
+            <p><strong>Emails expostos em sites:</strong></p>
+            <pre><code>intext:"@gmail.com" site:br</code></pre>
+
+            <p><strong>Planilhas públicas com dados:</strong></p>
+            <pre><code>filetype:xls site:br intext:"senha"</code></pre>
+        </div>
+        
+        <div class="section">
+            <h2>💣 Dorks Ultra-Avançadas e Críticas (Para Fins Educacionais)</h2>
+
+            <p><strong>Variáveis de ambiente expostas (.env):</strong></p> 
+            <pre><code>filetype:env intext:DB_PASSWORD | intext:AWS_SECRET_ACCESS_KEY | intext:API_SECRET | intext:MAIL_PASSWORD</code></pre>
+ 
+            <p><strong>Logs com senhas e erros expostos:</strong></p>
+            <pre><code>filetype:log inurl:"/logs/" intext:"password" OR intext:"error"</code></pre>
+
+            <p><strong>Arquivos SQL/ZIP com banco de dados:</strong></p>
+            <pre><code>intitle:"index of" (db.sql | dump.sql | site_backup.zip)</code></pre>
+
+            <p><strong>Emails pessoais expostos (excluindo redes sociais):</strong></p>
+            <pre><code>intext:"@gmail.com" -site:facebook.com -site:linkedin.com</code></pre>
+
+            <p><strong>Painéis administrativos comuns:</strong></p>
+            <pre><code>inurl:admin/login | inurl:cpanel | inurl:dashboard intitle:"Admin"</code></pre>
+
+            <p><strong>Amazon S3 Buckets públicos:</strong></p>
+            <pre><code>site:http://s3.amazonaws.com intitle:"index of" "bucket"</code></pre>
+
+            <p><strong>Arquivos públicos no OneDrive:</strong></p>
+            <pre><code>site:onedrive.live.com "shared by"</code></pre>
+        
+            <p><strong>Documentos com senhas e e-mails:</strong></p>
+            <pre><code>filetype:doc "senha" intext:@gmail.com | @hotmail.com | @yahoo.com</code></pre>
+
+            <p><strong>PDFs, TXT e DOC com CPF e RG:</strong></p>
+            <pre><code>filetype:pdf | filetype:txt | filetype:doc intext:"CPF" AND intext:"RG" numrange:00000000000-99999999999</code></pre>
+
+            <p><strong>Planilhas com CPF, RG e telefone:</strong></p>
+            <pre><code>filetype:xls intext:"CPF" AND intext:"RG" AND "telefone" numrange:00000000000-99999999999</code></pre>
+        </div> 
+       
+        <div class="section">
+            <h2>🖨 Dorks para Impressoras Expostas</h2>
+
+            <p><em>Essa consulta retorna interfaces de impressoras que estão expostas na internet. Em muitos casos, é possível visualizar status do dispositivo, histórico de impressão e, se mal configuradas, até comandos remotos.</em></p>
+        
+            <p><strong>Interface de impressoras HP (web panel):</strong></p>
+            <pre><code>inurl:"hp/device/InternalPage/Index?id=HP.Device"</code></pre>
+
+            <p><strong>Interface padrão de impressoras (genérica):</strong></p>
+            <pre><code>inurl:printer/main.html</code></pre>
+        </div>
+
+        <div class="section">
+            <h2>🏛 Vazamento de Documentos Oficiais e Repositórios</h2>
+
+            <p><strong>Documentos confidenciais em sites governamentais:</strong></p>
+            <pre><code>intitle:confidencial (filetype:doc | filetype:docx | filetype:pdf | filetype:xls | filetype:csv) site:.gov.br</code></pre>
+            <p><em>Busca arquivos que possivelmente contêm conteúdo sigiloso ou interno publicado em domínios governamentais.</em></p>
+
+            <p><strong>Repositórios Git públicos indexados em sites brasileiros:</strong></p>
+            <pre><code>intitle:"index of" intext:.git site:com.br</code></pre>
+            <p><em>Revela diretórios onde `.git` está acessível, podendo expor todo o código-fonte, histórico de commits e senhas hardcoded.</em></p>
+        </div>
+
+        <div class="section">
+            <h2>🕵️ Onde usar isso?</h2>
+            <p>- Encontrar vazamentos de dados sensíveis.</p>
+            <p>- Analisar infraestrutura web de alvos (teste de penetração).</p>
+            <p>- Estudo de comportamento de administradores (erros comuns).</p>
+            <p>- Identificar pontos de entrada para exploração.</p>
+        </div>
+
+        <div class="section">
+            <h2>🌍 Bases de Dados com Dorks Avançados</h2>
+            <p><a href="https://www.exploit-db.com/google-hacking-database" target="_blank">Google Hacking Database</a></p>
+            <p><a href="https://www.hackers-arise.com/post/advanced-google-hacking" target="_blank">Advanced Google Hacking</a></p>
+        </div>
+
+        <div class="section">
+            <h2>🧠 Desafio pra você evoluir:</h2>
+            <p>Pesquise em <code>site:br</code> e encontre:</p>
+            <ul style="color:white;">
+                <li>Um site com <strong>admin login exposto</strong>.</li>
+                <li>Um diretório com arquivos <strong>.sql visíveis</strong>.</li>
+                <li>Um site com possível <strong>vulnerabilidade de injeção SQL</strong>.</li>
+            </ul>
+            <p>Fazendo isso, você já estará treinando <strong>OSINT + Reconhecimento inicial</strong> de um pentest real.</p>
+        </div>
+    </div>
+
+    <footer>
+         <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

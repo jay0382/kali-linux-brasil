@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>etc/ Arquivos de Configuração</h1>
+
+    <nav>
+        <a href="../../../../index.html">Início</a>
+        <a href="comandos.html">Comandos</a>
+        <a href="scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <h2>Dominando a Configuração do Sistema</h2>
+       <p>Arquivos de configuração são o coração da personalização e administração em sistemas Linux. Eles determinam <strong>como o sistema opera</strong>, quais serviços são executados, como a rede se comporta e quais permissões os usuários possuem.</p>
+       
+       <p>No Kali Linux, entender esses arquivos é essencial para:</p>
+       <ul>
+          <li>Otimizar o ambiente para testes de segurança</li>
+          <li>Personalizar ferramentas de pentesting</li>
+          <li>Solucionar problemas de configuração</li>
+          <li>Automatizar tarefas repetitivas</li>
+          <li>Manter a segurança do sistema</li>
+       </ul>
+ 
+       <p>O diretório padrão dos arquivos de configuração no Kali Linux é <code><strong>/etc</code><strong>.</p>
+
+       <div class="dica-importante">
+          <h3>⚠️ Boas Práticas</h3>
+          <p>Sempre faça backup antes de modificar arquivos de configuração. Use <code>visudo</code> para editar o sudoers e verifique os logs após mudanças significativas.</p>
+       </div>
+    </section>
+
+    <section class="alias">
+       <h2>Sistema e Kernel</h2>
+       <p>Arquivos que controlam o comportamento global do sistema e parâmetros do kernel.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/hosts.html"><code><strong>/etc/hosts</strong></a></code> - associa nomes a IPs localmente (ex: 127.0.0.1 localhost)</pre></li>
+          <li><pre><a href="detalhes/fstab.html"><code><strong>/etc/fstab</strong></a></code> - pontos de montagem persistentes de discos e partições</pre></li>
+          <li><pre><a href="detalhes/hostname.html"><code><strong>/etc/hostname</strong></a></code> - nome do host da máquina</pre></li>
+          <li><pre><a href="detalhes/issue.html"><code><strong>/etc/issue</strong></a></code> - mensagem exibida no login do sistema</pre></li>
+          <li><pre><a href="detalhes/sysctl.html"><code><strong>/etc/sysctl.conf</strong></a></code> - parâmetros do kernel em tempo de execução</pre></li>
+          <li><pre><a href="detalhes/modules.html"><code><strong>/etc/modules</strong></a></code> - módulos do kernel carregados na inicialização</pre></li>
+          <li><pre><a href="detalhes/localtime.html"><code><strong>/etc/localtime</strong></a></code> - fuso horário do sistema</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Usuários e Grupos</h2>
+       <p>Arquivos que gerenciam contas de usuário, grupos e permissões do sistema.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/passwd.html"><code><strong>/etc/passwd</strong></a></code> - informações de usuários do sistema</pre></li>
+          <li><pre><a href="detalhes/shadow.html"><code><strong>/etc/shadow</strong></a></code> - hashes de senha dos usuários</pre></li>
+          <li><pre><a href="detalhes/group.html"><code><strong>/etc/group</strong></a></code> - definições de grupos do sistema</pre></li>
+          <li><pre><a href="detalhes/gshadow.html"><code><strong>/etc/gshadow</strong></a></code> - senhas e administradores de grupos</pre></li>
+          <li><pre><a href="detalhes/login.html"><code><strong>/etc/login.defs</strong></a></code> - configurações padrão para criação de usuários</pre></li>
+          <li><pre><a href="detalhes/pam.html"><code><strong>/etc/pam.d/</strong></a></code> - configurações PAM (Pluggable Authentication Modules)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Shell e Ambiente</h2>
+       <p>Configurações que afetam shells e ambientes por usuário ou globalmente.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/bashrc.html"><code><strong>~/.bashrc</strong></a></code> - aliases, funções e variáveis para sessões interativas bash</pre></li>
+          <li><pre><a href="detalhes/profile.html"><code><strong>~/.profile</strong></a></code> - inicialização de sessão de login (PATH, variáveis)</pre></li>
+          <li><pre><a href="detalhes/bash_profile.html"><code><strong>~/.bash_profile</strong></a></code> - alternativa ao .profile para login shells</pre></li>
+          <li><pre><a href="detalhes/environment.html"><code><strong>/etc/environment</strong></a></code> - variáveis de ambiente globais (formato KEY=value)</pre></li>
+          <li><pre><a href="detalhes/bash_logout.html"><code><strong>~/.bash_logout</strong></a></code> - comandos executados no logout do shell</pre></li>
+          <li><pre><a href="detalhes/inputrc.html"><code><strong>~/.inputrc</strong></a></code> - configurações do readline (teclas de atalho)</pre></li>
+          <li><pre><a href="detalhes/tmux.html"><code><strong>~/.tmux.conf</strong></a></code> - configurações do terminal multiplexer Tmux</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Pacotes e Repositórios</h2>
+       <p>Onde o sistema aponta para obter e atualizar software.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/sources.html"><code><strong>/etc/apt/sources.list</strong></a></code> - repositórios APT principais</pre></li>
+          <li><pre><a href="detalhes/sources_d.html"><code><strong>/etc/apt/sources.list.d/</strong></a></code> - repositórios APT adicionais</pre></li>
+          <li><pre><a href="detalhes/apt_conf.html"><code><strong>/etc/apt/apt.conf.d/</strong></a></code> - configurações APT (proxy, políticas, caches)</pre></li>
+          <li><pre><a href="detalhes/dpkg.html"><code><strong>/etc/dpkg/dpkg.cfg</strong></a></code> - configurações do gerenciador de pacotes DPKG</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Serviços e Daemons</h2>
+       <p>Configurações do systemd, scripts init e unidades de serviço.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/systemd_service.html"><code><strong>/etc/systemd/system/*.service</strong></a></code> - unidades systemd customizadas</pre></li>
+          <li><pre><a href="detalhes/systemd_system.html"><code><strong>/lib/systemd/system/*.service</strong></a></code> - unidades instaladas por pacotes</pre></li>
+          <li><pre><a href="detalhes/default.html"><code><strong>/etc/default/*</strong></a></code> - variáveis padrão para scripts de inicialização</pre></li>
+          <li><pre><a href="detalhes/ssh_config.html"><code><strong>/etc/ssh/ssh_config</strong></a></code> - configuração do cliente SSH</pre></li>
+          <li><pre><a href="detalhes/sshd_config.html"><code><strong>/etc/ssh/sshd_config</strong></a></code> - configuração do servidor SSH</pre></li>
+          <li><pre><a href="detalhes/apache2.html"><code><strong>/etc/apache2/apache2.conf</strong></a></code> - configuração principal do Apache</pre></li>
+          <li><pre><a href="detalhes/nginx.html"><code><strong>/etc/nginx/nginx.conf</strong></a></code> - configuração principal do Nginx</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Segurança e Autenticação</h2>
+       <p>Arquivos que controlam acesso, sudo, autenticação e chaves.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/sudoers.html"><code><strong>/etc/sudoers</strong></a></code> - regras sudo (editar com visudo!)</pre></li>
+          <li><pre><a href="detalhes/ssh_keys.html"><code><strong>~/.ssh/authorized_keys</strong></a></code> - chaves públicas autorizadas para login sem senha</pre></li>
+          <li><pre><a href="detalhes/ssh_config_user.html"><code><strong>~/.ssh/config</strong></a></code> - configuração do cliente SSH por usuário</pre></li>
+          <li><pre><a href="detalhes/fail2ban.html"><code><strong>/etc/fail2ban/jail.conf</strong></a></code> - configuração do Fail2Ban</pre></li>
+          <li><pre><a href="detalhes/apparmor.html"><code><strong>/etc/apparmor.d/</strong></a></code> - perfis do AppArmor</pre></li>
+          <li><pre><a href="detalhes/auditd.html"><code><strong>/etc/audit/auditd.conf</strong></a></code> - configuração do sistema de auditoria</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Logs e Monitoramento</h2>
+       <p>Configurações de logging, rotação e monitoramento do sistema.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/rsyslog.html"><code><strong>/etc/rsyslog.conf</strong></a></code> - configuração do sistema de logs</pre></li>
+          <li><pre><a href="detalhes/logrotate.html"><code><strong>/etc/logrotate.conf</strong></a></code> - regras de rotação de logs</pre></li>
+          <li><pre><a href="detalhes/journald.html"><code><strong>/etc/systemd/journald.conf</strong></a></code> - configuração do journald</pre></li>
+          <li><pre><a href="detalhes/audit.html"><code><strong>/etc/audit/auditd.conf</strong></a></code> - configuração do auditd</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Rede Básica</h2>
+       <p>Arquivos que definem interfaces, DNS, DHCP e gerenciadores de rede.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/interfaces.html"><code><strong>/etc/network/interfaces</strong></a></code> - configuração tradicional de interfaces (ifup/ifdown)</pre></li>
+          <li><pre><a href="detalhes/networkmanager.html"><code><strong>/etc/NetworkManager/NetworkManager.conf</strong></a></code> - configurações do NetworkManager</pre></li>
+          <li><pre><a href="detalhes/resolv.html"><code><strong>/etc/resolv.conf</strong></a></code> - servidores DNS (geralmente gerado automaticamente)</pre></li>
+          <li><pre><a href="detalhes/dhclient.html"><code><strong>/etc/dhcp/dhclient.conf</strong></a></code> - configuração do cliente DHCP</pre></li>
+          <li><pre><a href="detalhes/nsswitch.html"><code><strong>/etc/nsswitch.conf</strong></a></code> - ordem de resolução de nomes (hosts, serviços)</pre></li>
+          <li><pre><a href="detalhes/host_conf.html"><code><strong>/etc/host.conf</strong></a></code> - configurações de resolução de host</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Rede Avançada e Firewall</h2>
+       <p>Ferramentas de filtragem e encaminhamento relevantes para administração.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/iptables.html"><code><strong>/etc/iptables/rules.v4</strong></a></code> - regras iptables persistentes</pre></li>
+          <li><pre><a href="detalhes/nftables.html"><code><strong>/etc/nftables.conf</strong></a></code> - regras nftables (sintaxe moderna)</pre></li>
+          <li><pre><a href="detalhes/proxychains.html"><code><strong>/etc/proxychains.conf</strong></a></code> - configuração do proxychains</pre></li>
+          <li><pre><a href="detalhes/wireguard.html"><code><strong>/etc/wireguard/wg0.conf</strong></a></code> - configuração do VPN WireGuard</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Rede Sem Fio</h2>
+       <p>Configurações de wpa_supplicant, hostapd e conexões sem fio.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/wpa_supplicant.html"><code><strong>/etc/wpa_supplicant/wpa_supplicant.conf</strong></a></code> - redes WPA/WPA2 gerenciadas</pre></li>
+          <li><pre><a href="detalhes/hostapd_conf.html"><code><strong>/etc/hostapd/hostapd.conf</strong></a></code> - configuração de pontos de acesso</pre></li>
+          <li><pre><a href="detalhes/dnsmasq.html"><code><strong>/etc/dnsmasq.conf</strong></a></code> - servidor DNS e DHCP para redes locais</pre></li> 
+          <li><pre><a href="detalhes/network_manager_wifi.html"><code><strong>/etc/NetworkManager/system-connections/</strong></a></code> - conexões Wi-Fi salvas</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Agendadores e Jobs</h2>
+       <p>Cron, at e systemd timers para tarefas agendadas.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/crontab.html"><code><strong>/etc/crontab</strong></a></code> - crontab do sistema</pre></li>
+          <li><pre><a href="detalhes/cron_d.html"><code><strong>/etc/cron.d/</strong></a></code> - tarefas cron adicionais</pre></li>
+          <li><pre><a href="detalhes/cron_daily.html"><code><strong>/etc/cron.daily/</strong></a></code> - scripts executados diariamente</pre></li>
+          <li><pre><a href="detalhes/cron_hourly.html"><code><strong>/etc/cron.hourly/</strong></a></code> - scripts executados horariamente</pre></li>
+          <li><pre><a href="detalhes/anacrontab.html"><code><strong>/etc/anacrontab</strong></a></code> - tarefas para sistemas que não ficam sempre ligados</pre></li>
+          <li><pre><a href="detalhes/systemd_timer.html"><code><strong>/etc/systemd/system/*.timer</strong></a></code> - timers do systemd</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Desenvolvimento</h2>
+       <p>Arquivos de configuração para ferramentas de desenvolvimento.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/gitconfig.html"><code><strong>~/.gitconfig</strong></a></code> - configurações do Git</pre></li>
+          <li><pre><a href="detalhes/vimrc.html"><code><strong>~/.vimrc</strong></a></code> - configurações do editor Vim</pre></li>
+          <li><pre><a href="detalhes/gdbinit.html"><code><strong>~/.gdbinit</strong></a></code> - configurações do debugger GDB</pre></li>
+          <li><pre><a href="detalhes/pythonrc.html"><code><strong>~/.pythonrc</strong></a></code> - configurações do Python</pre></li>
+          <li><pre><a href="detalhes/npmrc.html"><code><strong>~/.npmrc</strong></a></code> - configurações do Node Package Manager</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Banco de Dados</h2>
+       <p>Configurações de servidores de banco de dados.</p>
+       <ul class="commands">
+          <li><pre><a href="detalhes/mysql_conf.html"><code><strong>/etc/mysql/my.cnf</strong></a></code> - configuração do MySQL/MariaDB</pre></li>
+          <li><pre><a href="detalhes/postgresql_conf.html"><code><strong>/etc/postgresql/*/postgresql.conf</strong></a></code> - configuração do PostgreSQL</pre></li>
+          <li><pre><a href="detalhes/redis.html"><code><strong>/etc/redis/redis.conf</strong></a></code> - configuração do Redis</pre></li>
+          <li><pre><a href="detalhes/mongod.html"><code><strong>/etc/mongod.conf</strong></a></code> - configuração do MongoDB</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Resumo por Categorias</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Categoria</th>
+                  <th>Arquivos-chave</th>
+                  <th>Quantidade</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Sistema e Kernel</td>
+                  <td>/etc/hosts, /etc/fstab, /etc/sysctl.conf</td>
+                  <td>7 arquivos</td>
+              </tr>
+              <tr>
+                  <td>Usuários e Grupos</td>
+                  <td>/etc/passwd, /etc/shadow, /etc/sudoers</td>
+                  <td>6 arquivos</td>
+              </tr>
+              <tr>
+                  <td>Shell e Ambiente</td>
+                  <td>~/.bashrc, ~/.profile, /etc/environment</td>
+                  <td>7 arquivos</td>
+              </tr>
+              <tr>
+                  <td>Rede</td>
+                  <td>/etc/network/interfaces, /etc/resolv.conf</td>
+                  <td>6 arquivos</td>
+              </tr>
+              <tr>
+                  <td>Pacotes</td>
+                  <td>/etc/apt/sources.list, /etc/apt/apt.conf.d/</td>
+                  <td>4 arquivos</td>
+              </tr>
+              <tr>
+                  <td>Serviços</td>
+                  <td>/etc/systemd/system/, serviços diversos</td>
+                  <td>7 arquivos</td>
+              </tr>
+              <tr>
+                  <td>Segurança</td>
+                  <td>/etc/ssh/sshd_config, /etc/fail2ban, /etc/audit</td>
+                  <td>6 arquivos</td>
+              </tr>
+              <tr>
+                  <td>Logs</td>
+                  <td>/etc/rsyslog.conf, /etc/logrotate.conf</td>
+                  <td>4 arquivos</td>
+              </tr>
+              <tr>
+                  <td>Rede Avançada</td>
+                  <td>/etc/iptables, /etc/nftables.conf</td>
+                  <td>4 arquivos</td>
+              </tr>
+              <tr>
+                  <td>Wireless</td>
+                  <td>/etc/wpa_supplicant, /etc/hostapd</td>
+                  <td>3 arquivos</td>
+              </tr>
+              <tr>
+                  <td>Agendamento</td>
+                  <td>/etc/crontab, /etc/cron.d/, systemd timers</td>
+                  <td>6 arquivos</td>
+              </tr>
+              <tr>
+                  <td>Desenvolvimento</td>
+                  <td>~/.gitconfig, ~/.vimrc, ~/.gdbinit</td>
+                  <td>5 arquivos</td>
+              </tr>
+              <tr>
+                  <td>Banco de Dados</td>
+                  <td>/etc/mysql, /etc/postgresql, /etc/redis</td>
+                  <td>4 arquivos</td>
+              </tr>
+              <tr>
+                  <td><strong>Total Geral</strong></td>
+                  <td colspan="2"><strong>69 arquivos de configuração</strong></td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="proximos-passos">
+       <h2>Próximos Passos</h2>
+       <p>Agora que você conhece os principais arquivos de configuração, explore cada um clicando nos links acima para:</p>
+       <ul>
+          <li>Entender a sintaxe e estrutura de cada arquivo</li>
+          <li>Ver exemplos práticos de uso</li>
+          <li>Aprender comandos relacionados</li>
+          <li>Conhecer boas práticas de configuração</li>
+          <li>Evitar erros comuns</li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/modules - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/modules - Módulos do Kernel</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/modules</code> é usado para especificar quais módulos do kernel Linux devem ser carregados durante o processo de inicialização do sistema. Módulos do kernel são pedaços de código que podem ser carregados e descarregados sob demanda, estendendo a funcionalidade do kernel sem a necessidade de reinicializar o sistema.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o /etc/modules</h2>
+       <p>Este arquivo controla o carregamento automático de módulos durante o boot.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Carregar módulos do kernel na inicialização</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/modules</pre></li>
+          <li><pre><code><strong>Quando é processado</strong></code> - Durante o boot do sistema</pre></li>
+          <li><pre><code><strong>Alternativas</strong></code> - /etc/modules-load.d/*.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação simples e direta para carregar módulos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato</strong></code> - Um módulo por linha</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - Linhas começando com #</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - module_name</pre></li>
+          <li><pre><code><strong>Com parâmetros</strong></code> - module_name param1=value1 param2=value2</pre></li>
+          <li><pre><code><strong>Exemplo com comentário</strong></code> - # Módulo de virtualização
+kvm_intel</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Módulos Comuns</h2>
+       <p>Módulos frequentemente carregados em sistemas Linux.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Virtualização</strong></code> - kvm, kvm_intel, kvm_amd</pre></li>
+          <li><pre><code><strong>Sistema de arquivos</strong></code> - nfs, cifs, fuse</pre></li>
+          <li><pre><code><strong>Rede</strong></code> - tun, tap, bridge</pre></li>
+          <li><pre><code><strong>Hardware</strong></code> - lp, parport, ppdev</pre></li>
+          <li><pre><code><strong>USB</strong></code> - usb-storage, ftdi_sio</pre></li>
+          <li><pre><code><strong>Segurança</strong></code> - aufs, overlay</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos Práticos</h2>
+       <p>Configurações para diferentes cenários de uso.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Configuração Básica</strong></code>
+# Módulos essenciais
+lp
+rtc
+# Virtualização
+kvm
+kvm_intel</pre></li>
+          <li><pre><code><strong>Para Servidor</strong></code>
+# Sistemas de arquivos de rede
+nfs
+cifs
+# Bridge network
+bridge</pre></li>
+          <li><pre><code><strong>Desenvolvimento</strong></code>
+# Containers
+overlay
+br_netfilter
+# Virtualização
+vboxdrv
+vboxnetflt</pre></li>
+          <li><pre><code><strong>Com Parâmetros</strong></code>
+# Módulo com parâmetros específicos
+e1000e InterruptThrottleRate=3000
+# Outro exemplo
+usb_storage delay_use=30</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Gerenciamento de Módulos</h2>
+       <p>Comandos essenciais para trabalhar com módulos do kernel.</p>
+       <ul class="commands">
+          <li><pre><code><strong>lsmod</strong></code> - Lista módulos carregados</pre></li>
+          <li><pre><code><strong>modprobe modulo</strong></code> - Carrega um módulo</pre></li>
+          <li><pre><code><strong>modprobe -r modulo</strong></code> - Remove um módulo</pre></li>
+          <li><pre><code><strong>modinfo modulo</strong></code> - Mostra informações do módulo</pre></li>
+          <li><pre><code><strong>depmod</strong></code> - Gera dependências de módulos</pre></li>
+          <li><pre><code><strong>insmod /caminho/modulo.ko</strong></code> - Carrega módulo manualmente</pre></li>
+          <li><pre><code><strong>rmmod modulo</strong></code> - Remove módulo manualmente</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos e Diretórios Relacionados</h2>
+       <p>Outros locais importantes para configuração de módulos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/modules-load.d/</strong></code> - Configurações de módulos (systemd)</pre></li>
+          <li><pre><code><strong>/etc/modprobe.d/</strong></code> - Configurações do modprobe</pre></li>
+          <li><pre><code><strong>/lib/modules/$(uname -r)/</strong></code> - Módulos do kernel</pre></li>
+          <li><pre><code><strong>/proc/modules</strong></code> - Módulos atualmente carregados</pre></li>
+          <li><pre><code><strong>/sys/module/</strong></code> - Informações dos módulos carregados</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Módulos para Kali Linux</h2>
+       <p>Módulos úteis especificamente para testes de segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Wireless</strong></code> - cfg80211, mac80211, rt2800usb</pre></li>
+          <li><pre><code><strong>USB to Ethernet</strong></code> - r8152, ax88179_178a</pre></li>
+          <li><pre><code><strong>Virtualização</strong></code> - vboxdrv, vboxnetflt, vboxpci</pre></li>
+          <li><pre><code><strong>Containers</strong></code> - overlay, br_netfilter, nf_tables</pre></li>
+          <li><pre><code><strong>Filesystems</strong></code> - fuse, nfs, cifs</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Módulos de Rede Comuns</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Módulo</th>
+                  <th>Descrição</th>
+                  <th>Uso Típico</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>tun</td>
+                  <td>Dispositivos de rede TUN/TAP</td>
+                  <td>VPNs, virtualização</td>
+              </tr>
+              <tr>
+                  <td>bridge</td>
+                  <td>Bridge de rede</td>
+                  <td>Virtualização, containers</td>
+              </tr>
+              <tr>
+                  <td>8021q</td>
+                  <td>VLAN IEEE 802.1Q</td>
+                  <td>Redes virtuais</td>
+              </tr>
+              <tr>
+                  <td>bonding</td>
+                  <td>Agregação de links</td>
+                  <td>Redundância, performance</td>
+              </tr>
+              <tr>
+                  <td>nf_tables</td>
+                  <td>Framework de firewall</td>
+                  <td>Netfilter moderno</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Módulos de Hardware</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Módulo</th>
+                  <th>Descrição</th>
+                  <th>Dispositivo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>usb-storage</td>
+                  <td>Armazenamento USB</td>
+                  <td>Pendrives, HDs externos</td>
+              </tr>
+              <tr>
+                  <td>uhci_hcd</td>
+                  <td>Controlador USB UHCI</td>
+                  <td>Portas USB 1.1</td>
+              </tr>
+              <tr>
+                  <td>ehci_hcd</td>
+                  <td>Controlador USB EHCI</td>
+                  <td>Portas USB 2.0</td>
+              </tr>
+              <tr>
+                  <td>xhci_hcd</td>
+                  <td>Controlador USB xHCI</td>
+                  <td>Portas USB 3.0</td>
+              </tr>
+              <tr>
+                  <td>bluetooth</td>
+                  <td>Suporte Bluetooth</td>
+                  <td>Adaptadores Bluetooth</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Sistema Moderno (modules-load.d)</h2>
+       <p>No systemd, o diretório modules-load.d é a abordagem preferida.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Arquivo de exemplo</strong></code> - /etc/modules-load.d/virtualization.conf
+# Carregar módulos de virtualização
+kvm
+kvm_intel
+vboxdrv</pre></li>
+          <li><pre><code><strong>Verificar módulos carregados</strong></code>
+lsmod | grep kvm</pre></li>
+          <li><pre><code><strong>Forçar carregamento</strong></code>
+sudo modprobe kvm_intel</pre></li>
+          <li><pre><code><strong>Debug</strong></code>
+systemctl status systemd-modules-load</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configuração com Parâmetros</h2>
+       <p>Usando /etc/modprobe.d/ para parâmetros de módulos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Arquivo de configuração</strong></code> - /etc/modprobe.d/network.conf
+# Parâmetros para módulo de rede
+options e1000e InterruptThrottleRate=3000
+# Blacklist de módulo
+blacklist nouveau</pre></li>
+          <li><pre><code><strong>Alternativas</strong></code> - /etc/modprobe.d/blacklist.conf
+# Módulos a serem ignorados
+blacklist floppy
+blacklist pcspkr</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Comandos para diagnosticar problemas com módulos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar se módulo existe</strong></code>
+modinfo nome_do_modulo</pre></li>
+          <li><pre><code><strong>Ver dependências</strong></code>
+modprobe --show-depends modulo</pre></li>
+          <li><pre><code><strong>Logs do systemd</strong></code>
+journalctl -u systemd-modules-load</pre></li>
+          <li><pre><code><strong>Módulos não carregados</strong></code>
+dmesg | grep -i module</pre></li>
+          <li><pre><code><strong>Recarregar dependências</strong></code>
+sudo depmod -a</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para gerenciar módulos do kernel.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use modules-load.d</strong></code> - Prefira sobre /etc/modules</pre></li>
+          <li><pre><code><strong>Teste antes</strong></code> - Carregue manualmente antes de adicionar</pre></li>
+          <li><pre><code><strong>Documente</strong></code> - Use comentários para explicar cada módulo</pre></li>
+          <li><pre><code><strong>Módulos mínimos</strong></code> - Carregue apenas o necessário</pre></li>
+          <li><pre><code><strong>Blacklist</strong></code> - Use blacklist para módulos problemáticos</pre></li>
+          <li><pre><code><strong>Backup</strong></code> - Mantenha backup das configurações</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa para sistema de testes de segurança:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/modules-load.d/kali.conf</strong></code>
+# Módulos para testes de segurança
+# Wireless
+cfg80211
+mac80211
+# USB Ethernet
+r8152
+ax88179_178a
+# Virtualização
+kvm
+kvm_intel
+# Containers
+overlay
+br_netfilter
+# Filesystems
+fuse
+nfs</pre></li>
+          <li><pre><code><strong>/etc/modprobe.d/kali-options.conf</strong></code>
+# Opções para módulos específicos
+options usb_storage delay_use=1
+# Blacklist de módulos problemáticos
+blacklist nouveau
+blacklist pcspkr</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

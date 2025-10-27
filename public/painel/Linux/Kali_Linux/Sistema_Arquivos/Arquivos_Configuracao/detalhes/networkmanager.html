@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/NetworkManager/NetworkManager.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/NetworkManager/NetworkManager.conf</h1>
+    <h1>Configuração do NetworkManager</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/NetworkManager/NetworkManager.conf</code> é o arquivo de configuração principal do NetworkManager, o serviço de gerenciamento de rede padrão em muitas distribuições Linux modernas. Ele controla o comportamento global do NetworkManager e seus plugins.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o NetworkManager.conf</h2>
+       <p>Arquivo de configuração principal do NetworkManager que define comportamento global e políticas de gerenciamento de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar o Network Manager</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/NetworkManager/NetworkManager.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Seções INI com chaves=valor</pre></li>
+          <li><pre><code><strong>Recarregar</strong></code> - systemctl reload NetworkManager</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo NetworkManager.conf.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Seções</strong></code> - [seção]</pre></li>
+          <li><pre><code><strong>Diretivas</strong></code> - chave=valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Booleanos</strong></code> - true, false</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - [main] plugins=keyfile</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Seção [main]</h2>
+       <p>Configurações principais do NetworkManager.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Plugins</strong></code>
+plugins=keyfile,ifupdown,ibft</pre></li>
+          <li><pre><code><strong>DNS</strong></code>
+dns=dnsmasq
+dns=none
+dns=default</pre></li>
+          <li><pre><code><strong>DHCP</strong></code>
+dhcp=internal
+dhcp=dhclient</pre></li>
+          <li><pre><code><strong>Autoconnect</strong></code>
+no-auto-default=*
+no-auto-default=00:11:22:33:44:55</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de DHCP</h2>
+       <p>Controle do cliente DHCP.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backend DHCP</strong></code>
+[main]
+dhcp=internal</pre></li>
+          <li><pre><code><strong>DHCP com timeout</strong></code>
+[main]
+dhcp=dhclient
+dhcp-timeout=30</pre></li>
+          <li><pre><code><strong>DHCP com opções</strong></code>
+[main]
+dhcp=internal
+dhcp-hostname=meuhost</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de DNS</h2>
+       <p>Gerenciamento de resolução de nomes.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backend DNS</strong></code>
+[main]
+dns=dnsmasq</pre></li>
+          <li><pre><code><strong>DNS desabilitado</strong></code>
+[main]
+dns=none</pre></li>
+          <li><pre><code><strong>DNS com cache</strong></code>
+[main]
+dns=dnsmasq
+rc-manager=unmanaged</pre></li>
+          <li><pre><code><strong>DNS systemd</strong></code>
+[main]
+dns=systemd-resolved</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Log</h2>
+       <p>Controle de logging e debug.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Nível de log</strong></code>
+[logging]
+level=INFO
+domain=ALL</pre></li>
+          <li><pre><code><strong>Log detalhado</strong></code>
+[logging]
+level=DEBUG
+domain=PLATFORM,RFKILL</pre></li>
+          <li><pre><code><strong>Log para arquivo</strong></code>
+[logging]
+level=INFO
+backend=file
+file=/var/log/NetworkManager.log</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Conectividade</h2>
+       <p>Verificação de conectividade com a internet.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Check conectividade</strong></code>
+[connectivity]
+uri=http://connectivity-check.ubuntu.com/
+interval=300</pre></li>
+          <li><pre><code><strong>Check customizado</strong></code>
+[connectivity]
+uri=http://meuserver.com/check
+response=OK
+interval=60</pre></li>
+          <li><pre><code><strong>Check desabilitado</strong></code>
+[connectivity]
+enabled=false</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Dispositivo</h2>
+       <p>Controle de dispositivos de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Dispositivos gerenciados</strong></code>
+[device]
+wifi.scan-rand-mac-address=yes</pre></li>
+          <li><pre><code><strong>MAC randomization</strong></code>
+[device]
+wifi.scan-rand-mac-address=yes
+wifi.cloned-mac-address=stable</pre></li>
+          <li><pre><code><strong>Wake-on-LAN</strong></code>
+[device]
+ethernet.wake-on-lan=magic</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Políticas de segurança e privacidade.</p>
+       <ul class="commands">
+          <li><pre><code><strong>MAC randomization</strong></code>
+[connection]
+wifi.cloned-mac-address=random
+ethernet.cloned-mac-address=random</pre></li>
+          <li><pre><code><strong>Configurações WiFi</strong></code>
+[connection]
+wifi.powersave=3</pre></li>
+          <li><pre><code><strong>Políticas de autoconnect</strong></code>
+[connection]
+autoconnect-priority=100
+autoconnect-retries=3</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos NetworkManager Relacionados</h2>
+       <p>Comandos úteis para gerenciar o NetworkManager.</p>
+       <ul class="commands">
+          <li><pre><code><strong>nmcli general status</strong></code> - Status geral</pre></li>
+          <li><pre><code><strong>nmcli connection show</strong></code> - Listar conexões</pre></li>
+          <li><pre><code><strong>nmcli device status</strong></code> - Status dispositivos</pre></li>
+          <li><pre><code><strong>systemctl restart NetworkManager</strong></code> - Reiniciar serviço</pre></li>
+          <li><pre><code><strong>nmcli connection reload</strong></code> - Recarregar configurações</pre></li>
+          <li><pre><code><strong>nmcli radio wifi</strong></code> - Controle WiFi</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do NetworkManager.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/NetworkManager/conf.d/</strong></code> - Configurações adicionais</pre></li>
+          <li><pre><code><strong>/etc/NetworkManager/system-connections/</strong></code> - Perfis de conexão</pre></li>
+          <li><pre><code><strong>/var/lib/NetworkManager/</strong></code> - Dados persistentes</pre></li>
+          <li><pre><code><strong>/run/NetworkManager/</strong></code> - Dados de runtime</pre></li>
+          <li><pre><code><strong>/usr/lib/NetworkManager/</strong></code> - Plugins e binários</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Backends de DHCP</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Backend</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>internal</td>
+                  <td>Cliente DHCP interno</td>
+                  <td>Padrão, mais rápido</td>
+              </tr>
+              <tr>
+                  <td>dhclient</td>
+                  <td>Cliente ISC dhclient</td>
+                  <td>Compatibilidade</td>
+              </tr>
+              <tr>
+                  <td>dhcpcd</td>
+                  <td>Cliente dhcpcd</td>
+                  <td>Embedded systems</td>
+              </tr>
+              <tr>
+                  <td>none</td>
+                  <td>Sem cliente DHCP</td>
+                  <td>Configuração manual</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Níveis de Log</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Nível</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>ERR</td>
+                  <td>Erros apenas</td>
+                  <td>Produção</td>
+              </tr>
+              <tr>
+                  <td>WARN</td>
+                  <td>Avisos e erros</td>
+                  <td>Produção</td>
+              </tr>
+              <tr>
+                  <td>INFO</td>
+                  <td>Informações gerais</td>
+                  <td>Debug básico</td>
+              </tr>
+              <tr>
+                  <td>DEBUG</td>
+                  <td>Log detalhado</td>
+                  <td>Problemas complexos</td>
+              </tr>
+              <tr>
+                  <td>TRACE</td>
+                  <td>Log muito detalhado</td>
+                  <td>Desenvolvimento</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes ambientes de implantação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Desktop Ubuntu</strong></code>
+# Configuração para desktop Ubuntu
+[main]
+plugins=ifupdown,keyfile
+dns=dnsmasq
+
+[ifupdown]
+managed=true
+
+[logging]
+level=INFO
+domain=PLATFORM,RFKILL</pre></li>
+          <li><pre><code><strong>Servidor Enterprise</strong></code>
+# Configuração para servidor corporativo
+[main]
+plugins=keyfile
+dns=none
+dhcp=internal
+no-auto-default=*
+
+[logging]
+level=WARN
+backend=file
+file=/var/log/NetworkManager.log
+
+[connectivity]
+enabled=false</pre></li>
+          <li><pre><code><strong>Laptop com WiFi</strong></code>
+# Configuração para laptop móvel
+[main]
+plugins=keyfile
+dns=dnsmasq
+
+[device]
+wifi.scan-rand-mac-address=yes
+
+[connection]
+wifi.cloned-mac-address=random
+wifi.powersave=2
+
+[logging]
+level=INFO</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Integração</h2>
+       <p>Integração com outros sistemas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Com ifupdown</strong></code>
+# Integração com /etc/network/interfaces
+[main]
+plugins=ifupdown,keyfile
+
+[ifupdown]
+managed=true</pre></li>
+          <li><pre><code><strong>Com systemd-resolved</strong></code>
+# Usar systemd-resolved para DNS
+[main]
+dns=systemd-resolved
+rc-manager=resolvconf</pre></li>
+          <li><pre><code><strong>Com dnsmasq</strong></code>
+# Usar dnsmasq local para cache DNS
+[main]
+dns=dnsmasq
+rc-manager=unmanaged
+
+# Configuração adicional em /etc/NetworkManager/dnsmasq.d/</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com o NetworkManager.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar status</strong></code>
+# Status do serviço
+systemctl status NetworkManager
+
+# Status geral
+nmcli general status
+
+# Listar dispositivos
+nmcli device status
+
+# Listar conexões
+nmcli connection show</pre></li>
+          <li><pre><code><strong>Problemas de DNS</strong></code>
+# Verificar configuração DNS
+cat /etc/resolv.conf
+
+# Verificar se dnsmasq está rodando
+systemctl status dnsmasq
+
+# Testar resolução
+nslookup google.com
+dig google.com</pre></li>
+          <li><pre><code><strong>Problemas de conexão</strong></code>
+# Recarregar configurações
+nmcli connection reload
+
+# Reiniciar NetworkManager
+systemctl restart NetworkManager
+
+# Verificar logs
+journalctl -u NetworkManager -f</pre></li>
+          <li><pre><code><strong>Problemas de WiFi</strong></code>
+# Verificar rádio WiFi
+nmcli radio wifi
+
+# Ativar/desativar WiFi
+nmcli radio wifi on
+nmcli radio wifi off
+
+# Listar redes disponíveis
+nmcli device wifi list</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do NetworkManager.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use conf.d/</strong></code> - Para configurações específicas</pre></li>
+          <li><pre><code><strong>Configure logging</strong></code> - Ajuste nível conforme necessidade</pre></li>
+          <li><pre><code><strong>Teste DNS</strong></code> - Valide backend DNS escolhido</pre></li>
+          <li><pre><code><strong>Monitore logs</strong></code> - Verifique problemas regularmente</pre></li>
+          <li><pre><code><strong>Backup perfis</strong></code> - Faça backup de system-connections</pre></li>
+          <li><pre><code><strong>Documente mudanças</strong></code> - Registre alterações de configuração</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do NetworkManager.conf para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/NetworkManager/NetworkManager.conf - Exemplo Completo</strong></code>
+# /etc/NetworkManager/NetworkManager.conf
+# Configuração do NetworkManager para ambiente corporativo
+#
+# Este arquivo configura o comportamento global do NetworkManager
+# Todas as alterações requerem: systemctl reload NetworkManager
+
+# ===== SEÇÃO PRINCIPAL [main] =====
+[main]
+# Plugins a serem carregados
+# keyfile: Armazena conexões em /etc/NetworkManager/system-connections/
+# ifupdown: Integração com /etc/network/interfaces
+# ibft: Suporte a iSCSI Boot Firmware Table
+plugins=keyfile,ifupdown
+
+# Backend DNS a ser usado
+# dnsmasq: Usa dnsmasq local para cache DNS
+# systemd-resolved: Usa systemd-resolved
+# none: Não modifica /etc/resolv.conf
+# default: Comportamento padrão da distribuição
+dns=dnsmasq
+
+# Backend DHCP a ser usado
+# internal: Cliente DHCP interno (mais rápido)
+# dhclient: Cliente ISC dhclient (mais compatível)
+dhcp=internal
+
+# Dispositivos que NÃO devem ser gerenciados automaticamente
+# *: Nenhum dispositivo gerenciado automaticamente
+# endereço_mac: Dispositivo específico por MAC
+no-auto-default=*
+
+# Configurações de monitoramento de recursos
+# monitor-connection-files: Monitora arquivos de conexão
+monitor-connection-files=true
+
+# Gerenciador de configuração
+# Se o NetworkManager deve escrever /etc/resolv.conf
+rc-manager=resolvconf
+
+# ===== SEÇÃO [logging] =====
+[logging]
+# Nível de log global
+# ERR: Apenas erros
+# WARN: Avisos e erros
+# INFO: Informações gerais
+# DEBUG: Log detalhado
+# TRACE: Log muito detalhado
+level=INFO
+
+# Domínios para logging
+# ALL: Todos os domínios
+# PLATFORM: Código de plataforma
+# RFKILL: Dispositivos rfkill
+# DHCP: Cliente DHCP
+domain=ALL
+
+# Backend de logging
+# syslog: Envia para syslog
+# file: Escreve em arquivo
+# journal: Usa systemd journal
+backend=syslog
+
+# Arquivo de log (apenas se backend=file)
+# file=/var/log/NetworkManager.log
+
+# ===== SEÇÃO [connection] =====
+[connection]
+# Endereço MAC clonado para WiFi
+# permanent: Usa MAC real
+# random: MAC aleatório
+# stable: MAC estável baseado em conexão
+wifi.cloned-mac-address=stable
+
+# Endereço MAC clonado para Ethernet
+ethernet.cloned-mac-address=permanent
+
+# Configurações de economia de energia WiFi
+# 2: Economia moderada
+# 3: Economia agressiva
+wifi.powersave=3
+
+# Prioridade de autoconexão
+autoconnect-priority=0
+
+# Tentativas de autoconexão
+autoconnect-retries=1
+
+# ===== SEÇÃO [device] =====
+[device]
+# Randomização de MAC durante scan WiFi
+# yes: Habilita randomização
+# no: Desabilita randomização
+wifi.scan-rand-mac-address=yes
+
+# Wake-on-LAN para Ethernet
+# magic: Habilita Wake-on-LAN mágico
+# phy: Habilita Wake-on-LAN físico
+# default: Configuração padrão
+ethernet.wake-on-lan=default
+
+# ===== SEÇÃO [ifupdown] =====
+[ifupdown]
+# Se o NetworkManager deve gerenciar dispositivos em /etc/network/interfaces
+# false: Não gerencia (deixa para ifupdown)
+# true: Gerencia dispositivos listados
+managed=false
+
+# ===== SEÇÃO [connectivity] =====
+[connectivity]
+# Habilitar verificação de conectividade
+# false: Desabilita verificação
+# true: Habilita verificação
+enabled=true
+
+# URI para verificação de conectividade
+uri=http://connectivity-check.ubuntu.com/
+
+# Resposta esperada da URI
+response=NetworkManager is online
+
+# Intervalo de verificação em segundos
+interval=300
+
+# ===== SEÇÃO [keyfile] =====
+[keyfile]
+# Diretório para armazenar conexões
+# path=/etc/NetworkManager/system-connections
+
+# Configurações não suportadas pelo keyfile
+unmanaged-devices=none
+
+# ===== SEÇÃO [global-dns] =====
+[global-dns]
+# Configurações globais de DNS
+# domains=~.
+# servers=8.8.8.8,8.8.4.4
+
+# ===== SEÇÃO [proxy] =====
+[proxy]
+# Configurações de proxy global
+# mode=none
+# pac-url=http://proxy.example.com/proxy.pac
+
+# ===== CONFIGURAÇÕES ESPECÍFICAS POR AMBIENTE =====
+
+# Para ambiente de alta segurança:
+# wifi.scan-rand-mac-address=yes
+# wifi.cloned-mac-address=random
+# ethernet.cloned-mac-address=random
+
+# Para servidores:
+# plugins=keyfile
+# dns=none
+# no-auto-default=*
+# managed=false
+
+# Para desenvolvimento:
+# level=DEBUG
+# domain=ALL,DHCP,IP4
+
+# ===== NOTAS =====
+#
+# Comandos úteis:
+# nmcli general status              # Status geral
+# nmcli connection show             # Listar conexões
+# nmcli device status               # Status dispositivos
+# systemctl restart NetworkManager  # Reiniciar serviço
+# journalctl -u NetworkManager      # Ver logs
+#
+# Arquivos relacionados:
+# /etc/NetworkManager/conf.d/       # Configurações adicionais
+# /etc/NetworkManager/system-connections/  # Perfis de conexão
+#
+# Sempre teste configurações em ambiente não produtivo!
+
+# ===== FIM DO ARQUIVO =====</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

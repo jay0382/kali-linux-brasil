@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logs no Kali Linux</title>
+    <link rel="stylesheet" href="../../../componentes/estilo-global.css">
+</head>
+<body>
+ <header class="header-container">
+    <h1>Logs no Kali Linux</h1>
+    <nav>>
+        <a href="../../../index.html">Início</a>
+        <a href="comandos.html">Comandos</a>
+        <a href="scripts.html">Scripts</a>
+    </nav>
+</header>
+
+<div class="container">
+    
+    <section class="alias">
+    <h2>O que são logs</h2>
+    <p>Logs são registros de eventos gerados pelo sistema operacional, serviços e aplicativos. Eles permitem diagnosticar problemas, auditar atividades e monitorar segurança.</p>
+    <p>Para profissionais de TI e segurança, compreender os logs é fundamental porque:</p>
+    <ul>
+        <li><strong>Detecção de problemas:</strong> Permite identificar falhas de hardware, erros de software, quedas de serviços e problemas de rede antes que se tornem críticos.</li>
+        <li><strong>Auditoria e conformidade:</strong> Ajuda a rastrear atividades de usuários e processos, sendo essencial para conformidade com normas de segurança e regulamentações.</li>
+        <li><strong>Segurança:</strong> Permite monitorar tentativas de acesso não autorizado, ataques de força bruta, exploração de vulnerabilidades e outras atividades suspeitas.</li>
+        <li><strong>Otimização de sistemas:</strong> Analisar logs ajuda a entender padrões de uso, gargalos de desempenho e eventos que impactam a eficiência do sistema.</li>
+        <li><strong>Base para automação:</strong> Logs podem ser usados em scripts e ferramentas de monitoramento para alertas automáticos e resposta a incidentes.</li>
+    </ul>
+    <p>Portanto, a capacidade de ler, interpretar e correlacionar logs é uma habilidade essencial para qualquer administrador de sistemas, engenheiro de redes ou especialista em segurança da informação.</p>
+</section>
+
+    </section>
+
+    <section class="alias">
+        <h2>Localização dos logs</h2>
+        <p>Os principais logs do Kali Linux ficam no diretório <code>/var/log/</code>. Exemplos:</p>
+        <ul class="commands">
+            <li><pre><code><strong>/var/log/syslog</strong></code> - Logs gerais do sistema, incluindo mensagens de serviços e eventos do kernel.</pre></li>
+            <li><pre><code><strong>/var/log/auth.log</strong></code> - Logs de autenticação, sudo e tentativas de login.</pre></li>
+            <li><pre><code><strong>/var/log/dmesg</strong></code> - Mensagens do kernel, incluindo informações de drivers e hardware.</pre></li>
+            <li><pre><code><strong>/var/log/boot.log</strong></code> - Registros de inicialização do sistema.</pre></li>
+        </ul>
+    </section>
+
+    <section class="alias">
+        <h2>Comandos essenciais para logs</h2>
+        <ul class="commands">
+            <li><pre><code><strong>cat /var/log/syslog</strong></code> - Exibe o conteúdo completo do log do sistema.</pre></li>
+            <li><pre><code><strong>less /var/log/syslog</strong></code> - Navegação interativa pelo log com scroll e busca.</pre></li>
+            <li><pre><code><strong>tail -f /var/log/syslog</strong></code> - Acompanha o log em tempo real, ideal para monitoramento contínuo.</pre></li>
+            <li><pre><code><strong>grep "erro" /var/log/syslog</strong></code> - Filtra linhas específicas contendo a palavra "erro".</pre></li>
+            <li><pre><code><strong>journalctl -u ssh</strong></code> - Mostra logs do serviço SSH via systemd, útil para auditoria e troubleshooting.</pre></li>
+            <li><pre><code><strong>journalctl -f</strong></code> - Visualiza logs em tempo real de todos os serviços gerenciados pelo systemd.</pre></li>
+            <li><pre><code><strong>dmesg</strong></code> - Exibe mensagens do kernel, útil para análise de drivers e eventos de hardware.</pre></li>
+        </ul>
+    </section>
+
+    <section class="alias">
+        <h2>Ferramentas de análise avançada de logs</h2>
+        <ul class="commands">
+            <li><pre><code><strong>logrotate</strong></code> - Gerencia a rotação, compressão e remoção de arquivos de log, evitando que cresçam indefinidamente.</pre></li>
+            <li><pre><code><strong>rsyslog / syslog-ng</strong></code> - Serviços que coletam, centralizam e armazenam logs de forma organizada e segura.</pre></li>
+            <li><pre><code><strong>auditd</strong></code> - Sistema de auditoria detalhada de eventos do sistema, incluindo acessos a arquivos e mudanças de configuração.</pre></li>
+            <li><pre><code><strong>fail2ban</strong></code> - Analisa logs de autenticação e bloqueia IPs que tentam acessos maliciosos repetidamente.</pre></li>
+            <li><pre><code><strong>ELK Stack (Elasticsearch, Logstash, Kibana)</strong></code> - Solução avançada para centralização, análise e visualização de grandes volumes de logs.</pre></li>
+        </ul>
+    </section>
+
+    <section class="alias">
+        <h2>Exemplos práticos</h2>
+        <p>Monitoramento contínuo de logs de autenticação:</p>
+        <pre><code><strong>tail -f /var/log/auth.log</strong></code></pre>
+        <p>Filtrando apenas tentativas de login falhas:</p>
+        <pre><code><strong>grep "Failed password" /var/log/auth.log</strong></code></pre>
+        <p>Verificando logs do kernel para erros de hardware:</p>
+        <pre><code><strong>dmesg | grep -i error</strong></code></pre>
+    </section>
+
+    <section class="alias">
+    <h2>Referências e links externos</h2>
+    <p>Para aprofundar seus estudos sobre logs no Kali Linux, administração de sistemas e monitoramento de segurança, confira os links abaixo:</p>
+    <ul class="commands">
+        <li><a href="https://www.kali.org/docs/" target="_blank">Documentação oficial do Kali Linux</a> - Tutoriais e guias sobre ferramentas e configuração do sistema.</li>
+        <li><a href="https://www.tecmint.com/linux-log-files-and-log-management/" target="_blank">Linux Log Files and Log Management (Tecmint)</a> - Guia detalhado sobre arquivos de log, tipos e práticas de gestão.</li>
+        <li><a href="https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manage-logs-on-a-linux-system" target="_blank">How to Use journalctl (DigitalOcean)</a> - Explicações práticas sobre como usar o journalctl para logs do systemd.</li>
+        <li><a href="https://www.loggly.com/ultimate-guide/linux-logging-basics/" target="_blank">Linux Logging Basics (Loggly)</a> - Conceitos, comandos e melhores práticas para trabalhar com logs em Linux.</li>
+        <li><a href="https://www.sans.org/blog/linux-logging-a-practical-guide/" target="_blank">Linux Logging: A Practical Guide (SANS)</a> - Guia completo voltado à segurança, análise e monitoramento de logs.</li>
+    </ul>
+    <p>Esses recursos ajudam a expandir seus conhecimentos e aplicar técnicas avançadas de monitoramento e auditoria de sistemas Linux.</p>
+</section>
+
+</div>
+
+<footer>
+    <p>© 2025 Kali Linux Logs Tutorial</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

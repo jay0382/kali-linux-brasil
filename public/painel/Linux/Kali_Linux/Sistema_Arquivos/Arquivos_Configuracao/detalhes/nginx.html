@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/nginx/nginx.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/nginx/nginx.conf - Configuração Principal do Nginx</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/nginx/nginx.conf</code> é o arquivo de configuração principal do servidor web Nginx. Ele define configurações globais, contextos de eventos, HTTP, e inclui outros arquivos de configuração como sites e módulos.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o nginx.conf</h2>
+       <p>Arquivo de configuração principal que controla o comportamento global do servidor Nginx.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configuração global do servidor Nginx</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/nginx/nginx.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Diretivas em blocos contextuais</pre></li>
+          <li><pre><code><strong>Arquivos relacionados</strong></code> - sites-available/, conf.d/, modules/</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo de configuração do Nginx.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Diretivas</strong></code> - diretiva valor;</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Blocos contextuais</strong></code> - contexto { ... }</pre></li>
+          <li><pre><code><strong>Includes</strong></code> - include /caminho/arquivo.conf;</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - worker_processes auto;</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Globais</h2>
+       <p>Diretivas que afetam todo o servidor Nginx.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Processos worker</strong></code>
+worker_processes auto;</pre></li>
+          <li><pre><code><strong>Arquivo PID</strong></code>
+pid /run/nginx.pid;</pre></li>
+          <li><pre><code><strong>Error log</strong></code>
+error_log /var/log/nginx/error.log;</pre></li>
+          <li><pre><code><strong>User/Grupo</strong></code>
+user www-data;
+worker_rlimit_nofile 65535;</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Contexto Events</h2>
+       <p>Configurações de conexão e processamento de eventos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Modelo de conexão</strong></code>
+events {
+    worker_connections 1024;
+    multi_accept on;
+    use epoll;
+}</pre></li>
+          <li><pre><code><strong>Otimizações</strong></code>
+events {
+    accept_mutex on;
+    accept_mutex_delay 500ms;
+    worker_aio_requests 32;
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Contexto HTTP</h2>
+       <p>Configurações globais para protocolo HTTP.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Configurações básicas</strong></code>
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    
+    sendfile on;
+    tcp_nopush on;
+    tcp_nodelay on;
+    
+    keepalive_timeout 65;
+    types_hash_max_size 2048;
+}</pre></li>
+          <li><pre><code><strong>Logging</strong></code>
+http {
+    log_format main '$remote_addr - $remote_user [$time_local] "$request" '
+                    '$status $body_bytes_sent "$http_referer" '
+                    '"$http_user_agent" "$http_x_forwarded_for"';
+    
+    access_log /var/log/nginx/access.log main;
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Diretivas de segurança e proteção.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Server tokens</strong></code>
+server_tokens off;</pre></li>
+          <li><pre><code><strong>Headers de segurança</strong></code>
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header X-XSS-Protection "1; mode=block" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "no-referrer-when-downgrade" always;</pre></li>
+          <li><pre><code><strong>Limites</strong></code>
+client_max_body_size 10m;
+client_body_timeout 12;
+client_header_timeout 12;</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Performance</h2>
+       <p>Otimizações para melhor desempenho.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Buffer sizes</strong></code>
+client_body_buffer_size 128k;
+client_header_buffer_size 1k;
+large_client_header_buffers 4 4k;
+output_buffers 1 32k;
+postpone_output 1460;</pre></li>
+          <li><pre><code><strong>GZIP compression</strong></code>
+gzip on;
+gzip_vary on;
+gzip_min_length 1024;
+gzip_types text/plain text/css application/json application/javascript;</pre></li>
+          <li><pre><code><strong>Cache</strong></code>
+open_file_cache max=1000 inactive=20s;
+open_file_cache_valid 30s;
+open_file_cache_min_uses 2;
+open_file_cache_errors on;</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de SSL/TLS</h2>
+       <p>Configurações para HTTPS e segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>SSL básico</strong></code>
+ssl_protocols TLSv1.2 TLSv1.3;
+ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384;
+ssl_prefer_server_ciphers on;
+ssl_session_cache shared:SSL:10m;
+ssl_session_timeout 10m;</pre></li>
+          <li><pre><code><strong>SSL moderno</strong></code>
+ssl_protocols TLSv1.3;
+ssl_ciphers TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256;
+ssl_ecdh_curve X25519:secp384r1;
+ssl_stapling on;
+ssl_stapling_verify on;</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Upstream</h2>
+       <p>Definição de grupos de servidores backend.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Load balancing</strong></code>
+upstream backend {
+    server 192.168.1.10:8080 weight=3;
+    server 192.168.1.11:8080 weight=2;
+    server 192.168.1.12:8080 weight=1;
+    
+    least_conn;
+    keepalive 32;
+}</pre></li>
+          <li><pre><code><strong>Health checks</strong></code>
+upstream app_servers {
+    zone backend 64k;
+    server 10.0.1.10:8000 max_fails=3 fail_timeout=30s;
+    server 10.0.1.11:8000 max_fails=3 fail_timeout=30s;
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Nginx Relacionados</h2>
+       <p>Comandos úteis para gerenciar o Nginx.</p>
+       <ul class="commands">
+          <li><pre><code><strong>systemctl status nginx</strong></code> - Status do serviço</pre></li>
+          <li><pre><code><strong>nginx -t</strong></code> - Testar configuração</pre></li>
+          <li><pre><code><strong>nginx -T</strong></code> - Mostrar configuração completa</pre></li>
+          <li><pre><code><strong>nginx -s reload</strong></code> - Recarregar configuração</pre></li>
+          <li><pre><code><strong>nginx -s stop</strong></code> - Parar serviço</pre></li>
+          <li><pre><code><strong>journalctl -u nginx</strong></code> - Logs do serviço</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do Nginx.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/nginx/conf.d/</strong></code> - Configurações adicionais</pre></li>
+          <li><pre><code><strong>/etc/nginx/sites-available/</strong></code> - Sites disponíveis</pre></li>
+          <li><pre><code><strong>/etc/nginx/sites-enabled/</strong></code> - Sites ativos</pre></li>
+          <li><pre><code><strong>/etc/nginx/modules-available/</strong></code> - Módulos disponíveis</pre></li>
+          <li><pre><code><strong>/etc/nginx/mime.types</strong></code> - Tipos MIME</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Variáveis do Nginx</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Variável</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>$remote_addr</td>
+                  <td>IP do cliente</td>
+                  <td>192.168.1.100</td>
+              </tr>
+              <tr>
+                  <td>$request</td>
+                  <td>Request completo</td>
+                  <td>GET /index.html HTTP/1.1</td>
+              </tr>
+              <tr>
+                  <td>$status</td>
+                  <td>Status HTTP</td>
+                  <td>200, 404, 500</td>
+              </tr>
+              <tr>
+                  <td>$http_user_agent</td>
+                  <td>User Agent</td>
+                  <td>Mozilla/5.0...</td>
+              </tr>
+              <tr>
+                  <td>$server_name</td>
+                  <td>Nome do servidor</td>
+                  <td>exemplo.com</td>
+              </tr>
+              <tr>
+                  <td>$request_uri</td>
+                  <td>URI completa</td>
+                  <td>/api/users?page=1</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Diretivas de Performance</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Diretiva</th>
+                  <th>Valor Recomendado</th>
+                  <th>Impacto</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>worker_processes</td>
+                  <td>auto ou CPU cores</td>
+                  <td>Alto</td>
+              </tr>
+              <tr>
+                  <td>worker_connections</td>
+                  <td>1024-4096</td>
+                  <td>Alto</td>
+              </tr>
+              <tr>
+                  <td>keepalive_timeout</td>
+                  <td>65s</td>
+                  <td>Médio</td>
+              </tr>
+              <tr>
+                  <td>client_max_body_size</td>
+                  <td>1m-10m</td>
+                  <td>Médio</td>
+              </tr>
+              <tr>
+                  <td>gzip_min_length</td>
+                  <td>1024</td>
+                  <td>Baixo</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes ambientes de implantação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidor de Produção</strong></code>
+# Configuração otimizada para produção
+worker_processes auto;
+worker_rlimit_nofile 65535;
+
+events {
+    worker_connections 4096;
+    multi_accept on;
+    use epoll;
+}
+
+http {
+    server_tokens off;
+    sendfile on;
+    tcp_nopush on;
+    tcp_nodelay on;
+    
+    keepalive_timeout 30;
+    client_max_body_size 10m;
+    
+    # Headers de segurança
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    
+    # GZIP
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/json;
+}</pre></li>
+          <li><pre><code><strong>Load Balancer</strong></code>
+# Configuração para load balancer
+http {
+    upstream backend {
+        least_conn;
+        server 10.0.1.10:8080 max_fails=3 fail_timeout=30s;
+        server 10.0.1.11:8080 max_fails=3 fail_timeout=30s;
+        server 10.0.1.12:8080 backup;
+    }
+    
+    server {
+        listen 80;
+        
+        location / {
+            proxy_pass http://backend;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+    }
+}</pre></li>
+          <li><pre><code><strong>Servidor com SSL</strong></code>
+# Configuração SSL moderna
+http {
+    server {
+        listen 443 ssl http2;
+        server_name exemplo.com;
+        
+        ssl_certificate /etc/ssl/certs/exemplo.com.crt;
+        ssl_certificate_key /etc/ssl/private/exemplo.com.key;
+        
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;
+        ssl_prefer_server_ciphers on;
+        
+        # HSTS
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        
+        location / {
+            root /var/www/html;
+            index index.html;
+        }
+    }
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Server Block</h2>
+       <p>Exemplos de configuração de servidores virtuais.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Server Block HTTP</strong></code>
+server {
+    listen 80;
+    server_name exemplo.com www.exemplo.com;
+    root /var/www/exemplo.com;
+    index index.html index.htm;
+    
+    access_log /var/log/nginx/exemplo.com.access.log;
+    error_log /var/log/nginx/exemplo.com.error.log;
+    
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+}</pre></li>
+          <li><pre><code><strong>Server Block com Proxy</strong></code>
+server {
+    listen 80;
+    server_name api.exemplo.com;
+    
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com o Nginx.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Testar configuração</strong></code>
+# Verificar syntax
+nginx -t
+
+# Verificar configuração completa
+nginx -T
+
+# Verificar módulos
+nginx -V</pre></li>
+          <li><pre><code><strong>Problemas de permissão</strong></code>
+# Verificar dono dos arquivos
+ls -la /var/www/
+
+# Corrigir permissões
+chown -R www-data:www-data /var/www/
+chmod -R 755 /var/www/</pre></li>
+          <li><pre><code><strong>Logs de erro</strong></code>
+# Verificar erros
+tail -f /var/log/nginx/error.log
+
+# Logs de acesso
+tail -f /var/log/nginx/access.log
+
+# Status do serviço
+systemctl status nginx</pre></li>
+          <li><pre><code><strong>Problemas de SSL</strong></code>
+# Verificar certificados
+openssl x509 -in /etc/ssl/certs/exemplo.com.crt -text -noout
+
+# Testar SSL
+openssl s_client -connect exemplo.com:443</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do Nginx.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Security headers</strong></code> - Implemente headers de segurança</pre></li>
+          <li><pre><code><strong>Server tokens off</strong></code> - Oculte informações da versão</pre></li>
+          <li><pre><code><strong>Worker processes</strong></code> - Configure baseado em CPU cores</pre></li>
+          <li><pre><code><strong>SSL moderno</strong></code> - Use TLS 1.2+ e cifras seguras</pre></li>
+          <li><pre><code><strong>Logging adequado</strong></code> - Configure logs para monitoramento</pre></li>
+          <li><pre><code><strong>Rate limiting</strong></code> - Implemente limite de requisições</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do nginx.conf para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/nginx/nginx.conf - Exemplo Completo</strong></code>
+# /etc/nginx/nginx.conf
+# Configuração principal do Nginx para ambiente corporativo
+#
+# Configuração otimizada para performance e segurança
+
+# ===== CONFIGURAÇÕES GLOBAIS =====
+# Processos worker
+user www-data;
+worker_processes auto;
+worker_rlimit_nofile 65535;
+pid /run/nginx.pid;
+
+# ===== CONTEXTO EVENTS =====
+# Configurações de eventos
+events {
+    worker_connections 4096;
+    multi_accept on;
+    use epoll;
+    
+    # Otimizações
+    accept_mutex on;
+    accept_mutex_delay 100ms;
+}
+
+# ===== CONTEXTO HTTP =====
+http {
+    # ===== INCLUSÕES BÁSICAS =====
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    
+    # ===== CONFIGURAÇÕES DE PERFORMANCE =====
+    sendfile on;
+    tcp_nopush on;
+    tcp_nodelay on;
+    types_hash_max_size 2048;
+    server_tokens off;
+    
+    # ===== TIMEOUTS =====
+    keepalive_timeout 30;
+    client_body_timeout 12;
+    client_header_timeout 12;
+    send_timeout 10;
+    reset_timedout_connection on;
+    
+    # ===== BUFFER SIZES =====
+    client_body_buffer_size 128K;
+    client_header_buffer_size 1k;
+    client_max_body_size 10m;
+    large_client_header_buffers 4 4k;
+    
+    # ===== COMPRESSÃO GZIP =====
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_types
+        text/plain
+        text/css
+        text/xml
+        text/javascript
+        application/json
+        application/javascript
+        application/xml+rss
+        application/atom+xml
+        image/svg+xml;
+    
+    # ===== CACHE DE ARQUIVOS =====
+    open_file_cache max=200000 inactive=20s;
+    open_file_cache_valid 30s;
+    open_file_cache_min_uses 2;
+    open_file_cache_errors on;
+    
+    # ===== FORMATO DE LOG =====
+    log_format main '$remote_addr - $remote_user [$time_local] "$request" '
+                    '$status $body_bytes_sent "$http_referer" '
+                    '"$http_user_agent" "$http_x_forwarded_for" '
+                    'rt=$request_time uct="$upstream_connect_time" '
+                    'uht="$upstream_header_time" urt="$upstream_response_time"';
+    
+    log_format scripts '$remote_addr - $remote_user [$time_local] "$request" '
+                       '$status $body_bytes_sent "$http_referer" '
+                       '"$http_user_agent" "$http_x_forwarded_for" '
+                       'script=$document_root$fastcgi_script_name';
+    
+    access_log /var/log/nginx/access.log main;
+    error_log /var/log/nginx/error.log warn;
+    
+    # ===== HEADERS DE SEGURANÇA =====
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-XSS-Protection "1; mode=block" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer-when-downgrade" always;
+    add_header Content-Security-Policy "default-src 'self' http: https: data: blob: 'unsafe-inline'" always;
+    
+    # ===== CONFIGURAÇÕES DE SSL =====
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384;
+    ssl_prefer_server_ciphers on;
+    ssl_session_cache shared:SSL:50m;
+    ssl_session_timeout 1d;
+    ssl_session_tickets off;
+    ssl_stapling on;
+    ssl_stapling_verify on;
+    resolver 8.8.8.8 8.8.4.4 valid=300s;
+    resolver_timeout 5s;
+    
+    # ===== LIMITES DE REQUISIÇÃO =====
+    limit_req_zone $binary_remote_addr zone=one:10m rate=10r/s;
+    limit_req_zone $binary_remote_addr zone=api:10m rate=100r/m;
+    
+    # ===== CONFIGURAÇÕES DE PROXY =====
+    proxy_connect_timeout 60s;
+    proxy_send_timeout 60s;
+    proxy_read_timeout 60s;
+    proxy_buffering on;
+    proxy_buffer_size 4k;
+    proxy_buffers 8 4k;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    
+    # ===== UPSTREAM SERVER GROUPS =====
+    upstream backend {
+        least_conn;
+        server 10.0.1.10:8080 weight=3 max_fails=3 fail_timeout=30s;
+        server 10.0.1.11:8080 weight=2 max_fails=3 fail_timeout=30s;
+        server 10.0.1.12:8080 weight=1 max_fails=3 fail_timeout=30s;
+        keepalive 32;
+    }
+    
+    upstream php_backend {
+        server unix:/var/run/php/php8.1-fpm.sock;
+        server unix:/var/run/php/php8.0-fpm.sock backup;
+    }
+    
+    # ===== MAPAS =====
+    map $http_user_agent $limit_bots {
+        default 0;
+        ~*(googlebot|bingbot|YandexBot) 1;
+        ~*(AhrefsBot|SemrushBot) 1;
+    }
+    
+    # ===== INCLUSÕES =====
+    include /etc/nginx/conf.d/*.conf;
+    include /etc/nginx/sites-enabled/*;
+}
+
+# ===== CONTEXTO STREAM (TCP/UDP) =====
+# Para load balancing em nível de transporte
+stream {
+    upstream database_backend {
+        server db1.example.com:3306;
+        server db2.example.com:3306;
+    }
+    
+    server {
+        listen 3306;
+        proxy_pass database_backend;
+        proxy_timeout 3s;
+        proxy_connect_timeout 1s;
+    }
+}
+
+# ===== CONFIGURAÇÕES DE EMAIL =====
+# Para proxy de email (opcional)
+mail {
+    server_name mail.example.com;
+    auth_http localhost:9000/auth;
+    
+    proxy_pass_error_message on;
+    
+    server {
+        listen 25;
+        protocol smtp;
+        smtp_auth login plain;
+    }
+}
+
+# ===== NOTAS =====
+# - Sempre teste: nginx -t
+# - Recarregue: nginx -s reload
+# - Verifique logs: tail -f /var/log/nginx/error.log
+# - Backup: cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.backup
+# - Documentação: https://nginx.org/en/docs/</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/hosts</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/hosts - Resolução Local de Nomes</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/hosts</code> é um dos arquivos de configuração mais fundamentais em sistemas Linux. Ele funciona como um "DNS local", permitindo que você associe manualmente nomes de host a endereços IP específicos, bypassando servidores DNS externos. Esta é uma ferramenta essencial para administração de rede, desenvolvimento e testes de segurança.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é e como funciona</h2>
+       <p>O <code>/etc/hosts</code> é consultado antes de qualquer servidor DNS quando o sistema precisa resolver um nome para IP. Esta precedência o torna extremamente útil para diversos cenários.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Mapeamento estático de nomes para endereços IP</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/hosts (acesso requer privilégios de root)</pre></li>
+          <li><pre><code><strong>Sintaxe</strong></code> - IP_address hostname [alias...]</pre></li>
+          <li><pre><code><strong>Ordem de Resolução</strong></code> - Consultado antes do DNS (configurado em /etc/nsswitch.conf)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe e Estrutura</h2>
+       <p>Cada linha do arquivo segue um formato específico. Linhas começando com # são comentários.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato Básico</strong></code> - IP_address hostname [alias1] [alias2] ...</pre></li>
+          <li><pre><code><strong>IPv4</strong></code> - 192.168.1.100 meuservidor.local dev</pre></li>
+          <li><pre><code><strong>IPv6</strong></code> - ::1 localhost ip6-localhost ip6-loopback</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Este é um comentário</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos Práticos</h2>
+       <p>Veja exemplos reais de uso do arquivo hosts em diferentes cenários.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Configuração Básica</strong></code>
+127.0.0.1       localhost
+127.0.1.1       kali
+192.168.1.100   servidor.local
+::1             localhost ip6-localhost ip6-loopback</pre></li>
+          <li><pre><code><strong>Desenvolvimento Web</strong></code>
+127.0.0.1       meusite.local
+127.0.0.1       api.meusite.local
+127.0.0.1       admin.meusite.local</pre></li>
+          <li><pre><code><strong>Bloqueio de Sites</strong></code>
+127.0.0.1       facebook.com
+127.0.0.1       www.facebook.com
+127.0.0.1       instagram.com</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Casos de Uso Comuns</h2>
+       <p>O arquivo hosts é utilizado em diversas situações no dia a dia do administrador de sistemas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Desenvolvimento Local</strong></code> - Testar sites com domínios customizados</pre></li>
+          <li><pre><code><strong>Bloqueio de Conteúdo</strong></code> - Redirecionar sites indesejados para localhost</pre></li>
+          <li><pre><code><strong>Testes de Rede</strong></code> - Simular diferentes ambientes de DNS</pre></li>
+          <li><pre><code><strong>Otimização</strong></code> - Resolver nomes localmente sem consultar DNS</pre></li>
+          <li><pre><code><strong>Segurança</strong></code> - Bypass DNS spoofing para servidores críticos</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Relacionados</h2>
+       <p>Comandos úteis para trabalhar com o arquivo hosts e testar resolução de nomes.</p>
+       <ul class="commands">
+          <li><pre><code><strong>ping hostname</strong></code> - Testar se a resolução está funcionando</pre></li>
+          <li><pre><code><strong>getent hosts hostname</strong></code> - Consultar diretamente a resolução</pre></li>
+          <li><pre><code><strong>nslookup hostname</strong></code> - Verificar resolução DNS</pre></li>
+          <li><pre><code><strong>dig hostname</strong></code> - Ferramenta avançada de consulta DNS</pre></li>
+          <li><pre><code><strong>sudo nano /etc/hosts</strong></code> - Editar o arquivo (com privilégios)</pre></li>
+          <li><pre><code><strong>sudo systemd-resolve --flush-caches</strong></code> - Limpar cache DNS</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas e Cuidados</h2>
+       <p>Importantes considerações ao trabalhar com o arquivo hosts.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup</strong></code> - Sempre faça backup antes de modificar</pre></li>
+          <li><pre><code><strong>Privilégios</strong></code> - Edite apenas com sudo ou como root</pre></li>
+          <li><pre><code><strong>Syntax</strong></code> - Mantenha a formatação correta (espaços/tabs)</pre></li>
+          <li><pre><code><strong>Ordem</strong></code> - Entradas específicas antes de genéricas</pre></li>
+          <li><pre><code><strong>IPv6</strong></code> - Não esqueça das entradas IPv6 quando necessário</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Resumo de Campos</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Campo</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Endereço IP</td>
+                  <td>IPv4 ou IPv6 para o qual o nome será resolvido</td>
+                  <td>192.168.1.100 ou ::1</td>
+              </tr>
+              <tr>
+                  <td>Hostname</td>
+                  <td>Nome principal do host</td>
+                  <td>meuservidor.local</td>
+              </tr>
+              <tr>
+                  <td>Aliases</td>
+                  <td>Nomes alternativos para o mesmo IP (opcional)</td>
+                  <td>www servidor backup</td>
+              </tr>
+              <tr>
+                  <td>Comentários</td>
+                  <td>Linhas iniciadas com # para documentação</td>
+                  <td># Servidor de desenvolvimento</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Ordem de Resolução de Nomes</h2>
+       <p>Como o sistema decide onde buscar a resolução de nomes (definido em /etc/nsswitch.conf):</p>
+       <table>
+          <thead>
+              <tr>
+                  <th>Ordem</th>
+                  <th>Método</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>1º</td>
+                  <td>files</td>
+                  <td>Consulta o arquivo /etc/hosts</td>
+              </tr>
+              <tr>
+                  <td>2º</td>
+                  <td>dns</td>
+                  <td>Consulta servidores DNS configurados</td>
+              </tr>
+              <tr>
+                  <td>3º</td>
+                  <td>nis</td>
+                  <td>Network Information Service (se configurado)</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração que trabalham em conjunto com o /etc/hosts.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/nsswitch.conf</strong></code> - Define a ordem de resolução de nomes</pre></li>
+          <li><pre><code><strong>/etc/resolv.conf</strong></code> - Configura servidores DNS</pre></li>
+          <li><pre><code><strong>/etc/host.conf</strong></code> - Configurações de resolução de host</pre></li>
+          <li><pre><code><strong>/etc/network/interfaces</strong></code> - Configuração de interfaces de rede</pre></li>
+       </ul>
+    </section>
+   
+        <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa para ambiente de desenvolvimento e segurança:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/hosts - Configuração Completa</strong></code>
+# Configuração básica do sistema
+127.0.0.1       localhost
+127.0.1.1       kali-linux
+::1             localhost ip6-localhost ip6-loopback
+
+# Ambiente de desenvolvimento
+127.0.0.1       meusite.local
+127.0.0.1       www.meusite.local
+127.0.0.1       api.meusite.local
+127.0.0.1       admin.meusite.local
+127.0.0.1       db.meusite.local
+
+# Servidores internos
+192.168.1.100   servidor-prod
+192.168.1.101   servidor-backup
+192.168.1.102   nas.local
+192.168.1.103   router.local
+
+# Bloqueio de sites (produtividade/segurança)
+127.0.0.1       facebook.com
+127.0.0.1       www.facebook.com
+127.0.0.1       instagram.com
+127.0.0.1       www.instagram.com
+127.0.0.1       twitter.com
+127.0.0.1       www.twitter.com
+
+# Bloqueio de anúncios e trackers
+127.0.0.1       google-analytics.com
+127.0.0.1       www.google-analytics.com
+127.0.0.1       doubleclick.net
+127.0.0.1       ads.facebook.com
+
+# IPv6 para localhost (importante para alguns serviços)
+fe00::0         ip6-localnet
+ff00::0         ip6-mcastprefix
+ff02::1         ip6-allnodes
+ff02::2         ip6-allrouters</pre></li>
+       </ul>
+    </section>
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

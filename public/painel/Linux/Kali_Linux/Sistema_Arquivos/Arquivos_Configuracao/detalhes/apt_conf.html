@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/apt/apt.conf.d/ - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/apt/apt.conf.d/ - Configurações do APT</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O diretório <code>/etc/apt/apt.conf.d/</code> contém arquivos de configuração que controlam o comportamento do APT (Advanced Package Tool). Cada arquivo neste diretório define opções específicas para diferentes aspectos do gerenciamento de pacotes, como proxy, cache, políticas de atualização e comportamentos de download.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o apt.conf.d</h2>
+       <p>Este diretório organiza configurações do APT de forma modular.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Armazenar configurações do APT em arquivos separados</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/apt/apt.conf.d/</pre></li>
+          <li><pre><code><strong>Arquivos</strong></code> - Numerados (00 a 99) para ordem de carregamento</pre></li>
+          <li><pre><code><strong>Sintaxe</strong></code> - Opção "valor"; (formato debconf)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação para configurações do APT.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato</strong></code> - OPÇÃO "valor";</pre></li>
+          <li><pre><code><strong>Múltiplas opções</strong></code> - OPÇÃO1 "valor1"; OPÇÃO2 "valor2";</pre></li>
+          <li><pre><code><strong>Blocos</strong></code> - OPÇÃO { SUBOPÇÃO "valor"; };</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - // Comentário de linha</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - APT::Install-Recommends "false";</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Comuns</h2>
+       <p>Arquivos padrão encontrados no diretório.</p>
+       <ul class="commands">
+          <li><pre><code><strong>01autoremove</strong></code> - Configurações de auto-remoção</pre></li>
+          <li><pre><code><strong>01autoremove-kernels</strong></code> - Remoção automática de kernels</pre></li>
+          <li><pre><code><strong>20archive</strong></code> - Configurações de arquivo</pre></li>
+          <li><pre><code><strong>50unattended-upgrades</strong></code> - Atualizações automáticas</pre></li>
+          <li><pre><code><strong>70debconf</strong></code> - Configurações do debconf</pre></li>
+          <li><pre><code><strong>80cdrom</strong></code> - Configurações de CD-ROM</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Proxy</h2>
+       <p>Como configurar proxy para o APT.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Proxy HTTP</strong></code>
+Acquire::http::Proxy "http://proxy.example.com:8080";</pre></li>
+          <li><pre><code><strong>Proxy HTTPS</strong></code>
+Acquire::https::Proxy "https://proxy.example.com:8080";</pre></li>
+          <li><pre><code><strong>Proxy com autenticação</strong></code>
+Acquire::http::Proxy "http://usuario:senha@proxy.example.com:8080";</pre></li>
+          <li><pre><code><strong>Exceções de proxy</strong></code>
+Acquire::http::Proxy::"internal.example.com" "DIRECT";
+Acquire::http::Proxy::"*.example.com" "DIRECT";</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Cache</h2>
+       <p>Otimizações de cache e desempenho.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Limpar cache após instalação</strong></code>
+APT::Keep-Downloaded-Packages "false";</pre></li>
+          <li><pre><code><strong>Limite de cache</strong></code>
+APT::Cache-Limit "100000000"; // 100MB</pre></li>
+          <li><pre><code><strong>Política de cache</strong></code>
+APT::Install-Recommends "false";
+APT::Install-Suggests "false";</pre></li>
+          <li><pre><code><strong>Download paralelo</strong></code>
+Acquire::Queue-Mode "access";
+Acquire::http::Dl-Limit "1000000";</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Opções relacionadas à segurança do APT.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificação de assinaturas</strong></code>
+APT::Get::AllowUnauthenticated "false";</pre></li>
+          <li><pre><code><strong>Forçar validação</strong></code>
+Acquire::AllowInsecureRepositories "false";
+Acquire::AllowWeakRepositories "false";</pre></li>
+          <li><pre><code><strong>Política de atualização</strong></code>
+APT::Get::Assume-Yes "false";
+APT::Get::Force-Yes "false";</pre></li>
+          <li><pre><code><strong>Logs detalhados</strong></code>
+Debug::pkgAcquire "true";
+Debug::pkgDepCache "true";</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Comportamento</h2>
+       <p>Como o APT se comporta durante operações.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Modo não-interativo</strong></code>
+Dpkg::Options {"--force-confdef"; "--force-confold";};</pre></li>
+          <li><pre><code><strong>Atualizações silenciosas</strong></code>
+APT::Get::Show-Upgraded "true";
+APT::Get::Print-URIs "false";</pre></li>
+          <li><pre><code><strong>Comportamento do dpkg</strong></code>
+Dpkg::Pre-Install-Pkgs {"/usr/sbin/dpkg-preconfigure --apt";};</pre></li>
+          <li><pre><code><strong>Timeout de rede</strong></code>
+Acquire::http::Timeout "10";
+Acquire::ftp::Timeout "10";</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Trabalhar com APT Conf</h2>
+       <p>Comandos úteis para gerenciar configurações.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Ver configurações ativas</strong></code>
+apt-config dump</pre></li>
+          <li><pre><code><strong>Ver opção específica</strong></code>
+apt-config dump OPCAO</pre></li>
+          <li><pre><code><strong>Listar arquivos</strong></code>
+ls -la /etc/apt/apt.conf.d/</pre></li>
+          <li><pre><code><strong>Testar configuração</strong></code>
+apt update  # Testar após mudanças</pre></li>
+          <li><pre><code><strong>Debug</strong></code>
+apt -o Debug::pkgAcquire=true update</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros diretórios de configuração do APT.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/apt/sources.list</strong></code> - Repositórios principais</pre></li>
+          <li><pre><code><strong>/etc/apt/sources.list.d/</strong></code> - Repositórios adicionais</pre></li>
+          <li><pre><code><strong>/etc/apt/preferences.d/</strong></code> - Preferências de versão</pre></li>
+          <li><pre><code><strong>/etc/apt/trusted.gpg.d/</strong></code> - Chaves GPG</pre></li>
+          <li><pre><code><strong>/var/lib/apt/lists/</strong></code> - Cache de listas</pre></li>
+          <li><pre><code><strong>/var/cache/apt/</strong></code> - Cache de pacotes</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Arquivos de Configuração Comuns</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Arquivo</th>
+                  <th>Propósito</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>01autoremove</td>
+                  <td>Auto-remoção de pacotes</td>
+                  <td>APT::Periodic::AutoremoveInterval "7";</td>
+              </tr>
+              <tr>
+                  <td>20archive</td>
+                  <td>Configurações de arquivo</td>
+                  <td>APT::Archives::MaxAge "30";</td>
+              </tr>
+              <tr>
+                  <td>50unattended-upgrades</td>
+                  <td>Atualizações automáticas</td>
+                  <td>Unattended-Upgrade::Allowed-Origins</td>
+              </tr>
+              <tr>
+                  <td>70debconf</td>
+                  <td>Configurações debconf</td>
+                  <td>Debconf::Template "ftl";</td>
+              </tr>
+              <tr>
+                  <td>80cdrom</td>
+                  <td>Configurações CD-ROM</td>
+                  <td>Acquire::cdrom::mount "/media/cdrom";</td>
+              </tr>
+              <tr>
+                  <td>99custom</td>
+                  <td>Configurações personalizadas</td>
+                  <td>Configurações do usuário</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Opções do APT Mais Usadas</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Opção</th>
+                  <th>Valores</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>APT::Install-Recommends</td>
+                  <td>true, false</td>
+                  <td>Instalar pacotes recomendados</td>
+              </tr>
+              <tr>
+                  <td>APT::Install-Suggests</td>
+                  <td>true, false</td>
+                  <td>Instalar pacotes sugeridos</td>
+              </tr>
+              <tr>
+                  <td>APT::Get::Assume-Yes</td>
+                  <td>true, false</td>
+                  <td>Assumir "sim" para perguntas</td>
+              </tr>
+              <tr>
+                  <td>APT::Get::Force-Yes</td>
+                  <td>true, false</td>
+                  <td>Forçar "sim" (perigoso)</td>
+              </tr>
+              <tr>
+                  <td>APT::Keep-Downloaded-Packages</td>
+                  <td>true, false</td>
+                  <td>Manter pacotes baixados</td>
+              </tr>
+              <tr>
+                  <td>Acquire::http::Proxy</td>
+                  <td>URL</td>
+                  <td>Proxy HTTP</td>
+              </tr>
+              <tr>
+                  <td>Dpkg::Options</td>
+                  <td>opções</td>
+                  <td>Opções do dpkg</td>
+              </tr>
+              <tr>
+                  <td>APT::Periodic::Update-Package-Lists</td>
+                  <td>dias</td>
+                  <td>Intervalo de atualização</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Ambientes Específicos</h2>
+       <p>Exemplos para diferentes cenários.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Ambiente corporativo</strong></code>
+// Proxy corporativo
+Acquire::http::Proxy "http://proxy.empresa.com:3128";
+Acquire::https::Proxy "http://proxy.empresa.com:3128";
+
+// Exceções locais
+Acquire::http::Proxy::"localhost" "DIRECT";
+Acquire::http::Proxy::"*.empresa.local" "DIRECT";
+
+// Segurança
+APT::Get::AllowUnauthenticated "false";</pre></li>
+          <li><pre><code><strong>Servidor de produção</strong></code>
+// Atualizações automáticas de segurança
+Unattended-Upgrade::Allowed-Origins {
+    "${distro_id}:${distro_codename}-security";
+};
+
+// Não instalar recomendações automaticamente
+APT::Install-Recommends "false";
+APT::Install-Suggests "false";
+
+// Manter kernels antigos por segurança
+APT::NeverAutoRemove "^linux-image-.*";</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas de configuração.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar configurações ativas</strong></code>
+apt-config dump | grep -i proxy</pre></li>
+          <li><pre><code><strong>Testar conexão</strong></code>
+# Testar sem proxy
+apt -o Acquire::http::Proxy=false update
+
+# Debug detalhado
+apt -o Debug::Acquire=true update</pre></li>
+          <li><pre><code><strong>Problemas de sintaxe</strong></code>
+# Verificar arquivos individualmente
+apt-config dump -c /etc/apt/apt.conf.d/99custom</pre></li>
+          <li><pre><code><strong>Conflitos</strong></code>
+# Verificar se há configurações duplicadas
+grep -r "APT::Install-Recommends" /etc/apt/apt.conf.d/</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do APT.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use arquivos numerados</strong></code> - Para controle de ordem</pre></li>
+          <li><pre><code><strong>Backup antes de modificar</strong></code> - Mantenha configurações anteriores</pre></li>
+          <li><pre><code><strong>Teste incremental</strong></code> - Adicione uma configuração por vez</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - Documente configurações complexas</pre></li>
+          <li><pre><code><strong>Evite Force-Yes</strong></code> - Pode causar problemas sérios</pre></li>
+          <li><pre><code><strong>Monitore logs</strong></code> - Verifique /var/log/apt/</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Exemplos de arquivos de configuração do APT:</p>
+       <ul class="commands">
+          <li><pre><code><strong>99custom - Configurações Personalizadas</strong></code>
+// /etc/apt/apt.conf.d/99custom
+// Configurações personalizadas do APT
+
+// Comportamento de instalação
+APT::Install-Recommends "false";
+APT::Install-Suggests "false";
+APT::AutoRemove::SuggestsImportant "false";
+
+// Configurações de cache
+APT::Keep-Downloaded-Packages "false";
+APT::Clean-Installed "false";
+
+// Comportamento do dpkg
+Dpkg::Options {
+   "--force-confdef";
+   "--force-confold";
+};
+
+// Timeouts de rede
+Acquire::http::Timeout "30";
+Acquire::ftp::Timeout "30";
+Acquire::retries "3";
+
+// Proxy (se necessário)
+// Acquire::http::Proxy "http://proxy.example.com:8080";
+// Acquire::https::Proxy "https://proxy.example.com:8080";
+
+// Exceções de proxy
+// Acquire::http::Proxy::"localhost" "DIRECT";
+// Acquire::http::Proxy::"127.0.0.1" "DIRECT";
+
+// Configurações de debug (apenas para troubleshooting)
+// Debug::pkgAcquire "true";
+// Debug::pkgDepCache "true";
+
+// Política de atualização
+APT::Get::Show-Upgraded "true";
+APT::Get::Print-URIs "false";</pre></li>
+          <li><pre><code><strong>50unattended-upgrades - Atualizações Automáticas</strong></code>
+// /etc/apt/apt.conf.d/50unattended-upgrades
+// Atualizações automáticas não supervisionadas
+
+Unattended-Upgrade::Allowed-Origins {
+    "${distro_id}:${distro_codename}";
+    "${distro_id}:${distro_codename}-security";
+    "${distro_id}ESM:${distro_codename}";
+};
+
+Unattended-Upgrade::Package-Blacklist {
+    // "vim";
+    // "nginx";
+};
+
+Unattended-Upgrade::AutoFixInterruptedDpkg "true";
+Unattended-Upgrade::MinimalSteps "true";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+Unattended-Upgrade::Automatic-Reboot "false";
+Unattended-Upgrade::Automatic-Reboot-Time "02:00";</pre></li>
+          <li><pre><code><strong>01autoremove - Limpeza Automática</strong></code>
+// /etc/apt/apt.conf.d/01autoremove
+// Configurações de auto-remoção
+
+APT::Periodic::AutoremoveInterval "7";
+APT::Periodic::Autoremove-Kernels "true";
+APT::Periodic::Unattended-Upgrade "1";
+
+// Never auto-remove these packages
+APT::NeverAutoRemove
+{
+   "^firmware-linux.*";
+   "^linux-firmware.*";
+   "^linux-image-.*";
+   "^linux-headers-.*";
+   "^kfreebsd-image-.*";
+   "^gnome.*";
+   "^kde.*";
+   "^xfce.*";
+};</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

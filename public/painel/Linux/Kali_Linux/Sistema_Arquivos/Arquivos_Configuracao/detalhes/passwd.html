@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/passwd - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/passwd - Informações de Usuários</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/passwd</code> é um dos arquivos de configuração mais fundamentais em sistemas Linux. Ele contém informações essenciais sobre todas as contas de usuário do sistema, incluindo usuários regulares e contas do sistema. Cada linha representa um usuário e seus atributos básicos.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o /etc/passwd</h2>
+       <p>Este arquivo armazena informações básicas de usuários de forma legível.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Armazenar informações de usuários do sistema</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/passwd</pre></li>
+          <li><pre><code><strong>Permissões</strong></code> - Leitura pública, escrita apenas por root</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Texto simples, uma linha por usuário</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Estrutura dos Campos</h2>
+       <p>Cada linha contém 7 campos separados por dois pontos (:).</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato Completo</strong></code> - username:password:UID:GID:GECOS:home:shell</pre></li>
+          <li><pre><code><strong>Campo 1 - username</strong></code> - Nome de login do usuário</pre></li>
+          <li><pre><code><strong>Campo 2 - password</strong></code> - Senha (x indica que está no /etc/shadow)</pre></li>
+          <li><pre><code><strong>Campo 3 - UID</strong></code> - User ID (identificador numérico)</pre></li>
+          <li><pre><code><strong>Campo 4 - GID</strong></code> - Group ID (grupo primário)</pre></li>
+          <li><pre><code><strong>Campo 5 - GECOS</strong></code> - Informações complementares</pre></li>
+          <li><pre><code><strong>Campo 6 - home</strong></code> - Diretório home do usuário</pre></li>
+          <li><pre><code><strong>Campo 7 - shell</strong></code> - Shell padrão do usuário</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos Práticos</h2>
+       <p>Linhas típicas encontradas no arquivo /etc/passwd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Usuário Root</strong></code>
+root:x:0:0:root:/root:/bin/bash</pre></li>
+          <li><pre><code><strong>Usuário Regular</strong></code>
+john:x:1000:1000:John Doe,,,:/home/john:/bin/bash</pre></li>
+          <li><pre><code><strong>Usuário do Sistema</strong></code>
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin</pre></li>
+          <li><pre><code><strong>Usuário sem Login</strong></code>
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Trabalhar com Usuários</h2>
+       <p>Comandos essenciais para gerenciar usuários e grupos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>cat /etc/passwd</strong></code> - Exibe todo o arquivo</pre></li>
+          <li><pre><code><strong>getent passwd</strong></code> - Consulta via banco de dados</pre></li>
+          <li><pre><code><strong>id username</strong></code> - Mostra UID, GID e grupos do usuário</pre></li>
+          <li><pre><code><strong>whoami</strong></code> - Mostra usuário atual</pre></li>
+          <li><pre><code><strong>useradd</strong></code> - Adiciona novo usuário</pre></li>
+          <li><pre><code><strong>usermod</strong></code> - Modifica usuário existente</pre></li>
+          <li><pre><code><strong>userdel</strong></code> - Remove usuário</pre></li>
+          <li><pre><code><strong>chsh</strong></code> - Altera shell do usuário</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>UIDs e GIDs Importantes</h2>
+       <p>Identificadores numéricos reservados e seus significados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>UID 0</strong></code> - Usuário root (superusuário)</pre></li>
+          <li><pre><code><strong>UID 1-999</strong></code> - Usuários do sistema</pre></li>
+          <li><pre><code><strong>UID 1000+</strong></code> - Usuários regulares</pre></li>
+          <li><pre><code><strong>UID 65534</strong></code> - Usuário nobody</pre></li>
+          <li><pre><code><strong>GID 0</strong></code> - Grupo root</pre></li>
+          <li><pre><code><strong>GID 1-999</strong></code> - Grupos do sistema</pre></li>
+          <li><pre><code><strong>GID 1000+</strong></code> - Grupos de usuários</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Shells Comuns</h2>
+       <p>Shells frequentemente usados no campo 7.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/bin/bash</strong></code> - Bash shell (padrão na maioria das distros)</pre></li>
+          <li><pre><code><strong>/bin/sh</strong></code> - Shell Bourne (compatibilidade)</pre></li>
+          <li><pre><code><strong>/usr/bin/zsh</strong></code> - Z shell</pre></li>
+          <li><pre><code><strong>/usr/sbin/nologin</strong></code> - Impede login interativo</pre></li>
+          <li><pre><code><strong>/bin/false</strong></code> - Impede qualquer login</pre></li>
+          <li><pre><code><strong>/usr/bin/tmux</strong></code> - Inicia diretamente no tmux</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos que trabalham em conjunto com o /etc/passwd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/shadow</strong></code> - Senhas criptografadas dos usuários</pre></li>
+          <li><pre><code><strong>/etc/group</strong></code> - Definições de grupos do sistema</pre></li>
+          <li><pre><code><strong>/etc/gshadow</strong></code> - Senhas de grupos</pre></li>
+          <li><pre><code><strong>/etc/login.defs</strong></code> - Configurações padrão para novos usuários</pre></li>
+          <li><pre><code><strong>/etc/default/useradd</strong></code> - Configurações do useradd</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Campos do /etc/passwd</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Campo</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>username</td>
+                  <td>Nome de login (3-32 caracteres)</td>
+                  <td>john, root, www-data</td>
+              </tr>
+              <tr>
+                  <td>password</td>
+                  <td>x (senha no shadow) ou hash antigo</td>
+                  <td>x</td>
+              </tr>
+              <tr>
+                  <td>UID</td>
+                  <td>User ID (0-65535)</td>
+                  <td>0, 1000, 33</td>
+              </tr>
+              <tr>
+                  <td>GID</td>
+                  <td>Group ID primário</td>
+                  <td>0, 1000, 33</td>
+              </tr>
+              <tr>
+                  <td>GECOS</td>
+                  <td>Informações complementares</td>
+                  <td>John Doe,,,</td>
+              </tr>
+              <tr>
+                  <td>home</td>
+                  <td>Diretório home</td>
+                  <td>/home/john, /root</td>
+              </tr>
+              <tr>
+                  <td>shell</td>
+                  <td>Shell de login</td>
+                  <td>/bin/bash, /usr/sbin/nologin</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>UIDs de Sistema Comuns</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>UID</th>
+                  <th>Usuário</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>0</td>
+                  <td>root</td>
+                  <td>Superusuário</td>
+              </tr>
+              <tr>
+                  <td>1</td>
+                  <td>daemon</td>
+                  <td>Serviços do sistema</td>
+              </tr>
+              <tr>
+                  <td>2</td>
+                  <td>bin</td>
+                  <td>Comandos binários</td>
+              </tr>
+              <tr>
+                  <td>3</td>
+                  <td>sys</td>
+                  <td>Sistema</td>
+              </tr>
+              <tr>
+                  <td>33</td>
+                  <td>www-data</td>
+                  <td>Servidor web</td>
+              </tr>
+              <tr>
+                  <td>100</td>
+                  <td>systemd-timesync</td>
+                  <td>Sincronização de tempo</td>
+              </tr>
+              <tr>
+                  <td>65534</td>
+                  <td>nobody</td>
+                  <td>Usuário sem privilégios</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Gerenciamento de Usuários</h2>
+       <p>Comandos para criar e modificar usuários.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Criar usuário</strong></code>
+sudo useradd -m -s /bin/bash john
+sudo passwd john</pre></li>
+          <li><pre><code><strong>Modificar usuário</strong></code>
+sudo usermod -s /bin/zsh john
+sudo usermod -d /home/john2 john</pre></li>
+          <li><pre><code><strong>Deletar usuário</strong></code>
+sudo userdel -r john</pre></li>
+          <li><pre><code><strong>Verificar usuário</strong></code>
+id john
+getent passwd john</pre></li>
+          <li><pre><code><strong>Listar usuários</strong></code>
+cut -d: -f1 /etc/passwd</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Segurança e Boas Práticas</h2>
+       <p>Considerações importantes para segurança do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Não edite manualmente</strong></code> - Use comandos como useradd/usermod</pre></li>
+          <li><pre><code><strong>Verifique permissões</strong></code> - Arquivo deve ser 644 (rw-r--r--)</pre></li>
+          <li><pre><code><strong>UIDs únicos</strong></code> - Cada usuário deve ter UID único</pre></li>
+          <li><pre><code><strong>Shells seguros</strong></code> - Use nologin/false para usuários de sistema</pre></li>
+          <li><pre><code><strong>Monitoramento</strong></code> - Verifique usuários não autorizados</pre></li>
+          <li><pre><code><strong>Backup</strong></code> - Mantenha backup dos arquivos de usuários</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Trecho completo do arquivo /etc/passwd em um sistema típico:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/passwd - Exemplo Completo</strong></code>
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+sys:x:3:3:sys:/dev:/usr/sbin/nologin
+sync:x:4:65534:sync:/bin:/bin/sync
+games:x:5:60:games:/usr/games:/usr/sbin/nologin
+man:x:6:12:man:/var/cache/man:/usr/sbin/nologin
+lp:x:7:7:lp:/var/spool/lpd:/usr/sbin/nologin
+mail:x:8:8:mail:/var/mail:/usr/sbin/nologin
+news:x:9:9:news:/var/spool/news:/usr/sbin/nologin
+uucp:x:10:10:uucp:/var/spool/uucp:/usr/sbin/nologin
+proxy:x:13:13:proxy:/bin:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+backup:x:34:34:backup:/var/backups:/usr/sbin/nologin
+list:x:38:38:Mailing List Manager:/var/list:/usr/sbin/nologin
+irc:x:39:39:ircd:/var/run/ircd:/usr/sbin/nologin
+gnats:x:41:41:Gnats Bug-Reporting System (admin):/var/lib/gnats:/usr/sbin/nologin
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+systemd-timesync:x:100:102:systemd Time Synchronization,,,:/run/systemd:/usr/sbin/nologin
+messagebus:x:101:103::/nonexistent:/usr/sbin/nologin
+kali:x:1000:1000:Kali,,,:/home/kali:/bin/bash
+john:x:1001:1001:John Doe,,,:/home/john:/bin/bash
+mysql:x:102:105:MySQL Server,,,:/nonexistent:/bin/false
+postgres:x:103:106:PostgreSQL administrator,,,:/var/lib/postgresql:/bin/bash</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

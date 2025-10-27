@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Completo - Comando CURL | Portal Hackers Brasil</title>
+    <link rel="stylesheet" href="../../../../componentes/estilo-global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+ <header class="header-container">
+    <img src="../../../../images/Portal.jpg" class="logo">
+    <h1>Guia Completo - Comando CURL</h1>
+     <nav>
+        <a href="../../../../index.html">Início</a> 
+        <a href="comandos.html">Comandos</a> 
+        <a href="scripts.html">Scripts</a> 
+    </nav>
+</header>
+
+<div class="container">
+
+    <section class="introducao">
+       <h2>O que é CURL?</h2>
+       <p><strong>CURL</strong> (Client URL) é uma ferramenta de linha de comando criada por Daniel Stenberg em 1998 para transferir dados usando vários protocolos (HTTP, HTTPS, FTP, etc). É amplamente utilizada em pentesting para testar vulnerabilidades web, enviar requisições personalizadas e automatizar testes de segurança.</p>
+    </section>  
+
+    <section class="alias">
+       <h2>História e Utilidade</h2>
+         <p>O CURL foi criado originalmente para automatizar downloads de cotações da bolsa de valores. Hoje é uma ferramenta essencial para:</p>
+           <ul class="commands">
+              <li><pre><code><strong>Testes de segurança</strong> - Simular ataques SQL Injection, XSS</code></pre></li>
+              <li><pre><code><strong>APIs</strong> - Testar endpoints REST</code></pre></li>
+              <li><pre><code><strong>Web Scraping</strong> - Coletar dados de websites</code></pre></li>
+              <li><pre><code><strong>Debug</strong> - Analisar respostas HTTP</code></pre></li>
+           </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Parâmetros Mais Usados no CURL</h2>
+         <p>Principais opções para testes de penetração:</p>
+           <ul class="commands">
+              <li><pre><code><strong>-X</strong> - Especificar método HTTP (GET, POST, PUT, DELETE)</code></pre></li>
+              <li><pre><code><strong>-d</strong> - Enviar dados via POST (form-urlencoded)</code></pre></li>
+              <li><pre><code><strong>-H</strong> - Adicionar headers personalizados</code></pre></li>
+              <li><pre><code><strong>-v</strong> - Modo verbose (mostra detalhes da requisição)</code></pre></li>
+              <li><pre><code><strong>-c / -b</strong> - Gerenciar cookies</code></pre></li>
+              <li><pre><code><strong>-o</strong> - Salvar resposta em arquivo</code></pre></li>
+           </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo 1: Teste Básico de Login</h2>
+         <p>Comando para testar formulário de login - observamos redirecionamento 302</p>
+           <ul class="commands">
+              <li><pre><code>curl -X POST \
+  "http://localhost:8080/Portal_Hackers_Brasil2/Pentesting_Aplicacao_Web/formularios_login_teste/login_nivel1/login.php" \
+  -d "usuario=test&senha=test" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -v</code></pre></li>
+           </ul>
+           <div class="command-example">
+               <strong>🚨 Análise da Resposta:</strong><br>
+               • <strong>HTTP/1.1 302 Found</strong> - Redirecionamento detectado<br>
+               • <strong>Location: login.php?erro=usuario&usuario=test</strong> - Usuário não existe<br>
+               • <strong>Server: Apache/2.4.65 (Debian)</strong> - Informação do servidor
+           </div>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo 2: Com Headers Realistas</h2>
+         <p>Simulando navegador real para bypass de proteções básicas</p>
+           <ul class="commands">
+              <li><pre><code>curl -X POST \
+  "http://localhost:8080/Portal_Hackers_Brasil2/Pentesting_Aplicacao_Web/formularios_login_teste/login_nivel1/login.php" \
+  -d "usuario=test&senha=test" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -H "User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/115.0" \
+  -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8" \
+  -H "Accept-Language: en-US,en;q=0.5" \
+  -H "Origin: http://localhost:8080" \
+  -H "Referer: http://localhost:8080/Portal_Hackers_Brasil2/Pentesting_Aplicacao_Web/formularios_login_teste/login_nivel1/" \
+  -v</code></pre></li>
+           </ul>
+           <div class="command-example">
+               <strong>🎯 Headers Importantes:</strong><br>
+               • <strong>User-Agent</strong> - Disfarça como Firefox<br>
+               • <strong>Referer</strong> - Simula navegação real<br>
+               • <strong>Origin</strong> - Define origem da requisição<br>
+               • <strong>Accept-Language</strong> - Preferências de idioma
+           </div>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo 3: Teste de SQL Injection Manual</h2>
+         <p>Usando payload clássico de SQL Injection no parâmetro "usuario"</p>
+           <ul class="commands">
+              <li><pre><code>curl -X POST \
+  "http://localhost:8080/Portal_Hackers_Brasil2/Pentesting_Aplicacao_Web/formularios_login_teste/login_nivel1/login.php" \
+  -d "usuario=test' OR '1'='1&senha=test" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -v</code></pre></li>
+           </ul>
+           <div class="command-example">
+               <strong>🔍 Resultado Interessante:</strong><br>
+               • <strong>Location: login.php?erro=senha&usuario=test%27+OR+%271%27%3D%271</strong><br>
+               • Mudou de "erro=usuario" para "erro=senha"<br>
+               • ✅ <strong>INDICA VULNERABILIDADE!</strong> O usuário foi encontrado, apenas a senha está errada
+           </div>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo 4: Verificação de Cabeçalhos</h2>
+         <p>Teste rápido para verificar se o servidor está respondendo</p>
+           <ul class="commands">
+              <li><pre><code>curl -I "http://localhost:8080/Portal_Hackers_Brasil2/Pentesting_Aplicacao_Web/formularios_login_teste/login_nivel1/login.php"</code></pre></li>
+           </ul>
+           <div class="command-example">
+               <strong>📊 Resposta:</strong><br>
+               • <strong>HTTP/1.1 200 OK</strong> - Servidor respondendo normalmente<br>
+               • <strong>Server: Apache/2.4.65 (Debian)</strong> - Versão do Apache<br>
+               • <strong>Content-Type: text/html; charset=UTF-8</strong> - Tipo de conteúdo
+           </div>
+    </section>
+
+    <section class="tables">
+       <h2>Tabela de Códigos de Status HTTP Comuns</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Código</th>
+                  <th>Significado</th>
+                  <th>Uso em Pentesting</th>
+              </tr>
+          </thead>
+          <tbody> 
+              <tr>
+                  <td>200 OK</td>
+                  <td>Sucesso</td>
+                  <td>Página carregou normalmente</td>
+              </tr>
+              <tr>
+                  <td>302 Found</td>
+                  <td>Redirecionamento</td>
+                  <td>Login falhou/sucesso - analisar Location header</td>
+              </tr>
+              <tr>
+                  <td>404 Not Found</td>
+                  <td>Página não encontrada</td>
+                  <td>URL incorreta ou recurso inexistente</td>
+              </tr>
+              <tr>
+                  <td>403 Forbidden</td>
+                  <td>Acesso negado</td>
+                  <td>Falta de permissões ou WAF bloqueando</td>
+              </tr>
+              <tr>
+                  <td>500 Internal Error</td>
+                  <td>Erro no servidor</td>
+                  <td>Possível vulnerabilidade explorada</td>
+              </tr>
+          </tbody>
+       </table> 
+    </section>
+
+    <section class="alias">
+       <h2>Dicas Avançadas para Pentesting</h2>
+         <p>Técnicas úteis durante testes de segurança:</p>
+           <ul class="commands">
+              <li><pre><code><strong>Salvar cookies:</strong> curl -c cookies.txt http://exemplo.com/login</code></pre></li>
+              <li><pre><code><strong>Usar cookies salvos:</strong> curl -b cookies.txt http://exemplo.com/dashboard</code></pre></li>
+              <li><pre><code><strong>Salvar resposta em arquivo:</strong> curl -o resposta.html http://exemplo.com</code></pre></li>
+              <li><pre><code><strong>Teste automatizado:</strong> 
+for payload in "' OR '1'='1" "' AND 1=1" "'; DROP TABLE"; do
+    echo "Testando: $payload"
+    curl -s -d "usuario=test$payload&senha=test" http://localhost/login.php | grep -i "error\|sql"
+done</code></pre></li>
+           </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+</body>
+</html>

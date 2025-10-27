@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Servidores no Termux</title>
+   <link rel="stylesheet" href="../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<header class="header-container">
+    <img src="../../images/Portal.jpg" class="logo">
+    <h1>Servidores no Termux</h1>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="comandos.html">Comandos</a>
+        <a href="scripts.html">Scripts</a>
+    </nav>
+</header>
+
+<body>
+<div class="container">
+  <section class="introducao">      
+    <p>
+       O <strong>Termux</strong> permite transformar seu Android em um ambiente de 
+       servidores. Com ele, você pode rodar desde um servidor simples de arquivos até 
+       soluções robustas como Apache ou Nginx.  
+       Abaixo listamos os principais servidores que você pode ativar no Termux, 
+       com comandos para iniciar e parar cada um.
+    </p>
+  </section> 
+
+    <!-- Python HTTP -->
+    <section class="alias">
+       <h2>Servidor Python HTTP</h2>
+       <p>Servidor simples para compartilhar arquivos rapidamente pelo navegador.</p>
+       <ul class="commands">
+          <li>
+            <pre><code><strong>python3 -m http.server 8080</strong></code> - Inicia na porta 8080.</pre>
+          </li>
+          <li>
+            <pre><code><strong>CTRL + C</strong></code> - Para o servidor.</pre>
+          </li>
+       </ul>
+    </section>
+
+    <!-- Apache2 -->
+    <section class="alias">
+       <h2>Servidor Apache2</h2>
+       <p>Um dos servidores web mais usados no mundo para hospedar sites.</p>
+       <ul class="commands">
+          <li>
+            <pre><code><strong>pkg install apache2 -y
+apachectl start</strong></code> - Instala e inicia o Apache2.</pre>
+          </li>
+          <li>
+            <pre><code><strong>apachectl stop</strong></code> - Para o servidor.</pre>
+          </li>
+       </ul>
+    </section>
+
+    <!-- PHP embutido -->
+    <section class="alias">
+       <h2>Servidor PHP</h2>
+       <p>O PHP possui servidor embutido ideal para testes locais.</p>
+       <ul class="commands">
+          <li>
+            <pre><code><strong>php -S 0.0.0.0:8081</strong></code> - Inicia na porta 8081.</pre>
+          </li>
+          <li>
+            <pre><code><strong>CTRL + C</strong></code> - Para o servidor.</pre>
+          </li>
+       </ul>
+    </section>
+
+    <!-- Flask -->
+    <section class="alias">
+       <h2>Servidor Flask (Python)</h2>
+       <p>Framework web leve para criar aplicações em Python.</p>
+       <ul class="commands">
+          <li>
+            <pre><code><strong>pip install flask
+nano app.py  # crie seu app Flask
+python app.py</strong></code> - Inicia na porta 5000.</pre>
+          </li>
+          <li>
+            <pre><code><strong>CTRL + C</strong></code> - Para o servidor.</pre>
+          </li>
+       </ul>
+    </section>
+
+    <!-- Node.js -->
+    <section class="alias">
+       <h2>Servidor Node.js</h2>
+       <p>Usado para aplicações JavaScript e APIs em tempo real.</p>
+       <ul class="commands">
+          <li>
+            <pre><code><strong>pkg install nodejs -y
+nano server.js  # crie seu servidor
+node server.js</strong></code> - Inicia na porta 3000.</pre>
+          </li>
+          <li>
+            <pre><code><strong>CTRL + C</strong></code> - Para o servidor.</pre>
+          </li>
+       </ul>
+    </section>
+
+    <!-- Nginx -->
+    <section class="alias">
+       <h2>Servidor Nginx</h2>
+       <p>Servidor de alto desempenho, usado para sites e proxy reverso.</p>
+       <ul class="commands">
+          <li>
+            <pre><code><strong>pkg install nginx -y
+nginx</strong></code> - Inicia o Nginx.</pre>
+          </li>
+          <li>
+            <pre><code><strong>nginx -s stop</strong></code> - Para o servidor.</pre>
+          </li>
+       </ul>
+    </section>
+
+    <!-- Termux Web Interface -->
+    <section class="alias">
+       <h2>Termux Web Interface</h2>
+       <p>Interface web experimental para gerenciar o Termux pelo navegador.</p>
+       <ul class="commands">
+          <li>
+            <pre><code><strong>pkg install termux-api -y
+termux-web</strong></code> - Inicia a interface.</pre>
+          </li>
+          <li>
+            <pre><code><strong>CTRL + C</strong></code> - Para o servidor.</pre>
+          </li>
+       </ul>
+    </section>
+
+    <!-- Tabela comparativa -->
+    <section class="tables">
+       <h2>Comparação de Servidores</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Servidor</th>
+                  <th>Porta padrão</th>
+                  <th>Uso principal</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Python HTTP</td>
+                  <td>8080</td>
+                  <td>Compartilhar arquivos</td>
+              </tr>
+              <tr>
+                  <td>Apache2</td>
+                  <td>80 / 8888</td>
+                  <td>Hospedar sites</td>
+              </tr>
+              <tr>
+                  <td>PHP</td>
+                  <td>8081</td>
+                  <td>Testes de scripts PHP</td>
+              </tr>
+              <tr>
+                  <td>Flask</td>
+                  <td>5000</td>
+                  <td>Apps Python</td>
+              </tr>
+              <tr>
+                  <td>Node.js</td>
+                  <td>3000</td>
+                  <td>Apps JavaScript</td>
+              </tr>
+              <tr>
+                  <td>Nginx</td>
+                  <td>80</td>
+                  <td>Sites e proxy reverso</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

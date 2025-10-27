@@ -1,0 +1,214 @@
+/* Estilos Base */
+body {
+    background-color: #000;
+    color: #FFF;
+    font-family: 'Courier New', monospace;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+/* Cabeçalho */
+/* HEADER */
+.header-container {
+  background-color: #00005A;
+  padding: 20px 0;
+  border-bottom: 3px solid #00FFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* TÍTULO CENTRALIZADO */
+h1 {
+  color: #00FFFF;
+  margin: 0;
+  font-size: 2.2em;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+  position: relative;
+  z-index: 2;
+}
+
+/* LOGO NO CANTO DIREITO */
+.logo {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  width: 90px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #00FFFF;
+}
+
+/* MENU DE NAVEGAÇÃO */
+nav {
+  margin-top: 15px;
+  z-index: 1;
+}
+
+nav a {
+  color: limegreen;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Dropdown Container */
+.dropdown {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  z-index: 1000; /* Garante que está acima de outros elementos */
+}
+
+/* Botão principal */
+.dropbtn {
+  background-color: #000044;
+  color: #00FFFF;
+  padding: 8px 16px;
+  font-size: 16px;
+  border: 2px solid cyan;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: all 0.3s ease; /* Adiciona transição suave */
+}
+
+/* Conteúdo do dropdown */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #000044;
+  min-width: 60px;
+  box-shadow: 0px 8px 16px rgba(0, 255, 255, 0.4);
+  border: 1px solid cyan;
+  z-index: 1001;
+  padding: 10px;
+  border-radius: 6px;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s;
+  visibility: hidden;
+}
+
+/* Mostra o dropdown ao passar o mouse */
+.dropdown:hover .dropdown-content {
+  display: flex;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Estilo das bandeiras */
+.dropdown-content img {
+  width: 30px;
+  margin: 6px 0;
+  cursor: pointer;
+  border-radius: 3px;
+  border: 1px solid #00ffff80;
+  transition: transform 0.2s ease;
+}
+
+.dropdown-content img:hover {
+  transform: scale(1.1);
+}
+
+/* Mostra o menu ao passar o mouse */
+.dropdown:hover .dropdown-content {
+  display: flex !important;
+}
+
+.grid-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    flex-wrap: nowrap; /* Evita quebra de linha */
+}
+
+/* Lado esquerdo e direito */
+.lateral {
+    width: 25%;
+    padding: 10px;
+}
+
+.lateral h2 a {
+    color: limegreen;
+    text-decoration: none;
+}
+
+.lateral h2 a:hover {
+    text-decoration: underline;
+}
+
+.central {
+    width: 50%; /* ocupa mais espaço central */
+    text-align: center;
+    padding: 10px;
+}
+
+.central p {
+    font-size: 1.2em;
+}
+
+/* Imagens (abaixo da introdução) */
+.imagens {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.imagens h2 a {
+    color: limegreen;
+    text-decoration: none;
+}
+
+.imagens h2 a:hover {
+    text-decoration: underline;
+}
+
+.imagem-mapa {
+    display: block;
+    margin: 30px auto;
+    max-width: 80%;
+    height: 80%;
+    border: 2px solid #00ff00;
+    border-radius: 8px;
+    box-shadow: 0 0 15px #00ff00;
+}
+
+
+@media (max-width: 480px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+    display: none; /* Escondido por padrão */
+  }
+  
+  .mobile-menu-btn {
+    display: block;
+    background: #000044;
+    color: #00ffff;
+    border: 1px solid cyan;
+    padding: 8px;
+    margin: 10px auto;
+  }
+ 
+  .dropdown-content {
+  width: max-content; /* Ajusta ao conteúdo */
+}
+
+.dropdown-content img {
+  width: 25px; /* Tamanho menor para mobile */
+  margin: 5px 0;
+}
+}

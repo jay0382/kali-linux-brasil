@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProxyChains</title>
+    <link rel="stylesheet" href="../../../componentes/estilo-global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<header class="header-container">
+    <img src="../../../images/Portal.jpg" class="logo">
+    <h1>ProxyChains</h1>
+    <nav">
+        <a href="index.html">Início</a>
+        <a href="ferramentas.html">Ferramentas</a>
+        <a href="contato.html">Contato</a>
+    </nav>
+</header>
+<body>
+<div class="container">
+     <section>
+    <h2>O que é o ProxyChains?</h2>
+    <p>O ProxyChains é uma ferramenta de código aberto desenvolvida para redirecionar o tráfego de aplicações através de múltiplos proxies (Tor, SOCKS4, SOCKS5 e HTTP), permitindo aumentar a privacidade e anonimato em conexões durante pentests e operações de segurança.</p>
+    
+    <h3>História e Origem</h3>
+    <p>O ProxyChains foi desenvolvido por Nicolas "Nax" Zavgorodni por volta de 2003-2004, durante o crescimento da comunidade de segurança ofensiva. A ferramenta surgiu como uma solução para contornar restrições de firewall em testes de penetração, ocultar endereços IP reais durante varreduras e permitir que aplicações sem suporte nativo a proxy pudessem ser anonimizadas através de cadeias de proxies.</p>    
+   
+    <h3>Evolução</h3>
+    <p>Originalmente desenvolvido como um projeto simples, o ProxyChains evoluiu para:</p>
+    <ul>
+        <li><strong>ProxyChains-ng</strong> (next generation): Versão moderna e mantida ativamente</li>
+        <li>Suporte a cadeias dinâmicas, estritas e aleatórias de proxies</li>
+        <li>Integração nativa com ferramentas do Kali Linux e distribuições de segurança</li>
+    </ul>
+    
+    <h3>Importância na Segurança</h3>
+    <p>Por quase duas décadas, o ProxyChains tem sido essencial para:</p>
+    <ul>
+        <li>Testes de penetração éticos</li>
+        <li>Pesquisa de segurança</li>
+        <li>Proteção de privacidade de pesquisadores</li>
+        <li>Contorno de bloqueios geográficos durante auditorias</li>
+    </ul>
+</section>
+
+    <section>
+        <h2>Como Configurar o ProxyChains</h2>
+        <p>Edite o arquivo de configuração em <strong>nano /etc/proxychains4.conf</strong> e configure:</p>
+        <ul>
+            <li>✅ Para usar <strong>strict_chain</strong> (usa os proxies em ordem, se 1 cair para tudo), deixe assim:<br><code>strict_chain</code><br><code>#dynamic_chain</code></li>
+            <p>Obs: Descomente <b>strict_chain</b> e comente <b>#dynamic_chain</b>.</p>
+            <li>✅ Para usar <strong>dynamic_chain</strong> (usa os proxies em ordem, mas pula os offline), deixe assim:<br><code>#strict_chain</code><br><code>dynamic_chain</code></li>
+            <p>Obs: Comente <b>#strict_chain</b> e descomente <b>dynamic_chain</b>.</p>
+            <li>Adicione no final da seção <strong>[ProxyList]</strong> os proxies que deseja usar:<br>
+            <pre><code><strong># Para usar com o Tor (SOCKS5 local)
+socks5 127.0.0.1 9050
+
+# Exemplo de proxy HTTP externo
+http 45.77.15.203 8080</strong></code></pre>
+    
+            <img src="imagens/proxychains_cortado.png" alt="Banner promocional" style="max-width: 100%; height: auto; border-radius:10px; border: 1px solid #808080;">              
+            
+            <p>Obs: Você pode incluir mais de um proxy. O ProxyChains tentará usá-los na ordem configurada, de acordo com o modo (<b>strict_chain</b> ou <b>dynamic_chain</b>).</p></li>
+
+            <li>Inicie o Tor com:  <pre><code><strong>sudo service tor start</strong></pre></code></li>
+            <li>Ou: <pre><code><strong>sudo systemctl status tor@default</strong></pre></code></li>
+
+            <li>Para confirmar se o IP mudou, teste com:<br>
+            <pre><code><strong>proxychains4 curl ifconfig.me</strong></code></pre></li> 
+        </ul>
+    </section>
+
+    <section>
+        <h2>Como Rodar Com o ProxyChains</h2>
+           <p>Para utilizar o ProxyChains, prefixe o comando desejado, por exemplo:</p>
+             <pre><code><strong>proxychains firefox duckduckgo.com</strong></code></pre>
+             <pre><code><strong>proxychains curl ifconfig.me</strong></code></pre>
+             <pre><code><strong>proxychains nmap -sT -Pn alvo</strong></code></pre>
+           <p><strong style="color: red;">⚠️ Aviso:</strong> Nunca rode o comando <strong>proxychains firefox duckduckgo.com</strong> se o navegador já estiver aberto, pois isso fará abrir apenas outra aba fora do ProxyChains, deixando seu IP exposto. Sempre feche totalmente o Firefox antes de rodar este comando para garantir anonimato real.</p>
+           <p>Apenas os comandos rodados com o prefixo <strong>proxychains</strong> utilizarão o proxy configurado, não alterando todo o sistema automaticamente.</p>
+    </section>
+
+    <section>
+        <h2>Programas Compatíveis e Não Compatíveis</h2>
+        <p>Segue uma tabela com exemplos práticos do uso do ProxyChains no Kali Linux:</p>
+        <p>Funciona com ProxyChains</p>
+
+        <ul>
+        <li><pre><code><strong>
+Firefox, curl, wget
+ssh, telnet, ftp
+sqlmap, nikto, whois
+proxychains nmap -sT
+recon-ng, whatweb, wpscan</strong></code></pre></li>
+
+            <p>Não funciona com ProxyChains</p>
+            <li><pre><code><strong>
+aircrack-ng, ettercap, bettercap
+nmap -sS, -sU, -sP
+sniffers: tcpdump, wireshark
+ataques Wi-Fi e ARP spoofing</strong></code></pre></li>
+        </ul>
+        <p>O ProxyChains é ideal para coleta de informações, fuzzing e navegação anônima, mas não substitui VPN ou sistemas como Whonix para anonimato total.</p>
+    </section>
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

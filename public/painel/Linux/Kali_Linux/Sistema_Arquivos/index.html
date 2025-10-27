@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diretórios do Sistema de Arquivos no Kali Linux</title>
+    <link rel="stylesheet" href="../../../componentes/estilo-global.css">
+    <link rel="stylesheet" href="diretorios.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="header-container">
+        <img src="../../../images/Portal.jpg" class="logo">
+        <h1>Diretórios do Sistema de Arquivos no Kali Linux</h1>
+
+        <nav>
+            <a href="../../../index.html">Início</a> 
+            <a href="comandos.html">Comandos</a> 
+            <a href="scripts.html">Scripts</a> 
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="introducao">
+            <p>O Kali Linux, como distribuição baseada em Debian, segue rigorosamente a Hierarquia Padrão do Sistema de Arquivos (FHS - Filesystem Hierarchy Standard). Esta estrutura organizacional é fundamental para a compreensão do sistema, pois define a localização e função de cada diretório, mantendo consistência entre diferentes distribuições Linux. Conhecer estes diretórios é essencial para administração do sistema, troubleshooting, pentesting e desenvolvimento, permitindo navegar eficientemente pelo filesystem, localizar arquivos de configuração, logs, binários e dados de aplicativos. Abaixo exploramos os 20 diretórios principais que formam a espinha dorsal do sistema de arquivos do Kali Linux.</p>
+        </section>  
+
+        <section class="cards-container">
+            <h2>Diretórios do Sistema</h2>
+            <p>Clique em qualquer diretório para ver detalhes específicos:</p>
+            
+            <div class="cards-grid">
+                <!-- Linha 1 -->
+                <div class="directory-card" data-dir="bin">
+                    <a href="bin.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">bin</h3>
+                        </div>
+                        <p class="directory-description">Comandos essenciais para todos os usuários</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="boot">
+                    <a href="boot.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">boot</h3>
+                        </div>
+                        <p class="directory-description">Arquivos estáticos do carregador de inicialização</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="dev">
+                    <a href="dev.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">dev</h3>
+                        </div>
+                        <p class="directory-description">Arquivos de dispositivos de hardware</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="etc">
+                    <a href="Arquivos_Configuracao">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">etc</h3>
+                        </div>
+                        <p class="directory-description">Arquivos de configuração do sistema e aplicativos</p>
+                    </a>
+                </div>
+
+                <!-- Linha 2 -->
+                <div class="directory-card" data-dir="home">
+                    <a href="home.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">home</h3>
+                        </div>
+                        <p class="directory-description">Diretórios pessoais dos usuários comuns</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="lib">
+                    <a href="lib.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">lib</h3>
+                        </div>
+                        <p class="directory-description">Bibliotecas compartilhadas essenciais</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="lib32">
+                    <a href="lib32.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">lib32</h3>
+                        </div>
+                        <p class="directory-description">Bibliotecas para suporte a programas de 32 bits</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="media">
+                    <a href="media.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">media</h3>
+                        </div>
+                        <p class="directory-description">Pontos de montagem para mídias removíveis</p>
+                    </a>
+                </div>
+
+                <!-- Linha 3 -->
+                <div class="directory-card" data-dir="mnt">
+                    <a href="mnt.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">mnt</h3>
+                        </div>
+                        <p class="directory-description">Pontos de montagem temporários para sistemas de arquivos</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="opt">
+                    <a href="opt.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">opt</h3>
+                        </div>
+                        <p class="directory-description">Pacotes de software opcionais ou de terceiros</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="proc">
+                    <a href="proc.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">proc</h3>
+                        </div>
+                        <p class="directory-description">Sistema de arquivos virtual com informações do kernel/processos</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="root">
+                    <a href="root.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">root</h3>
+                        </div>
+                        <p class="directory-description">Diretório home do usuário administrador (root)</p>
+                    </a>
+                </div>
+
+                <!-- Linha 4 -->
+                <div class="directory-card" data-dir="run">
+                    <a href="run.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">run</h3>
+                        </div>
+                        <p class="directory-description">Dados de processos em execução (volátil, reinicia a cada boot)</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="sbin">
+                    <a href="sbin.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">sbin</h3>
+                        </div>
+                        <p class="directory-description">Comandos essenciais para administração do sistema</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="snap">
+                    <a href="snap.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">snap</h3>
+                        </div>
+                        <p class="directory-description">Pacotes de software empacotados no formato Snap</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="srv">
+                    <a href="srv.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">srv</h3>
+                        </div>
+                        <p class="directory-description">Dados fornecidos por serviços do sistema</p>
+                    </a>
+                </div>
+
+                <!-- Linha 5 -->
+                <div class="directory-card" data-dir="sys">
+                    <a href="sys.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">sys</h3>
+                        </div>
+                        <p class="directory-description">Interface para interagir com o kernel e dispositivos</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="tmp">
+                    <a href="tmp.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">tmp</h3>
+                        </div>
+                        <p class="directory-description">Arquivos temporários (geralmente apagados ao reiniciar)</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="usr">
+                    <a href="usr.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">usr</h3>
+                        </div>
+                        <p class="directory-description">Hierarquia secundária com a maioria dos aplicativos</p>
+                    </a>
+                </div>
+
+                <div class="directory-card" data-dir="var">
+                    <a href="var.html">
+                        <div class="directory-header">
+                            <div class="directory-icon"></div>
+                            <h3 class="directory-name">var</h3>
+                        </div>
+                        <p class="directory-description">Arquivos de dados variáveis (logs, caches, spools)</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+        <div class="redes-sociais">
+            <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+</body>
+</html>

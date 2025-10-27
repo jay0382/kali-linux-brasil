@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Cloudflare Tunnel</title>
+   <link rel="stylesheet" href="../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<header class="header-container">
+    <img src="../../../../images/Portal.jpg" class="logo">
+    <h1>Cloudflare Tunnel</h1>
+
+    <nav>
+        <a href="../../../../index.html">Início</a>
+        <a href="comandos.html">Comandos</a>
+        <a href="scripts.html">Scripts</a>
+    </nav>
+</header>
+
+<body>
+<div class="container">
+
+    <section class="introducao">
+       <p>
+          O <strong>Cloudflare</strong> é uma empresa fundada em 2009, que oferece serviços de 
+          segurança, desempenho e confiabilidade para sites e aplicações.  
+          Seu recurso <strong>Cloudflare Tunnel</strong> (cloudflared) permite expor serviços locais 
+          na internet sem abrir portas no roteador, utilizando a rede global da Cloudflare.
+       </p>
+    </section>
+
+    <section class="alias">
+       <h2>História</h2>
+       <p>
+          Criada inicialmente para proteger sites contra ataques DDoS, a Cloudflare cresceu e passou a fornecer 
+          soluções de CDN, firewall de aplicação (WAF), proxy reverso e balanceamento de tráfego.  
+          Hoje é uma das maiores empresas de segurança e infraestrutura da web.
+       </p>
+    </section>
+
+    <section class="alias">
+       <h2>Instalação do Cloudflare Tunnel</h2>
+       <p>Etapas para baixar e instalar no Linux:</p>
+       <ul class="commands">
+          <li><pre><code>wget https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb</code></pre></li>
+          <li><pre><code>sudo dpkg -i cloudflared-linux-amd64.deb</code> - Instala o pacote</pre></li>
+          <li><pre><code>cloudflared --version</code> - Verifica a instalação</pre></li>
+       </ul>
+     
+       <p>A seguir, configure o Apache para a porta 8080:</p>
+       <p> ⚠️ Importante: Essa configuração é necessária para o túnel ser aberto apenas no diretório do projeto, para não expor todos os diretórios do servidor local, e a porta a mesma do servidor local.</p> 
+       <pre><code>sudo nano /etc/apache2/sites-available/000-default.conf
+
+# VirtualHost para porta 8888 (Hackers Brasil)
+&lt;VirtualHost *:8888&gt;
+    ServerAdmin webmaster@localhost
+    DocumentRoot /var/www/html/Hackers_Brasil/public
+
+    &lt;Directory "/var/www/html/Hackers_Brasil/public"&gt;
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+
+    ErrorLog ${APACHE_LOG_DIR}/error_8888.log
+    CustomLog ${APACHE_LOG_DIR}/access_8888.log combined
+&lt;/VirtualHost&gt;
+
+sudo systemctl restart apache2
+</code></pre>
+
+       <p>Inicie o túnel:</p>
+       <pre><code>sudo cloudflared tunnel --url http://localhost:8888</code></pre>
+
+       <p>Vai ser gerado o link de acesso para a página.</p>
+       <img src="images/cloudflare.png" 
+            alt="imagem-link" 
+            style="max-width: 100%; height: auto; border: 2px solid #808080; border-radius: 12px;">
+
+       <p>Este é o link que o cloudflare gerou: <code>https://source-even-fewer-darwin.trycloudflare.com</code>, este link é temporário, ou seja, toda vez que fechar o túnel o link expira, e ao abrir um novo túnel, o link muda.</p>    
+   </section>
+
+    <section class="alias">
+       <h2>Configuração com Conta Cloudflare</h2>
+       <ul class="commands">
+          <li><pre><code>cloudflared tunnel login</code> - Faz login na sua conta Cloudflare.</pre></li>
+          <li><pre><code>cloudflared tunnel create meu-tunel</code> - Cria um túnel.</pre></li>
+          <li><pre><code>sudo nano /etc/cloudflared/config.yml</code> - Edita o arquivo de configuração.</pre></li>
+       </ul>
+
+       <p>Exemplo de configuração no <code>config.yml</code>:</p>
+       <pre><code>tunnel: meu-tunel
+credentials-file: /etc/cloudflared/meu-tunel.json
+
+ingress:
+  - hostname: meu-site.exemplo.com
+    service: http://localhost:8080
+  - service: http_status:404
+</code></pre>
+
+       <ul class="commands">
+          <li><pre><code>cloudflared tunnel run meu-tunel</code> - Inicia o túnel.</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Conclusão</h2>
+       <p>
+          O <strong>Cloudflare Tunnel</strong> é uma solução gratuita e segura para expor serviços locais, 
+          sem a necessidade de abrir portas. Ideal para desenvolvedores e profissionais de segurança 
+          que desejam publicar aplicações de forma rápida e protegida.
+       </p>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

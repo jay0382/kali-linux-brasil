@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Hacker Brasil – Sistemas, Redes e Segurança</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="componentes/estilo-global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body> 
+    <header class="header-container">
+  <!-- Logo à esquerda -->
+  <img src="images/Portal.jpg" class="logo">
+
+  <!-- Título centralizado -->
+  <h1>Portal Hacker Brasil</h1>
+
+  <div class="dropdown">
+  <button class="dropbtn">🌐 Idioma</button>
+  <div class="dropdown-content">
+    <img src="bandeiras/pt.png" onclick="doGTranslate('pt|pt')" title="Português">
+    <img src="bandeiras/en.png" onclick="doGTranslate('pt|en')" title="Inglês">
+    <img src="bandeiras/es.png" onclick="doGTranslate('pt|es')" title="Espanhol">
+    <img src="bandeiras/fr.png" onclick="doGTranslate('pt|fr')" title="Francês">
+    <img src="bandeiras/it.png" onclick="doGTranslate('pt|it')" title="Italiano">
+    <img src="bandeiras/de.png" onclick="doGTranslate('pt|de')" title="Alemão">
+    <img src="bandeiras/ja.png" onclick="doGTranslate('pt|ja')" title="Japonês">
+    <img src="bandeiras/id.png" onclick="doGTranslate('pt|id')" title="Indonésio">
+  </div>
+</div>
+
+  <!-- Necessário para o Google Translate funcionar -->
+  <div id="google_translate_element" style="display: none;"></div>
+
+  <!-- Menu de navegação -->
+  <nav>
+    <a href="#">Sobre</a>
+    <a href="#">Tutoriais</a>
+    <a href="#">Ferramentas</a>
+    <a href="#">Dicas Rápidas</a>
+    <a href="#">Contato</a>
+  </nav>
+</header>
+
+    <main class="grid-layout">
+        <!-- Lateral Esquerda -->
+        <div class="lateral esquerda">
+            <h2><a href="Linux"><i class="fab fa-linux"></i> Linux</a></h2>
+            <p>Conheça a história, aprenda Comandos, conheça ferramentas e segurança ofensiva em sistemas Linux.</p>
+
+            <h2><a href="Android"><i class="fab fa-android"></i> Android</a></h2>
+            <p>Segurança mobile, análise e ferramentas para Android.</p>
+        
+            <h2><a href="Termux"><i class="fas fa-terminal"></i> Termux</a></h2>
+            <p>Um terminal do Kali Linux no seu Android.</p>
+
+            <h2><a href="ciberseguranca"><i class="fas fa-shield-alt"></i> Cibersegurança</a></h2>
+            <p>Aprenda conceitos, ferramnetas e muito mais sobre ciberseguraça</p>  
+
+            <h2><a href="Pentesting_Aplicacao_Android"><i class="fas fa-mobile-alt"></i> Pentesting Aplicações Android</a></h2>
+            <p>Descubra as principais técnicas, ferramentas e práticas para testar a segurança de aplicativos Android de forma ética e profissional.</p>
+        </div>
+
+        <!-- Introdução Central -->
+        <div class="central">
+            <p><strong>Portal Hacker Brasil – Segurança, Conhecimento e Poder Digital.</strong><br>
+            Aqui você mergulha no universo real da cibersegurança, redes, sistemas, hacking ético e análise de vulnerabilidades.  
+            Aprenda com tutoriais práticos, ferramentas reais e conteúdos que vão do básico ao avançado — tudo com foco direto, linguagem clara e aplicação prática.</p>
+
+            <img src="images/mapa.png" alt="Mapa de segurança do Brasil com conexões de rede" class="imagem-mapa"/>
+        </div>
+
+        <!-- Lateral Direita -->
+        <div class="lateral direita">
+            <h2><a href="Windows"><i class="fab fa-windows"></i> Windows</a></h2>
+            <p>Scripts, PowerShell, segurança e hardening no Windows.</p>
+
+            <h2><a href="Pentesting_Aplicacao_Web"><i class="fas fa-globe"></i> Pentetst em Aplicações Web</a></h2>
+            <p>Segurança web, XSS, SQLi, análise de sites e vulnerabilidades.</p>
+
+            <h2><a href="Pentesting_Wireless"><i class="fas fa-wifi"></i> Pentest em Redes Wi-Fi</a></h2>
+            <p>Descubra falhas em redes sem fio, técnicas de invasão e defesa no Wi-Fi.</p>
+         
+            <h2><a href="Deep_Dark_Web"><i class="fas fa-user-secret"></i> Deep/Dark Web</a></h2>
+            <p>Como navegar seguro na Dark Web.</p>
+
+            <h2><a href="Programacao"><i class="fas fa-code"></i> Programação</a></h2>
+            <p>Guias básicos para programar e criar scripts</p> 
+        </div>
+        
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+      fetch("componentes/footer.html")
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById("footer-placeholder").innerHTML = data;
+        });
+    </script>
+
+    <!-- Carrega o Google Translate -->
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <!-- Seu script de controle -->
+    <script src="js/translate.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esteganografia — Portal Hackers Brasil</title>
+  <link rel="stylesheet" href="../../../componentes/estilo-global.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <header class="header-container">
+    <img src="../../../images/Portal.jpg" alt="Logo Portal" class="logo">
+    <h1>Esteganografia</h1>
+
+    <nav class="main-nav">
+      <a href="../../../index.html">Início</a>
+      <a href="kali.html">Kali Linux</a>
+      <a href="esteganografia.html" class="active">Esteganografia</a>
+      <a href="comandos.html">Comandos</a>
+      <a href="scripts.html">Scripts</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="introducao">
+      <h2>Introdução</h2>
+      <p>A esteganografia é a arte e a ciência de ocultar mensagens dentro de arquivos aparentemente inofensivos — imagens, áudios, vídeos ou documentos — de forma que a existência da mensagem fique camuflada. Diferente da criptografia, cujo objetivo é tornar o conteúdo ilegível, a esteganografia procura esconder o próprio fato de que existe uma mensagem secreta.</p>
+    </section>
+
+    <section class="historico">
+      <h2>Breve história</h2>
+      <p>A prática de esconder mensagens é muito antiga: registros datam da Grécia e Roma antigas (mensagens escritas sob cera, tatuagens no couro cabeludo, etc). A esteganografia digital surgiu com computadores e formatos de mídia. A partir das décadas de 1980–1990 pesquisadores e entusiastas começaram a publicar técnicas que se tornaram conhecidas no meio acadêmico e em competições de segurança.</p>
+      <p>Na era moderna, a esteganografia digital foi popularizada por ferramentas e papers de segurança — combinando métodos clássicos (LSB, manipulação de paleta) com técnicas nos domínios de frequência (DCT para JPEG, coeficientes de áudio para MP3).</p>
+    </section>
+
+    <section class="o-que-e">
+      <h2>O que é esteganografia digital?</h2>
+      <p>Em termos práticos, a esteganografia digital consiste em modificar partes pouco perceptíveis de um arquivo (por exemplo, os bits menos significativos de pixels em uma imagem) para armazenar dados adicionais. Quando bem-feita, a alteração é imperceptível ao usuário comum e difícil de detectar sem análise forense específica.</p>
+    </section>
+
+    <section class="formatos">
+      <h2>Formatos usados em esteganografia</h2>
+      <p>Abaixo uma tabela resumida com os formatos mais comuns, suas características e recomendações de uso.</p>
+      <table class="formats">
+        <thead>
+          <tr>
+            <th>Formato</th>
+            <th>Tipo</th>
+            <th>Vantagens</th>
+            <th>Recomendado para</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>BMP</td>
+            <td>Imagem (lossless)</td>
+            <td>Sem compressão; ideal para LSB; fácil de manipular</td>
+            <td>Steghide, LSB embedding</td>
+          </tr>
+          <tr>
+            <td>PNG</td>
+            <td>Imagem (lossless com compressão)</td>
+            <td>Compressão sem perda; suporta canais e metadados</td>
+            <td>LSB, ferramentas como zsteg (análise)</td>
+          </tr>
+          <tr>
+            <td>JPEG / JPG</td>
+            <td>Imagem (lossy)</td>
+            <td>Formato ubiquamente usado; técnicas em domínio DCT</td>
+            <td>Outguess, métodos DCT-aware</td>
+          </tr>
+          <tr>
+            <td>WAV / AIFF</td>
+            <td>Áudio (lossless PCM)</td>
+            <td>Fácil de processar; ideal para LSB em amostras</td>
+            <td>Steghide, LSB em áudio</td>
+          </tr>
+          <tr>
+            <td>MP3</td>
+            <td>Áudio (lossy)</td>
+            <td>Popular, mas exige técnicas resistentes à compressão</td>
+            <td>Técnicas baseadas em quantização/DCT</td>
+          </tr>
+          <tr>
+            <td>AVI, MOV, MP4, MKV</td>
+            <td>Vídeo</td>
+            <td>Grandes volumes de dados (frames); múltiplas streams</td>
+            <td>Ocultar em frames ou streams/legendas</td>
+          </tr>
+          <tr>
+            <td>TXT / DOCX / PDF / HTML</td>
+            <td>Texto / Documentos</td>
+            <td>Espaços, metadados, caracteres invisíveis</td>
+            <td>Covert text channels, metadados</td>
+          </tr>
+          <tr>
+            <td>ZIP / contêineres</td>
+            <td>Arquivos compactados</td>
+            <td>Estruturas internas e espaço livre para anexar dados</td>
+            <td>Exfiltração discreta, testes</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ferramentas">
+      <h2>Ferramentas populares</h2>
+      <ul>
+        <li><strong>steghide</strong> — embutir/extrair em BMP, WAV, JPG (CLI)</li>
+        <li><strong>zsteg</strong> — análise e extração em PNG (útil em CTFs)</li>
+        <li><strong>outguess</strong> — método histórico para JPEG</li>
+        <li><strong>OpenStego</strong> — ferramenta GUI/CLI para BMP/PNG</li>
+        <li><strong>SilentEye</strong> — GUI para áudio e imagem</li>
+        <li><strong>stegsolve</strong> — análise manual/visual de imagens (applet Java)</li>
+        <li><strong>exiftool</strong> — manipulação de metadados</li>
+        <li><strong>binwalk</strong> — análise de arquivos binários</li>
+        <li><strong>strings</strong> — extração de strings de arquivos</li>
+      </ul>
+    </section>
+
+    <section class="comandos-praticos">
+      <h2>Exemplos Práticos de Comandos</h2>
+      
+      <h3>1. Steghide - Ocultação e Extração</h3>
+      <p>Ocultar um arquivo em uma imagem:</p>
+      <pre><code>steghide embed -cf imagem.jpg -ef arquivo_secreto.txt</code></pre>
+      
+      <p>Extrair arquivo oculto (com senha):</p>
+      <pre><code>steghide extract -sf imagem.jpg</code></pre>
+      
+      <p>Listar informações sobre arquivo com dados ocultos:</p>
+      <pre><code>steghide info imagem.jpg</code></pre>
+
+      <h3>2. Zsteg - Análise de Imagens PNG</h3>
+      <p>Verificar todos os métodos possíveis em PNG:</p>
+      <pre><code>zsteg -a imagem.png</code></pre>
+      
+      <p>Extrair dados com método específico:</p>
+      <pre><code>zsteg -E "b1,bgr,lsb,xy" imagem.png</code></pre>
+      
+      <p>Verificar apenas métodos mais comuns:</p>
+      <pre><code>zsteg imagem.png</code></pre>
+
+      <h3>3. Outguess - Para Imagens JPEG</h3>
+      <p>Ocultar mensagem em JPEG:</p>
+      <pre><code>outguess -k "minhasenha" -d mensagem.txt imagem.jpg imagem_com_oculta.jpg</code></pre>
+      
+      <p>Extrair mensagem oculta:</p>
+      <pre><code>outguess -k "minhasenha" -r imagem_com_oculta.jpg mensagem_extraida.txt</code></pre>
+
+      <h3>4. Exiftool - Trabalhando com Metadados</h3>
+      <p>Ver todos os metadados de uma imagem:</p>
+      <pre><code>exiftool imagem.jpg</code></pre>
+      
+      <p>Esconder mensagem em metadados:</p>
+      <pre><code>exiftool -Comment="Esta é uma mensagem secreta" imagem.jpg</code></pre>
+      
+      <p>Remover todos os metadados:</p>
+      <pre><code>exiftool -all= imagem.jpg</code></pre>
+
+      <h3>5. Binwalk - Análise de Arquivos Binários</h3>
+      <p>Analisar arquivo em busca de dados ocultos:</p>
+      <pre><code>binwalk imagem.jpg</code></pre>
+      
+      <p>Extrair dados incorporados:</p>
+      <pre><code>binwalk -e imagem.jpg</code></pre>
+      
+      <p>Análise mais detalhada:</p>
+      <pre><code>binwalk -M imagem.jpg</code></pre>
+
+      <h3>6. Strings - Extração de Texto</h3>
+      <p>Extrair todas as strings legíveis de um arquivo:</p>
+      <pre><code>strings imagem.jpg</code></pre>
+      
+      <p>Strings com no mínimo 10 caracteres:</p>
+      <pre><code>strings -n 10 imagem.jpg</code></pre>
+      
+      <p>Salvar resultado em arquivo:</p>
+      <pre><code>strings imagem.jpg > strings_extraidas.txt</code></pre>
+
+      <h3>7. Comandos Úteis para CTFs</h3>
+      <p>Verificar tipo real do arquivo:</p>
+      <pre><code>file arquivo_suspeito.jpg</code></pre>
+      
+      <p>Ver diferenças hexadecimais:</p>
+      <pre><code>xxd imagem1.jpg | head -20
+xxd imagem2.jpg | head -20</code></pre>
+      
+      <p>Verificar hash de arquivos:</p>
+      <pre><code>md5sum arquivo.jpg
+sha256sum arquivo.jpg</code></pre>
+
+      <h3>Trabalhar com áudio (WAV / MP3)</h3>
+<pre><code># embutir em WAV com steghide
+steghide embed -cf audio.wav -ef secret.txt -p senha123
+# extrair
+steghide extract -sf audio.wav -p senha123 -xf secret_out.txt</code></pre>
+    </section>
+
+    <section class="exemplos">
+      <h2>Exemplos (conceito)</h2>
+      <p>Exemplos de uso legítimo e educativo:</p>
+      <ul>
+        <li>Inserir um texto de assinatura em um arquivo BMP para watermarking.</li>
+        <li>Incluir metadados em imagens PNG para rastrear origem/autor.</li>
+        <li>Embedar mensagens de teste em arquivos WAV em ambiente de laboratório.</li>
+      </ul>
+      <p><em>Nota:</em> este site não fornece instruções para atividades ilegais. Use esteganografia para fins legítimos: watermarking, autenticação, pesquisas e CTFs em ambientes controlados.</p>
+    </section>
+
+    <section class="defesa">
+      <h2>Defesa & Boas práticas</h2>
+      <ul>
+        <li>Use HTTPS/TLS para proteger credenciais em trânsito — esteganografia não substitui criptografia.</li>
+        <li>Monitore tráfego e use IDS/IPS para detectar canais encobertos (Suricata, Zeek).</li>
+        <li>Verifique metadados em arquivos recebidos e normalize arquivos antes do processamento automático.</li>
+        <li>Promova políticas de segurança e conscientização para evitar exfiltração de dados via canais ocultos.</li>
+      </ul>
+    </section>
+
+    <section class="referencias">
+      <h2>Referências & leituras</h2>
+      <ul>
+        <li>Johnson, N. F., Duric, Z., & Jajodia, S. — <em>Information Hiding: Steganography and Watermarking</em>.</li>
+        <li>OpenStego — https://www.openstego.com/</li>
+        <li>steghide project page and docs</li>
+        <li>zsteg (GitHub) — ferramentas de análise para PNG</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+      <div class="redes-sociais">
+        <a href="#" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- script externo opcional -->
+  <script src="script.js"></script>
+</body>
+</html>

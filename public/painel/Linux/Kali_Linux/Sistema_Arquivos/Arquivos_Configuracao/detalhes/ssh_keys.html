@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>~/.ssh/authorized_keys - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>~/.ssh/authorized_keys - Chaves SSH Autorizadas</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>~/.ssh/authorized_keys</code> contém as chaves públicas SSH que são autorizadas a acessar uma conta de usuário específica via SSH. É um componente fundamental da autenticação por chave pública no SSH.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é authorized_keys</h2>
+       <p>Arquivo que lista chaves públicas autorizadas para autenticação SSH sem senha.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Armazenar chaves públicas autorizadas</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - ~/.ssh/authorized_keys</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Uma chave pública por linha</pre></li>
+          <li><pre><code><strong>Permissões</strong></code> - 600 (crítico para segurança)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo authorized_keys.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato básico</strong></code> - [opções] tipo-chave chave-pública comentário</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário (em linha separada)</pre></li>
+          <li><pre><code><strong>Múltiplas chaves</strong></code> - Uma chave por linha</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - ssh-rsa AAAA... user@host</pre></li>
+          <li><pre><code><strong>Exemplo com opções</strong></code> - command="/bin/date" ssh-rsa AAAA...</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Tipos de Chaves Suportadas</h2>
+       <p>Diferentes algoritmos de chave pública suportados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>RSA</strong></code>
+ssh-rsa AAAA... comentário</pre></li>
+          <li><pre><code><strong>ECDSA</strong></code>
+ecdsa-sha2-nistp256 AAAA... comentário</pre></li>
+          <li><pre><code><strong>Ed25519</strong></code>
+ssh-ed25519 AAAA... comentário</pre></li>
+          <li><pre><code><strong>DSA (obsoleto)</strong></code>
+ssh-dss AAAA... comentário</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Opções de Restrição</h2>
+       <p>Opções que restringem o uso da chave.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comando forçado</strong></code>
+command="/usr/bin/rbash" ssh-rsa AAAA...</pre></li>
+          <li><pre><code><strong>Restrição de IP</strong></code>
+from="192.168.1.0/24,10.0.0.1" ssh-rsa AAAA...</pre></li>
+          <li><pre><code><strong>Desabilitar agent forwarding</strong></code>
+no-agent-forwarding ssh-rsa AAAA...</pre></li>
+          <li><pre><code><strong>Desabilitar port forwarding</strong></code>
+no-port-forwarding ssh-rsa AAAA...</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Opções de Segurança</h2>
+       <p>Opções que aumentam a segurança da chave.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Desabilitar pty</strong></code>
+no-pty ssh-rsa AAAA...</pre></li>
+          <li><pre><code><strong>Desabilitar X11</strong></code>
+no-X11-forwarding ssh-rsa AAAA...</pre></li>
+          <li><pre><code><strong>Restrição de usuário</strong></code>
+restrict ssh-rsa AAAA...</pre></li>
+          <li><pre><code><strong>Permitir apenas comandos específicos</strong></code>
+command="/bin/ls" ssh-rsa AAAA...</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Opções de Ambiente</h2>
+       <p>Opções que configuram variáveis de ambiente.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Variáveis de ambiente</strong></code>
+environment="EDITOR=vim" ssh-rsa AAAA...</pre></li>
+          <li><pre><code><strong>Múltiplas variáveis</strong></code>
+environment="PATH=/usr/bin" environment="LANG=en_US.UTF-8" ssh-rsa AAAA...</pre></li>
+          <li><pre><code><strong>Permitir variáveis</strong></code>
+permitopen="192.168.1.1:80" ssh-rsa AAAA...</pre></li>
+          <li><pre><code><strong>Tempo de expiração</strong></code>
+expiry-time="20241231235959" ssh-rsa AAAA...</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Gerenciamento</h2>
+       <p>Comandos úteis para gerenciar chaves autorizadas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Adicionar chave</strong></code>
+ssh-copy-id -i ~/.ssh/id_rsa.pub user@host</pre></li>
+          <li><pre><code><strong>Adicionar manualmente</strong></code>
+cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys</pre></li>
+          <li><pre><code><strong>Verificar chaves</strong></code>
+ssh-keygen -l -f ~/.ssh/authorized_keys</pre></li>
+          <li><pre><code><strong>Remover chave</strong></code>
+ssh-keygen -R hostname</pre></li>
+          <li><pre><code><strong>Testar conexão</strong></code>
+ssh -i ~/.ssh/id_rsa user@host</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.ssh/id_rsa</strong></code> - Chave privada RSA</pre></li>
+          <li><pre><code><strong>~/.ssh/id_rsa.pub</strong></code> - Chave pública RSA</pre></li>
+          <li><pre><code><strong>~/.ssh/config</strong></code> - Configuração do cliente SSH</pre></li>
+          <li><pre><code><strong>~/.ssh/known_hosts</strong></code> - Hosts conhecidos</pre></li>
+          <li><pre><code><strong>/etc/ssh/sshd_config</strong></code> - Configuração do servidor SSH</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Tipos de Chave e Segurança</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tipo</th>
+                  <th>Segurança</th>
+                  <th>Tamanho Recomendado</th>
+                  <th>Performance</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Ed25519</td>
+                  <td>Muito Alta</td>
+                  <td>256 bits (fixo)</td>
+                  <td>Excelente</td>
+              </tr>
+              <tr>
+                  <td>ECDSA</td>
+                  <td>Alta</td>
+                  <td>384 bits</td>
+                  <td>Boa</td>
+              </tr>
+              <tr>
+                  <td>RSA</td>
+                  <td>Alta</td>
+                  <td>4096 bits</td>
+                  <td>Regular</td>
+              </tr>
+              <tr>
+                  <td>DSA</td>
+                  <td>Baixa</td>
+                  <td>1024 bits</td>
+                  <td>Obsoleta</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Opções de Restrição</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Opção</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>command</td>
+                  <td>Força execução de comando específico</td>
+                  <td>command="/bin/ls"</td>
+              </tr>
+              <tr>
+                  <td>from</td>
+                  <td>Restringe por endereço IP</td>
+                  <td>from="192.168.1.0/24"</td>
+              </tr>
+              <tr>
+                  <td>no-agent-forwarding</td>
+                  <td>Desabilita agent forwarding</td>
+                  <td>no-agent-forwarding</td>
+              </tr>
+              <tr>
+                  <td>no-port-forwarding</td>
+                  <td>Desabilita port forwarding</td>
+                  <td>no-port-forwarding</td>
+              </tr>
+              <tr>
+                  <td>no-pty</td>
+                  <td>Impede alocação de pseudo-terminal</td>
+                  <td>no-pty</td>
+              </tr>
+              <tr>
+                  <td>no-X11-forwarding</td>
+                  <td>Desabilita X11 forwarding</td>
+                  <td>no-X11-forwarding</td>
+              </tr>
+              <tr>
+                  <td>restrict</td>
+                  <td>Aplica várias restrições de uma vez</td>
+                  <td>restrict</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes casos de uso.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Acesso de Administrador</strong></code>
+# Acesso completo para administrador
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDC... admin@workstation
+
+# Acesso restrito para deploy
+from="192.168.1.100",command="/home/deploy/deploy.sh",no-pty,no-port-forwarding ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... deploy@ci-server
+
+# Acesso de backup
+from="10.0.1.50",command="/usr/bin/rsync --server -vlogDtprze.iLsf --numeric-ids . /backup/",no-pty,no-port-forwarding,no-agent-forwarding ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... backup@backup-server</pre></li>
+          <li><pre><code><strong>Acesso de Desenvolvimento</strong></code>
+# Desenvolvedor com acesso normal
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... dev@laptop
+
+# Acesso para CI/CD
+from="192.168.2.100",restrict,command="/usr/bin/git-upload-pack" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... git@jenkins
+
+# Acesso para monitoramento
+no-pty,no-port-forwarding,no-agent-forwarding,command="/usr/lib/nagios/plugins/check_disk" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... nagios@monitoring</pre></li>
+          <li><pre><code><strong>Acesso com Restrições Fortes</strong></code>
+# Chave com múltiplas restrições
+from="203.0.113.0/24",no-agent-forwarding,no-port-forwarding,no-pty,no-X11-forwarding,command="/usr/bin/rbash" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... restricted@vpn
+
+# Chave com expiração
+expiry-time="20241231235959",from="192.168.1.100" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... temp@contractor
+
+# Chave para serviço específico
+environment="APP_ENV=production",command="/usr/bin/docker exec app /bin/bash",no-pty ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... service@automation</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Gerenciamento Avançado</h2>
+       <p>Técnicas avançadas para gerenciar authorized_keys.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Múltiplas opções</strong></code>
+# Combinação de várias opções
+from="192.168.1.100,10.0.0.50",no-agent-forwarding,no-port-forwarding,command="/usr/bin/rbash" ssh-rsa AAAA... user@host</pre></li>
+          <li><pre><code><strong>Chaves com certificados</strong></code>
+# Chave com certificado
+cert-authority,principals="user1,user2" ssh-rsa AAAA... ca@company</pre></li>
+          <li><pre><code><strong>Usando include</strong></code>
+# Incluir chaves de arquivo externo (OpenSSH 8.8+)
+include /home/user/.ssh/authorized_keys.d/*</pre></li>
+          <li><pre><code><strong>Chaves revogadas</strong></code>
+# Revogação de chaves (OpenSSH 8.4+)
+revoked_keys ssh-rsa AAAA... chave-revogada</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com autenticação por chave.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Problemas de permissão</strong></code>
+# Verificar permissões
+ls -la ~/.ssh/authorized_keys
+# Deve ser 600
+chmod 600 ~/.ssh/authorized_keys
+
+# Verificar diretório .ssh
+chmod 700 ~/.ssh
+chown user:user ~/.ssh</pre></li>
+          <li><pre><code><strong>Problemas de autenticação</strong></code>
+# Debug detalhado
+ssh -vvv user@host
+
+# Verificar logs do servidor
+sudo tail -f /var/log/auth.log | grep sshd
+
+# Testar chave específica
+ssh -i ~/.ssh/id_rsa -v user@host</pre></li>
+          <li><pre><code><strong>Problemas de formato</strong></code>
+# Verificar formato da chave
+ssh-keygen -l -f ~/.ssh/authorized_keys
+
+# Verificar se a chave está completa
+cat ~/.ssh/authorized_keys
+
+# Remover chaves corrompidas
+ssh-keygen -l -f ~/.ssh/authorized_keys 2>&1 | grep "invalid"</pre></li>
+          <li><pre><code><strong>Problemas de configuração</strong></code>
+# Verificar configuração do servidor
+sudo grep -i authorized_keys /etc/ssh/sshd_config
+
+# Verificar AuthorizedKeysFile
+AuthorizedKeysFile .ssh/authorized_keys
+
+# Recarregar configuração
+sudo systemctl reload ssh</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas de Segurança</h2>
+       <p>Recomendações para uso seguro do authorized_keys.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Permissões corretas</strong></code> - 600 para authorized_keys, 700 para .ssh</pre></li>
+          <li><pre><code><strong>Use chaves modernas</strong></code> - Prefira Ed25519 ou ECDSA</pre></li>
+          <li><pre><code><strong>Adicione comentários</strong></code> - Identifique cada chave</pre></li>
+          <li><pre><code><strong>Use restrições</strong></code> - Aplique from, command quando possível</pre></li>
+          <li><pre><code><strong>Revise regularmente</strong></code> - Remova chaves não utilizadas</pre></li>
+          <li><pre><code><strong>Use passphrases</strong></code> - Proteja chaves privadas com senha</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Exemplo completo de arquivo authorized_keys para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.ssh/authorized_keys - Exemplo Completo</strong></code>
+# ~/.ssh/authorized_keys
+# Chaves públicas SSH autorizadas para usuário: john
+#
+# Este arquivo contém chaves públicas que podem ser usadas para
+# autenticação SSH sem senha para esta conta de usuário.
+#
+# FORMATO: [opções] tipo-chave chave-pública [comentário]
+# PERMISSÕES: chmod 600 ~/.ssh/authorized_keys
+
+# ===== CHAVES DE ADMINISTRADORES =====
+
+# Chave pessoal do John - acesso completo
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJx3... john@macbook-pro
+
+# Chave de backup do John - acesso completo
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDC... john@backup-laptop
+
+# Chave do administrador de sistemas - acesso completo
+from="192.168.1.100",ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... sysadmin@workstation
+
+# ===== CHAVES DE DEPLOYMENT =====
+
+# Chave do servidor Jenkins - apenas deploy
+from="192.168.2.50",command="/home/john/deploy.sh",no-pty,no-port-forwarding,no-agent-forwarding ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... jenkins@ci-server
+
+# Chave do GitLab CI - apenas comandos git
+from="192.168.2.51",restrict,command="/usr/bin/git-shell -c \"$SSH_ORIGINAL_COMMAND\"" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... gitlab-ci@runner
+
+# ===== CHAVES DE SERVIÇOS =====
+
+# Chave do sistema de backup - apenas rsync
+from="10.0.1.100",command="/usr/bin/rsync --server -vlogDtprze.iLsf --numeric-ids . /backup/john/",no-pty,no-port-forwarding,no-agent-forwarding,no-X11-forwarding ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... backup@backup-server
+
+# Chave do sistema de monitoramento - apenas checks
+from="192.168.3.100",no-pty,no-port-forwarding,no-agent-forwarding,command="/usr/lib/nagios/plugins/check_disk -w 10% -c 5% -p /" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... nagios@monitoring
+
+# Chave do sistema de logs - apenas leitura de logs
+from="192.168.3.101",no-pty,no-port-forwarding,command="/bin/tail -f /var/log/app.log" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... logstash@log-server
+
+# ===== CHAVES DE DESENVOLVEDORES =====
+
+# Chave do colega Mike - acesso de desenvolvimento
+from="192.168.1.0/24",ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... mike@dev-laptop
+
+# Chave do estagiário - acesso restrito
+from="192.168.1.150",restrict,command="/usr/bin/rbash" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... intern@company
+
+# ===== CHAVES TEMPORÁRIAS =====
+
+# Chave do consultor externo - expira em 31/12/2024
+from="203.0.113.100",expiry-time="20241231235959",restrict ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... consultant@external
+
+# Chave para migração - apenas comandos de banco
+from="192.168.4.50",command="/usr/bin/pg_dump --help",no-pty,no-port-forwarding ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... migration@tool
+
+# ===== CHAVES DE EMERGÊNCIA =====
+
+# Chave de emergência - muito restrita
+from="192.168.1.200",no-pty,no-port-forwarding,no-agent-forwarding,no-X11-forwarding,command="/bin/echo 'Acesso de emergência registrado' && /usr/bin/rbash" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... emergency@admin-pc
+
+# ===== CHAVES COM VARIÁVEIS DE AMBIENTE =====
+
+# Chave para deploy com ambiente específico
+environment="APP_ENV=production",environment="PATH=/usr/local/bin:/usr/bin:/bin",command="/home/john/deploy-prod.sh" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... deploy@prod-server
+
+# Chave para desenvolvimento com editor preferido
+environment="EDITOR=vim",environment="LANG=en_US.UTF-8" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... dev@ide
+
+# ===== CHAVES COM PERMITOPEN =====
+
+# Chave que permite apenas forwarding para porta específica
+permitopen="192.168.1.10:3306",permitopen="192.168.1.20:5432" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... dba@workstation
+
+# ===== NOTAS DE SEGURANÇA =====
+#
+# - Permissões devem ser: chmod 600 ~/.ssh/authorized_keys
+# - Diretório .ssh deve ser: chmod 700 ~/.ssh
+# - Sempre use chaves com passphrase
+# - Revise este arquivo regularmente
+# - Remova chaves não utilizadas
+# - Use comentários para identificar chaves
+# - Prefira chaves Ed25519 ou ECDSA sobre RSA
+# - Use opções de restrição sempre que possível
+
+# ===== COMANDOS ÚTEIS =====
+#
+# Adicionar chave: ssh-copy-id -i ~/.ssh/id_rsa.pub user@host
+# Verificar chaves: ssh-keygen -l -f ~/.ssh/authorized_keys
+# Testar conexão: ssh -i ~/.ssh/id_rsa user@host
+# Debug detalhado: ssh -vvv user@host</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

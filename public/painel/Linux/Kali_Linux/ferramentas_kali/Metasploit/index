@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metasploit & Shodan - Hackers Brasil</title>
+    <link rel="stylesheet" href="../../../../componentes/estilo-global.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <h1>Metasploit & Shodan</h1>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="comandos.html">Comandos</a>
+        <a href="scripts.html">Scripts</a>
+    </nav>
+</header>
+
+<div class="container">
+    <!-- Introdução -->
+    <section class="alias">
+        <h2>Introdução</h2>
+        <p>
+            Este material ensina como usar o Metasploit para coletar informações de serviços expostos usando a API do Shodan.
+            Todos os exemplos são para fins de estudo, utilizando ambientes próprios ou laboratórios virtuais.
+        </p>
+    </section>
+
+    <!-- Passo a passo: Configuração inicial -->
+    <section class="alias">
+        <h2>Passo a Passo do Uso do Metasploit com Shodan</h2>
+        <p>Seguindo corretamente, você pode coletar informações de forma legal e segura.</p>
+        <ol class="commands">
+            <li><pre><code><strong>sudo service postgresql start</strong></code> - Inicia o banco de dados necessário para o Metasploit.</li>
+            <li><pre><code><strong>msfconsole</strong></code> - Abre o Metasploit Framework.</li>
+            <li><pre><code><strong>workspace -a shodan_demo</strong></code> - Cria um workspace para organizar seus testes.</li>
+            <li><pre><code><strong>workspace shodan_demo</strong></code> - Seleciona o workspace criado.</li>
+            <li><pre><code><strong>search shodan</strong></code> - Lista os módulos relacionados ao Shodan.</li>
+            <li><pre><code><strong>use auxiliary/gather/shodan_search</strong></code> - Seleciona o módulo de busca no Shodan.</li>
+            <li><pre><code><strong>show options</strong></code> - Verifica quais parâmetros precisam ser configurados.</li>
+            <li><pre><code><strong>set SHODAN_APIKEY "SUA_CHAVE_AQUI"</strong></code> - Configura sua chave da API do Shodan.</li>
+            <li><pre><code><strong>set QUERY "WEBCAMXP"</strong></code> - Define a pesquisa. Exemplo: buscar câmeras WebcamXP.</li>
+            <li><pre><code><strong>run</strong></code> - Executa a busca de forma segura. Não usar <em>exploit</em> aqui.</li>
+            <li><pre><code><strong>spool /root/shodan_WEBCAMXP.txt</strong></code> - Salva a saída em arquivo para consulta futura.</li>
+        </ol>
+    </section>
+
+    <!-- Observações de segurança -->
+    <section class="alias">
+        <h2>Observações de Segurança</h2>
+        <ul>
+            <li>Nunca tente explorar dispositivos reais sem permissão.</li>
+            <li>Use apenas laboratórios próprios ou máquinas virtuais para testes.</li>
+            <li>As queries podem ser ajustadas para diferentes serviços ou países, sempre para aprendizado.</li>
+        </ul>
+    </section>
+
+    <!-- Outras queries educativas -->
+    <section class="alias">
+        <h2>Exemplos de Queries Legais para Estudo</h2>
+        <ul class="commands">
+            <li><pre><code>apache</code> - Servidores Apache expostos.</li>
+            <li><pre><code>nginx</code> - Servidores Nginx expostos.</li>
+            <li><pre><code>http.title:"Login"</code> - Páginas de login para estudo de formulários.</li>
+            <li><pre><code>mysql</code> - Servidores MySQL (use no lab).</li>
+            <li><pre><code>mongodb</code> - MongoDB aberto (apenas lab).</li>
+            <li><pre><code>webcamxp</code> - Câmeras WebcamXP (apenas para estudo em lab).</li>
+            <li><pre><code>apache country:"PT" port:80</code> - Servidores Apache em Portugal na porta 80 (apenas consulta).</li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; Hackers Brasil - Material Educativo</p>
+</footer>
+
+<!-- JavaScript externo se houver -->
+<script src="script.js"></script>
+
+</body>
+</html>

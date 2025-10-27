@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/gshadow - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/gshadow - Segurança de Grupos</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/gshadow</code> é o equivalente ao <code>/etc/shadow</code> para grupos. Ele armazena informações sensíveis sobre grupos, incluindo senhas criptografadas e lista de administradores. Por questões de segurança, este arquivo só pode ser acessado pelo usuário root.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o /etc/gshadow</h2>
+       <p>Este arquivo armazena informações de segurança dos grupos do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Armazenar senhas e administradores de grupos</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/gshadow</pre></li>
+          <li><pre><code><strong>Permissões</strong></code> - Apenas root pode ler (640 ou 400)</pre></li>
+          <li><pre><code><strong>Segurança</strong></code> - Separa informações sensíveis do /etc/group</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Estrutura dos Campos</h2>
+       <p>Cada linha contém 4 campos separados por dois pontos (:).</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato Completo</strong></code> - group_name:password:admins:members</pre></li>
+          <li><pre><code><strong>Campo 1 - group_name</strong></code> - Nome do grupo (deve match com /etc/group)</pre></li>
+          <li><pre><code><strong>Campo 2 - password</strong></code> - Senha criptografada do grupo</pre></li>
+          <li><pre><code><strong>Campo 3 - admins</strong></code> - Lista de administradores do grupo</pre></li>
+          <li><pre><code><strong>Campo 4 - members</strong></code> - Lista de membros do grupo</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos Práticos</h2>
+       <p>Linhas típicas encontradas no arquivo /etc/gshadow.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Grupo sem senha</strong></code>
+root:::</pre></li>
+          <li><pre><code><strong>Grupo com senha</strong></code>
+sudo:$6$rounds=656000$V5a9p3r...::</pre></li>
+          <li><pre><code><strong>Grupo com administradores</strong></code>
+developers:!:john,mary:kali,bob</pre></li>
+          <li><pre><code><strong>Grupo bloqueado</strong></code>
+www-data:!::</pre></li>
+          <li><pre><code><strong>Grupo com membros</strong></code>
+staff::admin:user1,user2,user3</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Formatos de Senha</h2>
+       <p>Diferentes formatos e indicadores no campo password.</p>
+       <ul class="commands">
+          <li><pre><code><strong>SHA-512</strong></code> - $6$rounds=... (criptografia forte)</pre></li>
+          <li><pre><code><strong>SHA-256</strong></code> - $5$rounds=... (criptografia média)</pre></li>
+          <li><pre><code><strong>MD5</strong></code> - $1$... (criptografia fraca, obsoleta)</pre></li>
+          <li><pre><code><strong>!</strong></code> - Grupo bloqueado</pre></li>
+          <li><pre><code><strong>*</strong></code> - Grupo desativado</pre></li>
+          <li><pre><code><strong>vazio</strong></code> - Sem senha</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Gerenciar gshadow</h2>
+       <p>Comandos seguros para trabalhar com grupos protegidos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>sudo cat /etc/gshadow</strong></code> - Visualizar arquivo (apenas root)</pre></li>
+          <li><pre><code><strong>sudo gpasswd group</strong></code> - Definir senha do grupo</pre></li>
+          <li><pre><code><strong>sudo gpasswd -A user group</strong></code> - Definir administrador</pre></li>
+          <li><pre><code><strong>sudo gpasswd -a user group</strong></code> - Adicionar membro</pre></li>
+          <li><pre><code><strong>sudo gpasswd -d user group</strong></code> - Remover membro</pre></li>
+          <li><pre><code><strong>sudo gpasswd -R group</strong></code> - Restringir acesso ao grupo</pre></li>
+          <li><pre><code><strong>newgrp group</strong></code> - Mudar para grupo (com senha)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Administradores vs Membros</h2>
+       <p>Diferença entre administradores e membros regulares.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Administradores</strong></code> - Podem adicionar/remover membros</pre></li>
+          <li><pre><code><strong>Membros</strong></code> - Pertencem ao grupo mas não gerenciam</pre></li>
+          <li><pre><code><strong>Privilégios</strong></code> - Admins podem usar gpasswd no grupo</pre></li>
+          <li><pre><code><strong>Herança</strong></code> - Admins não são automaticamente membros</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Uso do newgrp</h2>
+       <p>Como mudar temporariamente para um grupo protegido.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Mudar para grupo</strong></code>
+newgrp developers</pre></li>
+          <li><pre><code><strong>Ver grupo atual</strong></code>
+groups
+id -gn</pre></li>
+          <li><pre><code><strong>Sair do newgrp</strong></code>
+exit</pre></li>
+          <li><pre><code><strong>Com senha</strong></code>
+# Será solicitada a senha do grupo
+newgrp secured_group</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos que trabalham com grupos e segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/group</strong></code> - Informações básicas dos grupos</pre></li>
+          <li><pre><code><strong>/etc/shadow</strong></code> - Senhas dos usuários</pre></li>
+          <li><pre><code><strong>/etc/login.defs</strong></code> - Configurações de grupos</pre></li>
+          <li><pre><code><strong>/etc/security/</strong></code> - Configurações de segurança</pre></li>
+          <li><pre><code><strong>/etc/pam.d/</strong></code> - Módulos PAM para autenticação</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Campos do /etc/gshadow</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Campo</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>group_name</td>
+                  <td>Nome do grupo</td>
+                  <td>sudo, developers</td>
+              </tr>
+              <tr>
+                  <td>password</td>
+                  <td>Senha criptografada do grupo</td>
+                  <td>$6$..., !, vazio</td>
+              </tr>
+              <tr>
+                  <td>admins</td>
+                  <td>Administradores do grupo</td>
+                  <td>john,mary</td>
+              </tr>
+              <tr>
+                  <td>members</td>
+                  <td>Membros do grupo</td>
+                  <td>user1,user2</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Indicadores do Campo Password</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Indicador</th>
+                  <th>Significado</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>$6$...</td>
+                  <td>SHA-512 (recomendado)</td>
+                  <td>Grupos seguros</td>
+              </tr>
+              <tr>
+                  <td>$5$...</td>
+                  <td>SHA-256</td>
+                  <td>Grupos legados</td>
+              </tr>
+              <tr>
+                  <td>$1$...</td>
+                  <td>MD5 (inseguro)</td>
+                  <td>Não usar</td>
+              </tr>
+              <tr>
+                  <td>!</td>
+                  <td>Grupo bloqueado</td>
+                  <td>Acesso negado</td>
+              </tr>
+              <tr>
+                  <td>*</td>
+                  <td>Grupo desativado</td>
+                  <td>Serviços do sistema</td>
+              </tr>
+              <tr>
+                  <td>vazio</td>
+                  <td>Sem senha</td>
+                  <td>Acesso livre para membros</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Casos de Uso Comuns</h2>
+       <p>Quando usar senhas em grupos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Grupos de Projeto</strong></code> - Colaboradores precisam de senha para entrar</pre></li>
+          <li><pre><code><strong>Grupos Restritos</strong></code> - Acesso controlado a recursos sensíveis</pre></li>
+          <li><pre><code><strong>Compartilhamento Temporário</strong></code> - Acesso por tempo limitado</pre></li>
+          <li><pre><code><strong>Delegação</strong></code> - Administradores podem gerenciar membros</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Segurança e Auditoria</h2>
+       <p>Comandos para verificar segurança dos grupos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar permissões</strong></code>
+ls -l /etc/gshadow</pre></li>
+          <li><pre><code><strong>Grupos com senha</strong></code>
+sudo awk -F: '($2 != "" && $2 !~ /^[!*]/) {print $1}' /etc/gshadow</pre></li>
+          <li><pre><code><strong>Grupos com administradores</strong></code>
+sudo awk -F: '($3 != "") {print $1}' /etc/gshadow</pre></li>
+          <li><pre><code><strong>Verificar consistência</strong></code>
+sudo grpck</pre></li>
+          <li><pre><code><strong>Auditar membros</strong></code>
+sudo getent group | grep group_name</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas de Segurança</h2>
+       <p>Recomendações importantes para segurança dos grupos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Permissões corretas</strong></code> - gshadow deve ser 640 (root:shadow)</pre></li>
+          <li><pre><code><strong>Use SHA-512</strong></code> - Para criptografia forte</pre></li>
+          <li><pre><code><strong>Senhas fortes</strong></code> - Para grupos protegidos</pre></li>
+          <li><pre><code><strong>Administradores mínimos</strong></code> - Apenas usuários necessários</pre></li>
+          <li><pre><code><strong>Audite regularmente</strong></code> - Revise grupos e permissões</pre></li>
+          <li><pre><code><strong>Documente</strong></code> - Mantenha registro de grupos protegidos</pre></li>
+          <li><pre><code><strong>Não edite manualmente</strong></code> - Use gpasswd e comandos oficiais</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Trecho completo do arquivo /etc/gshadow em um sistema seguro:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/gshadow - Exemplo Completo</strong></code>
+root:::
+daemon:*::
+bin:*::
+sys:*::
+adm:*::syslog,kali
+tty:*::
+disk:*::
+lp:*::
+mail:*::
+news:*::
+uucp:*::
+man:*::
+proxy:*::
+kmem:*::
+dialout:*::kali
+fax:*::
+voice:*::
+cdrom:*::kali
+floppy:*::
+tape:*::
+sudo:$6$rounds=656000$V5a9p3rS7d8f1g2h...::
+audio:*::pulse
+dip:*::kali
+www-data:!::
+backup:*::
+operator:*::
+list:*::
+irc:*::
+src:*::
+gnats:*::
+shadow:*::
+utmp:*::
+video:*::kali
+sasl:*::
+plugdev:*::kali
+staff::admin:user1,user2
+games:*::
+users:*::
+nogroup:*::
+kali:::
+john:::
+developers:$6$rounds=656000$J3k8l2m9n0p1q2r3...:john,mary:kali,bob
+docker:::
+libvirt:::
+mysql:!::
+postgres:!::
+ssh:::
+project_alpha:$6$rounds=656000$S4t5u6v7w8x9y0z1...:alice:charlie,dave
+finance:!:eve:fred,grace</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

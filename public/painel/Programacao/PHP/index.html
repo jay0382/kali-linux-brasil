@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Introdução ao PHP - Portal Hackers Brasil</title>
+    <link rel="stylesheet" href="../../componentes/estilo-global.css" />
+</head>
+
+<body>
+<header>
+    <h1>Introdução ao PHP</h1>
+    <nav>
+        <ul class="menus">
+            <li><a href="inicio.html">Início</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+
+    <section class="introducao">
+        <h2>O que é PHP?</h2>
+        <p>PHP (Hypertext Preprocessor) é uma linguagem de programação amplamente usada para desenvolvimento web, principalmente para criação de sites dinâmicos e aplicações web no servidor. 
+        Ela é executada no servidor e permite gerar conteúdo dinâmico, manipular dados, interagir com bancos de dados, entre outras funcionalidades.</p>
+    </section>
+
+    <section class="variaveis-tipos">
+        <h2>Variáveis e Tipos de Dados em PHP</h2>
+        <p>Variáveis são espaços na memória onde armazenamos valores temporários durante a execução do programa. Em PHP, todas as variáveis começam com o símbolo <code>$</code>.</p>
+        <p>Esses valores podem ser de diferentes tipos, entre os principais:</p>
+        <ul class="commands">
+            <li><strong>Inteiros (int):</strong> números sem casas decimais, ex: <code>10</code></li>
+            <li><strong>Flutuantes (float):</strong> números com casas decimais, ex: <code>3.14</code></li>
+            <li><strong>Strings:</strong> textos, ex: <code>"Olá Mundo"</code></li>
+            <li><strong>Booleanos:</strong> verdadeiro ou falso (<code>true</code> ou <code>false</code>)</li>
+            <li><strong>Arrays:</strong> coleções de valores</li>
+            <li><strong>Objetos:</strong> instâncias de classes</li>
+            <li><strong>NULL:</strong> valor nulo, ausência de valor</li>
+        </ul>
+        <p>Exemplo de variáveis em PHP:</p>
+        <pre><code><strong>
+$nome = "Hackers Brasil";
+$idade = 25;
+$ativo = true;
+        </strong></code></pre>
+    </section>
+
+    <section class="constantes">
+        <h2>Constantes em PHP</h2>
+        <p>Constantes são valores que permanecem fixos durante a execução do script e não podem ser alterados.</p>
+        <p>Para definir uma constante usamos a função <code>define()</code>:</p>
+        <pre><code><strong>
+define("PI", 3.14);
+echo PI; // imprime 3.14
+        </strong></code></pre>
+    </section>
+
+    <section class="funcoes">
+        <h2>Funções em PHP</h2>
+        <p>Funções são blocos de código reutilizáveis que realizam tarefas específicas. Elas ajudam a organizar e simplificar o código.</p>
+        <pre><code><strong>
+function saudacao() {
+    echo "Olá, mundo!";
+}
+saudacao(); // chama a função e imprime a mensagem
+        </strong></code></pre>
+    </section>
+
+    <section class="lacos-repeticao">
+        <h2>Laços de Repetição</h2>
+        <p>Laços permitem executar um bloco de código repetidamente enquanto uma condição for verdadeira.</p>
+        <pre><code><strong>
+for ($i = 1; $i <= 5; $i++) {
+    echo $i . "&lt;br&gt;";
+}
+        </strong></code></pre>
+    </section>
+
+    <section class="arrays">
+        <h2>Arrays em PHP</h2>
+        <p>Arrays são estruturas que armazenam múltiplos valores em uma única variável, podendo ser indexados ou associativos.</p>
+        <pre><code><strong>
+$frutas = array("maçã", "banana", "laranja");
+echo $frutas[1]; // imprime "banana"
+
+$pessoa = [
+    "nome" => "João",
+    "idade" => 30
+];
+echo $pessoa["nome"]; // imprime "João"
+        </strong></code></pre>
+    </section>
+
+    <section class="condicionais">
+        <h2>Estruturas Condicionais</h2>
+        <p>Permitem executar diferentes blocos de código conforme condições verificadas.</p>
+        <pre><code><strong>
+if ($idade >= 18) {
+    echo "Maior de idade";
+} else {
+    echo "Menor de idade";
+}
+
+switch ($cor) {
+    case "vermelho":
+        echo "Cor vermelha";
+        break;
+    case "azul":
+        echo "Cor azul";
+        break;
+    default:
+        echo "Outra cor";
+}
+        </strong></code></pre>
+    </section>
+
+    <section class="manipulacao-strings">
+        <h2>Manipulação de Strings</h2>
+        <p>Funções para trabalhar com textos, como medir tamanho, buscar e substituir partes.</p>
+        <pre><code><strong>
+$texto = "Olá Mundo!";
+echo strlen($texto);           // 10
+echo strpos($texto, "Mundo");  // 4
+echo str_replace("Mundo", "PHP", $texto); // Olá PHP!
+        </strong></code></pre>
+    </section>
+
+    <section class="formularios">
+        <h2>Formulários e Entrada de Dados</h2>
+        <p>Recebendo dados enviados via formulários HTML usando os métodos <code>GET</code> e <code>POST</code>.</p>
+        <pre><code><strong>
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $nome = $_POST["nome"];
+    echo "Olá, " . htmlspecialchars($nome);
+}
+        </strong></code></pre>
+    </section>
+
+    <section class="manipulacao-arquivos">
+        <h2>Manipulação de Arquivos</h2>
+        <p>Funções para abrir, ler, escrever e fechar arquivos no servidor.</p>
+        <pre><code><strong>
+$arquivo = fopen("arquivo.txt", "r");
+$conteudo = fread($arquivo, filesize("arquivo.txt"));
+fclose($arquivo);
+echo $conteudo;
+        </strong></code></pre>
+    </section>
+
+    <section class="sessoes-cookies">
+        <h2>Sessões e Cookies</h2>
+        <p>Para armazenar dados temporários do usuário entre páginas.</p>
+        <pre><code><strong>
+// Iniciar sessão
+session_start();
+
+// Definir variável de sessão
+$_SESSION["usuario"] = "João";
+
+// Criar cookie válido por 1 dia
+setcookie("preferencia", "escuro", time() + 86400);
+        </strong></code></pre>
+    </section>
+
+    <section class="programacao-orientada-objetos">
+        <h2>Programação Orientada a Objetos (POO)</h2>
+        <p>PHP suporta POO, com classes, objetos, herança e encapsulamento.</p>
+        <pre><code><strong>
+class Pessoa {
+    public $nome;
+
+    function __construct($nome) {
+        $this->nome = $nome;
+    }
+
+    function falar() {
+        echo "Olá, meu nome é " . $this->nome;
+    }
+}
+
+$p = new Pessoa("Ana");
+$p->falar();
+        </strong></code></pre>
+    </section>
+
+    <section class="erros-excecoes">
+        <h2>Erros e Exceções</h2>
+        <p>Tratamento de erros para evitar falhas no programa.</p>
+        <pre><code><strong>
+try {
+    $resultado = 10 / 0;
+} catch (DivisionByZeroError $e) {
+    echo "Erro: " . $e->getMessage();
+}
+        </strong></code></pre>
+    </section>
+
+    <section class="banco-dados">
+        <h2>Conexão com Banco de Dados</h2>
+        <p>Exemplo de conexão com MySQL usando PDO.</p>
+        <pre><code><strong>
+try {
+    $pdo = new PDO("mysql:host=localhost;dbname=meubanco", "usuario", "senha");
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    echo "Conectado com sucesso!";
+} catch (PDOException $e) {
+    echo "Erro na conexão: " . $e->getMessage();
+}
+        </strong></code></pre>
+    </section>
+
+    <section class="apis-webservices">
+        <h2>APIs e Web Services</h2>
+        <p>PHP pode consumir APIs externas ou criar APIs próprias para comunicação via HTTP.</p>
+        <pre><code><strong>
+// Consumir API externa com cURL
+$curl = curl_init("https://api.exemplo.com/dados");
+curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+$resposta = curl_exec($curl);
+curl_close($curl);
+echo $resposta;
+        </strong></code></pre>
+    </section>
+
+    <section class="seguranca">
+        <h2>Segurança em PHP</h2>
+        <p>Boas práticas para proteger seus scripts e dados.</p>
+        <ul class="commands">
+            <li>Validar e sanitizar entrada do usuário</li>
+            <li>Evitar SQL Injection usando prepared statements</li>
+            <li>Prevenir XSS com <code>htmlspecialchars()</code></li>
+            <li>Utilizar tokens CSRF para formulários</li>
+        </ul>
+    </section>
+
+    <section class="frameworks">
+        <h2>Frameworks PHP</h2>
+        <p>Frameworks facilitam o desenvolvimento com recursos prontos e organização.</p>
+        <ul class="commands">
+            <li><strong>Laravel</strong> - framework moderno e popular</li>
+            <li><strong>Symfony</strong> - robusto e flexível</li>
+            <li><strong>CodeIgniter</strong> - leve e fácil de aprender</li>
+        </ul>
+    </section>
+
+    <section class="hello-world">
+        <h2>Exemplo Básico: Hello World</h2>
+        <p>Vamos começar com o tradicional "Hello World" em PHP.</p>
+        <pre><code><strong>
+&lt;?php
+    echo "Hello, World!";
+?&gt;
+        </strong></code></pre>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2025 Portal Hackers Brasil - Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>

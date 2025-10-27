@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProxyChains - Guia Completo</title>
+    <link rel="stylesheet" href="../../../componentes/estilo-global.css">
+</head>
+<header>
+    <h1>ProxyChains</h1>
+    <ul class="menus">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="ferramentas.html">Ferramentas</a></li>
+        <li><a href="contato.html">Contato</a></li>
+    </ul>
+</header>
+<body>
+<div class="container">
+     <section>
+        <h2>O que é o ProxyChains?</h2>
+        <p>O ProxyChains é uma ferramenta utilizada para redirecionar o tráfego de aplicações através de proxies, como Tor, SOCKS4, SOCKS5 e HTTP, permitindo aumentar a privacidade e anonimato em conexões específicas durante pentests e navegação segura.</p>
+    </section>
+
+    <section>
+        <h2>Como Configurar o ProxyChains</h2>
+        <p>Edite o arquivo de configuração em <strong>nano /etc/proxychains4.conf</strong> e configure:</p>
+        <ul>
+            <li><strong>strict_chain</strong> - usa os proxies em ordem fixa.</li>
+            <li><strong>dynamic_chain</strong> - usa os proxies em ordem, pulando offline.</li>
+            <li>Adicione no final: <pre><code><strong>sock5 127.0.0.1 9050</strong></code> para usar com o Tor.</pre></li>
+            <li>Inicie o Tor com:  <pre><code><strong>service tor start</strong></pre></code>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Como Rodar Com o ProxyChains</h2>
+        <p>Para utilizar o ProxyChains, prefixe o comando desejado, por exemplo:</p>
+        <pre><code><strong>proxychains firefox duckduckgo.com</strong></code></pre>
+        <pre><code><strong>proxychains curl ifconfig.me</strong></code></pre>
+        <pre><code><strong>proxychains nmap -sT -Pn alvo</strong></code></pre>
+        <p>Apenas os comandos rodados com o prefixo <strong>proxychains</strong> utilizarão o proxy configurado, não alterando todo o sistema automaticamente.</p>
+    </section>
+
+    <section>
+        <h2>Programas Compatíveis e Não Compatíveis</h2>
+        <p>Segue uma tabela com exemplos práticos do uso do ProxyChains no Kali Linux:</p>
+        <p>Funciona com ProxyChains</P>
+     
+        <ul>     
+        <li><pre><code><strong>
+Firefox, curl, wget
+ssh, telnet, ftp
+sqlmap, nikto, whois
+proxychains nmap -sT
+recon-ng, whatweb, wpscan</strong></code></pre></li>
+            
+            <p>Não funciona com ProxyChains</p>
+            <li><pre><code><strong>
+            <pre>
+aircrack-ng, ettercap, bettercap
+nmap -sS, -sU, -sP
+sniffers: tcpdump, wireshark
+ataques Wi-Fi e ARP spoofing</strong></code></pre></li>
+        </ul>
+        <p>O ProxyChains é ideal para coleta de informações, fuzzing e navegação anônima, mas não substitui VPN ou sistemas como Whonix para anonimato total.</p>
+    </section>
+</div>
+</body>
+</html>

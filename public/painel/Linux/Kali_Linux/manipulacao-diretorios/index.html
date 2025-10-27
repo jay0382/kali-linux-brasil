@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulação de Diretórios e Arquivos - Kali Linux</title>
+    <link rel="stylesheet" href="../../../componentes/estilo-global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<header class="header-container">
+    <img src="../../../images/Portal.jpg" class="logo">
+    <h1>Manipulação de Diretórios e Arquivos</h1>
+    
+    <nav>
+        <a href="../../../index.html">Início</a> 
+        <a href="comandos.html">Comandos</a> 
+        <a href="scripts.html">Scripts</a> 
+    </nav>
+</header>
+
+<div class="container">
+
+    <section class="introducao">
+        <p>A manipulação de diretórios e arquivos é uma das habilidades fundamentais para qualquer usuário do Kali Linux. Dominar esses comandos permite navegar eficientemente pelo sistema de arquivos, organizar dados, criar estruturas de diretórios e gerenciar conteúdo de forma produtiva. Esta página reúne os principais comandos essenciais para trabalhar com diretórios e arquivos no ambiente Linux.</p>
+    </section>  
+
+    <section class="comandos-basicos">
+        <h2>🗂️ Comandos Básicos de Navegação</h2>
+        <p>Comandos essenciais para listar e navegar entre diretórios</p>
+        <ul class="commands">
+            <li><pre><code><strong>ls</strong></code> – Lista arquivos e diretórios.</pre></li>
+            <li><pre><code><strong>ls -l</strong></code> – Lista com detalhes (permissões, proprietário, grupos).</pre></li>
+            <li><pre><code><strong>ls -a</strong></code> – Lista todos os arquivos, incluindo ocultos.</pre></li>
+            <li><pre><code><strong>ls -la</strong></code> – Lista com detalhes incluindo arquivos ocultos.</pre></li>
+            <li><pre><code><strong>cd [diretório]</strong></code> – Muda para o diretório especificado.</pre></li>
+            <li><pre><code><strong>cd ../</strong></code> – Volta um diretório acima.</pre></li>
+            <li><pre><code><strong>cd ../..</strong></code> – Volta dois diretórios acima.</pre></li>
+            <li><pre><code><strong>cd ../../..</strong></code> – Volta três diretórios acima.</pre></li>
+            <li><pre><code><strong>cd ../[nome_do_subdiretorio]</strong></code> – Volta um diretório acima e acessa um subdiretório naquele diretório.</pre></li>
+            <li><pre><code><strong>cd [~/Novo_Diretorio]</strong></code> - Muda de diretório estando no diretório atual.</pre></li>
+        </ul>
+    </section>
+
+    <section class="criacao-remocao">
+        <h2>📁 Criação e Remoção</h2>
+        <p>Comandos para criar e excluir diretórios e arquivos</p>
+        <ul class="commands">
+            <li><pre><code><strong>mkdir [nome]</strong></code> – Cria um novo diretório.</pre></li>
+            <li><pre><code><strong>mkdir -p [caminho/do/diretorio/novo]</strong></code> - Cria um novo diretório e seu caminho.</pre></li>
+            <li><pre><code><strong>rm [arquivo]</strong></code> – Remove um arquivo.</pre></li>
+            <li><pre><code><strong>rmdir [diretório]</strong></code> – Remove um diretório vazio.</pre></li>
+            <li><pre><code><strong>rm -r [diretório]</strong></code> – Remove diretório e todo seu conteúdo.</pre></li>
+        </ul>
+    </section>
+
+    <section class="movimentacao-renomeacao">
+        <h2>🔄 Movimentação e Renomeação</h2>
+        <p>Comandos para mover, renomear e copiar arquivos e diretórios</p>
+        <ul class="commands">
+            <li><pre><code><strong>mv [arquivo] [novo_nome]</strong></code> – Renomeia arquivo ou diretório.</pre></li>
+            <li><pre><code><strong>mv [arquivo] [subdiretório]/</strong></code> – Move um arquivo para um subdiretório abaixo dentro do atual.</pre></li>
+            <li><pre><code><strong>mv [arquivo] /caminho/do/destino/</strong></code> – Move um arquivo para outro diretório.</pre></li>
+            <li><pre><code><strong>mv /caminho/de/origem/arquivo /caminho/do/destino/</strong></code> – Move um arquivo de um diretório para outro diretório.</pre></li>
+            <li><pre><code><strong>mv *.txt /caminho/do/destino/</strong></code> – Move arquivos com extensão específica para outro diretório.</pre></li>
+            <li><pre><code><strong>mv * /caminho/do/destino/</strong></code> – Move todos os arquivos do diretório atual, para outro diretório.</pre></li>
+            <li><pre><code><strong>mv /caminho/de/origem/* /caminho/do/destino/</strong></code> – Move tudo de um diretório específico, para outro diretório.</pre></li>
+            <li><pre><code><strong>adb push [diretório/arquivo] /sdcard/</strong></code> - Copiar um diretório ou arquivo para um dispositivo android via adb.</pre></li>
+        </ul>
+    </section>
+
+    <section class="visualizacao-criacao">
+        <h2>📄 Visualização e Criação de Arquivos</h2>
+        <p>Comandos para visualizar e criar arquivos de texto</p>
+        <ul class="commands">
+            <li><pre><code><strong>cat [arquivo]</strong></code> – Exibe conteúdo de um arquivo.</pre></li>
+            <li><pre><code><strong>echo "mensagem" > arquivo.txt</strong></code> – Cria um arquivo .txt com conteúdo.</pre></li>
+            <li><pre><code><strong>echo "nova linha" >> arquivo.txt</strong></code> – Adiciona conteúdo ao final do arquivo sem sobrescrever.</pre></li>
+            <li><pre><code><strong>echo -e "\033[34mTexto em azul\033[0m" > arquivo.txt</strong></code> – Cria arquivo com texto colorido (códigos ANSI).</pre></li>
+            <li><pre><code><strong>echo -e "\033[34mTexto em azul\033[0m" >> arquivo.txt</strong></code> – Adiciona texto colorido ao final do arquivo.</pre></li>
+            <li><pre><code><strong>echo "mensagem" | sudo tee arquivo.txt > /dev/null && sudo chmod 666 arquivo.txt</strong></code> – Cria arquivo com permissões ajustadas.</pre></li>
+            <li><pre><code><strong>echo "mensagem" | sudo tee -a arquivo.txt > /dev/null && sudo chmod 666 arquivo.txt</strong></code> – Adiciona linha ao arquivo com permissões.</pre></li>
+            <li><pre><code><strong>echo -e "\033[34mTexto em azul\033[0m" | sudo tee arquivo.txt > /dev/null && sudo chmod 666 arquivo.txt</strong></code> – Cria arquivo com texto colorido e permissões ajustadas.</pre></li>
+            <li><pre><code><strong>echo -e "\033[34mTexto em azul\033[0m" | sudo tee -a arquivo.txt > /dev/null && sudo chmod 666 arquivo.txt</strong></code> – Adiciona texto colorido ao arquivo com permissões.</pre></li>
+            <li><pre><code><strong>open [arquivo]</strong></code> – Abre qualquer tipo de arquivo suportado em modo gráfico (PDF, imagem, texto, etc.).</pre></li>
+        </ul>
+    </section>
+
+    <section class="cores-ansi">
+        <h2>🎨 Cores no Terminal (ANSI)</h2>
+        <p>Comandos para personalizar cores no terminal usando códigos ANSI</p>
+        <ul class="commands">
+            <li><pre><code><strong>echo -e "\033[34mTexto em azul\033[0m"</strong></code> – Exibe texto em azul.</pre></li>
+            <li><pre><code><strong>echo -e "\033[32mTexto em verde\033[0m"</strong></code> – Exibe texto em verde.</pre></li>
+            <li><pre><code><strong>echo -e "\033[31mTexto em vermelho\033[0m"</strong></code> – Exibe texto em vermelho.</pre></li>
+            <li><pre><code><strong>echo -e "\033[33mTexto em amarelo\033[0m"</strong></code> – Exibe texto em amarelo.</pre></li>
+            <li><pre><code><strong>echo -e "\033[35mTexto em magenta\033[0m"</strong></code> – Exibe texto em magenta.</pre></li>
+            <li><pre><code><strong>echo -e "\033[36mTexto em ciano\033[0m"</strong></code> – Exibe texto em ciano.</pre></li>
+            <li><pre><code><strong>echo -e "\033[37mTexto em branco\033[0m"</strong></code> – Exibe texto em branco.</pre></li>
+            <li><pre><code><strong>echo -e "\033[30mTexto em preto\033[0m"</strong></code> – Exibe texto em preto.</pre></li>
+            <li><pre><code><strong>echo -e "\033[1mTexto em negrito\033[0m"</strong></code> – Exibe texto em negrito.</pre></li>
+            <li><pre><code><strong>echo -e "\033[4mTexto sublinhado\033[0m"</strong></code> – Exibe texto sublinhado.</pre></li>
+            <li><pre><code><strong>echo -e "\033[7mTexto invertido\033[0m"</strong></code> – Exibe texto com cores invertidas.</pre></li>
+            <li><pre><code><strong>echo -e "\033[42mFundo verde\033[0m"</strong></code> – Texto com fundo verde.</pre></li>
+            <li><pre><code><strong>echo -e "\033[44mFundo azul\033[0m"</strong></code> – Texto com fundo azul.</pre></li>
+            <li><pre><code><strong>echo -e "\033[41mFundo vermelho\033[0m"</strong></code> – Texto com fundo vermelho.</pre></li>
+            <li><pre><code><strong>echo -e "\033[45mFundo magenta\033[0m"</strong></code> – Texto com fundo magenta.</pre></li>
+        </ul>
+    </section>
+
+    <section class="compactacao">
+        <h2>🗜️ Compactação e Extração</h2>
+        <p>Comandos para trabalhar com arquivos compactados</p>
+        <ul class="commands">
+            <li><pre><code><strong>zip nome.zip arquivo1 arquivo2</strong></code> – Compacta arquivos em um ZIP.</pre></li>
+            <li><pre><code><strong>zip -e nome.zip arquivo</strong></code> – Compacta um arquivo ZIP com senha (será solicitado ao executar).</pre></li>
+            <li><pre><code><strong>unzip [nome_do_arquivo].zip</strong></code> – Extrai um arquivo ZIP (se tiver senha, solicitará).</pre></li>
+            <li><pre><code><strong>zip -r nome.zip pasta/</strong></code> – Compacta uma pasta inteira em um arquivo ZIP.</pre></li>
+            <li><pre><code><strong>zip -e -r nome.zip pasta/</strong></code> – Compacta uma pasta inteira em um arquivo ZIP com senha (será solicitado ao executar).</pre></li>
+        </ul>
+    </section>
+
+    <section class="conversao">
+        <h2>🔄 Conversão de Formatos</h2>
+        <p>Comandos para converter arquivos entre diferentes formatos</p>
+        <ul class="commands">
+            <li><pre><code><strong>ssconvert [arquivo.xls] saida.csv</strong></code> – Converte planilhas: .xls, .xlsx, .ods → .csv, .xlsx, etc.</pre></li>
+            <li><pre><code><strong>ssconvert --list-exporters</strong></code> - Saber todos os formatos suportados pelo ssconvert.</pre></li>
+            <li><pre><code><strong>pandoc entrada.docx -o saida.pdf</strong></code> – Converte documentos: .docx, .md, .txt → .pdf, .html, .odt, etc.</pre></li>
+            <li><pre><code><strong>libreoffice --headless --convert-to pdf arquivo.docx</strong></code> – Converte arquivos de texto (doc, docx, odt) para PDF.</pre></li>
+            <li><pre><code><strong>ffmpeg -i video.mp4 audio.mp3</strong></code> – Converte vídeo em áudio: .mp4 → .mp3, .wav, etc.</pre></li>
+            <li><pre><code><strong>ffmpeg -i entrada.mp3 saida.wav</strong></code> – Converte formatos de áudio: .mp3 ↔ .wav, .ogg, .flac, etc.</pre></li>
+            <li><pre><code><strong>convert imagem.jpg imagem.png</strong></code> – Converte imagens: .jpg, .png, .webp, .bmp, etc. (via ImageMagick).</pre></li>
+            <li><pre><code><strong>ffmpeg -loop 1 -i capa.jpg -i musica.mp3 -c:v libx264 -c:a aac -b:a 192k -shortest -pix_fmt yuv420p video.mp4</strong></code> – Converte um arquivo MP3 em vídeo MP4 com imagem.</pre></li>
+            <li><pre><code><strong>ffmpeg -i video.mp4 frame_%04d.jpg</strong></code> – Extrai todos os frames de um vídeo como imagens JPEG.</pre></li>
+            <li><pre><code><strong>ffmpeg -i video.mp4 -r 1 frame_%04d.jpg</strong></code> – Extrai 1 frame por segundo do vídeo.</pre></li>
+            <li><pre><code><strong>ffmpeg -i video.mp4 -ss 00:01:00 -t 10 frame_%04d.jpg</strong></code> – Extrai frames a partir de 1 minuto por 10 segundos.</pre></li>
+            <li><pre><code><strong>ffmpeg -i video.mp4 -vf "fps=1/60" frame_%04d.jpg</strong></code> – Extrai 1 frame a cada 60 segundos.</pre></li>
+            <li><pre><code><strong>ffmpeg -i video.mp4 -vf "select=eq(pict_type\,I)" -vsync vfr frame_%04d.jpg</strong></code> – Extrai apenas frames-chave (I-frames).</pre></li>
+            <li><pre><code><strong>ffmpeg -i video.mp4 -qscale:v 2 frame_%04d.jpg</strong></code> – Extrai frames com qualidade específica (2 = alta qualidade).</pre></li>
+            <li><pre><code><strong>ffmpeg -i video.mp4 -frames:v 10 frame_%04d.jpg</strong></code> – Extrai apenas os primeiros 10 frames.</pre></li>
+            <li><pre><code><strong>ffmpeg -i video.mp4 -vf "scale=640:480" frame_%04d.jpg</strong></code> – Extrai frames redimensionados para 640x480.</pre></li>
+            <li><pre><code><strong>ffmpeg -i video.mp4 -ss 00:00:05 -vframes 1 thumbnail.jpg</strong></code> – Extrai um único frame em um tempo específico para thumbnail.</pre></li>
+        </ul>
+    </section>
+
+    <section class="midias-externas">
+        <h2>📀 Manipulação em Mídias Externas</h2>
+        <p>Como copiar e mover arquivos para HDs externos, pendrives e dispositivos Android</p>
+
+        <h3>🖴 HDs Externas e Pendrives</h3>
+        <ul class="commands">
+            <li><pre><code><strong>lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS</strong></code> – Identifica mídias externas conectadas, e mostra o caminho para acessar.</pre></li>
+            <li><pre><code><strong>sudo mount /dev/sdX1 /mnt</strong></code> – Monta a mídia externa manualmente.</pre></li>
+            <li><pre><code><strong>sudo cp -r /origem/* "/media/usuario/HD Externo/"</strong></code> – Copia arquivos preservando originais.</pre></li>
+            <li><pre><code><strong>sudo mv /origem/* "/media/usuario/HD Externo/"</strong></code> – Move arquivos para a mídia externa.</pre></li>
+            <li><pre><code><strong>sudo cp -i /origem/* "/destino/"</strong></code> – Copia com confirmação para evitar sobrescritas.</pre></li>
+            <li><pre><code><strong>sudo mv -i /origem/* "/destino/"</strong></code> – Move com confirmação para evitar sobrescritas.</pre></li>
+            <li><pre><code><strong>ls "/media/usuario/HD Externo/"</strong></code> – Verifica arquivos copiados/movidos.</pre></li>
+            <li><pre><code><strong>sudo umount /media/usuario/HD\ Externo/</strong></code> – Desmonta a mídia externa com segurança.</pre></li>
+            <li><pre><code><strong>sudo umount /mnt</strong></code> – Desmonta se usou o ponto de montagem /mnt.</pre></li>
+        </ul>
+
+        <h3>📱 Dispositivos Android (MTP)</h3>
+        <p>Ative a transferência de arquivos no celular:</p>
+        <p>No Android, após conectar o cabo, deslize a barra de notificações , procure a notificação <strong>Sistema Android</strong>, selecione <strong>Transferência de Arquivos (MTP)</strong>.</p>
+        <ul class="commands">
+            <li><pre><code><strong>sudo apt install mtp-tools jmtpfs gvfs-backends -y</strong></code> – Instala pacotes para acesso MTP.</pre></li>
+            <li><pre><code><strong>mtp-detect</strong></code> – Verifica se o celular foi reconhecido.</pre></li>
+            <li><pre><code><strong>mkdir ~/celular && jmtpfs ~/celular</strong></code> – Cria e monta ponto de acesso do celular.</pre></li>
+            <li><pre><code><strong>cd ~/celular && ls</strong></code> – Acessa e lista arquivos do celular.</pre></li>
+            <li><pre><code><strong>fusermount -u ~/celular</strong></code> – Desmonta o celular após uso.</pre></li>
+        </ul>
+        <p><strong>Observação:</strong> Celulares conectados via MTP <u>não aparecem no comando <code>lsblk</code></u>, pois não são dispositivos de bloco.</p>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

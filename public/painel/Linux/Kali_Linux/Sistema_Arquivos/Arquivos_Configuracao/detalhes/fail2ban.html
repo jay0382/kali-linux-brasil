@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/fail2ban/jail.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/fail2ban/jail.conf - Configuração do Fail2ban</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/fail2ban/jail.conf</code> é o arquivo de configuração principal do Fail2ban, uma ferramenta de prevenção de intrusões que protege servidores contra ataques de força bruta. Ele define as "jails" (prisões) que monitoram logs e bloqueiam IPs maliciosos.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o jail.conf</h2>
+       <p>Arquivo de configuração principal que define as políticas de bloqueio do Fail2ban.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar jails e políticas de bloqueio</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/fail2ban/jail.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Seções [DEFAULT] e [jail-name]</pre></li>
+          <li><pre><code><strong>Arquivo personalizado</strong></code> - /etc/fail2ban/jail.local</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo jail.conf.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Seções</strong></code> - [seção]</pre></li>
+          <li><pre><code><strong>Diretivas</strong></code> - chave = valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Herança</strong></code> - Jails herdam de [DEFAULT]</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - enabled = true</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Globais [DEFAULT]</h2>
+       <p>Configurações padrão aplicadas a todas as jails.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Endereços ignorados</strong></code>
+ignoreip = 127.0.0.1/8 ::1</pre></li>
+          <li><pre><code><strong>Tempo de bloqueio</strong></code>
+bantime = 600</pre></li>
+          <li><pre><code><strong>Janela de tempo</strong></code>
+findtime = 600</pre></li>
+          <li><pre><code><strong>Máximo de tentativas</strong></code>
+maxretry = 3</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Backends e Actions</h2>
+       <p>Configurações de como o Fail2ban monitora e age.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backend de monitoramento</strong></code>
+backend = auto</pre></li>
+          <li><pre><code><strong>Actions padrão</strong></code>
+action = %(action_)s</pre></li>
+          <li><pre><code><strong>Múltiplas actions</strong></code>
+action = %(action_)s
+         %(action_mwl)s</pre></li>
+          <li><pre><code><strong>Backends suportados</strong></code>
+# auto, polling, systemd, pyinotify</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Jails Comuns</h2>
+       <p>Jails pré-configuradas para serviços populares.</p>
+       <ul class="commands">
+          <li><pre><code><strong>SSH</strong></code>
+[sshd]
+enabled = true
+port = ssh
+logpath = /var/log/auth.log
+maxretry = 3</pre></li>
+          <li><pre><code><strong>Apache</strong></code>
+[apache-auth]
+enabled = true
+port = http,https
+logpath = /var/log/apache2/*error.log</pre></li>
+          <li><pre><code><strong>Nginx</strong></code>
+[nginx-http-auth]
+enabled = true
+port = http,https
+logpath = /var/log/nginx/error.log</pre></li>
+          <li><pre><code><strong>PHP-FPM</strong></code>
+[php-fpm]
+enabled = true
+port = http,https
+logpath = /var/log/php-fpm.log</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Jails de Banco de Dados</h2>
+       <p>Proteção para serviços de banco de dados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>MySQL</strong></code>
+[mysqld-auth]
+enabled = true
+port = 3306
+logpath = /var/log/mysql/error.log</pre></li>
+          <li><pre><code><strong>PostgreSQL</strong></code>
+[pgsql]
+enabled = true
+port = 5432
+logpath = /var/log/postgresql/postgresql-*.log</pre></li>
+          <li><pre><code><strong>MongoDB</strong></code>
+[mongodb-auth]
+enabled = true
+port = 27017
+logpath = /var/log/mongodb/mongodb.log</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Jails de Email</h2>
+       <p>Proteção para servidores de email.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Postfix</strong></code>
+[postfix]
+enabled = true
+port = smtp,ssmtp
+logpath = /var/log/mail.log</pre></li>
+          <li><pre><code><strong>Dovecot</strong></code>
+[dovecot]
+enabled = true
+port = pop3,pop3s,imap,imaps
+logpath = /var/log/mail.log</pre></li>
+          <li><pre><code><strong>Sendmail</strong></code>
+[sendmail-auth]
+enabled = true
+port = smtp,ssmtp,submission
+logpath = /var/log/mail.log</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Jails de FTP</h2>
+       <p>Proteção para servidores de arquivos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>VSFTPD</strong></code>
+[vsftpd]
+enabled = true
+port = ftp,ftp-data,ftps,ftps-data
+logpath = /var/log/vsftpd.log</pre></li>
+          <li><pre><code><strong>ProFTPD</strong></code>
+[proftpd]
+enabled = true
+port = ftp,ftp-data,ftps,ftps-data
+logpath = /var/log/proftpd/proftpd.log</pre></li>
+          <li><pre><code><strong>Pure-FTPD</strong></code>
+[pure-ftpd]
+enabled = true
+port = ftp,ftp-data,ftps,ftps-data
+logpath = /var/log/syslog</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Filtro</h2>
+       <p>Definição de padrões para detecção de ataques.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Arquivo de filtro</strong></code>
+filter = %(__name__)s</pre></li>
+          <li><pre><code><strong>Filtro personalizado</strong></code>
+filter = mycustomfilter</pre></li>
+          <li><pre><code><strong>Regex complexa</strong></code>
+# Definida em /etc/fail2ban/filter.d/</pre></li>
+          <li><pre><code><strong>Multiplas condições</strong></code>
+# failregex em arquivos de filtro</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Porta</h2>
+       <p>Definição de portas para bloqueio.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Porta única</strong></code>
+port = 22</pre></li>
+          <li><pre><code><strong>Múltiplas portas</strong></code>
+port = 80,443</pre></li>
+          <li><pre><code><strong>Nome de serviço</strong></code>
+port = ssh</pre></li>
+          <li><pre><code><strong>Range de portas</strong></code>
+port = 8000:9000</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Fail2ban Relacionados</h2>
+       <p>Comandos úteis para gerenciar o Fail2ban.</p>
+       <ul class="commands">
+          <li><pre><code><strong>systemctl status fail2ban</strong></code> - Status do serviço</pre></li>
+          <li><pre><code><strong>fail2ban-client status</strong></code> - Status das jails</pre></li>
+          <li><pre><code><strong>fail2ban-client status sshd</strong></code> - Status de jail específica</pre></li>
+          <li><pre><code><strong>fail2ban-client set sshd unbanip IP</strong></code> - Desbloquear IP</pre></li>
+          <li><pre><code><strong>fail2ban-regex</strong></code> - Testar filtros</pre></li>
+          <li><pre><code><strong>fail2ban-client reload</strong></code> - Recarregar configuração</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do Fail2ban.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/fail2ban/jail.local</strong></code> - Configurações personalizadas</pre></li>
+          <li><pre><code><strong>/etc/fail2ban/fail2ban.conf</strong></code> - Configuração geral</pre></li>
+          <li><pre><code><strong>/etc/fail2ban/filter.d/</strong></code> - Filtros personalizados</pre></li>
+          <li><pre><code><strong>/etc/fail2ban/action.d/</strong></code> - Ações personalizadas</pre></li>
+          <li><pre><code><strong>/var/log/fail2ban.log</strong></code> - Log do Fail2ban</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Jails Comuns e Suas Configurações</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Jail</th>
+                  <th>Porta</th>
+                  <th>Log Path</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>sshd</td>
+                  <td>22</td>
+                  <td>/var/log/auth.log</td>
+                  <td>Proteção SSH</td>
+              </tr>
+              <tr>
+                  <td>apache-auth</td>
+                  <td>80,443</td>
+                  <td>/var/log/apache2/*error.log</td>
+                  <td>Autenticação Apache</td>
+              </tr>
+              <tr>
+                  <td>nginx-http-auth</td>
+                  <td>80,443</td>
+                  <td>/var/log/nginx/error.log</td>
+                  <td>Autenticação Nginx</td>
+              </tr>
+              <tr>
+                  <td>mysql-auth</td>
+                  <td>3306</td>
+                  <td>/var/log/mysql/error.log</td>
+                  <td>Autenticação MySQL</td>
+              </tr>
+              <tr>
+                  <td>postfix</td>
+                  <td>25,465,587</td>
+                  <td>/var/log/mail.log</td>
+                  <td>Servidor SMTP</td>
+              </tr>
+              <tr>
+                  <td>dovecot</td>
+                  <td>110,995,143,993</td>
+                  <td>/var/log/mail.log</td>
+                  <td>Servidor IMAP/POP3</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Parâmetros de Temporização</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Parâmetro</th>
+                  <th>Padrão</th>
+                  <th>Descrição</th>
+                  <th>Recomendação</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>bantime</td>
+                  <td>600s</td>
+                  <td>Tempo de bloqueio do IP</td>
+                  <td>10m-24h</td>
+              </tr>
+              <tr>
+                  <td>findtime</td>
+                  <td>600s</td>
+                  <td>Janela para contar falhas</td>
+                  <td>10m-1h</td>
+              </tr>
+              <tr>
+                  <td>maxretry</td>
+                  <td>3</td>
+                  <td>Máximo de tentativas</td>
+                  <td>3-5</td>
+              </tr>
+              <tr>
+                  <td>retry</td>
+                  <td>3</td>
+                  <td>Tentativas para IPTables</td>
+                  <td>1-3</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes ambientes de implantação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidor Web</strong></code>
+# Configuração para servidor web
+[DEFAULT]
+ignoreip = 127.0.0.1/8 ::1 192.168.1.0/24
+bantime = 3600
+findtime = 600
+maxretry = 3
+
+[sshd]
+enabled = true
+port = ssh
+logpath = /var/log/auth.log
+maxretry = 3
+
+[apache-auth]
+enabled = true
+port = http,https
+logpath = /var/log/apache2/*error.log
+maxretry = 3
+
+[apache-badbots]
+enabled = true
+port = http,https
+logpath = /var/log/apache2/access.log
+maxretry = 2</pre></li>
+          <li><pre><code><strong>Servidor de Email</strong></code>
+# Configuração para servidor de email
+[DEFAULT]
+bantime = 86400
+findtime = 3600
+maxretry = 2
+
+[postfix]
+enabled = true
+port = smtp,ssmtp,submission
+logpath = /var/log/mail.log
+
+[dovecot]
+enabled = true
+port = pop3,pop3s,imap,imaps
+logpath = /var/log/mail.log
+
+[postfix-sasl]
+enabled = true
+port = smtp,ssmtp,submission
+logpath = /var/log/mail.log</pre></li>
+          <li><pre><code><strong>Servidor de Banco de Dados</strong></code>
+# Configuração para servidor de banco
+[DEFAULT]
+bantime = 2592000  # 30 dias
+findtime = 3600
+maxretry = 2
+
+[sshd]
+enabled = true
+port = 2222  # Porta não padrão
+logpath = /var/log/auth.log
+
+[mysqld-auth]
+enabled = true
+port = 3306
+logpath = /var/log/mysql/error.log
+
+[pgsql]
+enabled = true
+port = 5432
+logpath = /var/log/postgresql/postgresql-*.log</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Actions</h2>
+       <p>Definição de ações tomadas quando IP é bloqueado.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Action básica</strong></code>
+action = iptables-multiport</pre></li>
+          <li><pre><code><strong>Action com email</strong></code>
+action = %(action_)s
+         %(action_mwl)s</pre></li>
+          <li><pre><code><strong>Action com Slack</strong></code>
+action = iptables-multiport
+         slack</pre></li>
+          <li><pre><code><strong>Action personalizada</strong></code>
+action = mycustomaction</pre></li>
+          <li><pre><code><strong>Múltiplas actions</strong></code>
+action = iptables-multiport
+         sendmail-whois[name=SSH, dest=admin@company.com]</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com o Fail2ban.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Problemas de bloqueio</strong></code>
+# Verificar status das jails
+fail2ban-client status
+
+# Verificar IPs bloqueados
+fail2ban-client status sshd
+
+# Verificar logs
+tail -f /var/log/fail2ban.log</pre></li>
+          <li><pre><code><strong>Problemas de configuração</strong></code>
+# Testar configuração
+fail2ban-client -t
+
+# Verificar sintaxe
+fail2ban-regex /var/log/auth.log /etc/fail2ban/filter.d/sshd.conf
+
+# Recarregar configuração
+systemctl reload fail2ban</pre></li>
+          <li><pre><code><strong>Problemas de filtro</strong></code>
+# Testar filtro com log
+fail2ban-regex /var/log/auth.log 'Failed password'
+
+# Testar filtro específico
+fail2ban-regex /var/log/auth.log /etc/fail2ban/filter.d/sshd.conf
+
+# Debug detalhado
+fail2ban-client -vvv start</pre></li>
+          <li><pre><code><strong>Problemas de IPTables</strong></code>
+# Verificar regras IPTables
+iptables -L -n
+
+# Verificar chain do Fail2ban
+iptables -L f2b-sshd -n
+
+# Limpar regras manualmente
+iptables -D f2b-sshd 1</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do Fail2ban.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use jail.local</strong></code> - Não edite jail.conf diretamente</pre></li>
+          <li><pre><code><strong>Ignore IPs confiáveis</strong></code> - Adicione à ignoreip</pre></li>
+          <li><pre><code><strong>Ajuste bantime</strong></code> - Baseado na criticidade</pre></li>
+          <li><pre><code><strong>Monitore logs</strong></code> - Verifique /var/log/fail2ban.log</pre></li>
+          <li><pre><code><strong>Teste filtros</strong></code> - Use fail2ban-regex</pre></li>
+          <li><pre><code><strong>Backup configuração</strong></code> - Antes de modificar</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do jail.conf para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/fail2ban/jail.conf - Exemplo Completo</strong></code>
+# /etc/fail2ban/jail.conf
+# Configuração principal do Fail2ban para ambiente corporativo
+#
+# ATENÇÃO: Não edite este arquivo diretamente.
+# Use /etc/fail2ban/jail.local para personalizações.
+
+# ===== CONFIGURAÇÕES GLOBAIS [DEFAULT] =====
+[DEFAULT]
+
+# Endereços IP que nunca serão bloqueados
+ignoreip = 127.0.0.1/8 ::1 192.168.1.0/24 10.0.0.0/8
+
+# Tempo que um IP fica banido (segundos)
+bantime = 3600
+
+# Janela de tempo para contar falhas (segundos)
+findtime = 600
+
+# Número máximo de tentativas antes do bloqueio
+maxretry = 3
+
+# Backend usado para monitorar arquivos de log
+backend = auto
+
+# Email para notificações
+destemail = admin@company.com
+
+# Nome do remetente das notificações
+sender = fail2ban@company.com
+
+# Action padrão
+action = %(action_)s
+
+# ===== CONFIGURAÇÕES DE SSH =====
+
+[sshd]
+# Habilitar proteção SSH
+enabled = true
+
+# Porta a ser bloqueada
+port = ssh
+
+# Caminho do arquivo de log
+logpath = /var/log/auth.log
+
+# Número máximo de tentativas
+maxretry = 3
+
+# Filtro a ser usado
+filter = sshd
+
+# Ação a ser tomada
+action = iptables-multiport[name=sshd, port="ssh", protocol="tcp"]
+
+# ===== CONFIGURAÇÕES DE SSH COM PORTA PERSONALIZADA =====
+
+[sshd-ddos]
+# Proteção contra DDOS no SSH
+enabled = true
+port = ssh
+logpath = /var/log/auth.log
+filter = sshd-ddos
+maxretry = 10
+findtime = 600
+bantime = 3600
+
+# ===== CONFIGURAÇÕES DE APACHE =====
+
+[apache-auth]
+# Autenticação Apache
+enabled = true
+port = http,https
+logpath = /var/log/apache2/*error.log
+maxretry = 3
+filter = apache-auth
+
+[apache-badbots]
+# Bots maliciosos
+enabled = true
+port = http,https
+logpath = /var/log/apache2/access.log
+maxretry = 2
+filter = apache-badbots
+bantime = 86400
+findtime = 3600
+
+[apache-noscript]
+# Proteção contra scripts maliciosos
+enabled = true
+port = http,https
+logpath = /var/log/apache2/*error.log
+filter = apache-noscript
+maxretry = 3
+bantime = 86400
+
+[apache-overflows]
+# Proteção contra buffer overflows
+enabled = true
+port = http,https
+logpath = /var/log/apache2/*error.log
+filter = apache-overflows
+maxretry = 2
+bantime = 3600
+
+# ===== CONFIGURAÇÕES DE NGINX =====
+
+[nginx-http-auth]
+# Autenticação Nginx
+enabled = true
+port = http,https
+logpath = /var/log/nginx/error.log
+maxretry = 3
+filter = nginx-http-auth
+
+[nginx-limit-req]
+# Limite de requisições
+enabled = true
+port = http,https
+logpath = /var/log/nginx/access.log
+filter = nginx-limit-req
+maxretry = 10
+findtime = 600
+bantime = 3600
+
+# ===== CONFIGURAÇÕES DE BANCO DE DADOS =====
+
+[mysqld-auth]
+# Autenticação MySQL
+enabled = true
+port = 3306
+logpath = /var/log/mysql/error.log
+maxretry = 3
+filter = mysqld-auth
+bantime = 86400
+
+[pgsql]
+# Autenticação PostgreSQL
+enabled = true
+port = 5432
+logpath = /var/log/postgresql/postgresql-*.log
+maxretry = 3
+filter = pgsql
+bantime = 86400
+
+# ===== CONFIGURAÇÕES DE EMAIL =====
+
+[postfix]
+# Servidor SMTP
+enabled = true
+port = smtp,ssmtp,submission
+logpath = /var/log/mail.log
+maxretry = 3
+filter = postfix
+bantime = 3600
+
+[postfix-sasl]
+# Autenticação SASL
+enabled = true
+port = smtp,ssmtp,submission
+logpath = /var/log/mail.log
+maxretry = 2
+filter = postfix-sasl
+bantime = 86400
+
+[dovecot]
+# Servidor IMAP/POP3
+enabled = true
+port = pop3,pop3s,imap,imaps
+logpath = /var/log/mail.log
+maxretry = 3
+filter = dovecot
+bantime = 3600
+
+# ===== CONFIGURAÇÕES DE FTP =====
+
+[vsftpd]
+# Servidor FTP
+enabled = true
+port = ftp,ftp-data,ftps,ftps-data
+logpath = /var/log/vsftpd.log
+maxretry = 3
+filter = vsftpd
+bantime = 3600
+
+# ===== CONFIGURAÇÕES DE WORDPRESS =====
+
+[wordpress-auth]
+# Proteção WordPress
+enabled = true
+port = http,https
+logpath = /var/log/apache2/*access.log
+maxretry = 3
+filter = wordpress-auth
+bantime = 3600
+
+# ===== CONFIGURAÇÕES DE FIREWALL =====
+
+[recidive]
+# Reincidentes - bloqueio prolongado
+enabled = true
+filter = recidive
+logpath = /var/log/fail2ban.log
+action = iptables-allports[name=recidive]
+       sendmail-whois-lines[name=recidive, logpath=/var/log/fail2ban.log]
+bantime = 604800  # 1 semana
+findtime = 86400  # 1 dia
+maxretry = 3
+
+# ===== CONFIGURAÇÕES PERSONALIZADAS =====
+
+[custom-ssh]
+# Configuração personalizada para SSH
+enabled = true
+port = 2222
+logpath = /var/log/auth.log
+filter = sshd
+maxretry = 2
+bantime = 7200
+findtime = 300
+
+# ===== CONFIGURAÇÕES DE LOG =====
+
+[apache-log4j]
+# Proteção contra Log4j
+enabled = true
+port = http,https
+logpath = /var/log/apache2/*access.log
+filter = apache-log4j
+maxretry = 1
+bantime = 2592000  # 30 dias
+
+# ===== NOTAS =====
+# - Sempre use jail.local para personalizações
+# - Teste configurações: fail2ban-client -t
+# - Verifique status: fail2ban-client status
+# - Recarregue: systemctl reload fail2ban
+# - Logs: /var/log/fail2ban.log
+# - Documentação: man fail2ban jail.conf</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

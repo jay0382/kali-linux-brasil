@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/proxychains.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/proxychains.conf - Encadeamento de Proxies</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/proxychains.conf</code> é o arquivo de configuração do Proxychains, uma ferramenta poderosa que força qualquer aplicação TCP feita por um aplicativo para seguir através de proxies como TOR, SOCKS4, SOCKS5 ou HTTP/HTTPS proxies. É amplamente usado para anonimato, testes de penetração e bypass de restrições de rede.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o proxychains.conf</h2>
+       <p>Este arquivo configura o comportamento do Proxychains para encadeamento de proxies.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar encadeamento de proxies para aplicações</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/proxychains.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Diretivas e listas de proxies</pre></li>
+          <li><pre><code><strong>Alternativas</strong></code> - ~/.proxychains/proxychains.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação para configurações do Proxychains.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Diretivas</strong></code> - diretiva valor</pre></li>
+          <li><pre><code><strong>Lista de proxies</strong></code> - tipo host porta [usuário senha]</pre></li>
+          <li><pre><code><strong>Exemplo proxy</strong></code> - socks5 127.0.0.1 9050</pre></li>
+          <li><pre><code><strong>Exemplo autenticação</strong></code> - http 192.168.1.100 8080 user pass</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Tipos de Proxy Suportados</h2>
+       <p>Diferentes tipos de proxies que podem ser usados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>SOCKS4</strong></code>
+socks4 127.0.0.1 1080</pre></li>
+          <li><pre><code><strong>SOCKS5</strong></code>
+socks5 127.0.0.1 1080</pre></li>
+          <li><pre><code><strong>HTTP</strong></code>
+http 192.168.1.1 8080</pre></li>
+          <li><pre><code><strong>HTTPS</strong></code>
+http 192.168.1.1 443</pre></li>
+          <li><pre><code><strong>COM AUTENTICAÇÃO</strong></code>
+http 192.168.1.1 8080 user senha</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Modos de Operação</h2>
+       <p>Diferentes modos de encadeamento disponíveis.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Strict Chain</strong></code>
+strict_chain</pre></li>
+          <li><pre><code><strong>Dynamic Chain</strong></code>
+dynamic_chain</pre></li>
+          <li><pre><code><strong>Random Chain</strong></code>
+random_chain</pre></li>
+          <li><pre><code><strong>Round Robin</strong></code>
+round_robin_chain</pre></li>
+          <li><pre><code><strong>Single Proxy</strong></code>
+# Apenas um proxy na lista</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Diretivas Principais</h2>
+       <p>Configurações que controlam o comportamento do Proxychains.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Modo dinâmico</strong></code>
+dynamic_chain</pre></li>
+          <li><pre><code><strong>Timeout</strong></code>
+tcp_read_time_out 15000
+tcp_connect_time_out 8000</pre></li>
+          <li><pre><code><strong>Proxy DNS</strong></code>
+proxy_dns</pre></li>
+          <li><pre><code><strong>Log</strong></code>
+quiet_mode</pre></li>
+          <li><pre><code><strong>Protocolo</strong></code>
+proxy_dns</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Uso</h2>
+       <p>Comandos para trabalhar com Proxychains.</p>
+       <ul class="commands">
+          <li><pre><code><strong>proxychains comando</strong></code> - Executar comando através do proxy</pre></li>
+          <li><pre><code><strong>proxychains4</strong></code> - Versão mais recente</pre></li>
+          <li><pre><code><strong>proxychains -q</strong></code> - Modo silencioso</pre></li>
+          <li><pre><code><strong>proxychains -f arquivo.conf</strong></code> - Usar arquivo específico</pre></li>
+          <li><pre><code><strong>proxychains firefox</strong></code> - Navegador através do proxy</pre></li>
+          <li><pre><code><strong>proxychains nmap</strong></code> - Scan através do proxy</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração relacionados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/usr/bin/proxychains</strong></code> - Binário principal</pre></li>
+          <li><pre><code><strong>/usr/bin/proxychains4</strong></code> - Versão moderna</pre></li>
+          <li><pre><code><strong>/etc/proxychains.conf</strong></code> - Configuração global</pre></li>
+          <li><pre><code><strong>~/.proxychains/proxychains.conf</strong></code> - Configuração do usuário</pre></li>
+          <li><pre><code><strong>/etc/tor/torrc</strong></code> - Configuração do TOR</pre></li>
+          <li><pre><code><strong>/var/log/tor.log</strong></code> - Logs do TOR</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Tipos de Proxy</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tipo</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>socks4</td>
+                  <td>Proxy SOCKS versão 4</td>
+                  <td>socks4 127.0.0.1 9050</td>
+              </tr>
+              <tr>
+                  <td>socks5</td>
+                  <td>Proxy SOCKS versão 5</td>
+                  <td>socks5 127.0.0.1 1080</td>
+              </tr>
+              <tr>
+                  <td>http</td>
+                  <td>Proxy HTTP</td>
+                  <td>http 192.168.1.1 8080</td>
+              </tr>
+              <tr>
+                  <td>https</td>
+                  <td>Proxy HTTPS</td>
+                  <td>http 192.168.1.1 443</td>
+              </tr>
+              <tr>
+                  <td>socks4a</td>
+                  <td>SOCKS4 com resolução DNS remota</td>
+                  <td>socks4a 127.0.0.1 9050</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Modos de Encadeamento</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Modo</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>strict_chain</td>
+                  <td>Usa todos os proxies na ordem definida</td>
+                  <td>Anonimato máximo</td>
+              </tr>
+              <tr>
+                  <td>dynamic_chain</td>
+                  <td>Usa proxies na ordem, pula os que falham</td>
+                  <td>Confiabilidade</td>
+              </tr>
+              <tr>
+                  <td>random_chain</td>
+                  <td>Usa proxies em ordem aleatória</td>
+                  <td>Anonimato avançado</td>
+              </tr>
+              <tr>
+                  <td>round_robin_chain</td>
+                  <td>Alterna entre proxies para balanceamento</td>
+                  <td>Performance</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para ambientes específicos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>TOR Simples</strong></code>
+# Configuração básica com TOR
+dynamic_chain
+proxy_dns
+tcp_read_time_out 15000
+tcp_connect_time_out 8000
+[ProxyList]
+socks5 127.0.0.1 9050</pre></li>
+          <li><pre><code><strong>Rede Corporativa</strong></code>
+# Proxy corporativo com autenticação
+strict_chain
+proxy_dns
+[ProxyList]
+http 192.168.1.100 8080 usuario senha
+http 192.168.1.101 8080</pre></li>
+          <li><pre><code><strong>Encadeamento Avançado</strong></code>
+# Múltiplos proxies para anonimato
+random_chain
+proxy_dns
+[ProxyList]
+socks5 127.0.0.1 9050
+socks5 192.168.1.50 1080
+http 192.168.1.60 8080
+socks4 192.168.1.70 1080</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Performance</h2>
+       <p>Otimizações para melhor desempenho.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Timeouts otimizados</strong></code>
+tcp_read_time_out 15000
+tcp_connect_time_out 8000</pre></li>
+          <li><pre><code><strong>Modo silencioso</strong></code>
+quiet_mode</pre></li>
+          <li><pre><code><strong>Sem proxy DNS</strong></code>
+# proxy_dns</pre></li>
+          <li><pre><code><strong>Cadeia dinâmica</strong></code>
+dynamic_chain</pre></li>
+          <li><pre><code><strong>Proxy local</strong></code>
+# Usar proxy na rede local para melhor velocidade</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Configurações para maior anonimato e segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Cadeia aleatória</strong></code>
+random_chain</pre></li>
+          <li><pre><code><strong>Proxy DNS</strong></code>
+proxy_dns</pre></li>
+          <li><pre><code><strong>Múltiplos saltos</strong></code>
+# Usar vários proxies em sequência
+strict_chain
+[ProxyList]
+socks5 proxy1.com 1080
+socks5 proxy2.com 1080
+socks5 proxy3.com 1080</pre></li>
+          <li><pre><code><strong>Proxies anônimos</strong></code>
+# Usar apenas proxies que não registram logs</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Uso com Ferramentas Comuns</h2>
+       <p>Exemplos de uso com diferentes aplicações.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Navegador</strong></code>
+proxychains firefox
+proxychains google-chrome</pre></li>
+          <li><pre><code><strong>Scanning</strong></code>
+proxychains nmap -sT -PN alvo.com
+proxychains nikto -h alvo.com</pre></li>
+          <li><pre><code><strong>Download</strong></code>
+proxychains wget http://exemplo.com/arquivo
+proxychains curl https://exemplo.com</pre></li>
+          <li><pre><code><strong>SSH</strong></code>
+proxychains ssh usuario@servidor
+proxychains scp arquivo usuario@servidor:/caminho</pre></li>
+          <li><pre><code><strong>Metasploit</strong></code>
+proxychains msfconsole
+# Dentro do msf: set Proxies socks5:127.0.0.1:9050</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com Proxychains.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Testar conectividade</strong></code>
+proxychains curl ifconfig.me
+proxychains wget -qO- http://ipecho.net/plain</pre></li>
+          <li><pre><code><strong>Verificar TOR</strong></code>
+curl --socks5 127.0.0.1:9050 ifconfig.me
+systemctl status tor</pre></li>
+          <li><pre><code><strong>Debug detalhado</strong></code>
+# Remover quiet_mode e testar
+proxychains nmap -sT -PN exemplo.com</pre></li>
+          <li><pre><code><strong>Problemas de DNS</strong></code>
+# Ativar proxy_dns
+proxy_dns
+# Ou testar com IP diretamente</pre></li>
+          <li><pre><code><strong>Timeout</strong></code>
+# Aumentar timeouts
+tcp_read_time_out 30000
+tcp_connect_time_out 15000</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para uso do Proxychains.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Teste proxies</strong></code> - Verifique se os proxies estão funcionando</pre></li>
+          <li><pre><code><strong>Use TOR</strong></code> - Para anonimato, use com TOR</pre></li>
+          <li><pre><code><strong>Timeouts adequados</strong></code> - Ajuste conforme sua conexão</pre></li>
+          <li><pre><code><strong>Backup</strong></code> - Mantenha backup da configuração</pre></li>
+          <li><pre><code><strong>Logs</strong></code> - Use logs para debug quando necessário</pre></li>
+          <li><pre><code><strong>DNS</strong></code> - Ative proxy_dns para evitar vazamentos</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do proxychains.conf para diferentes cenários:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/proxychains.conf - Exemplo Completo</strong></code>
+# /etc/proxychains.conf
+# CONFIGURAÇÃO DO PROXYCHAINS
+
+# ===== MODO DE OPERAÇÃO =====
+# Opções: dynamic_chain, strict_chain, random_chain, round_robin_chain
+dynamic_chain
+
+# ===== CONFIGURAÇÕES DE PERFORMANCE =====
+# Timeout para leitura TCP (milisegundos)
+tcp_read_time_out 15000
+
+# Timeout para conexão TCP (milisegundos)
+tcp_connect_time_out 8000
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA =====
+# Proxy também para requisições DNS
+proxy_dns
+
+# ===== CONFIGURAÇÕES DE LOG =====
+# Modo silencioso (sem output)
+quiet_mode
+
+# ===== CONFIGURAÇÕES AVANÇADAS =====
+# Comprimento da cadeia de proxies
+# chain_len = 2
+
+# ===== LISTA DE PROXIES =====
+[ProxyList]
+
+# ===== PROXY PRIMÁRIO - TOR =====
+# Proxy local TOR (padrão)
+socks5 127.0.0.1 9050
+
+# ===== PROXIES SECUNDÁRIOS =====
+# SOCKS5 alternativo
+# socks5 192.168.1.100 1080
+
+# HTTP proxy com autenticação
+# http 192.168.1.200 8080 usuario senha
+
+# SOCKS4
+# socks4 192.168.1.201 1080
+
+# ===== PROXIES PÚBLICOS (EXEMPLO) =====
+# socks5 45.77.56.213 1080
+# http 138.197.157.32 8080
+# socks4 104.236.51.165 1080
+
+# ===== NOTAS =====
+# Para usar: proxychains comando
+# Exemplo: proxychains firefox
+#          proxychains nmap -sT exemplo.com
+#
+# Para testar: proxychains curl ifconfig.me
+#
+# Para TOR: systemctl start tor
+#
+# Para debug: remova quiet_mode
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - TOR SIMPLES =====
+# dynamic_chain
+# proxy_dns
+# [ProxyList]
+# socks5 127.0.0.1 9050
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - REDE CORPORATIVA =====
+# strict_chain
+# proxy_dns
+# [ProxyList]
+# http proxy.empresa.com 8080 usuario senha
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - ANONIMATO MÁXIMO =====
+# random_chain
+# proxy_dns
+# chain_len = 3
+# [ProxyList]
+# socks5 proxy1.com 1080
+# socks5 proxy2.com 1080
+# socks5 proxy3.com 1080
+# socks5 proxy4.com 1080
+# socks5 proxy5.com 1080</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/ssh/sshd_config - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/ssh/sshd_config - Configuração do Servidor SSH</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/ssh/sshd_config</code> contém configurações do servidor SSH (sshd) em sistemas Linux. Ele controla como o servidor SSH aceita conexões, autentica usuários, e gerencia sessões remotas, sendo crucial para a segurança do sistema.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o sshd_config</h2>
+       <p>Arquivo de configuração do daemon SSH que define como o servidor SSH opera e aceita conexões.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar comportamento do servidor SSH</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/ssh/sshd_config</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Chave Valor, uma por linha</pre></li>
+          <li><pre><code><strong>Recarregar</strong></code> - systemctl reload ssh</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo sshd_config.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato</strong></code> - Chave Valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Valores booleanos</strong></code> - yes/no</pre></li>
+          <li><pre><code><strong>Valores múltiplos</strong></code> - Valores separados por vírgula</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - Port 22</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Rede</h2>
+       <p>Opções relacionadas ao endereçamento e portas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Porta do servidor</strong></code>
+Port 22
+# Múltiplas portas
+Port 22
+Port 2222</pre></li>
+          <li><pre><code><strong>Endereço de escuta</strong></code>
+ListenAddress 0.0.0.0
+ListenAddress 192.168.1.100</pre></li>
+          <li><pre><code><strong>Protocolo</strong></code>
+Protocol 2</pre></li>
+          <li><pre><code><strong>Family</strong></code>
+AddressFamily any</pre></li>
+          <li><pre><code><strong>Max conexões</strong></code>
+MaxSessions 10
+MaxStartups 10:30:100</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Autenticação</h2>
+       <p>Controle de métodos de autenticação permitidos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Métodos permitidos</strong></code>
+AuthenticationMethods publickey,password</pre></li>
+          <li><pre><code><strong>Auth por chave</strong></code>
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys</pre></li>
+          <li><pre><code><strong>Auth por senha</strong></code>
+PasswordAuthentication yes
+PermitEmptyPasswords no</pre></li>
+          <li><pre><code><strong>Keyboard interactive</strong></code>
+KbdInteractiveAuthentication yes
+ChallengeResponseAuthentication yes</pre></li>
+          <li><pre><code><strong>PAM</strong></code>
+UsePAM yes</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Opções críticas para segurança do servidor.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Login como root</strong></code>
+PermitRootLogin no</pre></li>
+          <li><pre><code><strong>Usuários permitidos</strong></code>
+AllowUsers user1 user2
+AllowGroups ssh-users</pre></li>
+          <li><pre><code><strong>Usuários negados</strong></code>
+DenyUsers baduser
+DenyGroups badgroup</pre></li>
+          <li><pre><code><strong>Max tentativas</strong></code>
+MaxAuthTries 3
+PermitTunnel no</pre></li>
+          <li><pre><code><strong>Login grace time</strong></code>
+LoginGraceTime 60</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Criptografia</h2>
+       <p>Algoritmos e métodos criptográficos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Host keys</strong></code>
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key</pre></li>
+          <li><pre><code><strong>Key exchange</strong></code>
+KexAlgorithms curve25519-sha256</pre></li>
+          <li><pre><code><strong>Ciphers</strong></code>
+Ciphers chacha20-poly1305@openssh.com</pre></li>
+          <li><pre><code><strong>MAC algorithms</strong></code>
+MACs hmac-sha2-512-etm@openssh.com</pre></li>
+          <li><pre><code><strong>Rekey limit</strong></code>
+RekeyLimit 1G 1h</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Tunelamento</h2>
+       <p>Controle de forwarding e redirecionamento.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Agent forwarding</strong></code>
+AllowAgentForwarding no</pre></li>
+          <li><pre><code><strong>TCP forwarding</strong></code>
+AllowTcpForwarding yes
+GatewayPorts no</pre></li>
+          <li><pre><code><strong>X11 forwarding</strong></code>
+X11Forwarding yes
+X11DisplayOffset 10</pre></li>
+          <li><pre><code><strong>Stream forwarding</strong></code>
+PermitStreamLocalForwarding yes</pre></li>
+          <li><pre><code><strong>Tunnel</strong></code>
+PermitTunnel no</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Sessão</h2>
+       <p>Gerenciamento de sessões e usuários.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Shell e comandos</strong></code>
+PermitUserEnvironment no
+PrintMotd yes
+PrintLastLog yes</pre></li>
+          <li><pre><code><strong>Subsystem</strong></code>
+Subsystem sftp /usr/lib/openssh/sftp-server</pre></li>
+          <li><pre><code><strong>Chroot</strong></code>
+ChrootDirectory /home/%u</pre></li>
+          <li><pre><code><strong>Force command</strong></code>
+ForceCommand /usr/bin/rbash</pre></li>
+          <li><pre><code><strong>Timeout</strong></code>
+ClientAliveInterval 300
+ClientAliveCountMax 3</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos SSHD Relacionados</h2>
+       <p>Comandos úteis para gerenciar o servidor SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>systemctl status ssh</strong></code> - Status do serviço</pre></li>
+          <li><pre><code><strong>systemctl restart ssh</strong></code> - Reiniciar serviço</pre></li>
+          <li><pre><code><strong>systemctl reload ssh</strong></code> - Recarregar configuração</pre></li>
+          <li><pre><code><strong>sshd -t</strong></code> - Testar configuração</pre></li>
+          <li><pre><code><strong>sshd -T</strong></code> - Mostrar configuração atual</pre></li>
+          <li><pre><code><strong>journalctl -u ssh</strong></code> - Logs do serviço</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/ssh/ssh_config</strong></code> - Cliente SSH</pre></li>
+          <li><pre><code><strong>/etc/ssh/ssh_host_*</strong></code> - Chaves do host</pre></li>
+          <li><pre><code><strong>~/.ssh/authorized_keys</strong></code> - Chaves autorizadas</pre></li>
+          <li><pre><code><strong>/var/log/auth.log</strong></code> - Logs de autenticação</pre></li>
+          <li><pre><code><strong>/etc/hosts.allow</strong></code> - Controle de acesso</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Algoritmos de Segurança Recomendados</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tipo</th>
+                  <th>Algoritmos Seguros</th>
+                  <th>Algoritmos Legados</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>KEX</td>
+                  <td>curve25519-sha256, ecdh-sha2-nistp521</td>
+                  <td>diffie-hellman-group1-sha1</td>
+              </tr>
+              <tr>
+                  <td>Ciphers</td>
+                  <td>chacha20-poly1305, aes256-gcm</td>
+                  <td>aes128-cbc, 3des-cbc</td>
+              </tr>
+              <tr>
+                  <td>MAC</td>
+                  <td>hmac-sha2-512, hmac-sha2-256</td>
+                  <td>hmac-md5, hmac-sha1</td>
+              </tr>
+              <tr>
+                  <td>HostKey</td>
+                  <td>ssh-ed25519, ecdsa-sha2-nistp384</td>
+                  <td>ssh-rsa (fraca), ssh-dss</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Configurações de Segurança por Cenário</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Cenário</th>
+                  <th>Configurações Recomendadas</th>
+                  <th>Risco</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Internet</td>
+                  <td>Port não padrão, RootLogin no, PasswordAuth no</td>
+                  <td>Alto</td>
+              </tr>
+              <tr>
+                  <td>Rede Interna</td>
+                  <td>Port 22, RootLogin prohibit-password</td>
+                  <td>Médio</td>
+              </tr>
+              <tr>
+                  <td>DMZ</td>
+                  <td>AllowUsers específicos, 2FA, IP restrictions</td>
+                  <td>Alto</td>
+              </tr>
+              <tr>
+                  <td>Desenvolvimento</td>
+                  <td>Port 22, PasswordAuth yes, RootLogin yes</td>
+                  <td>Baixo</td>
+              </tr>
+              <tr>
+                  <td>Bastion Host</td>
+                  <td>Port não padrão, AgentForwarding no, Log detalhado</td>
+                  <td>Crítico</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes ambientes de implantação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidor Seguro para Internet</strong></code>
+# Configuração segura para servidores expostos
+Port 2222
+Protocol 2
+ListenAddress 0.0.0.0
+
+# Autenticação
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+PermitEmptyPasswords no
+
+# Segurança
+MaxAuthTries 3
+LoginGraceTime 30
+ClientAliveInterval 300
+ClientAliveCountMax 2
+
+# Usuários
+AllowUsers deploy admin
+AllowGroups ssh-users
+
+# Criptografia
+KexAlgorithms curve25519-sha256@libssh.org
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
+
+# Logging
+LogLevel VERBOSE
+SyslogFacility AUTH</pre></li>
+          <li><pre><code><strong>Servidor Interno Corporativo</strong></code>
+# Configuração para rede interna
+Port 22
+Protocol 2
+
+# Autenticação
+PermitRootLogin prohibit-password
+PasswordAuthentication yes
+PubkeyAuthentication yes
+AuthenticationMethods publickey,password
+
+# Segurança
+MaxAuthTries 5
+LoginGraceTime 120
+ClientAliveInterval 600
+
+# Tunelamento
+AllowTcpForwarding yes
+X11Forwarding yes
+AllowAgentForwarding yes
+
+# SFTP
+Subsystem sftp internal-sftp
+Match Group sftp-users
+    ChrootDirectory /home/%u
+    ForceCommand internal-sftp
+    AllowTcpForwarding no
+    X11Forwarding no</pre></li>
+          <li><pre><code><strong>Servidor de Desenvolvimento</strong></code>
+# Configuração relaxada para dev
+Port 22
+Protocol 2
+
+# Autenticação
+PermitRootLogin yes
+PasswordAuthentication yes
+PubkeyAuthentication yes
+
+# Conveniência
+PrintMotd yes
+PrintLastLog yes
+TCPKeepAlive yes
+
+# Desenvolvimento
+AllowTcpForwarding yes
+X11Forwarding yes
+AllowAgentForwarding yes
+
+# Logging
+LogLevel INFO</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Match</h2>
+       <p>Configurações condicionais baseadas em usuário, grupo ou host.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Por usuário</strong></code>
+Match User admin
+    PermitRootLogin yes
+    PasswordAuthentication yes
+
+Match User deploy
+    ForceCommand /usr/bin/rbash
+    ChrootDirectory /var/www</pre></li>
+          <li><pre><code><strong>Por grupo</strong></code>
+Match Group developers
+    AllowTcpForwarding yes
+    X11Forwarding yes
+
+Match Group sftp-only
+    ChrootDirectory /home/%u
+    ForceCommand internal-sftp
+    X11Forwarding no</pre></li>
+          <li><pre><code><strong>Por endereço</strong></code>
+Match Address 192.168.1.0/24
+    PasswordAuthentication yes
+
+Match Address 10.0.0.0/8
+    PermitRootLogin yes</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com o servidor SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidor não inicia</strong></code>
+# Testar configuração
+sshd -t
+
+# Verificar syntax
+sshd -T | grep error
+
+# Logs detalhados
+journalctl -u ssh -f
+tail -f /var/log/auth.log</pre></li>
+          <li><pre><code><strong>Conexão recusada</strong></code>
+# Verificar se serviço está rodando
+systemctl status ssh
+
+# Verificar porta
+netstat -tlnp | grep :22
+ss -tlnp | grep :22</pre></li>
+          <li><pre><code><strong>Autenticação falha</strong></code>
+# Verificar permissões
+ls -la ~/.ssh/authorized_keys
+
+# Testar com verbose do cliente
+ssh -vvv user@host
+
+# Verificar logs do servidor
+grep sshd /var/log/auth.log | tail -20</pre></li>
+          <li><pre><code><strong>Problemas de forwarding</strong></code>
+# Verificar se está habilitado
+grep Forwarding /etc/ssh/sshd_config
+
+# Testar com usuário diferente
+ssh -L 8080:localhost:80 user@host</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas de Segurança</h2>
+       <p>Recomendações para configuração segura do SSH.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use porta não padrão</strong></code> - Reduz scans automáticos</pre></li>
+          <li><pre><code><strong>Desabilite root login</strong></code> - Ou use prohibit-password</pre></li>
+          <li><pre><code><strong>Use apenas chaves</strong></code> - Desabilite password authentication</pre></li>
+          <li><pre><code><strong>Algoritmos modernos</strong></code> - Ed25519, ChaCha20-Poly1305</pre></li>
+          <li><pre><code><strong>Limite usuários</strong></code> - AllowUsers/AllowGroups</pre></li>
+          <li><pre><code><strong>Monitore logs</strong></code> - Auth.log e journalctl</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do sshd_config para ambiente corporativo seguro:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/ssh/sshd_config - Exemplo Completo</strong></code>
+# /etc/ssh/sshd_config
+# Configuração segura do servidor SSH para ambiente corporativo
+#
+# Este arquivo define configurações de segurança para o servidor SSH
+# Todas as alterações requerem: systemctl reload ssh
+
+# ===== CONFIGURAÇÕES BÁSICAS =====
+# Porta do servidor (alterar da padrão por segurança)
+Port 2222
+# Backup na porta padrão para compatibilidade
+# Port 22
+
+# Endereços de escuta
+ListenAddress 0.0.0.0
+# ListenAddress 192.168.1.100  # Para IP específico
+
+# Protocolo (usar apenas versão 2)
+Protocol 2
+
+# Family de endereços
+AddressFamily any
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA =====
+# Login do root
+PermitRootLogin no
+
+# Tempo de grace para login
+LoginGraceTime 30
+
+# Máximo de tentativas de auth
+MaxAuthTries 3
+
+# Máximo de sessões por conexão
+MaxSessions 10
+
+# Máximo de conexões simultâneas
+MaxStartups 10:30:100
+
+# ===== AUTENTICAÇÃO =====
+# Autenticação por chave pública
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+
+# Autenticação por senha
+PasswordAuthentication no
+PermitEmptyPasswords no
+
+# Keyboard interactive
+KbdInteractiveAuthentication no
+ChallengeResponseAuthentication no
+
+# Autenticação GSSAPI
+GSSAPIAuthentication no
+GSSAPICleanupCredentials yes
+
+# Use PAM
+UsePAM yes
+
+# Métodos de autenticação permitidos
+AuthenticationMethods publickey
+
+# ===== CONFIGURAÇÕES DE USUÁRIO =====
+# Usuários permitidos
+AllowUsers admin deploy monitor
+AllowGroups ssh-users
+
+# Usuários negados
+# DenyUsers baduser
+# DenyGroups badgroup
+
+# ===== CONFIGURAÇÕES DE CRIPTOGRAFIA =====
+# Host keys
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+
+# Key exchange algorithms
+KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group-exchange-sha256
+
+# Ciphers
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+
+# MAC algorithms
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com
+
+# Host key algorithms
+HostKeyAlgorithms ssh-ed25519-cert-v01@openssh.com,ssh-rsa-cert-v01@openssh.com,ssh-ed25519,ssh-rsa,ecdsa-sha2-nistp521-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com
+
+# Limite de rekey
+RekeyLimit 1G 1h
+
+# ===== TUNELAMENTO E FORWARDING =====
+# Agent forwarding
+AllowAgentForwarding no
+
+# TCP forwarding
+AllowTcpForwarding yes
+GatewayPorts no
+
+# X11 forwarding
+X11Forwarding no
+X11DisplayOffset 10
+X11UseLocalhost yes
+
+# Stream local forwarding
+PermitStreamLocalForwarding no
+
+# Tunnel devices
+PermitTunnel no
+
+# ===== CONFIGURAÇÕES DE SESSAO =====
+# Environment do usuário
+PermitUserEnvironment no
+Compression no
+
+# Banner e motd
+PrintMotd yes
+PrintLastLog yes
+Banner /etc/ssh/banner
+
+# Keepalive
+ClientAliveInterval 300
+ClientAliveCountMax 2
+TCPKeepAlive yes
+
+# ===== SUBSYSTEM SFTP =====
+Subsystem sftp internal-sftp
+
+# ===== CONFIGURAÇÕES MATCH (CONDICIONAIS) =====
+
+# Configurações para grupo sftp-only
+Match Group sftp-only
+    ChrootDirectory /home/%u
+    ForceCommand internal-sftp
+    AllowTcpForwarding no
+    X11Forwarding no
+    PermitTunnel no
+
+# Configurações para administradores
+Match User admin
+    AllowAgentForwarding yes
+    PermitRootLogin prohibit-password
+
+# Configurações para rede interna
+Match Address 192.168.1.0/24,10.0.0.0/8
+    PasswordAuthentication yes
+    KbdInteractiveAuthentication yes
+
+# Configurações para deploy
+Match User deploy
+    ForceCommand /usr/local/bin/deploy-wrapper
+    AllowTcpForwarding no
+
+# ===== CONFIGURAÇÕES DE LOGGING =====
+# Nível de log
+LogLevel VERBOSE
+
+# Syslog facility
+SyslogFacility AUTH
+
+# ===== CONFIGURAÇÕES DE PERFORMANCE =====
+# UseDNS (desabilitar para performance)
+UseDNS no
+
+# ===== NOTAS =====
+# - Sempre teste configurações: sshd -t
+# - Recarregue após alterações: systemctl reload ssh
+# - Verifique logs: journalctl -u ssh -f
+# - Backup: cp /etc/ssh/sshd_config /etc/ssh/sshd_config.backup
+# - Consulte: man sshd_config para opções completas</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

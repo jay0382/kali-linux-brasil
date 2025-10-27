@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/hostapd/hostapd.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/hostapd/hostapd.conf - Ponto de Acesso Wi-Fi</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/hostapd/hostapd.conf</code> é o arquivo de configuração principal do hostapd, um daemon que permite que placas de rede Wi-Fi funcionem como pontos de acesso (Access Points) em sistemas Linux. Com ele, você pode transformar seu computador em um roteador Wi-Fi, hotspot ou ponto de acesso.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o hostapd.conf</h2>
+       <p>Este arquivo configura o comportamento do ponto de acesso Wi-Fi.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar interface Wi-Fi como Access Point</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/hostapd/hostapd.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Diretivas chave=valor</pre></li>
+          <li><pre><code><strong>Dependências</strong></code> - Interface Wi-Fi com modo AP suportado</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação para configurações do hostapd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Diretivas</strong></code> - chave=valor</pre></li>
+          <li><pre><code><strong>Interface</strong></code> - interface=wlan0</pre></li>
+          <li><pre><code><strong>Driver</strong></code> - driver=nl80211</pre></li>
+          <li><pre><code><strong>SSID</strong></code> - ssid=MeuHotspot</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Básicas</h2>
+       <p>Configurações essenciais para o ponto de acesso.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Interface</strong></code>
+interface=wlan0</pre></li>
+          <li><pre><code><strong>Driver</strong></code>
+driver=nl80211</pre></li>
+          <li><pre><code><strong>SSID</strong></code>
+ssid=MeuHotspot</pre></li>
+          <li><pre><code><strong>Canal</strong></code>
+channel=6</pre></li>
+          <li><pre><code><strong>Modo HW</strong></code>
+hw_mode=g</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Parâmetros de autenticação e criptografia.</p>
+       <ul class="commands">
+          <li><pre><code><strong>WPA2</strong></code>
+wpa=2
+wpa_passphrase=minhasenha</pre></li>
+          <li><pre><code><strong>WPA3</strong></code>
+wpa=2
+wpa_key_mgmt=SAE
+rsn_pairwise=CCMP</pre></li>
+          <li><pre><code><strong>Criptografia</strong></code>
+wpa_pairwise=TKIP CCMP
+rsn_pairwise=CCMP</pre></li>
+          <li><pre><code><strong>Métodos Auth</strong></code>
+wpa_key_mgmt=WPA-PSK</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Avançadas</h2>
+       <p>Parâmetros para otimização e controle.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Beacon interval</strong></code>
+beacon_int=100</pre></li>
+          <li><pre><code><strong>DTIM period</strong></code>
+dtim_period=2</pre></li>
+          <li><pre><code><strong>Max clients</strong></code>
+max_num_sta=10</pre></li>
+          <li><pre><code><strong>SSID oculto</strong></code>
+ignore_broadcast_ssid=1</pre></li>
+          <li><pre><code><strong>Country code</strong></code>
+country_code=BR</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Gerenciamento</h2>
+       <p>Comandos para trabalhar com hostapd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Iniciar serviço</strong></code>
+hostapd /etc/hostapd/hostapd.conf</pre></li>
+          <li><pre><code><strong>Modo daemon</strong></code>
+hostapd -B /etc/hostapd/hostapd.conf</pre></li>
+          <li><pre><code><strong>Debug</strong></code>
+hostapd -d /etc/hostapd/hostapd.conf</pre></li>
+          <li><pre><code><strong>Serviço systemd</strong></code>
+systemctl enable hostapd
+systemctl start hostapd</pre></li>
+          <li><pre><code><strong>Verificar interface</strong></code>
+iw list
+iw dev</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração relacionados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/default/hostapd</strong></code> - Configurações do serviço</pre></li>
+          <li><pre><code><strong>/etc/dhcp/dhcpd.conf</strong></code> - Servidor DHCP</pre></li>
+          <li><pre><code><strong>/etc/sysctl.conf</strong></code> - Forwarding IP</pre></li>
+          <li><pre><code><strong>/etc/iptables/rules.v4</strong></code> - Firewall</pre></li>
+          <li><pre><code><strong>/var/log/hostapd.log</strong></code> - Logs do hostapd</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Configurações Básicas</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Configuração</th>
+                  <th>Descrição</th>
+                  <th>Valores</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>interface</td>
+                  <td>Interface wireless</td>
+                  <td>wlan0, wlan1</td>
+              </tr>
+              <tr>
+                  <td>driver</td>
+                  <td>Driver da interface</td>
+                  <td>nl80211, hostap</td>
+              </tr>
+              <tr>
+                  <td>ssid</td>
+                  <td>Nome da rede Wi-Fi</td>
+                  <td>Qualquer string</td>
+              </tr>
+              <tr>
+                  <td>hw_mode</td>
+                  <td>Modo hardware</td>
+                  <td>a, b, g, n, ac</td>
+              </tr>
+              <tr>
+                  <td>channel</td>
+                  <td>Canal Wi-Fi</td>
+                  <td>1-13 (2.4GHz), 36-165 (5GHz)</td>
+              </tr>
+              <tr>
+                  <td>country_code</td>
+                  <td>Código do país</td>
+                  <td>BR, US, GB, etc.</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Configurações de Segurança</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Configuração</th>
+                  <th>Descrição</th>
+                  <th>Valores</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>wpa</td>
+                  <td>Versão WPA</td>
+                  <td>1, 2, 3</td>
+              </tr>
+              <tr>
+                  <td>wpa_passphrase</td>
+                  <td>Senha WPA</td>
+                  <td>8-63 caracteres</td>
+              </tr>
+              <tr>
+                  <td>wpa_key_mgmt</td>
+                  <td>Método autenticação</td>
+                  <td>WPA-PSK, SAE, WPA-EAP</td>
+              </tr>
+              <tr>
+                  <td>wpa_pairwise</td>
+                  <td>Criptografia WPA</td>
+                  <td>TKIP, CCMP</td>
+              </tr>
+              <tr>
+                  <td>rsn_pairwise</td>
+                  <td>Criptografia WPA2</td>
+                  <td>CCMP</td>
+              </tr>
+              <tr>
+                  <td>auth_algs</td>
+                  <td>Algoritmos autenticação</td>
+                  <td>1, 2, 3</td>
+              </tr>
+              <tr>
+                  <td>ignore_broadcast_ssid</td>
+                  <td>SSID oculto</td>
+                  <td>0, 1, 2</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes tipos de pontos de acesso.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Hotspot WPA2 Básico</strong></code>
+interface=wlan0
+driver=nl80211
+ssid=MeuHotspot
+hw_mode=g
+channel=6
+wpa=2
+wpa_passphrase=senhasegura123
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP CCMP
+rsn_pairwise=CCMP</pre></li>
+          <li><pre><code><strong>Ponto de Acesso 5GHz</strong></code>
+interface=wlan0
+driver=nl80211
+ssid=Hotspot-5GHz
+hw_mode=a
+channel=36
+country_code=BR
+wpa=2
+wpa_passphrase=outrasenha
+wpa_key_mgmt=WPA-PSK
+rsn_pairwise=CCMP</pre></li>
+          <li><pre><code><strong>Rede Aberta/Pública</strong></code>
+interface=wlan0
+driver=nl80211
+ssid=WiFi-Gratis
+hw_mode=g
+channel=1
+auth_algs=1
+ignore_broadcast_ssid=0
+wpa=0</pre></li>
+          <li><pre><code><strong>WPA3 Enterprise</strong></code>
+interface=wlan0
+driver=nl80211
+ssid=Empresa-Segura
+hw_mode=a
+channel=44
+wpa=2
+wpa_key_mgmt=WPA-EAP SAE
+rsn_pairwise=CCMP
+ieee8021x=1
+eap_server=1
+</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Performance</h2>
+       <p>Otimizações para melhor desempenho.</p>
+       <ul class="commands">
+          <li><pre><code><strong>802.11n (2.4GHz)</strong></code>
+hw_mode=g
+ieee80211n=1
+ht_capab=[HT40+][SHORT-GI-20][SHORT-GI-40][DSSS_CCK-40]</pre></li>
+          <li><pre><code><strong>802.11ac (5GHz)</strong></code>
+hw_mode=a
+ieee80211ac=1
+vht_oper_chwidth=1
+vht_capab=[MAX-MPDU-11454][SHORT-GI-80][TX-STBC-2BY1][RX-STBC-1]</pre></li>
+          <li><pre><code><strong>Beacon e DTIM</strong></code>
+beacon_int=50
+dtim_period=2
+max_num_sta=20</pre></li>
+          <li><pre><code><strong>Taxa de transmissão</strong></code>
+supported_rates=60 90 120 180 240 360 480 540
+basic_rates=60 120 240</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Rede</h2>
+       <p>Integração com infraestrutura de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Bridge com Ethernet</strong></code>
+bridge=br0
+interface=wlan0
+driver=nl80211
+ssid=Hotspot-Bridge
+hw_mode=g
+channel=6</pre></li>
+          <li><pre><code><strong>VLANs</strong></code>
+interface=wlan0
+driver=nl80211
+ssid=Rede-VLAN
+hw_mode=g
+channel=11
+vlan_file=/etc/hostapd/vlan
+# Arquivo vlan define mapeamento VLAN</pre></li>
+          <li><pre><code><strong>WDS</strong></code>
+wds_sta=1
+interface=wlan0
+driver=nl80211
+ssid=WDS-AP
+hw_mode=g
+channel=6</pre></li>
+          <li><pre><code><strong>MAC Filtering</strong></code>
+macaddr_acl=1
+accept_mac_file=/etc/hostapd/accept
+deny_mac_file=/etc/hostapd/deny</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Log e Debug</h2>
+       <p>Configurações para monitoramento e troubleshooting.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Log detalhado</strong></code>
+logger_syslog=-1
+logger_syslog_level=2
+logger_stdout=-1
+logger_stdout_level=2</pre></li>
+          <li><pre><code><strong>Arquivo de log</strong></code>
+logger_syslog=1
+logger_stdout=0</pre></li>
+          <li><pre><code><strong>Debug</strong></code>
+debug=1</pre></li>
+          <li><pre><code><strong>Log clientes</strong></code>
+logger_syslog=1
+logger_syslog_level=1</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com hostapd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar modo AP</strong></code>
+iw list | grep -A 10 "Supported interface modes"
+iw dev wlan0 info</pre></li>
+          <li><pre><code><strong>Testar configuração</strong></code>
+hostapd -d /etc/hostapd/hostapd.conf</pre></li>
+          <li><pre><code><strong>Verificar processos</strong></code>
+ps aux | grep hostapd
+systemctl status hostapd</pre></li>
+          <li><pre><code><strong>Logs do sistema</strong></code>
+journalctl -u hostapd -f
+dmesg | grep wlan</pre></li>
+          <li><pre><code><strong>Testar clientes</strong></code>
+# Verificar se clientes conseguem conectar
+hostapd_cli all_sta</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configuração Completa do Sistema</h2>
+       <p>Scripts adicionais para um hotspot completo.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Configurar bridge</strong></code>
+# Criar bridge
+brctl addbr br0
+brctl addif br0 eth0
+brctl addif br0 wlan0
+ifconfig br0 up</pre></li>
+          <li><pre><code><strong>IP Forwarding</strong></code>
+echo 1 > /proc/sys/net/ipv4/ip_forward
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+iptables -A FORWARD -i br0 -o eth0 -j ACCEPT
+iptables -A FORWARD -i eth0 -o br0 -m state --state RELATED,ESTABLISHED -j ACCEPT</pre></li>
+          <li><pre><code><strong>Servidor DHCP</strong></code>
+# /etc/dhcp/dhcpd.conf
+subnet 192.168.10.0 netmask 255.255.255.0 {
+  range 192.168.10.100 192.168.10.200;
+  option routers 192.168.10.1;
+  option domain-name-servers 8.8.8.8, 8.8.4.4;
+}</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do hostapd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Canais não sobrepostos</strong></code> - Use canais 1, 6, 11 para 2.4GHz</pre></li>
+          <li><pre><code><strong>Senhas fortes</strong></code> - Mínimo 12 caracteres para WPA2</pre></li>
+          <li><pre><code><strong>Country code</strong></code> - Configure corretamente para compliance</pre></li>
+          <li><pre><code><strong>Atualizações</strong></code> - Mantenha o hostapd atualizado</pre></li>
+          <li><pre><code><strong>Teste de carga</strong></code> - Teste com múltiplos clientes</pre></li>
+          <li><pre><code><strong>Monitoramento</strong></code> - Configure logs e monitoramento</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do hostapd.conf para hotspot profissional:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/hostapd/hostapd.conf - Exemplo Completo</strong></code>
+# /etc/hostapd/hostapd.conf
+# Ponto de Acesso Wi-Fi Profissional
+# Configuração para roteador Linux com múltiplos SSIDs
+
+# ===== CONFIGURAÇÕES BÁSICAS =====
+# Interface wireless
+interface=wlan0
+
+# Driver (nl80211 é o mais moderno)
+driver=nl80211
+
+# Nome do ponto de acesso
+ssid=MeuHotspot-Profissional
+
+# Modo hardware (g para 2.4GHz, a para 5GHz)
+hw_mode=g
+
+# Canal Wi-Fi (usar 1, 6, ou 11 para evitar interferência)
+channel=6
+
+# Código do país para compliance regulatória
+country_code=BR
+
+# ===== CONFIGURAÇÕES 802.11N (HT) =====
+# Habilitar 802.11n
+ieee80211n=1
+
+# Configurações HT para melhor performance
+ht_capab=[HT40+][SHORT-GI-20][SHORT-GI-40][DSSS_CCK-40]
+
+# Largura de canal 40MHz
+ht_capab=[HT40+]
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA WPA2 =====
+# Versão WPA
+wpa=2
+
+# Senha do ponto de acesso (8-63 caracteres)
+wpa_passphrase=SenhaForte123!
+
+# Método de autenticação
+wpa_key_mgmt=WPA-PSK
+
+# Criptografia
+wpa_pairwise=CCMP
+rsn_pairwise=CCMP
+
+# Algoritmos de autenticação
+auth_algs=1
+
+# ===== CONFIGURAÇÕES DE PERFORMANCE =====
+# Intervalo do beacon (em TU)
+beacon_int=100
+
+# Período DTIM
+dtim_period=2
+
+# Número máximo de clientes
+max_num_sta=20
+
+# Taxas de transmissão suportadas
+supported_rates=10 20 55 110 60 90 120 180 240 360 480 540
+basic_rates=10 20 55 110
+
+# ===== CONFIGURAÇÕES DE REDE =====
+# Endereço BSSID (opcional)
+#bssid=02:00:00:00:01:00
+
+# Bridge com interface Ethernet
+#bridge=br0
+
+# ===== CONFIGURAÇÕES DE LOG =====
+# Log para syslog
+logger_syslog=1
+logger_syslog_level=1
+logger_stdout=0
+
+# Debug (desativar em produção)
+# debug=0
+
+# ===== CONFIGURAÇÕES AVANÇADAS =====
+# Ignorar broadcast SSID (0=visível, 1=oculto, 2=envia beacon vazio)
+ignore_broadcast_ssid=0
+
+# WMM (Wi-Fi Multimedia) para QoS
+wmm_enabled=1
+
+# Controle de potência (opcional)
+#local_pwr_constraint=3
+
+# ===== CONFIGURAÇÃO PARA MULTIPLOS SSIDs (VLAN) =====
+# bss=wlan0_1
+# ssid=Hotspot-Visitantes
+# bridge=br0.10
+# wpa=2
+# wpa_passphrase=SenhaVisitantes
+# wpa_key_mgmt=WPA-PSK
+# rsn_pairwise=CCMP
+
+# bss=wlan0_2
+# ssid=Hotspot-Funcionarios
+# bridge=br0.20
+# wpa=2
+# wpa_passphrase=SenhaFuncionarios
+# wpa_key_mgmt=WPA-PSK
+# rsn_pairwise=CCMP
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - 5GHz =====
+# interface=wlan1
+# driver=nl80211
+# ssid=Hotspot-5GHz
+# hw_mode=a
+# channel=36
+# country_code=BR
+# ieee80211ac=1
+# vht_oper_chwidth=1
+# vht_capab=[MAX-MPDU-11454][SHORT-GI-80][TX-STBC-2BY1][RX-STBC-1]
+# wpa=2
+# wpa_passphrase=Senha5GHz
+# wpa_key_mgmt=WPA-PSK
+# rsn_pairwise=CCMP
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - REDE ABERTA =====
+# interface=wlan0
+# driver=nl80211
+# ssid=WiFi-Gratis
+# hw_mode=g
+# channel=1
+# auth_algs=1
+# wpa=0
+
+# ===== NOTAS =====
+# Para testar: hostapd -d /etc/hostapd/hostapd.conf
+# Para executar em background: hostapd -B /etc/hostapd/hostapd.conf
+# Para serviço systemd: systemctl enable hostapd && systemctl start hostapd
+#
+# Verificar modo AP: iw list | grep "AP"
+# Configurar IP: ifconfig wlan0 192.168.10.1 netmask 255.255.255.0
+#
+# Para cliente: hostapd_cli
+# Comandos úteis: status, all_sta, help
+
+# ===== INTEGRAÇÃO COM DHCP E FIREWALL =====
+# Configurar DHCP no arquivo /etc/dhcp/dhcpd.conf:
+# subnet 192.168.10.0 netmask 255.255.255.0 {
+#   range 192.168.10.100 192.168.10.200;
+#   option routers 192.168.10.1;
+#   option domain-name-servers 8.8.8.8, 8.8.4.4;
+# }
+#
+# Configurar firewall (iptables):
+# iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+# iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT
+# iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+#
+# Habilitar forwarding:
+# echo 1 > /proc/sys/net/ipv4/ip_forward</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

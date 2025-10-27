@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/systemd/system/*.service - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/systemd/system/*.service - Serviços do Systemd</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>Os arquivos <code>/etc/systemd/system/*.service</code> definem serviços gerenciados pelo systemd, o sistema de inicialização e gerenciamento de serviços moderno do Linux. Eles controlam como os serviços são iniciados, parados e supervisionados.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que são arquivos .service</h2>
+       <p>Arquivos de serviço do systemd definem unidades de serviço que podem ser iniciadas, paradas e gerenciadas pelo systemd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Definir serviços gerenciados pelo systemd</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/systemd/system/*.service</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Arquivo INI com seções [Unit], [Service], [Install]</pre></li>
+          <li><pre><code><strong>Alternativas</strong></code> - /usr/lib/systemd/system/*.service (pacotes)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura dos arquivos de serviço do systemd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato</strong></code> - [Seção]
+Chave=Valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Seções principais</strong></code> - [Unit], [Service], [Install]</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - [Unit]
+Description=Meu Serviço</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Seção [Unit]</h2>
+       <p>Define metadados e dependências do serviço.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Descrição</strong></code>
+Description=Serviço Web Apache</pre></li>
+          <li><pre><code><strong>Dependências</strong></code>
+After=network.target
+Requires=network.target</pre></li>
+          <li><pre><code><strong>Ordem de inicialização</strong></code>
+Before=multi-user.target
+Wants=network.target</pre></li>
+          <li><pre><code><strong>Condições</strong></code>
+ConditionPathExists=/etc/myapp.conf
+ConditionFileNotEmpty=/var/lib/data.db</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Seção [Service] - Comportamento</h2>
+       <p>Configura como o serviço é executado.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Tipo de serviço</strong></code>
+Type=simple
+Type=forking
+Type=oneshot
+Type=dbus
+Type=notify</pre></li>
+          <li><pre><code><strong>Comando de execução</strong></code>
+ExecStart=/usr/bin/myservice
+ExecReload=/bin/kill -HUP $MAINPID</pre></li>
+          <li><pre><code><strong>Diretório de trabalho</strong></code>
+WorkingDirectory=/var/lib/myservice</pre></li>
+          <li><pre><code><strong>Ambiente</strong></code>
+Environment="VAR1=valor1" "VAR2=valor2"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Seção [Service] - Segurança</h2>
+       <p>Configurações de segurança e permissões.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Usuário e grupo</strong></code>
+User=www-data
+Group=www-data</pre></li>
+          <li><pre><code><strong>Capacidades</strong></code>
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE</pre></li>
+          <li><pre><code><strong>Sandbox</strong></code>
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true</pre></li>
+          <li><pre><code><strong>Limites</strong></code>
+LimitNOFILE=65536
+LimitNPROC=4096</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Seção [Service] - Reinicialização</h2>
+       <p>Configurações de restart e recuperação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Política de restart</strong></code>
+Restart=no
+Restart=on-success
+Restart=on-failure
+Restart=always</pre></li>
+          <li><pre><code><strong>Tentativas</strong></code>
+RestartSec=10
+StartLimitInterval=60
+StartLimitBurst=5</pre></li>
+          <li><pre><code><strong>Tempo limite</strong></code>
+TimeoutStartSec=30
+TimeoutStopSec=30</pre></li>
+          <li><pre><code><strong>Saída</strong></code>
+SuccessExitStatus=0 1
+KillMode=process</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Seção [Install]</h2>
+       <p>Define como o serviço é instalado no sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Alvos</strong></code>
+WantedBy=multi-user.target</pre></li>
+          <li><pre><code><strong>Dependências de instalação</strong></code>
+RequiredBy=graphical.target</pre></li>
+          <li><pre><code><strong>Alias</strong></code>
+Alias=servico-alternativo.service</pre></li>
+          <li><pre><code><strong>Também</strong></code>
+Also=servico-complementar.service</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Systemd Relacionados</h2>
+       <p>Comandos úteis para gerenciar serviços.</p>
+       <ul class="commands">
+          <li><pre><code><strong>systemctl start servico</strong></code> - Iniciar serviço</pre></li>
+          <li><pre><code><strong>systemctl stop servico</strong></code> - Parar serviço</pre></li>
+          <li><pre><code><strong>systemctl restart servico</strong></code> - Reiniciar serviço</pre></li>
+          <li><pre><code><strong>systemctl status servico</strong></code> - Ver status do serviço</pre></li>
+          <li><pre><code><strong>systemctl enable servico</strong></code> - Habilitar na inicialização</pre></li>
+          <li><pre><code><strong>systemctl disable servico</strong></code> - Desabilitar na inicialização</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos e diretórios importantes do systemd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/usr/lib/systemd/system/</strong></code> - Serviços de pacotes</pre></li>
+          <li><pre><code><strong>/etc/systemd/system/</strong></code> - Serviços personalizados</pre></li>
+          <li><pre><code><strong>/run/systemd/system/</strong></code> - Unidades de runtime</pre></li>
+          <li><pre><code><strong>/var/log/journal/</strong></code> - Logs do systemd</pre></li>
+          <li><pre><code><strong>/etc/systemd/system.conf</strong></code> - Configuração global</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Tipos de Serviço</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tipo</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>simple</td>
+                  <td>Processo principal (padrão)</td>
+                  <td>Serviços simples</td>
+              </tr>
+              <tr>
+                  <td>forking</td>
+                  <td>Processo que faz fork</td>
+                  <td>Daemons tradicionais</td>
+              </tr>
+              <tr>
+                  <td>oneshot</td>
+                  <td>Executa uma vez e sai</td>
+                  <td>Scripts de inicialização</td>
+              </tr>
+              <tr>
+                  <td>dbus</td>
+                  <td>Aguarda por nome D-Bus</td>
+                  <td>Serviços D-Bus</td>
+              </tr>
+              <tr>
+                  <td>notify</td>
+                  <td>Aguarda notificação</td>
+                  <td>Serviços systemd-aware</td>
+              </tr>
+              <tr>
+                  <td>idle</td>
+                  <td>Aguarda jobs ativos</td>
+                  <td>Serviços de baixa prioridade</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Políticas de Restart</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Política</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>no</td>
+                  <td>Não reinicia (padrão)</td>
+                  <td>Serviços únicos</td>
+              </tr>
+              <tr>
+                  <td>on-success</td>
+                  <td>Reinicia apenas no sucesso</td>
+                  <td>Tarefas críticas</td>
+              </tr>
+              <tr>
+                  <td>on-failure</td>
+                  <td>Reinicia apenas na falha</td>
+                  <td>Serviços essenciais</td>
+              </tr>
+              <tr>
+                  <td>on-abnormal</td>
+                  <td>Reinicia em saída anormal</td>
+                  <td>Serviços sensíveis</td>
+              </tr>
+              <tr>
+                  <td>on-watchdog</td>
+                  <td>Reinicia no timeout watchdog</td>
+                  <td>Serviços monitorados</td>
+              </tr>
+              <tr>
+                  <td>on-abort</td>
+                  <td>Reinicia no abort</td>
+                  <td>Serviços críticos</td>
+              </tr>
+              <tr>
+                  <td>always</td>
+                  <td>Sempre reinicia</td>
+                  <td>Serviços persistentes</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes tipos de serviços.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Serviço Web (Apache/Nginx)</strong></code>
+[Unit]
+Description=Servidor Web
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+ExecStart=/usr/sbin/apache2 -DFOREGROUND
+ExecReload=/usr/sbin/apache2 -k graceful
+KillSignal=SIGTERM
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target</pre></li>
+          <li><pre><code><strong>Serviço de Banco de Dados</strong></code>
+[Unit]
+Description=Servidor de Banco de Dados
+After=network.target
+Requires=network.target
+
+[Service]
+Type=forking
+User=postgres
+Group=postgres
+ExecStart=/usr/lib/postgresql/bin/postgres -D /var/lib/postgresql/data
+ExecReload=/bin/kill -HUP $MAINPID
+KillSignal=SIGINT
+Restart=on-failure
+RestartSec=5
+TimeoutSec=300
+
+[Install]
+WantedBy=multi-user.target</pre></li>
+          <li><pre><code><strong>Script Personalizado</strong></code>
+[Unit]
+Description=Meu Script Personalizado
+After=network.target
+
+[Service]
+Type=oneshot
+User=usuario
+Group=usuario
+ExecStart=/usr/local/bin/meu-script.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com serviços systemd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar status</strong></code>
+systemctl status servico.service
+journalctl -u servico.service</pre></li>
+          <li><pre><code><strong>Logs detalhados</strong></code>
+journalctl -u servico.service -f
+journalctl -u servico.service --since "1 hour ago"</pre></li>
+          <li><pre><code><strong>Testar serviço</strong></code>
+systemctl cat servico.service
+systemctl show servico.service</pre></li>
+          <li><pre><code><strong>Recarregar configuração</strong></code>
+systemctl daemon-reload
+systemctl reset-failed</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para criação de serviços systemd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use Type=simple</strong></code> - Quando possível</pre></li>
+          <li><pre><code><strong>Defina User/Group</strong></code> - Não execute como root</pre></li>
+          <li><pre><code><strong>Use Restart=on-failure</strong></code> - Para serviços críticos</pre></li>
+          <li><pre><code><strong>Configure timeouts</strong></code> - Evite serviços travados</pre></li>
+          <li><pre><code><strong>Documente dependências</strong></code> - Use After/Requires</pre></li>
+          <li><pre><code><strong>Teste thoroughly</strong></code> - Valide antes de produção</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa de um serviço personalizado:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/systemd/system/meu-servico.service - Exemplo Completo</strong></code>
+# /etc/systemd/system/meu-servico.service
+# Serviço personalizado exemplo para systemd
+#
+# Este arquivo define um serviço gerenciado pelo systemd
+# Cada seção contém configurações específicas
+
+# ===== SEÇÃO [UNIT] =====
+[Unit]
+# Descrição do serviço
+Description=Meu Serviço Personalizado
+Documentation=man:meu-servico(8) https://exemplo.com/docs
+
+# Dependências e ordem de inicialização
+After=network.target
+Wants=network.target
+Before=multi-user.target
+
+# Dependências fortes
+Requires=dbus.service
+Wants=redis.service
+
+# Condições para execução
+ConditionPathExists=/etc/meu-servico/config.conf
+ConditionFileNotEmpty=/var/lib/meu-servico/data.db
+
+# Conflitos
+Conflicts=servico-antigo.service
+
+# ===== SEÇÃO [SERVICE] =====
+[Service]
+# Tipo de serviço
+Type=simple
+
+# Comandos de execução
+ExecStart=/usr/local/bin/meu-servico --config /etc/meu-servico/config.conf
+ExecStartPre=/usr/local/bin/meu-servico-pre.sh
+ExecStartPost=/usr/local/bin/meu-servico-post.sh
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStop=/bin/kill -TERM $MAINPID
+
+# Usuário e grupo
+User=meu-servico
+Group=meu-servico
+
+# Ambiente
+Environment="NODE_ENV=production"
+Environment="LOG_LEVEL=info"
+EnvironmentFile=/etc/meu-servico/environment
+
+# Diretório de trabalho
+WorkingDirectory=/var/lib/meu-servico
+
+# Configurações de segurança
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/meu-servico /var/log/meu-servico
+
+# Limites de recursos
+LimitNOFILE=65536
+LimitNPROC=4096
+MemoryMax=512M
+
+# Política de reinicialização
+Restart=on-failure
+RestartSec=10
+StartLimitInterval=60
+StartLimitBurst=5
+
+# Timeouts
+TimeoutStartSec=30
+TimeoutStopSec=30
+
+# Sinal de kill
+KillSignal=SIGTERM
+KillMode=mixed
+
+# PID file
+PIDFile=/run/meu-servico/meu-servico.pid
+
+# ===== SEÇÃO [INSTALL] =====
+[Install]
+# Habilitar no multi-user target
+WantedBy=multi-user.target
+
+# Dependências de instalação
+RequiredBy=servico-dependente.service
+
+# Alias
+Alias=servico-alternativo.service
+
+# ===== NOTAS =====
+# - Sempre execute: systemctl daemon-reload após modificar
+# - Teste com: systemctl start meu-servico.service
+# - Verifique logs: journalctl -u meu-servico.service -f
+# - Valide sintaxe: systemd-analyze verify /etc/systemd/system/meu-servico.service
+# - Consulte: man systemd.service man systemd.unit</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

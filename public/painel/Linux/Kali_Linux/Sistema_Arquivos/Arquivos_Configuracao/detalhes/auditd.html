@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/audit/auditd.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/audit/auditd.conf - Configuração do Audit Daemon</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/audit/auditd.conf</code> é o arquivo de configuração principal do auditd, o daemon do Linux Audit Framework. Ele controla o comportamento do sistema de auditoria, incluindo configurações de log, rotação, desempenho e políticas de retenção.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o auditd.conf</h2>
+       <p>Arquivo de configuração do daemon de auditoria do Linux que controla coleta e armazenamento de logs de segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar o daemon de auditoria do Linux</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/audit/auditd.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Diretivas chave=valor</pre></li>
+          <li><pre><code><strong>Recarregar</strong></code> - service auditd reload</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo auditd.conf.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Diretivas</strong></code> - chave = valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Valores numéricos</strong></code> - num_bytes, num_actions</pre></li>
+          <li><pre><code><strong>Valores booleanos</strong></code> - yes, no</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - log_file = /var/log/audit/audit.log</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Log</h2>
+       <p>Diretivas relacionadas ao armazenamento de logs.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Arquivo de log</strong></code>
+log_file = /var/log/audit/audit.log</pre></li>
+          <li><pre><code><strong>Formato do log</strong></code>
+log_format = RAW</pre></li>
+          <li><pre><code><strong>Grupo do log</strong></code>
+log_group = root</pre></li>
+          <li><pre><code><strong>Permissões do log</strong></code>
+log_file_mode = 0640</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Rotação</h2>
+       <p>Controle de rotação e retenção de logs.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Tamanho máximo</strong></code>
+max_log_file = 8</pre></li>
+          <li><pre><code><strong>Ação ao atingir limite</strong></code>
+max_log_file_action = ROTATE</pre></li>
+          <li><pre><code><strong>Número de arquivos</strong></code>
+num_logs = 5</pre></li>
+          <li><pre><code><strong>Política de espaço livre</strong></code>
+space_left = 75</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Desempenho</h2>
+       <p>Otimizações para performance do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Buffer de dispatcher</strong></code>
+disp_qos = lossy</pre></li>
+          <li><pre><code><strong>Modo de overflow</strong></code>
+overflow_action = SYSLOG</pre></li>
+          <li><pre><code><strong>Rate limiting</strong></code>
+rate_limit = 0</pre></li>
+          <li><pre><code><strong>Buffer size</strong></code>
+buffer_size = 8192</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Diretivas de segurança e integridade.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Administrador</strong></code>
+admin_space_left = 50</pre></li>
+          <li><pre><code><strong>Ação de espaço crítico</strong></code>
+space_left_action = EMAIL</pre></li>
+          <li><pre><code><strong>Verificação de disco</strong></code>
+disk_full_action = SUSPEND</pre></li>
+          <li><pre><code><code><strong>Verificação de erro</strong></code>
+disk_error_action = SUSPEND</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Notificação</h2>
+       <p>Alertas e notificações do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Email de alerta</strong></code>
+action_mail_acct = root</pre></li>
+          <li><pre><code><strong>Nome do host</strong></code>
+name_format = NONE</pre></li>
+          <li><pre><code><strong>Custom hostname</strong></code>
+name = myhostname</pre></li>
+          <li><pre><code><strong>Comando de ação</strong></code>
+admin_space_left_action = SINGLE</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Rede</h2>
+       <p>Auditoria remota e configurações de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Forward para syslog</strong></code>
+tcp_listen_port = 60</pre></li>
+          <li><pre><code><strong>Endereço de escuta</strong></code>
+tcp_listen_addr = 0.0.0.0</pre></li>
+          <li><pre><code><strong>Clientes permitidos</strong></code>
+tcp_client_ports = 1024-65535</pre></li>
+          <li><pre><code><strong>Max clients</strong></code>
+tcp_max_per_addr = 1</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Audit Relacionados</h2>
+       <p>Comandos úteis para gerenciar o auditd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>systemctl status auditd</strong></code> - Status do serviço</pre></li>
+          <li><pre><code><strong>auditctl -l</strong></code> - Listar regras ativas</pre></li>
+          <li><pre><code><strong>ausearch -m all</strong></code> - Buscar eventos de auditoria</pre></li>
+          <li><pre><code><strong>aureport</strong></code> - Gerar relatórios</pre></li>
+          <li><pre><code><strong>service auditd reload</strong></code> - Recarregar configuração</pre></li>
+          <li><pre><code><strong>auditctl -e 1</strong></code> - Habilitar auditoria</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do sistema de auditoria.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/audit/audit.rules</strong></code> - Regras de auditoria</pre></li>
+          <li><pre><code><strong>/etc/audit/rules.d/</strong></code> - Diretório de regras</pre></li>
+          <li><pre><code><strong>/var/log/audit/audit.log</strong></code> - Log principal</pre></li>
+          <li><pre><code><strong>/etc/audit/plugins.d/</strong></code> - Plugins do auditd</pre></li>
+          <li><pre><code><strong>/etc/audit/audit-stop.rules</strong></code> - Regras de parada</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Ações de Gerenciamento de Log</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Ação</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>ROTATE</td>
+                  <td>Rotaciona arquivos de log</td>
+                  <td>Produção</td>
+              </tr>
+              <tr>
+                  <td>IGNORE</td>
+                  <td>Ignora e continua logando</td>
+                  <td>Debug</td>
+              </tr>
+              <tr>
+                  <td>SYSLOG</td>
+                  <td>Envia mensagem para syslog</td>
+                  <td>Alertas</td>
+              </tr>
+              <tr>
+                  <td>SUSPEND</td>
+                  <td>Suspende logging</td>
+                  <td>Crítico</td>
+              </tr>
+              <tr>
+                  <td>KEEP_LOGS</td>
+                  <td>Mantém logs sem rotacionar</td>
+                  <td>Forense</td>
+              </tr>
+              <tr>
+                  <td>EMAIL</td>
+                  <td>Envia email de alerta</td>
+                  <td>Notificação</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Configurações de Performance</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Parâmetro</th>
+                  <th>Valor Padrão</th>
+                  <th>Descrição</th>
+                  <th>Recomendação</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>buffer_size</td>
+                  <td>8192</td>
+                  <td>Tamanho do buffer interno</td>
+                  <td>8192-32768</td>
+              </tr>
+              <tr>
+                  <td>rate_limit</td>
+                  <td>0</td>
+                  <td>Limite de mensagens/segundo</td>
+                  <td>0-1000</td>
+              </tr>
+              <tr>
+                  <td>disp_qos</td>
+                  <td>lossy</td>
+                  <td>Qualidade do serviço</td>
+                  <td>lossy/lossless</td>
+              </tr>
+              <tr>
+                  <td>backlog_wait_time</td>
+                  <td>60000</td>
+                  <td>Tempo de espera do backlog</td>
+                  <td>60000</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes ambientes de implantação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Ambiente de Produção</strong></code>
+# Configuração para produção
+log_file = /var/log/audit/audit.log
+log_format = RAW
+log_group = root
+priority_boost = 4
+flush = INCREMENTAL
+freq = 20
+num_logs = 5
+disp_qos = lossy
+dispatcher = /sbin/audispd
+name_format = NONE
+max_log_file = 8
+max_log_file_action = ROTATE
+space_left = 75
+space_left_action = SYSLOG
+verify_email = yes
+action_mail_acct = root
+admin_space_left = 50
+admin_space_left_action = SUSPEND
+disk_full_action = SUSPEND
+disk_error_action = SUSPEND</pre></li>
+          <li><pre><code><strong>Ambiente de Alta Segurança</strong></code>
+# Configuração para alta segurança
+log_file = /var/log/audit/audit.log
+log_format = ENHANCED
+log_group = audit
+priority_boost = 4
+flush = DATA
+freq = 50
+num_logs = 10
+disp_qos = lossless
+max_log_file = 50
+max_log_file_action = KEEP_LOGS
+space_left = 100
+space_left_action = EMAIL
+action_mail_acct = security-admin@company.com
+admin_space_left = 75
+admin_space_left_action = SINGLE
+disk_full_action = HALT
+disk_error_action = SYSLOG</pre></li>
+          <li><pre><code><strong>Ambiente de Desenvolvimento</strong></code>
+# Configuração para desenvolvimento
+log_file = /var/log/audit/audit.log
+log_format = RAW
+flush = INCREMENTAL
+freq = 20
+num_logs = 3
+max_log_file = 5
+max_log_file_action = ROTATE
+space_left = 25
+space_left_action = IGNORE
+admin_space_left = 10
+admin_space_left_action = IGNORE
+disk_full_action = IGNORE
+disk_error_action = IGNORE</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Plugins</h2>
+       <p>Configuração de plugins do auditd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Plugin syslog</strong></code>
+# /etc/audit/plugins.d/syslog.conf
+active = yes
+direction = out
+path = builtin_syslog
+type = builtin
+args = LOG_INFO
+format = string</pre></li>
+          <li><pre><code><strong>Plugin af_unix</strong></code>
+# /etc/audit/plugins.d/af_unix.conf
+active = yes
+direction = out
+path = /sbin/audisp-af_unix
+type = always
+args = 0640 /var/run/audit_events
+format = string</pre></li>
+          <li><pre><code><strong>Plugin remote</strong></code>
+# /etc/audit/plugins.d/remote.conf
+active = no
+direction = out
+path = /sbin/audisp-remote
+type = always
+args = /etc/audit/audit-remote.conf
+format = string</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com o auditd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar status</strong></code>
+# Status do serviço
+systemctl status auditd
+
+# Verificar se está executando
+ps aux | grep auditd
+
+# Verificar regras carregadas
+auditctl -l</pre></li>
+          <li><pre><code><strong>Problemas de log</strong></code>
+# Verificar logs de auditoria
+ausearch -m all
+
+# Verificar espaço em disco
+df -h /var/log/audit/
+
+# Verificar permissões
+ls -la /var/log/audit/
+
+# Testar configuração
+auditctl -e 1 && auditctl -l</pre></li>
+          <li><pre><code><strong>Problemas de performance</strong></code>
+# Verificar buffer
+auditctl -s
+
+# Monitorar eventos
+auditctl -w /etc/passwd -p wa -k passwd_change
+
+# Verificar rate limiting
+grep rate_limit /etc/audit/auditd.conf</pre></li>
+          <li><pre><code><strong>Problemas de configuração</strong></code>
+# Validar sintaxe
+auditd -f
+
+# Recarregar configuração
+service auditd reload
+
+# Reiniciar serviço
+systemctl restart auditd</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do auditd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Monitore espaço em disco</strong></code> - Configure space_left adequadamente</pre></li>
+          <li><pre><code><strong>Use rotação de logs</strong></code> - Evite arquivos muito grandes</pre></li>
+          <li><pre><code><strong>Configure alertas</strong></code> - Use email para notificações</pre></li>
+          <li><pre><code><strong>Teste regras</strong></code> - Valide antes de produção</pre></li>
+          <li><pre><code><strong>Backup configuração</strong></code> - Mantenha backup das regras</pre></li>
+          <li><pre><code><strong>Monitore performance</strong></code> - Ajuste buffers conforme necessidade</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do auditd.conf para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/audit/auditd.conf - Exemplo Completo</strong></code>
+# /etc/audit/auditd.conf
+# Configuração do Linux Audit Daemon para ambiente corporativo
+#
+# Este arquivo configura o comportamento do daemon de auditoria
+# Todas as alterações requerem: service auditd reload
+
+# ===== CONFIGURAÇÕES BÁSICAS =====
+#
+# Arquivo de log principal
+log_file = /var/log/audit/audit.log
+#
+# Formato do arquivo de log (RAW, NOLOG, ENHANCED)
+log_format = RAW
+#
+# Grupo proprietário do arquivo de log
+log_group = root
+#
+# Permissões do arquivo de log (0640 recomendado)
+log_file_mode = 0640
+#
+# Prioridade de boost para o daemon
+priority_boost = 4
+
+# ===== CONFIGURAÇÕES DE FLUSH =====
+#
+# Método de flush para disco (NONE, INCREMENTAL, DATA, SYNC)
+flush = INCREMENTAL
+#
+# Frequência de flush (apenas para INCREMENTAL)
+freq = 20
+
+# ===== CONFIGURAÇÕES DE ROTAÇÃO =====
+#
+# Número máximo de arquivos de log mantidos
+num_logs = 5
+#
+# Tamanho máximo do arquivo de log em MB
+max_log_file = 8
+#
+# Ação ao atingir tamanho máximo (ROTATE, IGNORE, SUSPEND, KEEP_LOGS)
+max_log_file_action = ROTATE
+
+# ===== CONFIGURAÇÕES DE ESPAÇO EM DISCO =====
+#
+# Espaço livre mínimo em MB para continuar logando
+space_left = 75
+#
+# Ação quando space_left é atingido (IGNORE, SYSLOG, EMAIL, SUSPEND, SINGLE, HALT)
+space_left_action = SYSLOG
+#
+# Espaço livre para ação administrativa em MB
+admin_space_left = 50
+#
+# Ação quando admin_space_left é atingido
+admin_space_left_action = SUSPEND
+#
+# Ação quando disco fica cheio
+disk_full_action = SUSPEND
+#
+# Ação quando há erro de disco
+disk_error_action = SUSPEND
+
+# ===== CONFIGURAÇÕES DE NOTIFICAÇÃO =====
+#
+# Conta de email para notificações
+action_mail_acct = root
+#
+# Verificar se conta de email existe
+verify_email = yes
+
+# ===== CONFIGURAÇÕES DE PERFORMANCE =====
+#
+# Tamanho do buffer interno do kernel em páginas (8192 = 32MB)
+buffer_size = 8192
+#
+# Modo de qualidade de serviço (lossy, lossless)
+disp_qos = lossy
+#
+# Limite de taxa de mensagens por segundo (0 = ilimitado)
+rate_limit = 0
+#
+# Tempo de espera do backlog em milissegundos
+backlog_wait_time = 60000
+
+# ===== CONFIGURAÇÕES DE DISPATCHER =====
+#
+# Caminho para o dispatcher
+dispatcher = /sbin/audispd
+#
+# Opções para o dispatcher
+disp_qos = lossy
+
+# ===== CONFIGURAÇÕES DE IDENTIFICAÇÃO =====
+#
+# Formato do nome do host (NONE, HOSTNAME, FQD, NUMERIC, USER)
+name_format = NONE
+#
+# Nome customizado (se name_format = USER)
+# name = myhostname
+
+# ===== CONFIGURAÇÕES DE REDE =====
+#
+# Porta para escuta TCP (0 = desabilitado)
+# tcp_listen_port = 60
+#
+# Endereço para escuta TCP
+# tcp_listen_addr = 0.0.0.0
+#
+# Portas permitidas para clientes TCP
+# tcp_client_ports = 1024-65535
+#
+# Máximo de clientes por endereço
+# tcp_max_per_addr = 1
+#
+# Tempo de espera para cliente TCP
+# tcp_client_max_idle = 0
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA AVANÇADA =====
+#
+# Verificar regras ao inicializar
+# auditd -f pode ser usado para verificação
+#
+# Modo de verificação de configuração
+# distribute_network = no
+
+# ===== CONFIGURAÇÕES DE LOG ENHANCED =====
+#
+# Para log_format = ENHANCED
+# O formato ENHANCED inclui informações adicionais
+# mas pode impactar performance
+
+# ===== CONFIGURAÇÕES DE PLUGINS =====
+#
+# Plugins são configurados em /etc/audit/plugins.d/
+# Cada plugin tem seu próprio arquivo de configuração
+
+# ===== NOTAS =====
+#
+# Comandos úteis:
+# service auditd reload     # Recarregar configuração
+# auditctl -l              # Listar regras ativas
+# ausearch -m all          # Buscar eventos
+# aureport                 # Gerar relatórios
+#
+# Logs são armazenados em: /var/log/audit/audit.log
+#
+# Sempre teste configurações em ambiente não produtivo!
+
+# ===== FIM DA CONFIGURAÇÃO =====
+
+# Configurações específicas para alta segurança (opcionais)
+# Descomente as linhas abaixo para ambiente de alta segurança
+
+# Para ambiente de alta segurança:
+# max_log_file = 50
+# max_log_file_action = KEEP_LOGS
+# space_left = 100
+# space_left_action = EMAIL
+# admin_space_left = 75
+# admin_space_left_action = SINGLE
+# disk_full_action = HALT
+# flush = DATA
+# freq = 50</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

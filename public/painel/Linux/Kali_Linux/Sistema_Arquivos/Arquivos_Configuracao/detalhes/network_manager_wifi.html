@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/NetworkManager/system-connections/ - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/NetworkManager/system-connections/ - Conexões de Rede</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O diretório <code>/etc/NetworkManager/system-connections/</code> armazena os arquivos de configuração de todas as conexões de rede gerenciadas pelo NetworkManager em sistemas Linux. Cada arquivo neste diretório representa uma conexão de rede específica (Ethernet, Wi-Fi, VPN, etc.) com suas configurações detalhadas.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é system-connections</h2>
+       <p>Este diretório contém configurações persistentes de conexões de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Armazenar configurações de conexões de rede</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/NetworkManager/system-connections/</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Arquivos .nmconnection (INI)</pre></li>
+          <li><pre><code><strong>Permissões</strong></code> - Root apenas (600)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Estrutura do Diretório</h2>
+       <p>Organização típica dos arquivos de conexão.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Conexões Ethernet</strong></code>
+Wired connection 1.nmconnection
+Wired connection 2.nmconnection</pre></li>
+          <li><pre><code><strong>Conexões Wi-Fi</strong></code>
+MyWiFi.nmconnection
+Home-Network.nmconnection</pre></li>
+          <li><pre><code><strong>VPNs</strong></code>
+MyVPN.nmconnection
+Work-VPN.nmconnection</pre></li>
+          <li><pre><code><strong>Bridge/Bond</strong></code>
+br0.nmconnection
+bond0.nmconnection</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação para arquivos .nmconnection.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Seções</strong></code> - [section-name]</pre></li>
+          <li><pre><code><strong>Chaves</strong></code> - chave=valor</pre></li>
+          <li><pre><code><strong>UUID</strong></code> - Identificador único obrigatório</pre></li>
+          <li><pre><code><strong>Tipos</strong></code> - connection.type=ethernet,wifi,etc.</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Seções Principais</h2>
+       <p>Seções comuns nos arquivos de conexão.</p>
+       <ul class="commands">
+          <li><pre><code><strong>[connection]</strong></code> - Configurações gerais da conexão</pre></li>
+          <li><pre><code><strong>[ethernet]</strong></code> - Configurações Ethernet</pre></li>
+          <li><pre><code><strong>[wifi]</strong></code> - Configurações Wi-Fi</pre></li>
+          <li><pre><code><strong>[ipv4]</strong></code> - Configurações IPv4</pre></li>
+          <li><pre><code><strong>[ipv6]</strong></code> - Configurações IPv6</pre></li>
+          <li><pre><code><strong>[proxy]</strong></code> - Configurações de proxy</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Gerenciamento</h2>
+       <p>Comandos para trabalhar com NetworkManager.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Listar conexões</strong></code>
+nmcli connection show</pre></li>
+          <li><pre><code><strong>Ativar conexão</strong></code>
+nmcli connection up "Minha Conexão"</pre></li>
+          <li><pre><code><strong>Desativar conexão</strong></code>
+nmcli connection down "Minha Conexão"</pre></li>
+          <li><pre><code><strong>Adicionar conexão</strong></code>
+nmcli connection add ...</pre></li>
+          <li><pre><code><strong>Editar conexão</strong></code>
+nmcli connection edit "Minha Conexão"</pre></li>
+          <li><pre><code><strong>Deletar conexão</strong></code>
+nmcli connection delete "Minha Conexão"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração relacionados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/NetworkManager/NetworkManager.conf</strong></code> - Configuração global</pre></li>
+          <li><pre><code><strong>/etc/NetworkManager/conf.d/</strong></code> - Configurações adicionais</pre></li>
+          <li><pre><code><strong>/var/lib/NetworkManager/</strong></code> - Dados de estado</pre></li>
+          <li><pre><code><strong>/run/NetworkManager/</strong></code> - Arquivos de runtime</pre></li>
+          <li><pre><code><strong>~/.config/NetworkManager/</strong></code> - Configurações do usuário</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Seção [connection]</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Configuração</th>
+                  <th>Descrição</th>
+                  <th>Valores</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>id</td>
+                  <td>Nome da conexão</td>
+                  <td>Qualquer string</td>
+              </tr>
+              <tr>
+                  <td>uuid</td>
+                  <td>Identificador único</td>
+                  <td>UUID v4</td>
+              </tr>
+              <tr>
+                  <td>type</td>
+                  <td>Tipo de conexão</td>
+                  <td>ethernet, wifi, vpn, bridge, bond</td>
+              </tr>
+              <tr>
+                  <td>interface-name</td>
+                  <td>Interface específica</td>
+                  <td>eth0, wlan0, etc.</td>
+              </tr>
+              <tr>
+                  <td>autoconnect</td>
+                  <td>Conectar automaticamente</td>
+                  <td>true, false</td>
+              </tr>
+              <tr>
+                  <td>autoconnect-priority</td>
+                  <td>Prioridade de auto-conexão</td>
+                  <td>Número inteiro</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Seções de Tipo</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Seção</th>
+                  <th>Descrição</th>
+                  <th>Configurações Comuns</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>[ethernet]</td>
+                  <td>Conexão Ethernet</td>
+                  <td>mac-address, cloned-mac-address</td>
+              </tr>
+              <tr>
+                  <td>[wifi]</td>
+                  <td>Conexão Wi-Fi</td>
+                  <td>ssid, mode, security</td>
+              </tr>
+              <tr>
+                  <td>[wifi-security]</td>
+                  <td>Segurança Wi-Fi</td>
+                  <td>key-mgmt, psk, wep-key</td>
+              </tr>
+              <tr>
+                  <td>[ipv4]</td>
+                  <td>Configurações IPv4</td>
+                  <td>method, addresses, dns</td>
+              </tr>
+              <tr>
+                  <td>[ipv6]</td>
+                  <td>Configurações IPv6</td>
+                  <td>method, addresses, dns</td>
+              </tr>
+              <tr>
+                  <td>[vpn]</td>
+                  <td>Conexão VPN</td>
+                  <td>service-type, data</td>
+              </tr>
+              <tr>
+                  <td>[proxy]</td>
+                  <td>Configurações de proxy</td>
+                  <td>method, pac-url, servers</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos de Conexões Comuns</h2>
+       <p>Modelos para diferentes tipos de conexão.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Ethernet DHCP</strong></code>
+[connection]
+id=Ethernet-DHCP
+uuid=12345678-1234-1234-1234-123456789012
+type=ethernet
+interface-name=eth0
+
+[ethernet]
+
+[ipv4]
+method=auto
+
+[ipv6]
+method=auto</pre></li>
+          <li><pre><code><strong>Wi-Fi WPA2</strong></code>
+[connection]
+id=MyWiFi
+uuid=12345678-1234-1234-1234-123456789013
+type=wifi
+interface-name=wlan0
+
+[wifi]
+ssid=MyWiFi
+mode=infrastructure
+
+[wifi-security]
+key-mgmt=wpa-psk
+psk=minhasenha
+
+[ipv4]
+method=auto
+
+[ipv6]
+method=auto</pre></li>
+          <li><pre><code><strong>IP Estático</strong></code>
+[connection]
+id=Static-Ethernet
+uuid=12345678-1234-1234-1234-123456789014
+type=ethernet
+
+[ipv4]
+method=manual
+addresses=192.168.1.100/24,192.168.1.1
+dns=8.8.8.8;1.1.1.1;
+
+[ipv6]
+method=auto</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de IP</h2>
+       <p>Métodos de configuração de endereçamento IP.</p>
+       <ul class="commands">
+          <li><pre><code><strong>DHCP Automático</strong></code>
+[ipv4]
+method=auto
+
+[ipv6]
+method=auto</pre></li>
+          <li><pre><code><strong>IP Manual</strong></code>
+[ipv4]
+method=manual
+addresses=192.168.1.100/24,192.168.1.1
+dns=8.8.8.8;1.1.1.1;
+dns-search=local.lan;
+
+[ipv6]
+method=manual
+addresses=2001:db8::1/64
+dns=2001:4860:4860::8888;</pre></li>
+          <li><pre><code><strong>Somente Link-Local</strong></code>
+[ipv4]
+method=link-local
+
+[ipv6]
+method=link-local</pre></li>
+          <li><pre><code><strong>Desabilitado</strong></code>
+[ipv4]
+method=disabled
+
+[ipv6]
+method=disabled</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Wi-Fi</h2>
+       <p>Parâmetros específicos para redes sem fio.</p>
+       <ul class="commands">
+          <li><pre><code><strong>WPA2 Personal</strong></code>
+[wifi]
+ssid=MinhaRede
+mode=infrastructure
+
+[wifi-security]
+key-mgmt=wpa-psk
+psk=senhasecreta123</pre></li>
+          <li><pre><code><strong>WPA3</strong></code>
+[wifi]
+ssid=RedeWPA3
+mode=infrastructure
+
+[wifi-security]
+key-mgmt=sae
+psk=senhaforte456</pre></li>
+          <li><pre><code><strong>Enterprise (WPA-EAP)</strong></code>
+[wifi]
+ssid=Empresa
+mode=infrastructure
+
+[wifi-security]
+key-mgmt=wpa-eap
+
+[802-1x]
+eap=peap;
+identity=meuusuario
+password=minhasenha
+phase2-auth=mschapv2</pre></li>
+          <li><pre><code><strong>Rede Aberta</strong></code>
+[wifi]
+ssid=WiFi-Gratis
+mode=infrastructure
+
+[wifi-security]
+key-mgmt=none</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de VPN</h2>
+       <p>Exemplos para diferentes tipos de VPN.</p>
+       <ul class="commands">
+          <li><pre><code><strong>OpenVPN</strong></code>
+[connection]
+id=MyVPN
+uuid=12345678-1234-1234-1234-123456789015
+type=vpn
+
+[vpn]
+service-type=org.freedesktop.NetworkManager.openvpn
+connection-type=password
+remote=vpn.example.com:1194
+username=meuusuario
+password-flags=1
+
+[ipv4]
+method=auto
+
+[ipv6]
+method=auto</pre></li>
+          <li><pre><code><strong>WireGuard</strong></code>
+[connection]
+id=WireGuard-VPN
+uuid=12345678-1234-1234-1234-123456789016
+type=wireguard
+
+[wireguard]
+private-key=ABCDEF123456...
+listen-port=51820
+fwmark=0
+
+[wireguard-peer.ABCDEF123456...]
+public-key=GHIJKL789012...
+endpoint=vpn.example.com:51820
+allowed-ips=0.0.0.0/0;</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Bridge e Bond</h2>
+       <p>Interfaces de rede avançadas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Bridge</strong></code>
+[connection]
+id=Network-Bridge
+uuid=12345678-1234-1234-1234-123456789017
+type=bridge
+interface-name=br0
+
+[bridge]
+
+[ipv4]
+method=manual
+addresses=192.168.1.1/24</pre></li>
+          <li><pre><code><strong>Bond</strong></code>
+[connection]
+id=Network-Bond
+uuid=12345678-1234-1234-1234-123456789018
+type=bond
+interface-name=bond0
+
+[bond]
+mode=active-backup
+
+[ipv4]
+method=manual
+addresses=192.168.1.2/24</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Proxy</h2>
+       <p>Configurações de proxy automático e manual.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Proxy Automático</strong></code>
+[proxy]
+method=auto
+pac-url=http://proxy.example.com/proxy.pac</pre></li>
+          <li><pre><code><strong>Proxy Manual</strong></code>
+[proxy]
+method=manual
+http-proxy=192.168.1.10:8080
+https-proxy=192.168.1.10:8080
+ftp-proxy=192.168.1.10:8080
+socks-proxy=192.168.1.10:1080
+no-proxy=localhost,127.0.0.1,.local.lan</pre></li>
+          <li><pre><code><strong>Sem Proxy</strong></code>
+[proxy]
+method=none</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com conexões.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar status</strong></code>
+nmcli general status
+nmcli connection show --active</pre></li>
+          <li><pre><code><strong>Debug detalhado</strong></code>
+nmcli -t -f ALL connection show "Minha Conexão"
+journalctl -u NetworkManager -f</pre></li>
+          <li><pre><code><strong>Recarregar conexões</strong></code>
+nmcli connection reload
+systemctl reload NetworkManager</pre></li>
+          <li><pre><code><strong>Verificar permissões</strong></code>
+ls -la /etc/NetworkManager/system-connections/
+stat /etc/NetworkManager/system-connections/MinhaConexao.nmconnection</pre></li>
+          <li><pre><code><strong>Resetar NetworkManager</strong></code>
+systemctl restart NetworkManager
+nmcli networking off && nmcli networking on</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para gerenciamento de conexões.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup regular</strong></code> - Faça backup do diretório system-connections</pre></li>
+          <li><pre><code><strong>Permissões seguras</strong></code> - Mantenha permissões 600 nos arquivos</pre></li>
+          <li><pre><code><strong>UUID único</strong></code> - Use UUIDs únicos para cada conexão</pre></li>
+          <li><pre><code><strong>Use nmcli</strong></code> - Prefira nmcli para modificar conexões</pre></li>
+          <li><pre><code><strong>Documentação</strong></code> - Comente configurações complexas</pre></li>
+          <li><pre><code><strong>Teste</strong></code> - Teste conexões antes de implantar em produção</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Exemplos completos de arquivos .nmconnection:</p>
+       <ul class="commands">
+          <li><pre><code><strong>Wi-Fi Corporativo Completo</strong></code>
+[connection]
+id=WiFi-Corporativo
+uuid=550e8400-e29b-41d4-a716-446655440000
+type=wifi
+interface-name=wlan0
+autoconnect=true
+autoconnect-priority=10
+timestamp=1640995200
+
+[wifi]
+ssid=Corporativo-Network
+mode=infrastructure
+seen-bssids=AA:BB:CC:DD:EE:FF;
+
+[wifi-security]
+key-mgmt=wpa-eap
+
+[802-1x]
+eap=peap;
+identity=usuario.corporativo
+anonymous-identity=anonimo
+ca-cert=/etc/ssl/certs/corporate-ca.pem
+phase2-auth=mschapv2
+password=senhacorporativa123
+
+[ipv4]
+method=auto
+dns=8.8.8.8;1.1.1.1;
+ignore-auto-dns=false
+
+[ipv6]
+method=auto
+addr-gen-mode=stable-privacy
+
+[proxy]</pre></li>
+          <li><pre><code><strong>Ethernet com IP Estático</strong></code>
+[connection]
+id=Ethernet-Static
+uuid=550e8400-e29b-41d4-a716-446655440001
+type=ethernet
+interface-name=eth0
+autoconnect=true
+autoconnect-priority=5
+
+[ethernet]
+mac-address=AA:BB:CC:DD:EE:FF
+cloned-mac-address=permanent
+mtu=1500
+
+[ipv4]
+method=manual
+addresses=192.168.1.100/24;
+gateway=192.168.1.1;
+dns=192.168.1.1;8.8.8.8;
+dns-search=local.lan;
+ignore-auto-dns=true
+never-default=false
+
+[ipv6]
+method=manual
+addresses=2001:db8::100/64;
+gateway=2001:db8::1;
+dns=2001:4860:4860::8888;
+addr-gen-mode=stable-privacy
+ignore-auto-dns=true
+
+[proxy]
+method=none</pre></li>
+          <li><pre><code><strong>VPN OpenVPN</strong></code>
+[connection]
+id=VPN-Trabalho
+uuid=550e8400-e29b-41d4-a716-446655440002
+type=vpn
+autoconnect=false
+autoconnect-priority=0
+
+[vpn]
+connection-type=tls
+remote=vpnsrv.empresa.com:1194
+ca=/etc/ssl/certs/empresa-ca.crt
+cert=/etc/ssl/certs/cliente.crt
+key=/etc/ssl/private/cliente.key
+service-type=org.freedesktop.NetworkManager.openvpn
+
+[ipv4]
+method=auto
+
+[ipv6]
+method=auto
+
+[vpn-secrets]</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

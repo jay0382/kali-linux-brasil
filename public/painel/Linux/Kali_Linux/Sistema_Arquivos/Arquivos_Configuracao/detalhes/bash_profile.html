@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>~/.bash_profile - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>~/.bash_profile - Perfil de Login do Bash</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>~/.bash_profile</code> é um arquivo específico do Bash executado durante sessões de login interativas. Ele tem precedência sobre o <code>~/.profile</code> quando o shell é Bash e é usado para configurar o ambiente de login do usuário.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o .bash_profile</h2>
+       <p>Este arquivo configura o ambiente de login para shells Bash.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar ambiente de login para Bash</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - ~/.bash_profile (diretório home do usuário)</pre></li>
+          <li><pre><code><strong>Quando é executado</strong></code> - Em login shells do Bash</pre></li>
+          <li><pre><code><strong>Precedência</strong></code> - Tem precedência sobre ~/.profile no Bash</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Ordem de Execução dos Arquivos de Login</h2>
+       <p>Como o Bash decide qual arquivo executar durante o login.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Primeiro</strong></code> - ~/.bash_profile (se existir)</pre></li>
+          <li><pre><code><strong>Segundo</strong></code> - ~/.bash_login (se .bash_profile não existir)</pre></li>
+          <li><pre><code><strong>Terceiro</strong></code> - ~/.profile (se os anteriores não existirem)</pre></li>
+          <li><pre><code><strong>Nunca</strong></code> - ~/.bashrc (em login shells, a menos que incluído)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Quando Usar .bash_profile vs .profile</h2>
+       <p>Escolha entre os arquivos baseado nas necessidades.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use .bash_profile quando</strong></code> - Configurações específicas do Bash</pre></li>
+          <li><pre><code><strong>Use .profile quando</strong></code> - Configurações compatíveis com outros shells</pre></li>
+          <li><pre><code><strong>Exemplo específico</strong></code> - Funções Bash, configurações readline</pre></li>
+          <li><pre><code><strong>Exemplo compatível</strong></code> - PATH, EDITOR, variáveis de ambiente</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Específicas do Bash</h2>
+       <p>Configurações que fazem sentido apenas no .bash_profile.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Carregar .bashrc</strong></code>
+# Carregar configurações do bashrc
+if [ -f ~/.bashrc ]; then
+    source ~/.bashrc
+fi</pre></li>
+          <li><pre><code><strong>Configurações readline</strong></code>
+# Comportamento do readline
+set -o vi
+bind 'set show-all-if-ambiguous on'</pre></li>
+          <li><pre><code><strong>Opções do shell</strong></code>
+# Opções do Bash
+shopt -s checkwinsize
+shopt -s histappend</pre></li>
+          <li><pre><code><strong>Funções Bash</strong></code>
+# Funções específicas do Bash
+source ~/.bash_functions</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Variáveis de Ambiente de Login</h2>
+       <p>Configurações que devem ser definidas apenas no login.</p>
+       <ul class="commands">
+          <li><pre><code><strong>SSH Agent</strong></code>
+# Iniciar SSH Agent se não estiver rodando
+if [ -z "$SSH_AUTH_SOCK" ] ; then
+    eval "$(ssh-agent -s)"
+    ssh-add ~/.ssh/id_rsa 2>/dev/null
+fi</pre></li>
+          <li><pre><code><strong>GPG Agent</strong></code>
+# Configurar GPG
+export GPG_TTY=$(tty)
+gpg-connect-agent updatestartuptty /bye >/dev/null</pre></li>
+          <li><pre><code><strong>Display para WSL</strong></code>
+# Configurar display no WSL
+if grep -q Microsoft /proc/version; then
+    export DISPLAY=:0
+fi</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos de Inicialização Única</h2>
+       <p>Comandos que devem rodar apenas uma vez por sessão.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar mensagens</strong></code>
+# Verificar se há mensagens do sistema
+if [ -f /var/run/motd.dynamic ]; then
+    cat /var/run/motd.dynamic
+fi</pre></li>
+          <li><pre><code><strong>Notificações de sistema</strong></code>
+# Verificar se há atualizações críticas
+if [ -f /etc/update-motd.d/98-fsck-at-reboot ]; then
+    echo "Atenção: Verifique notificações do sistema"
+fi</pre></li>
+          <li><pre><code><strong>Backup automático</strong></code>
+# Verificar último backup
+if [ -f ~/.last_backup ]; then
+    last_backup=$(cat ~/.last_backup)
+    echo "Último backup: $last_backup"
+fi</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Configurações de segurança específicas para login.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar integridade</strong></code>
+# Verificar se ~/.bashrc não foi modificado maliciosamente
+if [ -f ~/.bashrc ]; then
+    expected_hash="abc123..."
+    current_hash=$(sha256sum ~/.bashrc | cut -d' ' -f1)
+    if [ "$current_hash" != "$expected_hash" ]; then
+        echo "ALERTA: ~/.bashrc foi modificado!"
+    fi
+fi</pre></li>
+          <li><pre><code><strong>Log de login</strong></code>
+# Registrar login
+echo "$(date): Login de $USER em $(tty)" >> ~/.login_history</pre></li>
+          <li><pre><code><strong>Verificar processos suspeitos</strong></code>
+# Verificar processos incomuns
+if ps aux | grep -q "[s]uspicious_process"; then
+    echo "Alerta: Processo suspeito detectado"
+fi</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Gerenciar .bash_profile</h2>
+       <p>Comandos úteis para trabalhar com o arquivo.</p>
+       <ul class="commands">
+          <li><pre><code><strong>source ~/.bash_profile</strong></code> - Recarregar o arquivo</pre></li>
+          <li><pre><code><strong>. ~/.bash_profile</strong></code> - Alternativa para recarregar</pre></li>
+          <li><pre><code><strong>nano ~/.bash_profile</strong></code> - Editar o arquivo</pre></li>
+          <li><pre><code><strong>bash --login</strong></code> - Iniciar shell de login para testar</pre></li>
+          <li><pre><code><strong>ssh localhost</strong></code> - Testar login via SSH</pre></li>
+          <li><pre><code><strong>su - $USER</strong></code> - Testar login com su</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração do Bash.</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.profile</strong></code> - Configurações compatíveis com outros shells</pre></li>
+          <li><pre><code><strong>~/.bashrc</strong></code> - Configurações de sessão interativa</pre></li>
+          <li><pre><code><strong>~/.bash_login</strong></code> - Alternativa ao bash_profile</pre></li>
+          <li><pre><code><strong>~/.bash_logout</strong></code> - Executado no logout</pre></li>
+          <li><pre><code><strong>/etc/profile</strong></code> - Configuração global de login</pre></li>
+          <li><pre><code><strong>/etc/bash.bashrc</strong></code> - Configuração global do Bash</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Ordem de Carregamento do Bash</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Tipo de Shell</th>
+                  <th>Arquivos Carregados</th>
+                  <th>Ordem</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Login Shell</td>
+                  <td>~/.bash_profile, ~/.bash_login, ~/.profile</td>
+                  <td>Primeiro que existir</td>
+              </tr>
+              <tr>
+                  <td>Non-Login Shell</td>
+                  <td>~/.bashrc</td>
+                  <td>Diretamente</td>
+              </tr>
+              <tr>
+                  <td>Login + Interactive</td>
+                  <td>~/.bash_profile + ~/.bashrc</td>
+                  <td>Se incluído no bash_profile</td>
+              </tr>
+              <tr>
+                  <td>Non-Login + Interactive</td>
+                  <td>~/.bashrc</td>
+                  <td>Diretamente</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Diferenças Entre Arquivos de Configuração</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Arquivo</th>
+                  <th>Quando Executa</th>
+                  <th>Melhor Para</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>~/.bash_profile</td>
+                  <td>Login shells do Bash</td>
+                  <td>Configurações específicas do Bash no login</td>
+              </tr>
+              <tr>
+                  <td>~/.profile</td>
+                  <td>Login shells (qualquer Bourne shell)</td>
+                  <td>Configurações portáteis entre shells</td>
+              </tr>
+              <tr>
+                  <td>~/.bashrc</td>
+                  <td>Sessões interativas não-login</td>
+                  <td>Aliases, funções, prompt</td>
+              </tr>
+              <tr>
+                  <td>~/.bash_login</td>
+                  <td>Login shells (se bash_profile não existe)</td>
+                  <td>Alternativa ao bash_profile</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Padrões Recomendados</h2>
+       <p>Como estruturar os arquivos de configuração.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Estrutura recomendada</strong></code>
+# ~/.bash_profile
+if [ -f ~/.bashrc ]; then
+    source ~/.bashrc
+fi
+
+# Configurações específicas de login
+export CUSTOM_VAR="value"</pre></li>
+          <li><pre><code><strong>Para compatibilidade</strong></code>
+# ~/.profile
+# Configurações compatíveis com todos shells
+export PATH="$HOME/bin:$PATH"
+
+# Se Bash, carregar bash_profile
+if [ -n "$BASH_VERSION" ]; then
+    if [ -f "$HOME/.bash_profile" ]; then
+        . "$HOME/.bash_profile"
+    fi
+fi</pre></li>
+          <li><pre><code><strong>Evitar duplicação</strong></code>
+# Não repita configurações entre arquivos
+# Use cada arquivo para seu propósito específico</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para um .bash_profile eficiente.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Mantenha simples</strong></code> - Apenas configurações essenciais de login</pre></li>
+          <li><pre><code><strong>Carregue .bashrc</strong></code> - Para manter aliases e funções</pre></li>
+          <li><pre><code><strong>Teste login</strong></code> - Sempre teste com nova sessão de login</pre></li>
+          <li><pre><code><strong>Backup</strong></code> - Mantenha backup das configurações</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - Documente configurações complexas</pre></li>
+          <li><pre><code><strong>Performance</strong></code> - Evite comandos lentos no login</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do .bash_profile para ambiente de segurança:</p>
+       <ul class="commands">
+          <li><pre><code><strong>~/.bash_profile - Exemplo Completo</strong></code>
+# ~/.bash_profile: executed by bash for login shells.
+
+# Load bashrc if it exists
+if [ -f ~/.bashrc ]; then
+    source ~/.bashrc
+fi
+
+# Bash-specific login configurations
+
+# Set Bash options
+shopt -s checkwinsize
+shopt -s histappend
+shopt -s cmdhist
+
+# Readline configuration
+set -o vi
+bind 'set show-all-if-ambiguous on'
+bind 'set completion-ignore-case on'
+bind 'set mark-symlinked-directories on'
+
+# Login-specific environment variables
+export TMOUT=3600  # Auto-logout after 1 hour of inactivity
+export HISTTIMEFORMAT="%d/%m/%y %T "
+
+# SSH Agent setup
+if [ -z "$SSH_AUTH_SOCK" ] ; then
+    eval "$(ssh-agent -s)"
+    # Add default key
+    if [ -f ~/.ssh/id_rsa ]; then
+        ssh-add ~/.ssh/id_rsa 2>/dev/null
+    fi
+    # Add work key
+    if [ -f ~/.ssh/id_work ]; then
+        ssh-add ~/.ssh/id_work 2>/dev/null
+    fi
+fi
+
+# GPG configuration
+export GPG_TTY=$(tty)
+gpg-connect-agent updatestartuptty /bye >/dev/null 2>&1
+
+# WSL specific settings
+if grep -q Microsoft /proc/version; then
+    export DISPLAY=:0
+    export LIBGL_ALWAYS_INDIRECT=1
+fi
+
+# Security checks on login
+
+# Check if .bashrc has been modified
+if command -v sha256sum >/dev/null 2>&1; then
+    expected_hash="YOUR_EXPECTED_HASH_HERE"  # Update this with actual hash
+    if [ -f ~/.bashrc ]; then
+        current_hash=$(sha256sum ~/.bashrc | cut -d' ' -f1)
+        if [ "$current_hash" != "$expected_hash" ] && [ "$expected_hash" != "YOUR_EXPECTED_HASH_HERE" ]; then
+            echo "⚠️  SECURITY ALERT: ~/.bashrc has been modified!"
+            echo "Expected: $expected_hash"
+            echo "Current:  $current_hash"
+        fi
+    fi
+fi
+
+# Log this login
+log_entry="$(date '+%Y-%m-%d %H:%M:%S') - Login by $USER on $(tty) from $SSH_CLIENT"
+echo "$log_entry" >> ~/.login_history
+
+# Check for security updates
+if [ -f /etc/update-motd.d/98-fsck-at-reboot ]; then
+    echo "🔒 Security notifications available - check system messages"
+fi
+
+# Start essential services
+
+# Start PostgreSQL for Metasploit if not running
+if ! systemctl is-active --quiet postgresql; then
+    echo "Starting PostgreSQL for security tools..."
+    sudo systemctl start postgresql 2>/dev/null || echo "Could not start PostgreSQL"
+fi
+
+# Welcome message with security context
+echo ""
+echo "=== Security Environment ==="
+echo "User: $USER"
+echo "Host: $(hostname)"
+echo "Kernel: $(uname -r)"
+echo "Session: $(tty)"
+echo "Last login: $(last -1 $USER | head -1 | cut -d' ' -f3-)"
+echo ""
+
+# Check if this is a remote session
+if [ -n "$SSH_CLIENT" ]; then
+    echo "🔐 Remote SSH session from: $SSH_CLIENT"
+fi
+
+# Display security status
+if systemctl is-active --quiet fail2ban; then
+    echo "✅ Fail2Ban: Active"
+else
+    echo "❌ Fail2Ban: Inactive"
+fi
+
+if systemctl is-active --quiet ufw; then
+    echo "✅ UFW Firewall: Active"
+else
+    echo "❌ UFW Firewall: Inactive"
+fi
+
+echo ""
+
+# Set umask for security
+umask 0077
+
+# Load any additional bash configurations
+if [ -f ~/.bash_local ]; then
+    source ~/.bash_local
+fi</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

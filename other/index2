@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackers Brasil – Em Breve</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .container {
+            max-width: 700px;
+            padding: 2rem;
+        }
+        h1 {
+            font-size: 3rem;
+            color: #00ffae;
+            margin-bottom: 1rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 2rem;
+        }
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        ul {
+            text-align: left;
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+        }
+        ul li {
+            padding: 0.5rem 0;
+            font-size: 1.1rem;
+            position: relative;
+        }
+        ul li::before {
+            content: "✓";
+            position: absolute;
+            left: -25px;
+            color: #00ffae;
+        }
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: #00ffae;
+            color: #111;
+            text-decoration: none;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #00d78f;
+        }
+        footer {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: #888;
+        }
+    </style>
+
+    <!-- Script para abrir no navegador padrão se estiver em WebView do Facebook ou Instagram -->
+    <script>
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const isFBApp = ua.includes("FBAN") || ua.includes("FBAV");
+      const isIGApp = ua.includes("Instagram");
+
+      if (isFBApp || isIGApp) {
+          alert("Para acessar o conteúdo completo, o site será aberto no navegador padrão.");
+          window.location.href = "public/index.php"; // link da página real
+      }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Hackers Brasil – Em Breve</h1>
+        <h2>Preparando algo inovador em segurança digital e tecnologia. Fique ligado!</h2>
+
+        <p>Esta é uma prévia do nosso futuro portal, onde você encontrará conteúdos pensados para entusiastas e profissionais da área de segurança digital.</p>
+
+        <ul>
+            <li>Ferramentas de análise de IP e links</li>
+            <li>Tutoriais de segurança digital</li>
+            <li>Conteúdos educativos e vídeos exclusivos</li>
+            <li>Dicas de proteção e boas práticas online</li>
+            <li>Guias de exploração ética e hacking responsável</li>
+        </ul>
+
+        <p>Nosso site está em desenvolvimento, mas já preparamos esta prévia para você conhecer o que está por vir. Aproveite para explorar e ficar por dentro das novidades!</p>
+
+        <a href="public/index.php" class="btn">Confira a prévia</a>
+
+        <p style="margin-top:2rem; font-size:0.95rem; color:#aaa;">
+            Observação: esta página é apenas uma apresentação do projeto. Conteúdos completos serão liberados em breve.
+        </p>
+
+        <footer>
+            Desenvolvido por Jay Evaristo | 2025
+        </footer>
+    </div>
+</body>
+</html>

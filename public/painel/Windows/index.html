@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows</title>
+  <link rel="stylesheet" href="../componentes/estilo-global.css">
+
+  <!-- Font Awesome (ícones sociais) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <header class="header-container">
+    <img src="../images/Portal.jpg" class="logo">
+    <h1>Windows</h1>
+    <nav class="nav">
+        <a href="#inicio">Início</a>
+        <a href="#quem-somos">Quem Somos</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </nav>
+  </header>
+
+  <div class="container">
+
+<section class="introducao" id="inicio">
+  <h2>História do Windows</h2>
+  <p>O Microsoft Windows é um sistema operacional criado pela Microsoft, lançado pela primeira vez em 1985. Desde então, ele evoluiu significativamente, passando de uma interface gráfica simples sobre o MS-DOS para um dos sistemas mais utilizados no mundo. Abaixo estão as principais versões e seus destaques.</p>
+
+  <ul class="commands">
+    <li><pre><code><strong>Windows 1.0 (1985)</strong></code> - Primeira versão com interface gráfica sobre o MS-DOS, bem limitada.</pre></li>
+
+    <li><pre><code><strong>Windows 3.1 (1992)</strong></code> - Ganhou popularidade e trouxe suporte a fontes TrueType e multitarefa cooperativa.</pre></li>
+
+    <li><pre><code><strong>Windows 95 (1995)</strong></code> - Revolucionou a interface com botão Iniciar e barra de tarefas; introduziu suporte a arquivos de 32 bits.</pre></li>
+
+    <li><pre><code><strong>Windows 98 (1998)</strong></code> - Mais estável, com melhor integração com a internet e suporte a drivers USB.</pre></li>
+
+    <li><pre><code><strong>Windows XP (2001)</strong></code> - Um dos sistemas mais populares da história. Visual moderno, estabilidade e uso doméstico/amplo.</pre></li>
+
+    <li><pre><code><strong>Windows Vista (2007)</strong></code> - Trouxe mudanças visuais e de segurança, mas teve baixa aceitação por desempenho.</pre></li>
+
+    <li><pre><code><strong>Windows 7 (2009)</strong></code> - Sucesso entre usuários e empresas, mais leve, estável e compatível com hardware moderno.</pre></li>
+
+    <li><pre><code><strong>Windows 8 / 8.1 (2012–2013)</strong></code> - Interface voltada para telas sensíveis ao toque, mas gerou críticas pela remoção do menu Iniciar.</pre></li>
+
+    <li><pre><code><strong>Windows 10 (2015)</strong></code> - Retorno do menu Iniciar, atualizações constantes e integração com assistente Cortana.</pre></li>
+
+    <li><pre><code><strong>Windows 11 (2021)</strong></code> - Interface redesenhada, barra centralizada, foco em produtividade e compatibilidade com apps Android.</pre></li>
+  </ul>
+</section>
+
+
+<section id="semi-introducao">
+        <p><strong>Explore os principais comandos e ferramentas do Windows.</strong><br>
+                   Esta seção reúne tutoriais e instruções práticas voltadas à administração do sistema operacional Windows e seu uso em ambientes de trabalho e cibersegurança.</p>
+
+        <button id="toggleIndice" onclick="toggleIndice()">Mostrar Índice</button>
+    </section>
+
+<section id="indice-section" style="display: none;">
+   <h2>Índice</h2>
+<nav>
+  <ul class="commands">
+    <li><a href="#introducao">História do Windows</a></li>
+    <li><a href="#caminhos_windows">Acesso a diretórios importantes</a></li>
+    <li><a href="#prompt_vs_powershell">Prompt de Comando vs PowerShell</a></li>
+    <li><a href="#quando_usar_terminal">Quando usar terminal ou interface gráfica</a></li>
+    <li><a href="#instalacao_servicos">Instalar e gerenciar serviços (Apache, MySQL, PHP)</a></li>
+    <li><a href="#comandos_windows">Comandos úteis do dia a dia no Windows</a></li>
+    <li><a href="#gerenciar_usuarios">Gerenciamento de usuários</a></li>
+    <li><a href="#formatar_midias">Formatar mídias externas</a></li>
+    <li><a href="#ngrok">Configurar e ativar tunelamento (Ngrok)</a></li>
+    <li><a href="#explorando_windows">Explorando o potencial técnico do Windows</a></li>
+  </ul>
+</nav>
+</section>
+
+<section class="comandos_dia_a_dia">
+  <h2>Comandos úteis do dia a dia no Windows</h2>
+  <p>Estes são alguns dos comandos mais utilizados no Windows para tarefas como navegação, criação de pastas, exclusão de arquivos, verificação de rede e sistema. Eles funcionam no Prompt de Comando (cmd) e, na maioria dos casos, também no PowerShell.</p>
+
+  <ul class="commands">
+    <li><pre><code><strong>dir</strong></code> - Lista os arquivos e pastas do diretório atual.</pre></li>
+
+    <li><pre><code><strong>cd</strong></code> - Navega entre diretórios (ex: <code>cd C:\Users</code>).</pre></li>
+
+    <li><pre><code><strong>mkdir</strong></code> - Cria uma nova pasta (ex: <code>mkdir nova_pasta</code>).</pre></li>
+
+    <li><pre><code><strong>del</strong></code> - Exclui arquivos (ex: <code>del arquivo.txt</code>).</pre></li>
+
+    <li><pre><code><strong>cls</strong></code> - Limpa a tela do terminal.</pre></li>
+
+    <li><pre><code><strong>echo</strong></code> - Exibe uma mensagem no terminal (ex: <code>echo Olá Mundo</code>).</pre></li>
+
+    <li><pre><code><strong>ipconfig</strong></code> - Mostra as configurações de IP da máquina.</pre></li>
+
+    <li><pre><code><strong>ping</strong></code> - Testa a conectividade com um servidor (ex: <code>ping google.com</code>).</pre></li>
+
+    <li><pre><code><strong>tasklist</strong></code> - Lista os processos ativos no sistema.</pre></li>
+
+    <li><pre><code><strong>taskkill /IM nome.exe /F</strong></code> - Encerra um processo (ex: <code>taskkill /IM notepad.exe /F</code>).</pre></li>
+
+    <li><pre><code><strong>systeminfo</strong></code> - Mostra informações completas do sistema operacional.</pre></li>
+
+    <li><pre><code><strong>shutdown /r /t 0</strong></code> - Reinicia o computador imediatamente.</pre></li>
+
+    <li><pre><code><strong>chkdsk</strong></code> - Verifica o disco rígido em busca de erros.</pre></li>
+
+    <li><pre><code><strong>sfc /scannow</strong></code> - Verifica e repara arquivos do sistema corrompidos.</pre></li>
+  </ul>
+</section>
+    
+<section class="caminhos_windows">
+  <h2>Acesso a diretórios importantes no Windows</h2>
+  <p>Nesta seção você verá os principais diretórios do Windows, o que cada um faz, e quando é útil acessá-los. Esses caminhos são essenciais para administração do sistema, diagnósticos e uso avançado do ambiente.</p>
+
+  <ul class="commands">
+    <li><pre><code><strong>C:\Users\%USERNAME%\Downloads</strong></code> - Pasta onde os arquivos baixados da internet normalmente são armazenados.</pre></li>
+
+    <li><pre><code><strong>C:\Users\%USERNAME%\Pictures</strong></code> - Diretório onde ficam salvas capturas de tela e imagens pessoais.</pre></li>
+
+    <li><pre><code><strong>C:\Users\%USERNAME%\Documents</strong></code> - Local padrão para documentos do usuário.</pre></li>
+
+    <li><pre><code><strong>C:\Users\%USERNAME%\AppData\Roaming</strong></code> - Armazena configurações e dados de programas que precisam se manter entre sessões e computadores.</pre></li>
+
+    <li><pre><code><strong>C:\Users\%USERNAME%\AppData\Local</strong></code> - Contém dados temporários e configurações específicas do sistema local.</pre></li>
+
+    <li><pre><code><strong>C:\Program Files</strong></code> - Pasta onde os programas de 64 bits são instalados.</pre></li>
+
+    <li><pre><code><strong>C:\Program Files (x86)</strong></code> - Pasta para programas de 32 bits em sistemas operacionais de 64 bits.</pre></li>
+
+    <li><pre><code><strong>C:\ProgramData</strong></code> - Diretório oculto com dados de aplicativos usados por todos os usuários do sistema.</pre></li>
+
+    <li><pre><code><strong>C:\Windows\System32</strong></code> - Diretório crítico do sistema com arquivos executáveis, DLLs e ferramentas internas.</pre></li>
+
+    <li><pre><code><strong>C:\Windows\Temp</strong></code> - Armazena arquivos temporários usados pelo sistema e por instaladores.</pre></li>
+
+    <li><pre><code><strong>C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup</strong></code> - Programas nesta pasta são executados automaticamente ao iniciar o Windows.</pre></li>
+  </ul>
+</section>
+
+<section class="comparacao_shells">
+  <h2>Comparação entre Prompt de Comando e PowerShell</h2>
+  <p>Nesta seção, você entenderá a diferença entre o Prompt de Comando (cmd) e o PowerShell, duas interfaces de linha de comando disponíveis no Windows. Embora ambos sirvam para executar comandos, o PowerShell é muito mais poderoso e moderno.</p>
+
+  <ul class="commands">
+    <li><pre><code><strong>cmd</strong></code> - Interface clássica do Windows, usada desde as primeiras versões do sistema. Executa comandos básicos como <code>dir</code>, <code>cd</code>, <code>del</code>, entre outros.</pre></li>
+
+    <li><pre><code><strong>powershell</strong></code> - Ambiente de automação mais robusto, baseado em objetos .NET. Permite comandos avançados, criação de scripts, manipulação de arquivos, processos, registros e muito mais.</pre></li>
+
+    <li><pre><code><strong>cmd.exe</strong></code> - Arquivo executável que abre o Prompt de Comando.</pre></li>
+
+    <li><pre><code><strong>powershell.exe</strong></code> - Executável que inicia o PowerShell (versão clássica do Windows).</pre></li>
+
+    <li><pre><code><strong>pwsh</strong></code> - Executável do PowerShell moderno (PowerShell Core/7+), disponível quando instalado separadamente.</pre></li>
+
+    <li><pre><code><strong>cmd</strong></code> - Trabalha com texto puro (strings). Não tem suporte a variáveis estruturadas nem saída em JSON ou objetos.</pre></li>
+
+    <li><pre><code><strong>PowerShell</strong></code> - Trabalha com **objetos**, permitindo filtrar, formatar e manipular dados com muito mais precisão.</pre></li>
+
+    <li><pre><code><strong>Uso típico do cmd:</strong></code> - Executar comandos simples ou batch scripts (.bat).</pre></li>
+
+    <li><pre><code><strong>Uso típico do PowerShell:</strong></code> - Automatizar tarefas, criar scripts (.ps1), gerenciar redes, usuários, permissões, serviços etc.</pre></li>
+  </ul>
+</section>
+
+<section class="gerenciar_usuarios">
+  <h2>Gerenciamento de usuários no Windows (criar, renomear, excluir)</h2>
+  <p>O gerenciamento de usuários no Windows pode ser feito tanto pela interface gráfica quanto via terminal. Nesta seção, você aprenderá como criar, renomear e excluir contas de usuário utilizando o Prompt de Comando ou PowerShell, ideal para uso administrativo ou automatizado.</p>
+
+  <ul class="commands">
+    <!-- Criar novo usuário -->
+    <li><pre><code><strong>net user nomeusuario senha /add</strong></code> - Cria um novo usuário com a senha definida. Ex: <code>net user aluno123 123456 /add</code></pre></li>
+
+    <!-- Adicionar o usuário a um grupo -->
+    <li><pre><code><strong>net localgroup Administradores nomeusuario /add</strong></code> - Adiciona o usuário ao grupo de administradores.</pre></li>
+
+    <!-- Listar todos os usuários do sistema -->
+    <li><pre><code><strong>net user</strong></code> - Mostra todos os usuários locais cadastrados no sistema.</pre></li>
+
+    <!-- Renomear usuário -->
+    <li><pre><code><strong>wmic useraccount where name="antigo" rename "novo"</strong></code> - Renomeia um usuário. Ex: <code>wmic useraccount where name="aluno" rename "estudante"</code></pre></li>
+
+    <!-- Alterar senha de um usuário -->
+    <li><pre><code><strong>net user nomeusuario novaSenha</strong></code> - Altera a senha de um usuário. Ex: <code>net user estudante 7890</code></pre></li>
+
+    <!-- Excluir usuário -->
+    <li><pre><code><strong>net user nomeusuario /delete</strong></code> - Remove o usuário permanentemente. Ex: <code>net user estudante /delete</code></pre></li>
+
+    <!-- Criar usuário via PowerShell moderno -->
+    <li><pre><code><strong>New-LocalUser -Name "usuario" -Password (ConvertTo-SecureString "Senha123" -AsPlainText -Force) -FullName "Usuário de Teste" -Description "Conta de exemplo"</strong></code> - Cria um usuário local com senha via PowerShell.</pre></li>
+
+    <!-- Adicionar ao grupo Administradores via PowerShell -->
+    <li><pre><code><strong>Add-LocalGroupMember -Group "Administradores" -Member "usuario"</strong></code> - Adiciona um usuário ao grupo de administradores via PowerShell.</pre></li>
+  </ul>
+</section>
+
+<section class="interface_vs_terminal">
+  <h2>Quando usar interface gráfica ou terminal no Windows</h2>
+  <p>Esta seção explica em quais situações é mais vantajoso usar a interface gráfica (GUI) do Windows, e quando o uso do terminal (Prompt de Comando ou PowerShell) se torna mais eficiente. Cada abordagem tem seus pontos fortes, e saber escolher entre elas é essencial para um bom uso do sistema.</p>
+
+  <ul class="commands">
+    <li><pre><code><strong>Interface Gráfica (GUI)</strong></code> - Ideal para usuários iniciantes, tarefas visuais, configurações rápidas, navegação em pastas e uso de programas com botões, menus e janelas.</pre></li>
+
+    <li><pre><code><strong>Terminal (cmd ou PowerShell)</strong></code> - Preferido para automatizar processos, executar comandos avançados, resolver problemas, acessar recursos ocultos e trabalhar com scripts.</pre></li>
+
+    <li><pre><code><strong>Exemplo GUI:</strong></code> - Usar o Explorador de Arquivos para copiar pastas, alterar permissões ou formatar um pendrive.</pre></li>
+
+    <li><pre><code><strong>Exemplo Terminal:</strong></code> - Usar <code>robocopy</code> para cópias robustas, <code>diskpart</code> para gerenciar partições, ou <code>net user</code> para criar usuários.</pre></li>
+
+    <li><pre><code><strong>GUI = Visual + Intuitiva</strong></code> - Melhor para ações pontuais com feedback imediato.</pre></li>
+
+    <li><pre><code><strong>Terminal = Preciso + Automatizável</strong></code> - Melhor para tarefas repetitivas, remotas ou administrativas.</pre></li>
+
+    <li><pre><code><strong>GUI</strong></code> - Pode ser mais lenta em ações em massa ou quando se deseja controle total de parâmetros.</pre></li>
+
+    <li><pre><code><strong>Terminal</strong></code> - Exige conhecimento prévio, mas permite executar tarefas com poucos comandos.</pre></li>
+  </ul>
+</section>
+
+<section class="servicos_windows">
+  <h2>Instalar e gerenciar serviços como Apache, MySQL e PHP no Windows</h2>
+  <p>Nesta seção você aprenderá como instalar o Apache, o MySQL e o PHP no Windows utilizando o terminal com o `winget`, além de saber onde os arquivos ficam, como iniciar os serviços e como testar cada um. Tudo será feito de forma prática e passo a passo, ideal para quem está acostumado com Kali Linux e quer se adaptar ao Windows.</p>
+
+  <ul class="commands">
+    <!-- Etapa 1: Instalar Apache -->
+    <li><pre><code><strong>winget install ApacheFriends.Xampp</strong></code> - Instala o pacote XAMPP, que inclui Apache, MySQL e PHP em uma única solução.</pre></li>
+
+    <!-- Etapa 2: Caminho de instalação padrão -->
+    <li><pre><code><strong>C:\xampp</strong></code> - Local onde o XAMPP será instalado. Dentro desta pasta estão os subdiretórios: <code>htdocs</code>, <code>apache</code>, <code>mysql</code>, <code>php</code>.</pre></li>
+
+    <!-- Etapa 3: Acessar o painel -->
+    <li><pre><code><strong>C:\xampp\xampp-control.exe</strong></code> - Painel gráfico onde você pode iniciar/parar os serviços Apache e MySQL com um clique.</pre></li>
+
+    <!-- Etapa 4: Iniciar serviços manualmente -->
+    <li><pre><code><strong>C:\xampp\apache\bin\httpd.exe</strong></code> - Executável do Apache (servidor web).</pre></li>
+    <li><pre><code><strong>C:\xampp\mysql\bin\mysqld.exe</strong></code> - Executável do MySQL Server.</pre></li>
+
+    <!-- Etapa 5: Acessar servidor local -->
+    <li><pre><code><strong>http://localhost</strong></code> - Acessa o Apache local pelo navegador. Você verá a página inicial do XAMPP se estiver tudo funcionando.</pre></li>
+
+    <!-- Etapa 6: Pasta pública da web -->
+    <li><pre><code><strong>C:\xampp\htdocs</strong></code> - Onde você deve colocar seus arquivos <code>.html</code>, <code>.php</code>, etc. para que possam ser acessados via navegador (localhost).</pre></li>
+
+    <!-- Etapa 7: Testar PHP -->
+    <li><pre><code><strong>Criar arquivo: C:\xampp\htdocs\info.php</strong></code> - Crie o arquivo com o conteúdo: <code>&lt;?php phpinfo(); ?&gt;</code>. Acesse <code>http://localhost/info.php</code> para ver a tela com informações do PHP.</pre></li>
+
+    <!-- Etapa 8: Acessar o phpMyAdmin -->
+    <li><pre><code><strong>http://localhost/phpmyadmin</strong></code> - Interface web para gerenciar bancos de dados MySQL.</pre></li>
+
+    <!-- Etapa 9: Iniciar XAMPP com o Windows (opcional) -->
+    <li><pre><code><strong>Configuração no XAMPP Control Panel</strong></code> - Marque a opção "Autostart" para Apache e MySQL, para que iniciem com o sistema.</pre></li>
+
+    <!-- Etapa 10: Comandos manuais alternativos -->
+    <li><pre><code><strong>net start apache2.4</strong></code> - Inicia o serviço Apache (se configurado como serviço).
+<strong>net stop apache2.4</strong> - Encerra o serviço Apache.</pre></li>
+  </ul>
+</section>
+
+<section class="formatar_midias">
+  <h2>Formatar pendrives e discos externos no Windows</h2>
+  <p>Nesta seção, você verá como formatar unidades externas no Windows, como pendrives e HDs, tanto pela interface gráfica quanto pelo terminal com o uso de comandos como <code>diskpart</code> e <code>format</code>. Estes procedimentos são úteis para corrigir erros, mudar sistemas de arquivos ou apagar dados antigos com segurança.</p>
+
+  <ul class="commands">
+    <!-- Abrir o DiskPart -->
+    <li><pre><code><strong>diskpart</strong></code> - Abre o utilitário de gerenciamento de disco no terminal (executar como administrador).</pre></li>
+
+    <!-- Listar os discos conectados -->
+    <li><pre><code><strong>list disk</strong></code> - Mostra todos os discos conectados. Identifique o número do pendrive ou disco externo (ex: Disk 1).</pre></li>
+
+    <!-- Selecionar o disco -->
+    <li><pre><code><strong>select disk 1</strong></code> - Seleciona o disco 1 (substitua pelo número correto).</pre></li>
+
+    <!-- Limpar o disco -->
+    <li><pre><code><strong>clean</strong></code> - Apaga completamente a tabela de partições do disco selecionado.</pre></li>
+
+    <!-- Criar nova partição -->
+    <li><pre><code><strong>create partition primary</strong></code> - Cria uma nova partição principal no disco.</pre></li>
+
+    <!-- Ativar a partição -->
+    <li><pre><code><strong>active</strong></code> - Ativa a partição recém-criada.</pre></li>
+
+    <!-- Selecionar a partição -->
+    <li><pre><code><strong>select partition 1</strong></code> - Seleciona a partição criada.</pre></li>
+
+    <!-- Formatar a partição -->
+    <li><pre><code><strong>format fs=ntfs quick</strong></code> - Formata rapidamente em NTFS. Pode usar <code>fs=fat32</code> para pendrives compatíveis com outros sistemas.</pre></li>
+
+    <!-- Atribuir letra à unidade -->
+    <li><pre><code><strong>assign</strong></code> - Atribui uma letra à nova partição para que apareça no Explorador de Arquivos.</pre></li>
+
+    <!-- Sair do DiskPart -->
+    <li><pre><code><strong>exit</strong></code> - Sai do utilitário DiskPart.</pre></li>
+
+    <!-- Alternativa pela interface gráfica -->
+    <li><pre><code><strong>diskmgmt.msc</strong></code> - Abre o Gerenciador de Disco do Windows. Pode ser usado para criar, excluir, e formatar partições com cliques.</pre></li>
+  </ul>
+</section>
+
+<section class="ngrok_windows">
+  <h2>Configurar e ativar túnel com Ngrok no Windows</h2>
+  <p>Ngrok é uma ferramenta que permite expor uma porta local (como a de um servidor Apache, Node.js ou Flask) para a internet através de um túnel seguro. Ideal para testes externos, demonstrações, webhooks e muito mais. Aqui está como instalar e usar o Ngrok no Windows.</p>
+
+  <ul class="commands">
+    <!-- Etapa 1: Instalar via winget -->
+    <li><pre><code><strong>winget install Ngrok.Ngrok</strong></code> - Instala o Ngrok diretamente pelo terminal usando o gerenciador de pacotes winget.</pre></li>
+
+    <!-- Etapa 2: Verificar instalação -->
+    <li><pre><code><strong>ngrok version</strong></code> - Confirma se o Ngrok foi instalado corretamente.</pre></li>
+
+    <!-- Etapa 3: Autenticar com seu token -->
+    <li><pre><code><strong>ngrok config add-authtoken SEU_TOKEN</strong></code> - Adiciona o token da sua conta Ngrok. Você pode obter o token em <code>https://dashboard.ngrok.com/get-started/setup</code>.</pre></li>
+
+    <!-- Etapa 4: Iniciar túnel em uma porta local (ex: Apache na porta 80) -->
+    <li><pre><code><strong>ngrok http 80</strong></code> - Cria um túnel público para a porta 80 (página do XAMPP, Flask, etc.).</pre></li>
+
+    <!-- Etapa 5: Iniciar túnel para outra porta (ex: 3000, 8080) -->
+    <li><pre><code><strong>ngrok http 8080</strong></code> - Útil se você estiver rodando um servidor de testes nessa porta.</pre></li>
+
+    <!-- Etapa 6: Link público gerado -->
+    <li><pre><code><strong>https://alguma-coisa.ngrok.io</strong></code> - Esse é o link público que será exibido no terminal e poderá ser acessado por qualquer pessoa online.</pre></li>
+
+    <!-- Etapa 7: Encerrar o túnel -->
+    <li><pre><code><strong>CTRL + C</strong></code> - Encerra o túnel ativo.</pre></li>
+
+    <!-- Caminho do arquivo de config -->
+    <li><pre><code><strong>%USERPROFILE%\.ngrok2\ngrok.yml</strong></code> - Arquivo de configuração do Ngrok. Pode ser editado para criar aliases, subdomínios e configurações permanentes.</pre></li>
+
+    <!-- Exemplo alternativo com subdomínio (conta Pro) -->
+    <li><pre><code><strong>ngrok http -subdomain=meusite 8080</strong></code> - Cria um túnel personalizado (necessita conta paga).</pre></li>
+  </ul>
+</section>
+
+<section class="explorando_windows">
+  <h2>Explorando o potencial técnico do Windows</h2>
+  <p>Apesar de muitas vezes ser visto apenas como um sistema para uso doméstico ou corporativo tradicional, o Windows oferece diversos recursos que permitem ao usuário técnico ou curioso realizar operações avançadas. Esta seção destaca funcionalidades e ferramentas que permitem explorar o Windows com mais profundidade, seja para fins educacionais, profissionais ou de experimentação.</p>
+
+  <ul class="commands">
+    <li><pre><code><strong>Gerenciamento de serviços</strong></code> - O Windows permite iniciar, parar, configurar e monitorar serviços através do comando <code>services.msc</code>, do PowerShell (<code>Start-Service</code>, <code>Stop-Service</code>) ou da ferramenta <code>sc</code>.</pre></li>
+
+    <li><pre><code><strong>Execução de scripts e automações</strong></code> - É possível automatizar tarefas com arquivos <code>.bat</code> (Prompt de Comando) ou <code>.ps1</code> (PowerShell), utilizando comandos avançados e condições lógicas.</pre></li>
+
+    <li><pre><code><strong>Monitoramento do sistema</strong></code> - Ferramentas como o <code>Gerenciador de Tarefas</code>, <code>Visualizador de Eventos (eventvwr.msc)</code>, <code>perfmon</code> e <code>tasklist</code> ajudam a identificar problemas, processos em execução e comportamentos suspeitos.</pre></li>
+
+    <li><pre><code><strong>Análise de rede</strong></code> - Comandos como <code>netstat</code>, <code>ipconfig</code>, <code>tracert</code> e <code>ping</code> estão disponíveis nativamente, além de ferramentas como Wireshark e Nmap que podem ser instaladas para aprofundar a análise.</pre></li>
+
+    <li><pre><code><strong>Servidor local e desenvolvimento</strong></code> - Você pode instalar ambientes de desenvolvimento como XAMPP, WAMP, ou usar o PHP, Python e Node.js diretamente pelo terminal, inclusive criando servidores HTTP locais.</pre></li>
+
+    <li><pre><code><strong>Virtualização e testes</strong></code> - O Windows possui suporte ao Hyper-V (em algumas versões) e também é compatível com ferramentas como VirtualBox e VMware, permitindo a criação de laboratórios de teste.</pre></li>
+
+    <li><pre><code><strong>Exploração via terminal</strong></code> - O Prompt de Comando e o PowerShell permitem acesso profundo ao sistema, inclusive manipulação de processos, usuários, permissões, redes e mais.</pre></li>
+
+    <li><pre><code><strong>Integração com ferramentas externas</strong></code> - É possível configurar túneis com Ngrok, consumir APIs com o PowerShell, criar arquivos de log automatizados, agendar tarefas e muito mais.</pre></li>
+  </ul>
+</section>
+
+<!-- Botão para voltar ao topo -->
+<button onclick="scrollToTop()" id="voltarTopo">🔝 Voltar ao Topo</button>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

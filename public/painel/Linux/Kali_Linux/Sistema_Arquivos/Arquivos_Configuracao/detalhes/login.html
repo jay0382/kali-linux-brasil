@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/login.defs - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/login.defs - Configurações de Login</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/login.defs</code> contém configurações padrão para criação de usuários e grupos, políticas de senha e comportamentos do sistema de login. Ele é consultado por comandos como <code>useradd</code>, <code>groupadd</code> e outros utilitários de gerenciamento de usuários.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o /etc/login.defs</h2>
+       <p>Este arquivo define políticas e configurações padrão para o sistema de login.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Definir configurações padrão para usuários e grupos</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/login.defs</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Arquivo de texto com diretivas VARIÁVEL valor</pre></li>
+          <li><pre><code><strong>Uso</strong></code> - Consultado por useradd, groupadd, passwd, etc</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação correta para as configurações no arquivo.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato</strong></code> - VARIÁVEL valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - Linhas começando com #</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - PASS_MAX_DAYS 90</pre></li>
+          <li><pre><code><strong>Exemplo com comentário</strong></code> - # Política de senha
+PASS_MIN_DAYS 7</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de UID/GID</h2>
+       <p>Diretivas que controlam a numeração de usuários e grupos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>UID_MIN</strong></code> - 1000 - Primeiro UID para usuários regulares</pre></li>
+          <li><pre><code><strong>UID_MAX</strong></code> - 60000 - Último UID para usuários regulares</pre></li>
+          <li><pre><code><strong>GID_MIN</strong></code> - 1000 - Primeiro GID para grupos regulares</pre></li>
+          <li><pre><code><strong>GID_MAX</strong></code> - 60000 - Último GID para grupos regulares</pre></li>
+          <li><pre><code><strong>SYS_UID_MIN</strong></code> - 100 - Primeiro UID para usuários do sistema</pre></li>
+          <li><pre><code><strong>SYS_UID_MAX</strong></code> - 999 - Último UID para usuários do sistema</pre></li>
+          <li><pre><code><strong>SYS_GID_MIN</strong></code> - 100 - Primeiro GID para grupos do sistema</pre></li>
+          <li><pre><code><strong>SYS_GID_MAX</strong></code> - 999 - Último GID para grupos do sistema</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Políticas de Senha</h2>
+       <p>Configurações de segurança para senhas de usuários.</p>
+       <ul class="commands">
+          <li><pre><code><strong>PASS_MAX_DAYS</strong></code> - 90 - Dias máximos de validade da senha</pre></li>
+          <li><pre><code><strong>PASS_MIN_DAYS</strong></code> - 7 - Dias mínimos entre alterações</pre></li>
+          <li><pre><code><strong>PASS_WARN_AGE</strong></code> - 7 - Dias de aviso antes de expirar</pre></li>
+          <li><pre><code><strong>PASS_MIN_LEN</strong></code> - 5 - Comprimento mínimo da senha (obsoleto)</pre></li>
+          <li><pre><code><strong>PASS_MAX_LEN</strong></code> - 8 - Comprimento máximo (obsoleto)</pre></li>
+          <li><pre><code><strong>ENCRYPT_METHOD</strong></code> - SHA512 - Método de criptografia</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Diretório Home</h2>
+       <p>Diretivas relacionadas à criação de diretórios home.</p>
+       <ul class="commands">
+          <li><pre><code><strong>CREATE_HOME</strong></code> - yes - Criar diretório home automaticamente</pre></li>
+          <li><pre><code><strong>HOME_MODE</strong></code> - 0750 - Permissões do diretório home</pre></li>
+          <li><pre><code><strong>UMASK</strong></code> - 022 - Umask padrão para novos usuários</pre></li>
+          <li><pre><code><strong>USERGROUPS_ENAB</strong></code> - yes - Criar grupo com mesmo nome do usuário</pre></li>
+          <li><pre><code><strong>DIR_MODE</strong></code> - 0755 - Permissões para diretórios criados</pre></li>
+          <li><pre><code><strong>FILE_MODE</strong></code> - 0644 - Permissões para arquivos criados</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Login</h2>
+       <p>Comportamentos do sistema durante o login.</p>
+       <ul class="commands">
+          <li><pre><code><strong>LOGIN_RETRIES</strong></code> - 5 - Tentativas de login antes de falhar</pre></li>
+          <li><pre><code><strong>LOGIN_TIMEOUT</strong></code> - 60 - Timeout do login em segundos</pre></li>
+          <li><pre><code><strong>FAIL_DELAY</strong></code> - 3 - Delay após falha de login</pre></li>
+          <li><pre><code><strong>FAILLOG_ENAB</strong></code> - yes - Habilitar log de falhas</pre></li>
+          <li><pre><code><strong>LASTLOG_ENAB</strong></code> - yes - Habilitar log de último login</pre></li>
+          <li><pre><code><strong>TTYGROUP</strong></code> - tty - Grupo para dispositivos TTY</pre></li>
+          <li><pre><code><strong>TTYPERM</strong></code> - 0620 - Permissões para TTYs</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Relacionados</h2>
+       <p>Comandos que utilizam as configurações do login.defs.</p>
+       <ul class="commands">
+          <li><pre><code><strong>useradd</strong></code> - Cria novos usuários</pre></li>
+          <li><pre><code><strong>groupadd</strong></code> - Cria novos grupos</pre></li>
+          <li><pre><code><strong>chage</strong></code> - Modifica políticas de senha</pre></li>
+          <li><pre><code><strong>passwd</strong></code> - Altera senhas</pre></li>
+          <li><pre><code><strong>grep "^[A-Z]" /etc/login.defs</strong></code> - Ver configurações ativas</pre></li>
+          <li><pre><code><strong>man login.defs</strong></code> - Documentação completa</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos que trabalham com configurações de login.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/default/useradd</strong></code> - Configurações específicas do useradd</pre></li>
+          <li><pre><code><strong>/etc/pam.d/</strong></code> - Módulos PAM para autenticação</pre></li>
+          <li><pre><code><strong>/etc/security/</strong></code> - Configurações de segurança</pre></li>
+          <li><pre><code><strong>/etc/passwd</strong></code> - Informações de usuários</pre></li>
+          <li><pre><code><strong>/etc/shadow</strong></code> - Senhas dos usuários</pre></li>
+          <li><pre><code><strong>/etc/group</strong></code> - Definições de grupos</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Configurações de UID/GID</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Diretiva</th>
+                  <th>Valor Padrão</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>UID_MIN</td>
+                  <td>1000</td>
+                  <td>Primeiro UID para usuários regulares</td>
+              </tr>
+              <tr>
+                  <td>UID_MAX</td>
+                  <td>60000</td>
+                  <td>Último UID para usuários regulares</td>
+              </tr>
+              <tr>
+                  <td>GID_MIN</td>
+                  <td>1000</td>
+                  <td>Primeiro GID para grupos regulares</td>
+              </tr>
+              <tr>
+                  <td>GID_MAX</td>
+                  <td>60000</td>
+                  <td>Último GID para grupos regulares</td>
+              </tr>
+              <tr>
+                  <td>SYS_UID_MIN</td>
+                  <td>100</td>
+                  <td>Primeiro UID para usuários do sistema</td>
+              </tr>
+              <tr>
+                  <td>SYS_UID_MAX</td>
+                  <td>999</td>
+                  <td>Último UID para usuários do sistema</td>
+              </tr>
+              <tr>
+                  <td>SYS_GID_MIN</td>
+                  <td>100</td>
+                  <td>Primeiro GID para grupos do sistema</td>
+              </tr>
+              <tr>
+                  <td>SYS_GID_MAX</td>
+                  <td>999</td>
+                  <td>Último GID para grupos do sistema</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Políticas de Senha</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Diretiva</th>
+                  <th>Valor Padrão</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>PASS_MAX_DAYS</td>
+                  <td>99999</td>
+                  <td>Dias máximos de validade da senha</td>
+              </tr>
+              <tr>
+                  <td>PASS_MIN_DAYS</td>
+                  <td>0</td>
+                  <td>Dias mínimos entre alterações</td>
+              </tr>
+              <tr>
+                  <td>PASS_WARN_AGE</td>
+                  <td>7</td>
+                  <td>Dias de aviso antes de expirar</td>
+              </tr>
+              <tr>
+                  <td>ENCRYPT_METHOD</td>
+                  <td>SHA512</td>
+                  <td>Método de criptografia (SHA512, SHA256, MD5)</td>
+              </tr>
+              <tr>
+                  <td>SHA_CRYPT_MAX_ROUNDS</td>
+                  <td>5000</td>
+                  <td>Rodadas de criptografia (segurança)</td>
+              </tr>
+              <tr>
+                  <td>SHA_CRYPT_MIN_ROUNDS</td>
+                  <td>5000</td>
+                  <td>Rodadas mínimas de criptografia</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Ambientes Específicos</h2>
+       <p>Adaptações para diferentes tipos de sistemas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidores Corporativos</strong></code>
+PASS_MAX_DAYS 90
+PASS_MIN_DAYS 1
+PASS_WARN_AGE 7
+LOGIN_RETRIES 3
+FAIL_DELAY 5</pre></li>
+          <li><pre><code><strong>Sistemas de Desenvolvimento</strong></code>
+CREATE_HOME yes
+USERGROUPS_ENAB yes
+UMASK 002
+DIR_MODE 0775</pre></li>
+          <li><pre><code><strong>Ambientes Restritos</strong></code>
+LOGIN_TIMEOUT 30
+FAIL_DELAY 10
+LOGIN_RETRIES 3
+LASTLOG_ENAB yes</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração segura.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Backup antes de modificar</strong></code> - Sempre faça backup do arquivo original</pre></li>
+          <li><pre><code><strong>Políticas de senha</strong></code> - Defina expiração adequada ao ambiente</pre></li>
+          <li><pre><code><strong>Criptografia forte</strong></code> - Use SHA512 com rounds adequados</pre></li>
+          <li><pre><code><strong>Documente mudanças</strong></code> - Use comentários no arquivo</pre></li>
+          <li><pre><code><strong>Teste em ambiente controlado</strong></code> - Antes de aplicar em produção</pre></li>
+          <li><pre><code><strong>Considere PAM</strong></code> - Para políticas complexas use PAM</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa para ambiente corporativo seguro:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/login.defs - Exemplo Corporativo</strong></code>
+# /etc/login.defs - Configurações de login do sistema
+# Política de UID/GID
+UID_MIN                  1000
+UID_MAX                 60000
+SYS_UID_MIN               100
+SYS_UID_MAX               999
+GID_MIN                  1000
+GID_MAX                 60000
+SYS_GID_MIN               100
+SYS_GID_MAX               999
+
+# Política de senha corporativa
+PASS_MAX_DAYS             90
+PASS_MIN_DAYS              1
+PASS_WARN_AGE              7
+ENCRYPT_METHOD          SHA512
+SHA_CRYPT_MAX_ROUNDS    10000
+SHA_CRYPT_MIN_ROUNDS     5000
+
+# Configurações de diretório home
+CREATE_HOME              yes
+UMASK                    022
+HOME_MODE               0750
+USERGROUPS_ENAB          yes
+
+# Permissões padrão
+DIR_MODE                0755
+FILE_MODE               0644
+
+# Configurações de login
+LOGIN_RETRIES              3
+LOGIN_TIMEOUT             60
+FAIL_DELAY                10
+FAILLOG_ENAB             yes
+LASTLOG_ENAB             yes
+
+# Dispositivos TTY
+TTYGROUP                tty
+TTYPERM                 0620
+
+# Logs
+LOG_UNKFAIL_ENAB         yes
+LOG_OK_LOGINS            no
+
+# Outras configurações
+CHFN_AUTH                yes
+DEFAULT_HOME            yes
+ENV_SUPATH      PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ENV_PATH        PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

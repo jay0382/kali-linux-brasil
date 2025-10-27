@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/rsyslog.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/rsyslog.conf - Configuração do Rsyslog</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/rsyslog.conf</code> é o arquivo de configuração principal do Rsyslog, o sistema de logging padrão na maioria das distribuições Linux modernas. Ele controla como as mensagens do sistema são coletadas, processadas e armazenadas.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o rsyslog.conf</h2>
+       <p>Arquivo de configuração principal do Rsyslog que define regras de processamento e destino de logs.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar o sistema de logging Rsyslog</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/rsyslog.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Diretivas e regras de filtro</pre></li>
+          <li><pre><code><strong>Includes</strong></code> - /etc/rsyslog.d/*.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo rsyslog.conf.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Regras de filtro</strong></code> - facility.priority destino</pre></li>
+          <li><pre><code><strong>Diretivas</strong></code> - $Diretiva valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Módulos</strong></code> - $ModLoad módulo</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - *.info /var/log/messages</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Facilities do Sistema</h2>
+       <p>Diferentes categorias de mensagens do sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Kernel</strong></code>
+kern</pre></li>
+          <li><pre><code><strong>User</strong></code>
+user</pre></li>
+          <li><pre><code><strong>Mail</strong></code>
+mail</pre></li>
+          <li><pre><code><strong>Daemon</strong></code>
+daemon</pre></li>
+          <li><pre><code><strong>Auth</strong></code>
+auth, authpriv</pre></li>
+          <li><pre><code><strong>Syslog</strong></code>
+syslog</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Níveis de Prioridade</h2>
+       <p>Níveis de severidade das mensagens.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Emergência</strong></code>
+emerg</pre></li>
+          <li><pre><code><strong>Alerta</strong></code>
+alert</pre></li>
+          <li><pre><code><strong>Crítico</strong></code>
+crit</pre></li>
+          <li><pre><code><strong>Erro</strong></code>
+err</pre></li>
+          <li><pre><code><strong>Aviso</strong></code>
+warning</pre></li>
+          <li><pre><code><strong>Notificação</strong></code>
+notice</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações Globais</h2>
+       <p>Diretivas globais que afetam todo o sistema.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Módulos</strong></code>
+$ModLoad imuxsock
+$ModLoad imjournal</pre></li>
+          <li><pre><code><strong>Templates</strong></code>
+$template MyTemplate,"%timegenerated% %HOSTNAME% %syslogtag% %msg%"</pre></li>
+          <li><pre><code><strong>WorkDirectory</strong></code>
+$WorkDirectory /var/lib/rsyslog</pre></li>
+          <li><pre><code><strong>IncludeConfig</strong></code>
+$IncludeConfig /etc/rsyslog.d/*.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Regras de Filtro</h2>
+       <p>Regras que determinam o destino das mensagens.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Todos os níveis</strong></code>
+*.info</pre></li>
+          <li><pre><code><strong>Nível específico</strong></code>
+mail.err</pre></li>
+          <li><pre><code><strong>Múltiplas facilities</strong></code>
+auth,authpriv.*</pre></li>
+          <li><pre><code><strong>Exclusão</strong></code>
+*.info;mail.none</pre></li>
+          <li><pre><code><strong>Operadores</strong></code>
+=, !, /regex/</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Destinos de Log</h2>
+       <p>Onde as mensagens de log são enviadas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Arquivo local</strong></code>
+/var/log/messages</pre></li>
+          <li><pre><code><strong>Usuário</strong></code>
+root</pre></li>
+          <li><pre><code><strong>Console</strong></code>
+/dev/console</pre></li>
+          <li><pre><code><strong>Servidor remoto</strong></code>
+@@logserver:514</pre></li>
+          <li><pre><code><strong>Pipe</strong></code>
+|/usr/bin/logger</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Módulos Principais</h2>
+       <p>Módulos que estendem a funcionalidade do Rsyslog.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Input modules</strong></code>
+$ModLoad imuxsock    # Unix socket
+$ModLoad imjournal   # Journal do systemd
+$ModLoad imudp       # UDP
+$ModLoad imtcp       # TCP</pre></li>
+          <li><pre><code><strong>Output modules</strong></code>
+$ModLoad omrelp      # RELP protocol
+$ModLoad ommysql     # MySQL
+$ModLoad omelasticsearch # Elasticsearch</pre></li>
+          <li><pre><code><strong>Processing modules</strong></code>
+$ModLoad mmnormalize # Normalização
+$ModLoad mmanon      # Anonimização</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Rsyslog Relacionados</h2>
+       <p>Comandos úteis para gerenciar o Rsyslog.</p>
+       <ul class="commands">
+          <li><pre><code><strong>systemctl status rsyslog</strong></code> - Status do serviço</pre></li>
+          <li><pre><code><strong>rsyslogd -N1</strong></code> - Validar configuração</pre></li>
+          <li><pre><code><strong>logger "mensagem"</strong></code> - Enviar log manual</pre></li>
+          <li><pre><code><strong>systemctl restart rsyslog</strong></code> - Reiniciar serviço</pre></li>
+          <li><pre><code><strong>tail -f /var/log/syslog</strong></code> - Monitorar logs</pre></li>
+          <li><pre><code><strong>rsyslogd -v</strong></code> - Versão do Rsyslog</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do Rsyslog.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/rsyslog.d/</strong></code> - Configurações adicionais</pre></li>
+          <li><pre><code><strong>/var/log/</strong></code> - Diretório de logs</pre></li>
+          <li><pre><code><strong>/etc/logrotate.d/rsyslog</strong></code> - Rotação de logs</pre></li>
+          <li><pre><code><strong>/var/lib/rsyslog/</strong></code> - Dados do Rsyslog</pre></li>
+          <li><pre><code><strong>/run/rsyslog/</strong></code> - Arquivos de runtime</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Facilities do Rsyslog</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Facility</th>
+                  <th>Código</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>kern</td>
+                  <td>0</td>
+                  <td>Mensagens do kernel</td>
+              </tr>
+              <tr>
+                  <td>user</td>
+                  <td>1</td>
+                  <td>Mensagens de usuário</td>
+              </tr>
+              <tr>
+                  <td>mail</td>
+                  <td>2</td>
+                  <td>Sistema de email</td>
+              </tr>
+              <tr>
+                  <td>daemon</td>
+                  <td>3</td>
+                  <td>Daemons do sistema</td>
+              </tr>
+              <tr>
+                  <td>auth</td>
+                  <td>4</td>
+                  <td>Segurança/autenticação</td>
+              </tr>
+              <tr>
+                  <td>syslog</td>
+                  <td>5</td>
+                  <td>Mensagens internas do syslog</td>
+              </tr>
+              <tr>
+                  <td>lpr</td>
+                  <td>6</td>
+                  <td>Sistema de impressão</td>
+              </tr>
+              <tr>
+                  <td>news</td>
+                  <td>7</td>
+                  <td>Notícias do sistema</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Níveis de Prioridade</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Prioridade</th>
+                  <th>Código</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>emerg</td>
+                  <td>0</td>
+                  <td>Sistema inutilizável</td>
+              </tr>
+              <tr>
+                  <td>alert</td>
+                  <td>1</td>
+                  <td>Ação imediata necessária</td>
+              </tr>
+              <tr>
+                  <td>crit</td>
+                  <td>2</td>
+                  <td>Condições críticas</td>
+              </tr>
+              <tr>
+                  <td>err</td>
+                  <td>3</td>
+                  <td>Condições de erro</td>
+              </tr>
+              <tr>
+                  <td>warning</td>
+                  <td>4</td>
+                  <td>Condições de aviso</td>
+              </tr>
+              <tr>
+                  <td>notice</td>
+                  <td>5</td>
+                  <td>Condições normais mas importantes</td>
+              </tr>
+              <tr>
+                  <td>info</td>
+                  <td>6</td>
+                  <td>Mensagens informativas</td>
+              </tr>
+              <tr>
+                  <td>debug</td>
+                  <td>7</td>
+                  <td>Mensagens de debug</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes ambientes de implantação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidor Local</strong></code>
+# Configuração básica para servidor local
+$ModLoad imuxsock
+$ModLoad imjournal
+$WorkDirectory /var/lib/rsyslog
+$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
+
+# Regras de filtro
+*.info;mail.none;authpriv.none;cron.none    /var/log/messages
+authpriv.*                                   /var/log/secure
+mail.*                                      -/var/log/maillog
+cron.*                                       /var/log/cron
+*.emerg                                     :omusrmsg:*
+uucp,news.crit                              /var/log/spooler
+local7.*                                     /var/log/boot.log</pre></li>
+          <li><pre><code><strong>Servidor Central de Logs</strong></code>
+# Servidor central recebendo logs
+$ModLoad imuxsock
+$ModLoad imtcp
+$InputTCPServerRun 514
+
+$template RemoteLogs,"/var/log/remote/%HOSTNAME%/%PROGRAMNAME%.log"
+*.* ?RemoteLogs
+
+# Template para logs estruturados
+$template Structured,"%TIMESTAMP% %HOSTNAME% %syslogtag%%msg%"
+*.* /var/log/all.log;Structured</pre></li>
+          <li><pre><code><strong>Cliente para Servidor Central</strong></code>
+# Cliente enviando para servidor central
+$ModLoad imuxsock
+$ModLoad omrelp
+
+# Enviar todos os logs para servidor central
+*.* :omrelp:logserver:2514
+
+# Template para formatação
+$template MyFormat,"%TIMESTAMP% %HOSTNAME% %syslogtag%%msg%"
+*.* @@logserver:514;MyFormat
+
+# Fallback para arquivo local
+*.* /var/log/local-fallback.log</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Templates Avançados</h2>
+       <p>Modelos personalizados para formatação de logs.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Template tradicional</strong></code>
+$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat</pre></li>
+          <li><pre><code><strong>Template estruturado</strong></code>
+$template MyTemplate,"%TIMESTAMP% %HOSTNAME% %syslogtag%%msg%\n"</pre></li>
+          <li><pre><code><strong>Template JSON</strong></code>
+$template JsonTemplate,"{\"timestamp\":\"%TIMESTAMP%\",\"host\":\"%HOSTNAME%\",\"tag\":\"%syslogtag%\",\"message\":\"%msg%\"}\n"</pre></li>
+          <li><pre><code><strong>Template para arquivos separados</strong></code>
+$template RemoteHost,"/var/log/remote/%HOSTNAME%.log"</pre></li>
+          <li><pre><code><strong>Template dinâmico</strong></code>
+$template DynamicFile,"/var/log/%PROGRAMNAME%/%$YEAR%-%$MONTH%-%$DAY%.log"</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com o Rsyslog.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Validar configuração</strong></code>
+# Verificar sintaxe
+rsyslogd -N1
+
+# Testar com debug
+rsyslogd -dn
+
+# Verificar módulos carregados
+rsyslogd -N1 | grep Module</pre></li>
+          <li><pre><code><strong>Problemas de permissão</strong></code>
+# Verificar permissões de arquivos
+ls -la /var/log/
+ls -la /var/lib/rsyslog/
+
+# Verificar selinux/apparmor
+getenforce
+aa-status</pre></li>
+          <li><pre><code><strong>Problemas de rede</strong></code>
+# Testar conectividade
+telnet logserver 514
+nc -vz logserver 514
+
+# Verificar firewall
+iptables -L -n
+ufw status</pre></li>
+          <li><pre><code><strong>Problemas de performance</strong></code>
+# Verificar queue
+rsyslogd -N1 | grep queue
+
+# Monitorar recursos
+top -p $(pgrep rsyslog)
+iotop -p $(pgrep rsyslog)</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do Rsyslog.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use includes</strong></code> - Separe configurações em arquivos menores</pre></li>
+          <li><pre><code><strong>Configure rotação</strong></code> - Use logrotate para gerenciar logs</pre></li>
+          <li><pre><code><strong>Monitore espaço</strong></code> - Configure alertas para disco cheio</pre></li>
+          <li><pre><code><strong>Use templates</strong></code> - Padronize formato dos logs</pre></li>
+          <li><pre><code><strong>Teste regras</strong></code> - Valide antes de produção</pre></li>
+          <li><pre><code><strong>Backup configuração</strong></code> - Mantenha backup das regras</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do rsyslog.conf para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/rsyslog.conf - Exemplo Completo</strong></code>
+# /etc/rsyslog.conf
+# Configuração principal do Rsyslog para ambiente corporativo
+#
+# Para mais informações veja: http://www.rsyslog.com/doc/
+
+# ===== CONFIGURAÇÕES GLOBAIS =====
+
+# Carregar módulos
+$ModLoad imuxsock    # provides support for local system logging
+$ModLoad imjournal   # provides access to the systemd journal
+#$ModLoad imklog     # provides kernel logging support
+#$ModLoad immark     # provides --MARK-- message capability
+
+# Carregar módulos de rede
+$ModLoad imudp
+$UDPServerRun 514
+$ModLoad imtcp
+$InputTCPServerRun 514
+
+# Diretório de trabalho
+$WorkDirectory /var/lib/rsyslog
+
+# Incluir arquivos de configuração adicionais
+$IncludeConfig /etc/rsyslog.d/*.conf
+
+# ===== CONFIGURAÇÕES DE TEMPLATE =====
+
+# Template padrão
+$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat
+
+# Template para logs remotos
+$template RemoteHost,"/var/log/remote/%HOSTNAME%/%PROGRAMNAME%.log"
+
+# Template estruturado
+$template StructuredFormat,"%TIMESTAMP% %HOSTNAME% %syslogtag%%msg%\n"
+
+# Template JSON para integração
+$template JsonFormat,"{\"timestamp\":\"%TIMESTAMP%\",\"host\":\"%HOSTNAME%\",\"program\":\"%programname%\",\"pid\":\"%procid%\",\"message\":\"%msg%\"}\n"
+
+# Template para arquivos dinâmicos
+$template DailyLogs,"/var/log/%PROGRAMNAME%/%$YEAR%-%$MONTH%-%$DAY%.log"
+
+# ===== REGRAS DE FILTRO GLOBAIS =====
+
+# Mensagens do kernel
+kern.*                                                 /var/log/kern.log
+
+# Mensagens de autenticação
+auth,authpriv.*                                         /var/log/auth.log
+
+# Mensagens de email
+mail.*                                                 -/var/log/mail.log
+mail.info                                              -/var/log/mail.info
+mail.warning                                           -/var/log/mail.warn
+mail.err                                                /var/log/mail.err
+
+# Logs de cron
+cron.*                                                  /var/log/cron.log
+
+# Todas as mensagens de debug
+*.=debug;\
+    auth,authpriv.none;\
+    news.none;mail.none                                 -/var/log/debug
+
+# Todas as mensagens info, exceto as excluídas
+*.=info;*.=notice;*.=warn;\
+    auth,authpriv.none;\
+    cron,daemon.none;\
+    mail,news.none                                      -/var/log/messages
+
+# Mensagens de emergência para todos os usuários
+*.emerg                                                 :omusrmsg:*
+
+# Mensagens do uucp e news
+uucp,news.crit                                          /var/log/spooler
+
+# Mensagens de boot
+local7.*                                                /var/log/boot.log
+
+# ===== REGRAS PARA APLICAÇÕES ESPECÍFICAS =====
+
+# Apache
+$programname == 'apache2' {
+    *.error                                             /var/log/apache2/error.log
+    *.info                                              /var/log/apache2/access.log
+}
+
+# Nginx
+$programname == 'nginx' {
+    *.error                                             /var/log/nginx/error.log
+    *.info                                              /var/log/nginx/access.log
+}
+
+# MySQL
+$programname == 'mysqld' {
+    *.error                                             /var/log/mysql/error.log
+    *.info                                              /var/log/mysql/general.log
+}
+
+# ===== CONFIGURAÇÕES DE REDE =====
+
+# Forçar flush imediato para logs remotos
+$ActionQueueType LinkedList
+$ActionQueueFileName srvrfwd
+$ActionQueueMaxDiskSpace 1g
+$ActionQueueSaveOnShutdown on
+$ActionResumeRetryCount -1
+
+# Regras para encaminhamento
+*.* @@central-logserver:514
+
+# Fallback para logs locais se servidor remoto indisponível
+$ActionExecOnlyWhenPreviousIsSuspended on
+& /var/log/local-buffer.log
+& ~
+
+# ===== CONFIGURAÇÕES DE PERFORMANCE =====
+
+# Buffer para alta carga
+$MainMsgQueueSize 100000
+$MainMsgQueueDiscardMark 97500
+$MainMsgQueueHighWaterMark 80000
+$MainMsgQueueLowWaterMark 20000
+$MainMsgQueueWorkerThreads 4
+
+# Configurações de IO
+$WorkDirectory /var/lib/rsyslog
+$ActionQueueSize 100000
+$ActionQueueDiscardMark 97500
+$ActionQueueHighWaterMark 80000
+$ActionQueueLowWaterMark 20000
+$ActionQueueTimeoutEnqueue 0
+$ActionQueueSaveOnShutdown on
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA =====
+
+# Permissões de arquivos
+$FileOwner root
+$FileGroup adm
+$FileCreateMode 0640
+$DirCreateMode 0755
+$Umask 0022
+
+# TLS para comunicação segura (se necessário)
+#$DefaultNetstreamDriver gtls
+#$DefaultNetstreamDriverCAFile /etc/rsyslog/ca.pem
+#$DefaultNetstreamDriverCertFile /etc/rsyslog/client-cert.pem
+#$DefaultNetstreamDriverKeyFile /etc/rsyslog/client-key.pem
+
+# ===== CONFIGURAÇÕES DE RATE LIMITING =====
+
+# Limitar rate para prevenir spam
+$SystemLogRateLimitInterval 0
+$SystemLogRateLimitBurst 0
+
+# Rate limiting por programa
+$IMUXSockRateLimitInterval 0
+$IMUXSockRateLimitBurst 0
+
+# ===== CONFIGURAÇÕES DE FILTRO AVANÇADO =====
+
+# Filtrar mensagens duplicadas
+$RepeatedMsgReduction on
+
+# Filtrar mensagens irrelevantes
+:msg, contains, "Connection from" ~
+:msg, contains, "Accepted password" ~
+:msg, contains, "session opened" ~
+
+# ===== CONFIGURAÇÕES DE SYSTEMD =====
+
+# Integração com systemd journal
+$OmitLocalLogging on
+$IMJournalStateFile imjournal.state
+
+# ===== REGRAS CONDICIONAIS =====
+
+# Baseado em severity
+:msg, contains, "error" /var/log/errors.log
+:msg, contains, "warning" /var/log/warnings.log
+
+# Baseado em hostname
+:hostname, isequal, "webserver01" /var/log/webserver01.log
+:hostname, startswith, "db" /var/log/database-servers.log
+
+# Baseado em regex
+:msg, regex, "fatal.*error" /var/log/fatal-errors.log
+
+# ===== CONFIGURAÇÕES DE MONITORAMENTO =====
+
+# Monitorar arquivos específicos
+$ModLoad imfile
+$InputFileName /var/log/application.log
+$InputFileTag app:
+$InputFileStateFile app-log
+$InputFileSeverity info
+$InputFileFacility local7
+$InputRunFileMonitor
+
+# ===== FIM DAS REGRAS PRINCIPAIS =====
+
+# Limpar mensagens processadas
+& ~
+
+# ===== NOTAS =====
+#
+# Comandos úteis:
+# systemctl restart rsyslog    # Reiniciar serviço
+# rsyslogd -N1                 # Validar configuração
+# logger "test message"        # Testar logging
+# tail -f /var/log/syslog      # Monitorar logs
+#
+# Sempre valide a configuração após modificações!
+
+# ===== FIM DO ARQUIVO =====</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

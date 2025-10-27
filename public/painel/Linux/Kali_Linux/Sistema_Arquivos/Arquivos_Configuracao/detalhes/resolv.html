@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/resolv.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/resolv.conf - Configuração do Resolver DNS</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/resolv.conf</code> é o arquivo de configuração principal do resolver DNS do sistema Linux. Ele define os servidores DNS a serem usados para resolução de nomes, domínios de busca e opções de comportamento do resolver.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o resolv.conf</h2>
+       <p>Arquivo de configuração do resolver DNS que controla como o sistema resolve nomes de domínio em endereços IP.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar resolução DNS</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/resolv.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Diretivas simples por linha</pre></li>
+          <li><pre><code><strong>Gerenciadores</strong></code> - systemd-resolved, NetworkManager, resolvconf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo resolv.conf.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidores DNS</strong></code> - nameserver endereço</pre></li>
+          <li><pre><code><strong>Domínio de busca</strong></code> - search domínio1 domínio2</pre></li>
+          <li><pre><code><strong>Opções</strong></code> - options opção</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - nameserver 8.8.8.8</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Servidores DNS</h2>
+       <p>Definição de servidores DNS para resolução.</p>
+       <ul class="commands">
+          <li><pre><code><strong>DNS único</strong></code>
+nameserver 8.8.8.8</pre></li>
+          <li><pre><code><strong>Múltiplos DNS</strong></code>
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+nameserver 1.1.1.1</pre></li>
+          <li><pre><code><strong>DNS local</strong></code>
+nameserver 127.0.0.1
+nameserver 127.0.0.53</pre></li>
+          <li><pre><code><strong>DNS IPv6</strong></code>
+nameserver 2001:4860:4860::8888
+nameserver 2001:4860:4860::8844</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Domínios de Busca</h2>
+       <p>Configuração de domínios para busca automática.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Domínio único</strong></code>
+search exemplo.com</pre></li>
+          <li><pre><code><strong>Múltiplos domínios</strong></code>
+search exemplo.com sub.exemplo.com local</pre></li>
+          <li><pre><code><strong>Domínio e search</strong></code>
+domain exemplo.com
+search exemplo.com sub.exemplo.com</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Opções do Resolver</h2>
+       <p>Opções que controlam o comportamento do resolver.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Timeout</strong></code>
+options timeout:2</pre></li>
+          <li><pre><code><strong>Tentativas</strong></code>
+options attempts:3</pre></li>
+          <li><pre><code><strong>Rotacionar servidores</strong></code>
+options rotate</pre></li>
+          <li><pre><code><strong>Verificar nomes</strong></code>
+options ndots:2</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Opções de segurança para resolução DNS.</p>
+       <ul class="commands">
+          <li><pre><code><strong>DNSSEC</strong></code>
+options edns0
+options trust-ad</pre></li>
+          <li><pre><code><strong>Single-request</strong></code>
+options single-request</pre></li>
+          <li><pre><code><strong>Single-request-reopen</strong></code>
+options single-request-reopen</pre></li>
+          <li><pre><code><strong>No-tld-query</strong></code>
+options no-tld-query</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Performance</h2>
+       <p>Otimizações para melhor desempenho.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Cache</strong></code>
+options no-check-names</pre></li>
+          <li><pre><code><strong>Timeout otimizado</strong></code>
+options timeout:1 attempts:2</pre></li>
+          <li><pre><code><strong>IPv4/IPv6</strong></code>
+options inet6
+options ipv6only</pre></li>
+          <li><pre><code><strong>Debug</strong></code>
+options debug</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Rede</h2>
+       <p>Configurações específicas para ambientes de rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Para VPN</strong></code>
+nameserver 10.0.0.1
+search empresa.local</pre></li>
+          <li><pre><code><strong>Para Docker</strong></code>
+nameserver 127.0.0.11
+options ndots:0</pre></li>
+          <li><pre><code><strong>Para Cloud</strong></code>
+nameserver 169.254.169.253
+options timeout:1 attempts:1</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos DNS Relacionados</h2>
+       <p>Comandos úteis para testar e gerenciar DNS.</p>
+       <ul class="commands">
+          <li><pre><code><strong>nslookup dominio</strong></code> - Consulta DNS básica</pre></li>
+          <li><pre><code><strong>dig @servidor dominio</strong></code> - Consulta DNS detalhada</pre></li>
+          <li><pre><code><strong>systemd-resolve --status</strong></code> - Status do systemd-resolved</pre></li>
+          <li><pre><code><strong>resolvectl query dominio</strong></code> - Consulta via systemd</pre></li>
+          <li><pre><code><strong>cat /etc/resolv.conf</strong></code> - Ver configuração atual</pre></li>
+          <li><pre><code><strong>ping dominio</strong></code> - Testar conectividade</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes de DNS.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/systemd/resolved.conf</strong></code> - Configuração do systemd-resolved</pre></li>
+          <li><pre><code><strong>/etc/nsswitch.conf</strong></code> - Ordem de resolução</pre></li>
+          <li><pre><code><strong>/etc/hosts</strong></code> - Tabela de hosts local</pre></li>
+          <li><pre><code><strong>/run/systemd/resolve/stub-resolv.conf</strong></code> - Resolv.conf do systemd</pre></li>
+          <li><pre><code><strong>/etc/resolvconf/</strong></code> - Configuração do resolvconf</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Servidores DNS Públicos</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Provedor</th>
+                  <th>IPv4</th>
+                  <th>IPv6</th>
+                  <th>Recursos</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Google DNS</td>
+                  <td>8.8.8.8<br>8.8.4.4</td>
+                  <td>2001:4860:4860::8888<br>2001:4860:4860::8844</td>
+                  <td>Rápido, Anycast</td>
+              </tr>
+              <tr>
+                  <td>Cloudflare</td>
+                  <td>1.1.1.1<br>1.0.0.1</td>
+                  <td>2606:4700:4700::1111<br>2606:4700:4700::1001</td>
+                  <td>Privacidade, Rápido</td>
+              </tr>
+              <tr>
+                  <td>Quad9</td>
+                  <td>9.9.9.9<br>149.112.112.112</td>
+                  <td>2620:fe::fe<br>2620:fe::9</td>
+                  <td>Segurança, Blocklist</td>
+              </tr>
+              <tr>
+                  <td>OpenDNS</td>
+                  <td>208.67.222.222<br>208.67.220.220</td>
+                  <td>2620:119:35::35<br>2620:119:53::53</td>
+                  <td>Filtro, Parental</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Opções Comuns do Resolver</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Opção</th>
+                  <th>Valor Padrão</th>
+                  <th>Descrição</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>timeout</td>
+                  <td>5</td>
+                  <td>Segundos para timeout</td>
+              </tr>
+              <tr>
+                  <td>attempts</td>
+                  <td>2</td>
+                  <td>Tentativas por servidor</td>
+              </tr>
+              <tr>
+                  <td>rotate</td>
+                  <td>off</td>
+                  <td>Rotacionar servidores</td>
+              </tr>
+              <tr>
+                  <td>ndots</td>
+                  <td>1</td>
+                  <td>Pontos para busca local</td>
+              </tr>
+              <tr>
+                  <td>single-request</td>
+                  <td>off</td>
+                  <td>Requisição separada A/AAAA</td>
+              </tr>
+              <tr>
+                  <td>use-vc</td>
+                  <td>off</td>
+                  <td>Usar TCP em vez de UDP</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes ambientes de implantação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Casa/Desktop</strong></code>
+# Configuração para uso doméstico
+nameserver 1.1.1.1
+nameserver 8.8.8.8
+nameserver 9.9.9.9
+search home
+options timeout:2 attempts:2 rotate</pre></li>
+          <li><pre><code><strong>Empresa/Corporativo</strong></code>
+# Configuração corporativa
+nameserver 10.0.1.10
+nameserver 10.0.1.11
+nameserver 8.8.8.8
+search empresa.local departamento.empresa.local
+options timeout:1 attempts:3
+options single-request-reopen</pre></li>
+          <li><pre><code><strong>Servidor/Sistema Crítico</strong></code>
+# Configuração para servidores
+nameserver 127.0.0.1
+nameserver 8.8.8.8
+nameserver 1.1.1.1
+options timeout:1 attempts:2
+options ndots:2
+options no-check-names</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações com Systemd-resolved</h2>
+       <p>Quando usando systemd-resolved como gerenciador.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Resolv.conf simbólico</strong></code>
+# /etc/resolv.conf é link simbólico
+ls -la /etc/resolv.conf
+# /etc/resolv.conf -> ../run/systemd/resolve/stub-resolv.conf</pre></li>
+          <li><pre><code><strong>Configurar systemd-resolved</strong></code>
+# Editar /etc/systemd/resolved.conf
+[Resolve]
+DNS=8.8.8.8 1.1.1.1
+FallbackDNS=9.9.9.9
+Domains=~empresa.local
+DNSSEC=allow-downgrade
+Cache=yes
+DNSStubListener=yes</pre></li>
+          <li><pre><code><strong>Status do resolved</strong></code>
+systemctl status systemd-resolved
+resolvectl status
+resolvectl statistics</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas de resolução DNS.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Testar resolução</strong></code>
+# Teste básico
+nslookup google.com
+dig google.com
+
+# Teste com servidor específico
+dig @8.8.8.8 google.com
+
+# Teste IPv6
+dig AAAA google.com</pre></li>
+          <li><pre><code><strong>Problemas de configuração</strong></code>
+# Verificar configuração atual
+cat /etc/resolv.conf
+
+# Verificar se é link simbólico
+ls -la /etc/resolv.conf
+
+# Verificar systemd-resolved
+resolvectl status</pre></li>
+          <li><pre><code><strong>Problemas de timeout</strong></code>
+# Testar conectividade com timeout
+time dig google.com
+
+# Verificar firewalls
+iptables -L -n
+
+# Testar servidores individualmente
+dig @8.8.8.8 google.com
+dig @1.1.1.1 google.com</pre></li>
+          <li><pre><code><strong>Problemas de cache</strong></code>
+# Limpar cache do systemd-resolved
+resolvectl flush-caches
+
+# Reiniciar serviço
+systemctl restart systemd-resolved
+
+# Verificar estatísticas
+resolvectl statistics</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração DNS.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use múltiplos servidores</strong></code> - Para redundância</pre></li>
+          <li><pre><code><strong>Configure timeouts curtos</strong></code> - Para respostas rápidas</pre></li>
+          <li><pre><code><strong>Use rotate</strong></code> - Para balancear carga</pre></li>
+          <li><pre><code><strong>Monitore performance</strong></code> - Teste servidores regularmente</pre></li>
+          <li><pre><code><strong>Considere DNSSEC</strong></code> - Para segurança</pre></li>
+          <li><pre><code><strong>Documente mudanças</strong></code> - Mantenha registro das alterações</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do resolv.conf para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/resolv.conf - Exemplo Completo</strong></code>
+# /etc/resolv.conf
+# Configuração do resolver DNS para ambiente corporativo
+#
+# Este arquivo é gerado/manipulado por:
+# - systemd-resolved (recomendado)
+# - NetworkManager
+# - resolvconf
+# - Manualmente (não recomendado em sistemas modernos)
+
+# ===== SERVIDORES DNS PRIMÁRIOS =====
+# Servidores DNS internos da empresa
+nameserver 10.0.1.10
+nameserver 10.0.1.11
+
+# ===== SERVIDORES DNS DE FALLBACK =====
+# Servidores públicos para fallback
+nameserver 8.8.8.8
+nameserver 1.1.1.1
+nameserver 9.9.9.9
+
+# ===== DOMÍNIOS DE BUSCA =====
+# Domínios para busca automática
+# A ordem é importante - mais específico primeiro
+search empresa.local departamento.empresa.local sucursal.empresa.local
+
+# ===== OPÇÕES DE PERFORMANCE =====
+# Timeout curto para respostas rápidas
+options timeout:1
+
+# 2 tentativas por servidor antes de mudar
+options attempts:2
+
+# Rotacionar entre servidores para balanceamento
+options rotate
+
+# Número mínimo de dots para considerar FQDN
+options ndots:2
+
+# ===== OPÇÕES DE SEGURANÇA =====
+# Requisições separadas para A e AAAA records
+# Melhora compatibilidade com alguns firewalls
+options single-request-reopen
+
+# Suporte a EDNS0 para DNSSEC e pacotes maiores
+options edns0
+
+# Confiar em dados DNSSEC quando disponível
+options trust-ad
+
+# ===== OPÇÕES DE REDE =====
+# Não verificar nomes por compatibilidade
+options no-check-names
+
+# Usar apenas IPv4 (se necessário)
+# options inet6
+
+# ===== CONFIGURAÇÕES ESPECÍFICAS =====
+# Para ambientes com split DNS
+# options debug
+# options use-vc
+
+# ===== NOTAS =====
+#
+# Em sistemas com systemd-resolved, este arquivo pode ser
+# um link simbólico para /run/systemd/resolve/stub-resolv.conf
+#
+# Para ver a configuração real do systemd-resolved:
+# resolvectl status
+# cat /etc/systemd/resolved.conf
+#
+# Comandos de teste úteis:
+# dig google.com                     # Teste básico
+# dig @8.8.8.8 google.com           # Teste servidor específico
+# nslookup google.com               # Teste alternativo
+# systemd-resolve google.com        # Teste com systemd
+#
+# Sempre teste após modificações!
+
+# ===== CONFIGURAÇÃO ALTERNATIVA PARA CLOUD =====
+# Para instâncias AWS/Azure/GCP:
+# nameserver 169.254.169.253        # AWS
+# nameserver 168.63.129.16          # Azure
+# nameserver 169.254.169.254        # GCP
+# options timeout:1 attempts:1
+
+# ===== CONFIGURAÇÃO PARA DOCKER =====
+# Quando usando Docker internamente:
+# nameserver 127.0.0.11
+# options ndots:0
+
+# ===== FIM DO ARQUIVO =====</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

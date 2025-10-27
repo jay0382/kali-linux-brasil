@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/systemd/journald.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/systemd/journald.conf - Configuração do Systemd Journal</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/systemd/journald.conf</code> é o arquivo de configuração principal do systemd-journald, o serviço de logging do systemd. Ele controla como os logs do sistema são coletados, armazenados e gerenciados no journal centralizado.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o journald.conf</h2>
+       <p>Arquivo de configuração do systemd-journald que controla o sistema de logging centralizado do systemd.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Configurar o sistema de journal do systemd</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/systemd/journald.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Seções [Journal] com diretivas chave=valor</pre></li>
+          <li><pre><code><strong>Recarregar</strong></code> - systemctl restart systemd-journald</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Estrutura e formatação do arquivo journald.conf.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Seção</strong></code> - [Journal]</pre></li>
+          <li><pre><code><strong>Diretivas</strong></code> - Chave=Valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Valores booleanos</strong></code> - yes, no, true, false, 1, 0</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - Storage=auto</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Armazenamento</h2>
+       <p>Diretivas que controlam onde e como os logs são armazenados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Local de armazenamento</strong></code>
+Storage=auto
+# auto, volatile, persistent, none</pre></li>
+          <li><pre><code><strong>Compactação</strong></code>
+Compress=yes</pre></li>
+          <li><pre><code><strong>Split mode</strong></code>
+SplitMode=uid</pre></li>
+          <li><pre><code><strong>Rate limiting</strong></code>
+RateLimitInterval=30s
+RateLimitBurst=1000</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Retenção</h2>
+       <p>Diretivas que controlam por quanto tempo os logs são mantidos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Retenção por tempo</strong></code>
+MaxRetentionSec=1month</pre></li>
+          <li><pre><code><strong>Limite de espaço</strong></code>
+SystemMaxUse=1G
+SystemKeepFree=15%</pre></li>
+          <li><pre><code><strong>Limites por usuário</strong></code>
+SystemMaxFiles=100
+SystemMaxFileSize=100M</pre></li>
+          <li><pre><code><strong>Limites em RAM</strong></code>
+RuntimeMaxUse=10%</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Encaminhamento</h2>
+       <p>Diretivas para encaminhamento de logs para outros sistemas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Forward para syslog</strong></code>
+ForwardToSyslog=yes</pre></li>
+          <li><pre><code><strong>Forward para console</strong></code>
+ForwardToConsole=no</pre></li>
+          <li><pre><code><strong>Forward para wall</strong></code>
+ForwardToWall=yes</pre></li>
+          <li><pre><code><strong>Forward para KMSG</strong></code>
+ForwardToKMsg=no</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Segurança</h2>
+       <p>Diretivas relacionadas à segurança e privacidade dos logs.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Modo seguro</strong></code>
+Seal=yes</pre></li>
+          <li><pre><code><strong>Permissões</strong></code>
+Storage=persistent
+ReadKMsg=yes</pre></li>
+          <li><pre><code><strong>Audit</strong></code>
+Audit=yes</pre></li>
+          <li><pre><code><strong>Linhas de comando</strong></code>
+LogLevelMax=info</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Performance</h2>
+       <p>Otimizações para melhor desempenho do journal.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Sync interval</strong></code>
+SyncIntervalSec=5m</pre></li>
+          <li><pre><code><strong>Line max</strong></code>
+LineMax=48K</pre></li>
+          <li><pre><code><strong>TTY max</strong></code>
+TTYPath=/dev/tty12</pre></li>
+          <li><pre><code><strong>Max level</strong></code>
+MaxLevelStore=debug</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Rede</h2>
+       <p>Configurações para journal remoto e rede.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Remote journal</strong></code>
+Remote=no</pre></li>
+          <li><pre><code><strong>Listen stream</strong></code>
+ListenStream=/run/systemd/journal/socket</pre></li>
+          <li><pre><code><strong>Socket mode</strong></code>
+SocketMode=0666</pre></li>
+          <li><pre><code><strong>Socket group</strong></code>
+SocketGroup=systemd-journal</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Journal Relacionados</h2>
+       <p>Comandos úteis para gerenciar o systemd journal.</p>
+       <ul class="commands">
+          <li><pre><code><strong>journalctl</strong></code> - Visualizar logs do journal</pre></li>
+          <li><pre><code><strong>journalctl -f</strong></code> - Seguir logs em tempo real</pre></li>
+          <li><pre><code><strong>journalctl --disk-usage</strong></code> - Verificar uso de disco</pre></li>
+          <li><pre><code><strong>journalctl --vacuum-size=500M</strong></code> - Limpar logs antigos</pre></li>
+          <li><pre><code><strong>systemctl restart systemd-journald</strong></code> - Reiniciar serviço</pre></li>
+          <li><pre><code><strong>journalctl --verify</strong></code> - Verificar integridade</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos importantes do systemd journal.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/var/log/journal/</strong></code> - Diretório de logs persistentes</pre></li>
+          <li><pre><code><strong>/run/log/journal/</strong></code> - Diretório de logs em RAM</pre></li>
+          <li><pre><code><strong>/etc/systemd/journald.conf.d/</strong></code> - Configurações adicionais</pre></li>
+          <li><pre><code><strong>/usr/lib/systemd/journald.conf</strong></code> - Configuração padrão</pre></li>
+          <li><pre><code><strong>/var/lib/systemd/</strong></code> - Dados do systemd</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Opções de Armazenamento</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Opção</th>
+                  <th>Descrição</th>
+                  <th>Uso</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>volatile</td>
+                  <td>Armazena apenas em RAM</td>
+                  <td>Sistemas embarcados</td>
+              </tr>
+              <tr>
+                  <td>persistent</td>
+                  <td>Armazena em disco</td>
+                  <td>Servidores</td>
+              </tr>
+              <tr>
+                  <td>auto</td>
+                  <td>Decide automaticamente</td>
+                  <td>Padrão</td>
+              </tr>
+              <tr>
+                  <td>none</td>
+                  <td>Não armazena logs</td>
+                  <td>Containers</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Limites de Retenção</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Diretiva</th>
+                  <th>Padrão</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>SystemMaxUse</td>
+                  <td>10% do sistema de arquivos</td>
+                  <td>Espaço máximo total</td>
+                  <td>1G, 500M</td>
+              </tr>
+              <tr>
+                  <td>SystemKeepFree</td>
+                  <td>15%</td>
+                  <td>Espaço livre a manter</td>
+                  <td>2G, 20%</td>
+              </tr>
+              <tr>
+                  <td>SystemMaxFileSize</td>
+                  <td>1/8 do SystemMaxUse</td>
+                  <td>Tamanho máximo por arquivo</td>
+                  <td>100M</td>
+              </tr>
+              <tr>
+                  <td>MaxRetentionSec</td>
+                  <td>Nenhum</td>
+                  <td>Tempo máximo de retenção</td>
+                  <td>1month, 30d</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para diferentes ambientes de implantação.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Servidor de Produção</strong></code>
+[Journal]
+# Armazenamento persistente
+Storage=persistent
+
+# Limites de espaço
+SystemMaxUse=2G
+SystemKeepFree=15%
+SystemMaxFileSize=200M
+
+# Retenção por tempo
+MaxRetentionSec=6months
+
+# Compactação
+Compress=yes
+
+# Rate limiting
+RateLimitInterval=30s
+RateLimitBurst=20000
+
+# Encaminhamento
+ForwardToSyslog=yes
+ForwardToWall=no</pre></li>
+          <li><pre><code><strong>Sistema Embarcado</strong></code>
+[Journal]
+# Armazenamento em RAM apenas
+Storage=volatile
+
+# Limites pequenos para RAM limitada
+RuntimeMaxUse=50M
+RuntimeKeepFree=10%
+RuntimeMaxFileSize=10M
+
+# Sem compactação (CPU limitada)
+Compress=no
+
+# Rate limiting agressivo
+RateLimitInterval=10s
+RateLimitBurst=1000
+
+# Sem encaminhamento
+ForwardToSyslog=no</pre></li>
+          <li><pre><code><strong>Container/Docker</strong></code>
+[Journal]
+# Sem armazenamento persistente
+Storage=none
+
+# Rate limiting
+RateLimitInterval=1s
+RateLimitBurst=10000
+
+# Encaminhar para stdout
+ForwardToSyslog=no
+ForwardToConsole=yes
+ForwardToKMsg=no
+
+# Logs mínimos
+MaxLevelStore=warning</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações de Forwarding</h2>
+       <p>Exemplos de encaminhamento para outros sistemas.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Para syslog tradicional</strong></code>
+[Journal]
+# Encaminhar para syslog tradicional
+ForwardToSyslog=yes
+ForwardToConsole=no
+ForwardToWall=no
+ForwardToKMsg=no
+
+# Manter logs locais também
+Storage=persistent</pre></li>
+          <li><pre><code><strong>Para console serial</strong></code>
+[Journal]
+# Encaminhar para console serial
+ForwardToSyslog=no
+ForwardToConsole=yes
+ForwardToWall=no
+ForwardToKMsg=no
+
+# Console específico
+TTYPath=/dev/ttyS0</pre></li>
+          <li><pre><code><strong>Para múltiplos destinos</strong></code>
+[Journal]
+# Encaminhar para múltiplos destinos
+ForwardToSyslog=yes
+ForwardToConsole=yes
+ForwardToWall=yes
+
+# Rate limiting para evitar spam
+RateLimitInterval=30s
+RateLimitBurst=5000</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com o systemd journal.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar status</strong></code>
+# Status do serviço
+systemctl status systemd-journald
+
+# Verificar uso de disco
+journalctl --disk-usage
+
+# Verificar logs em tempo real
+journalctl -f
+
+# Verificar integridade
+journalctl --verify</pre></li>
+          <li><pre><code><strong>Problemas de espaço</strong></code>
+# Limpar logs antigos
+journalctl --vacuum-size=500M
+journalctl --vacuum-time=30d
+
+# Verificar limites atuais
+cat /etc/systemd/journald.conf | grep -v "^#"
+
+# Verificar sistema de arquivos
+df -h /var/log/journal/</pre></li>
+          <li><pre><code><strong>Problemas de performance</strong></code>
+# Verificar rate limiting
+journalctl -o verbose | grep RATE_LIMIT
+
+# Monitorar uso de recursos
+journalctl --since "1 hour ago" --output=short-full
+
+# Verificar sincronização
+journalctl --sync</pre></li>
+          <li><pre><code><strong>Problemas de configuração</strong></code>
+# Recarregar configuração
+systemctl restart systemd-journald
+
+# Verificar configuração ativa
+systemctl show systemd-journald
+
+# Testar configuração
+systemd-analyze cat-config systemd/journald.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do systemd journal.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use Storage=persistent</strong></code> - Para servidores de produção</pre></li>
+          <li><pre><code><strong>Configure limites</strong></code> - Evite que logs consumam todo o disco</pre></li>
+          <li><pre><code><strong>Use compressão</strong></code> - Economize espaço em disco</pre></li>
+          <li><pre><code><strong>Monitore uso</strong></code> - Verifique regularmente o uso de disco</pre></li>
+          <li><pre><code><strong>Configure forwarding</strong></code> - Para sistemas de log centralizados</pre></li>
+          <li><pre><code><strong>Teste rate limiting</strong></code> - Ajuste conforme a carga do sistema</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do journald.conf para ambiente corporativo:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/systemd/journald.conf - Exemplo Completo</strong></code>
+# /etc/systemd/journald.conf
+# Configuração do systemd-journald para ambiente corporativo
+#
+# Este arquivo configura o sistema de logging centralizado do systemd
+# Todas as alterações requerem: systemctl restart systemd-journald
+
+[Journal]
+
+# ===== CONFIGURAÇÕES DE ARMAZENAMENTO =====
+#
+# Local de armazenamento dos logs
+# Opções: "volatile", "persistent", "auto", "none"
+Storage=persistent
+
+# ===== CONFIGURAÇÕES DE COMPACTAÇÃO =====
+#
+# Compactar logs antigos para economizar espaço
+Compress=yes
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA =====
+#
+# Proteger logs com selo criptográfico (se suportado)
+Seal=yes
+
+# Permitir leitura de mensagens do kernel
+ReadKMsg=yes
+
+# Habilitar auditoria
+Audit=yes
+
+# ===== CONFIGURAÇÕES DE LIMITE DE ESPAÇO =====
+#
+# Espaço máximo total para logs do sistema
+SystemMaxUse=2G
+
+# Espaço a manter livre no sistema de arquivos
+SystemKeepFree=15%
+
+# Espaço máximo para logs em tempo de execução (RAM)
+RuntimeMaxUse=100M
+
+# Espaço a manter livre em tempo de execução
+RuntimeKeepFree=10%
+
+# ===== CONFIGURAÇÕES DE ARQUIVOS =====
+#
+# Número máximo de arquivos de journal a manter
+SystemMaxFiles=100
+
+# Tamanho máximo de arquivos de journal individuais
+SystemMaxFileSize=200M
+
+# Número máximo de arquivos em tempo de execução
+RuntimeMaxFiles=50
+
+# Tamanho máximo de arquivos em tempo de execução
+RuntimeMaxFileSize=50M
+
+# ===== CONFIGURAÇÕES DE RETENÇÃO =====
+#
+# Tempo máximo de retenção para logs
+MaxRetentionSec=6months
+
+# ===== CONFIGURAÇÕES DE RATE LIMITING =====
+#
+# Intervalo para rate limiting
+RateLimitInterval=30s
+
+# Número máximo de mensagens por intervalo
+RateLimitBurst=20000
+
+# Aplicar rate limiting por unidade de sistema
+RateLimitBurst=5000/5min
+
+# ===== CONFIGURAÇÕES DE ENCAMINHAMENTO =====
+#
+# Encaminhar mensagens para syslog tradicional
+ForwardToSyslog=yes
+
+# Encaminhar mensagens para console do kernel
+ForwardToKMsg=no
+
+# Encaminhar mensagens para wall (todos os usuários)
+ForwardToWall=no
+
+# Encaminhar mensagens para console do sistema
+ForwardToConsole=no
+
+# ===== CONFIGURAÇÕES DE PERFORMANCE =====
+#
+# Intervalo de sincronização para disco
+SyncIntervalSec=5m
+
+# Tamanho máximo de linha para mensagens
+LineMax=48K
+
+# ===== CONFIGURAÇÕES DE SPLITTING =====
+#
+# Modo de divisão de arquivos de log
+# Opções: "uid", "login", "none"
+SplitMode=uid
+
+# ===== CONFIGURAÇÕES DE TTY =====
+#
+# Caminho para o TTY do console do kernel
+TTYPath=/dev/tty12
+
+# ===== CONFIGURAÇÕES DE SOCKET =====
+#
+# Habilitar journal remoto
+Remote=no
+
+# Stream para escutar
+ListenStream=/run/systemd/journal/stdout
+
+# Modo do socket
+SocketMode=0666
+
+# Grupo do socket
+SocketGroup=systemd-journal
+
+# ===== CONFIGURAÇÕES DE MÁSCARA =====
+#
+# Máscara para criação de arquivos
+Umask=0022
+
+# ===== CONFIGURAÇÕES DE NIVELAMENTO =====
+#
+# Nível máximo para armazenar logs
+MaxLevelStore=debug
+
+# Nível máximo para syslog
+MaxLevelSyslog=debug
+
+# Nível máximo para console do kernel
+MaxLevelKMsg=notice
+
+# Nível máximo para console
+MaxLevelConsole=info
+
+# Nível máximo para wall
+MaxLevelWall=emerg
+
+# ===== CONFIGURAÇÕES DE PERSISTÊNCIA =====
+#
+# Manter logs após reinicialização (apenas com Storage=persistent)
+# Esta opção é implícita quando Storage=persistent
+
+# ===== CONFIGURAÇÕES DE CORREÇÃO DE HORA =====
+#
+# Corrigir horário de mensagens recebidas
+# ForwardToSyslog=yes implica em FixLineBreaks=yes
+
+# ===== CONFIGURAÇÕES DE DESEMPENHO =====
+#
+# Usar inotify para monitorar arquivos (melhor performance)
+# Esta é a configuração padrão
+
+# ===== CONFIGURAÇÕES DE MENSAGENS DO KERNEL =====
+#
+# Processar mensagens do kernel
+# ReadKMsg=yes é o padrão e geralmente deve ser mantido
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA AVANÇADA =====
+#
+# Verificar permissões de arquivos
+# SystemMaxUse e outros limites previnem ataques de negação de serviço
+
+# ===== NOTAS =====
+#
+# Comandos úteis:
+# journalctl -f                    # Seguir logs em tempo real
+# journalctl --disk-usage          # Verificar uso de disco
+# journalctl --vacuum-size=1G      # Limpar logs antigos
+# systemctl restart systemd-journald # Recarregar configuração
+#
+# Diretórios importantes:
+# /var/log/journal/                # Logs persistentes
+# /run/log/journal/                # Logs em RAM
+#
+# Sempre teste configurações em ambiente não produtivo!
+
+# ===== CONFIGURAÇÕES PARA ALTA DISPONIBILIDADE =====
+#
+# Para sistemas de alta disponibilidade, considere:
+# SystemMaxUse=4G
+# SystemKeepFree=20%
+# MaxRetentionSec=1year
+# Compress=yes
+
+# ===== CONFIGURAÇÕES PARA SISTEMAS EMBARCADOS =====
+#
+# Para sistemas com recursos limitados:
+# Storage=volatile
+# RuntimeMaxUse=50M
+# Compress=no
+# RateLimitInterval=10s
+# RateLimitBurst=1000
+
+# ===== FIM DA CONFIGURAÇÃO =====</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

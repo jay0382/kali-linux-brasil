@@ -1,0 +1,367 @@
+<?php
+// login.php (versão com rate-limit, CAPTCHA check, token HMAC e logging)
+//
+// Requisitos/observações:
+// - Use PDO $conn vindo do seu conexo 'conexao.php' (já assumido).
+// - Defina APP_KEY (string secreta) e opcionalmente RECAPTCHA_SECRET como vars de ambiente
+//   ou em um arquivo de configuração incluído antes.
+// - O arquivo enviar_token_login.php deve enviar o token por e-mail e definir $token_enviado = true
+//   em caso de sucesso. Ele pode receber $token e $usuario (ou $usuario['email']) como entrada.
+// - Crie as tabelas: tentativas_login, blocked_entities, tokens_login (ver modelos discutidos).
+// - Ajuste nomes e tipos de colunas conforme seu SGBD (Postgres/MySQL). Aqui usei SQL compatível.
+// - Não removi a criação de sessão parcial: $_SESSION['usuario_id'] é criada (login pendente).
+
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+date_default_timezone_set('America/Sao_Paulo');
+
+require_once 'conexao.php';
+
+// Config: trazer via env ou definir aqui (recomendo env)
+$APP_KEY = getenv('APP_KEY') ?: (defined('APP_KEY') ? APP_KEY : null);
+$RECAPTCHA_SECRET = getenv('RECAPTCHA_SECRET') ?: (defined('RECAPTCHA_SECRET') ? RECAPTCHA_SECRET : null);
+// Opcional: reputação IP (ex.: ipinfo / ipqualityscore). Se não definido, rotina é noop.
+$REPUTATION_API_URL = getenv('REPUTATION_API_URL') ?: null;
+$REPUTATION_API_KEY = getenv('REPUTATION_API_KEY') ?: null;
+
+header('Content-Type: application/json');
+
+// Parâmetros de política
+define('MAX_ATTEMPTS', 5);
+define('ATTEMPTS_WINDOW_SECONDS', 3600); // 1 hora
+define('BLOCK_DURATION_SECONDS', 3600);  // 1 hora
+define('TOKEN_TTL_SECONDS', 300); // 5 minutos
+define('TOKEN_VALIDATE_MAX_ATTEMPTS', 3);
+
+// Funções auxiliares
+
+function json_exit($arr) {
+    echo json_encode($arr);
+    exit;
+}
+
+function now_sql() {
+    return date('Y-m-d H:i:s');
+}
+
+// Checa se ip ou user_id está bloqueado
+function is_blocked($conn, $ip, $user_id = null) {
+    $sql = "SELECT ip, user_id, blocked_until FROM blocked_entities
+            WHERE (ip = :ip OR (user_id = :user_id AND :user_id IS NOT NULL))
+              AND blocked_until > NOW()
+            LIMIT 1";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute(['ip' => $ip, 'user_id' => $user_id]);
+    return $stmt->fetch(PDO::FETCH_ASSOC); // null se não bloqueado
+}
+
+// Registra tentativa em tentativas_login
+function registrar_tentativa($conn, $data) {
+    $sql = "INSERT INTO tentativas_login
+            (user_identifier, user_id, ip, type, timestamp, user_agent, extra, blocked)
+            VALUES (:user_identifier, :user_id, :ip, :type, NOW(), :user_agent, :extra, :blocked)";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([
+        'user_identifier' => $data['user_identifier'] ?? null,
+        'user_id' => $data['user_id'] ?? null,
+        'ip' => $data['ip'] ?? null,
+        'type' => $data['type'] ?? 'OTHER',
+        'user_agent' => $data['user_agent'] ?? null,
+        'extra' => isset($data['extra']) ? json_encode($data['extra']) : null,
+        'blocked' => $data['blocked'] ? 1 : 0
+    ]);
+}
+
+// Conta falhas recentes por IP e por user_id
+function contar_falhas_recentes($conn, $ip, $user_id = null) {
+    // tipos que contam como falha
+    $falhaTypes = ['INVALID_CREDENTIAL', 'TOKEN_INVALID', 'TOKEN_NOT_CONFIRMED', 'RESEND_THROTTLED'];
+    // por IP
+    $in  = str_repeat('?,', count($falhaTypes) - 1) . '?';
+    $sql_ip = "SELECT COUNT(*) as cnt FROM tentativas_login
+               WHERE ip = ? AND type IN ($in) AND timestamp >= (NOW() - INTERVAL '".ATTEMPTS_WINDOW_SECONDS." seconds')";
+    $params_ip = array_merge([$ip], $falhaTypes);
+    $stmt = $conn->prepare($sql_ip);
+    $stmt->execute($params_ip);
+    $row_ip = $stmt->fetch(PDO::FETCH_ASSOC);
+    $cnt_ip = intval($row_ip['cnt'] ?? 0);
+
+    $cnt_user = 0;
+    if ($user_id) {
+        $sql_user = "SELECT COUNT(*) as cnt FROM tentativas_login
+               WHERE user_id = ? AND type IN ($in) AND timestamp >= (NOW() - INTERVAL '".ATTEMPTS_WINDOW_SECONDS." seconds')";
+        $params_user = array_merge([$user_id], $falhaTypes);
+        $stmt2 = $conn->prepare($sql_user);
+        $stmt2->execute($params_user);
+        $row_user = $stmt2->fetch(PDO::FETCH_ASSOC);
+        $cnt_user = intval($row_user['cnt'] ?? 0);
+    }
+
+    return ['ip' => $cnt_ip, 'user' => $cnt_user];
+}
+
+// Bloqueia ip e/ou user_id
+function bloquear_entidade($conn, $ip = null, $user_id = null, $reason = 'max_failed_attempts') {
+    $blocked_from = now_sql();
+    $blocked_until = date('Y-m-d H:i:s', time() + BLOCK_DURATION_SECONDS);
+    $sql = "INSERT INTO blocked_entities (ip, user_id, blocked_from, blocked_until, reason, created_at)
+            VALUES (:ip, :user_id, :blocked_from, :blocked_until, :reason, NOW())";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([
+        'ip' => $ip,
+        'user_id' => $user_id,
+        'blocked_from' => $blocked_from,
+        'blocked_until' => $blocked_until,
+        'reason' => $reason
+    ]);
+    return $blocked_until;
+}
+
+// Verifica reCAPTCHA com Google (se RECAPTCHA_SECRET definido)
+function verify_recaptcha($secret, $response, $remoteip = null) {
+    if (empty($secret) || empty($response)) return false;
+    $url = 'https://www.google.com/recaptcha/api/siteverify';
+    $data = http_build_query([
+        'secret' => $secret,
+        'response' => $response,
+        'remoteip' => $remoteip
+    ]);
+    $opts = ['http' =>
+        [
+            'method'  => 'POST',
+            'header'  => "Content-type: application/x-www-form-urlencoded\r\n",
+            'content' => $data,
+            'timeout' => 5
+        ]
+    ];
+    $context  = stream_context_create($opts);
+    $result = @file_get_contents($url, false, $context);
+    if ($result === false) return false;
+    $json = json_decode($result, true);
+    return !empty($json['success']);
+}
+
+// Função para verificar reputação IP (opcional) — implementa chamada se API configurada.
+// Retorna array resumo: ['checked'=>bool,'suspicious'=>bool,'provider'=>string|null,'score'=>float|null]
+function check_reputacao_ip($ip) {
+    global $REPUTATION_API_URL, $REPUTATION_API_KEY;
+    if (empty($REPUTATION_API_URL) || empty($REPUTATION_API_KEY)) {
+        return ['checked' => false];
+    }
+    // Exemplo genérico: requisitar $REPUTATION_API_URL?ip=$ip&key=...
+    // Implementação depende da API escolhida. Aqui fazemos uma chamada simples via cURL e parse genérico.
+    $url = $REPUTATION_API_URL . '?ip=' . urlencode($ip) . '&key=' . urlencode($REPUTATION_API_KEY);
+    $ch = curl_init($url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 5);
+    $res = curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($res === false || $code !== 200) return ['checked' => false];
+    $j = json_decode($res, true);
+    // Depende do provedor; tente mapear common keys
+    $suspicious = false;
+    $provider = $j['provider'] ?? ($j['asn_org'] ?? null);
+    $score = $j['fraud_score'] ?? $j['vpn_score'] ?? null;
+    if (isset($j['proxy']) && $j['proxy']) $suspicious = true;
+    if (isset($j['vpn']) && $j['vpn']) $suspicious = true;
+    if ($score !== null && $score > 70) $suspicious = true;
+    return ['checked' => true, 'suspicious' => $suspicious, 'provider' => $provider, 'score' => $score];
+}
+
+// ===================== Início da lógica principal =====================
+
+$usuario_input = trim($_POST['usuario'] ?? '');
+$senha_input   = trim($_POST['senha'] ?? '');
+$recaptcha_response = $_POST['g-recaptcha-response'] ?? null;
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'desconhecido';
+$user_agent = $_SERVER['HTTP_USER_AGENT'] ?? 'Desconhecido';
+
+// Validações básicas
+if ($usuario_input === '' || $senha_input === '') {
+    json_exit(['status' => 'erro', 'mensagem' => 'Preencha todos os campos.']);
+}
+
+// Verifica se IP ou user_id está bloqueado (precisa do user_id — faremos lookup abaixo)
+$user = null;
+try {
+    $stmt = $conn->prepare("SELECT * FROM usuarios WHERE email = :input OR usuario = :input LIMIT 1");
+    $stmt->execute(['input' => $usuario_input]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+} catch (Exception $e) {
+    json_exit(['status' => 'erro', 'mensagem' => 'Erro interno.']);
+}
+
+$user_id = $user['id'] ?? null;
+$blocked = is_blocked($conn, $ip, $user_id);
+if ($blocked) {
+    // Registrar tentativa bloqueada
+    registrar_tentativa($conn, [
+        'user_identifier' => $usuario_input,
+        'user_id' => $user_id,
+        'ip' => $ip,
+        'type' => 'BLOCKED_ATTEMPT',
+        'user_agent' => $user_agent,
+        'extra' => ['blocked_until' => $blocked['blocked_until']],
+        'blocked' => true
+    ]);
+    json_exit(['status' => 'blocked', 'mensagem' => 'Acesso temporariamente bloqueado. Tente novamente mais tarde.', 'blocked_until' => $blocked['blocked_until']]);
+}
+
+// Se RECAPTCHA_SECRET definido, validar recaptcha antes de prosseguir
+if (!empty($RECAPTCHA_SECRET)) {
+    $okCaptcha = verify_recaptcha($RECAPTCHA_SECRET, $recaptcha_response, $ip);
+    if (!$okCaptcha) {
+        // Registrar tentativa de captcha falha
+        registrar_tentativa($conn, [
+            'user_identifier' => $usuario_input,
+            'user_id' => $user_id,
+            'ip' => $ip,
+            'type' => 'CAPTCHA_FAILED',
+            'user_agent' => $user_agent,
+            'extra' => ['captcha_checked' => true],
+            'blocked' => false
+        ]);
+        json_exit(['status' => 'erro', 'mensagem' => 'Captcha inválido.']);
+    }
+}
+
+// Verificação de senha
+if (! $user || ! password_verify($senha_input, $user['senha_hash'])) {
+    // registro de tentativa inválida
+    registrar_tentativa($conn, [
+        'user_identifier' => $usuario_input,
+        'user_id' => $user_id,
+        'ip' => $ip,
+        'type' => 'INVALID_CREDENTIAL',
+        'user_agent' => $user_agent,
+        'extra' => ['captcha_checked' => !empty($RECAPTCHA_SECRET)],
+        'blocked' => false
+    ]);
+
+    // Contar falhas recentes e possivelmente bloquear
+    $counts = contar_falhas_recentes($conn, $ip, $user_id);
+    $maxfails = max($counts['ip'], $counts['user']);
+    $remaining = MAX_ATTEMPTS - $maxfails;
+    if ($maxfails >= MAX_ATTEMPTS) {
+        $until = bloquear_entidade($conn, $ip, $user_id, 'max_failed_attempts');
+        // Atualiza tentativa mais recente como blocked
+        registrar_tentativa($conn, [
+            'user_identifier' => $usuario_input,
+            'user_id' => $user_id,
+            'ip' => $ip,
+            'type' => 'BLOCK_CREATED',
+            'user_agent' => $user_agent,
+            'extra' => ['blocked_until' => $until],
+            'blocked' => true
+        ]);
+        json_exit(['status' => 'blocked', 'mensagem' => 'Acesso temporariamente bloqueado. Tente novamente mais tarde.', 'blocked_until' => $until]);
+    }
+
+    json_exit(['status' => 'invalido', 'mensagem' => 'Usuário ou senha inválidos.', 'remaining' => max(0, $remaining)]);
+}
+
+// --- Credenciais válidas: continuar com fluxo de token ---
+// Update dados do dispositivo no usuário (opcional)
+function getSistemaOperacional($ua) {
+    if (stripos($ua, 'Windows') !== false) return 'Windows';
+    if (stripos($ua, 'Linux') !== false) return 'Linux';
+    if (stripos($ua, 'Mac') !== false) return 'MacOS';
+    if (stripos($ua, 'Android') !== false) return 'Android';
+    if (stripos($ua, 'iPhone') !== false) return 'iOS';
+    return 'Desconhecido';
+}
+$sistema = getSistemaOperacional($user_agent);
+$update = $conn->prepare("UPDATE usuarios SET ip = :ip, navegador = :navegador, sistema_operacional = :sistema, ultimo_login = NOW() WHERE id = :id");
+$update->execute([
+    'ip' => $ip,
+    'navegador' => $user_agent,
+    'sistema' => $sistema,
+    'id' => $user['id']
+]);
+
+// Verificação de reputação IP (opcional)
+$reput = check_reputacao_ip($ip);
+$extra_reput = $reput;
+
+// Se reputacao indicar suspeita, podemos optar por aumentar contador virtualmente.
+// Aqui apenas registramos o fato e, se for altamente suspeito, retornamos aviso ao front (não bloqueamos automaticamente).
+if (!empty($reput['checked']) && !empty($reput['suspicious'])) {
+    // registrar tentativa com flag vpn
+    registrar_tentativa($conn, [
+        'user_identifier' => $usuario_input,
+        'user_id' => $user['id'],
+        'ip' => $ip,
+        'type' => 'SUSPECT_VPN',
+        'user_agent' => $user_agent,
+        'extra' => $reput,
+        'blocked' => false
+    ]);
+    // opcional: forçar captcha/reenvio/contador aumentado — deixamos por enquanto apenas registro
+}
+
+// Gera token seguro
+$token = strval(random_int(100000, 999999));
+$token_ttl = date('Y-m-d H:i:s', time() + TOKEN_TTL_SECONDS);
+
+// Chama enviar_token_login.php — NESTE ARQUIVO, espere que ele use $token e $user para enviar email
+$token_enviado = false;
+try {
+    // garantir que enviar_token_login.php tenha acesso a $token e $user
+    // ele deve setar $token_enviado = true em caso de sucesso
+    require 'enviar_token_login.php';
+} catch (Exception $e) {
+    $token_enviado = false;
+}
+
+// Se enviou token, armazena hash do token no banco em tokens_login
+if ($token_enviado) {
+    if (empty($APP_KEY)) {
+        // não gravar token em texto se não houver APP_KEY — aconselhar configuração
+        // Gravaremos o token em hash mesmo que APP_KEY não esteja definido, usando fallback (não ideal)
+        $APP_KEY = 'fallback_change_me';
+    }
+    $token_hash = hash_hmac('sha256', $token, $APP_KEY);
+
+    $sql_token = "INSERT INTO tokens_login (usuario_id, token_hash, created_at, validade, used, ip_origin, user_agent)
+                  VALUES (:usuario_id, :token_hash, NOW(), :validade, 0, :ip_origin, :user_agent)";
+    $stmt_token = $conn->prepare($sql_token);
+    $ok = $stmt_token->execute([
+        'usuario_id' => $user['id'],
+        'token_hash' => $token_hash,
+        'validade' => $token_ttl,
+        'ip_origin' => $ip,
+        'user_agent' => $user_agent
+    ]);
+
+    // Cria sessão parcial (login pendente)
+    $_SESSION['usuario_id'] = $user['id'];
+    $_SESSION['login_pending'] = true;
+
+    // Registrar evento TOKEN_SENT (não é falha)
+    registrar_tentativa($conn, [
+        'user_identifier' => $usuario_input,
+        'user_id' => $user['id'],
+        'ip' => $ip,
+        'type' => 'TOKEN_SENT',
+        'user_agent' => $user_agent,
+        'extra' => array_merge(['token_ttl' => $token_ttl], $extra_reput ?? []),
+        'blocked' => false
+    ]);
+
+    json_exit(['status' => 'token_enviado', 'mensagem' => 'Token enviado para o seu e-mail. Insira-o para continuar.']);
+} else {
+    // registrar falha no envio
+    registrar_tentativa($conn, [
+        'user_identifier' => $usuario_input,
+        'user_id' => $user['id'],
+        'ip' => $ip,
+        'type' => 'TOKEN_SEND_FAILED',
+        'user_agent' => $user_agent,
+        'extra' => ['reason' => 'mailer_failed'],
+        'blocked' => false
+    ]);
+    json_exit(['status' => 'erro', 'mensagem' => 'Não foi possível enviar o token. Tente novamente mais tarde.']);
+}

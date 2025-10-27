@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/group - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/group - Grupos do Sistema</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/group</code> contém informações sobre os grupos do sistema Linux. Grupos são usados para organizar usuários e controlar permissões de acesso a arquivos, diretórios e outros recursos do sistema. Cada linha define um grupo e seus membros.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o /etc/group</h2>
+       <p>Este arquivo define os grupos do sistema e seus membros.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Armazenar definições de grupos do sistema</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/group</pre></li>
+          <li><pre><code><strong>Permissões</strong></code> - Leitura pública, escrita apenas por root</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Texto simples, uma linha por grupo</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Estrutura dos Campos</h2>
+       <p>Cada linha contém 4 campos separados por dois pontos (:).</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato Completo</strong></code> - group_name:password:GID:user_list</pre></li>
+          <li><pre><code><strong>Campo 1 - group_name</strong></code> - Nome do grupo</pre></li>
+          <li><pre><code><strong>Campo 2 - password</strong></code> - Senha do grupo (geralmente x ou vazio)</pre></li>
+          <li><pre><code><strong>Campo 3 - GID</strong></code> - Group ID (identificador numérico)</pre></li>
+          <li><pre><code><strong>Campo 4 - user_list</strong></code> - Lista de membros separados por vírgula</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplos Práticos</h2>
+       <p>Linhas típicas encontradas no arquivo /etc/group.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Grupo Root</strong></code>
+root:x:0:</pre></li>
+          <li><pre><code><strong>Grupo de Usuários</strong></code>
+users:x:100:</pre></li>
+          <li><pre><code><strong>Grupo com Múltiplos Membros</strong></code>
+sudo:x:27:john,mary,kali</pre></li>
+          <li><pre><code><strong>Grupo do Sistema</strong></code>
+www-data:x:33:</pre></li>
+          <li><pre><code><strong>Grupo Primário de Usuário</strong></code>
+kali:x:1000:</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos para Gerenciar Grupos</h2>
+       <p>Comandos essenciais para trabalhar com grupos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>cat /etc/group</strong></code> - Exibe todo o arquivo</pre></li>
+          <li><pre><code><strong>getent group</strong></code> - Consulta via banco de dados</pre></li>
+          <li><pre><code><strong>groups username</strong></code> - Mostra grupos de um usuário</pre></li>
+          <li><pre><code><strong>id username</strong></code> - Mostra UID, GID e grupos</pre></li>
+          <li><pre><code><strong>groupadd</strong></code> - Adiciona novo grupo</pre></li>
+          <li><pre><code><strong>groupmod</strong></code> - Modifica grupo existente</pre></li>
+          <li><pre><code><strong>groupdel</strong></code> - Remove grupo</pre></li>
+          <li><pre><code><strong>usermod -aG group username</strong></code> - Adiciona usuário a grupo</pre></li>
+          <li><pre><code><strong>gpasswd -d username group</strong></code> - Remove usuário de grupo</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>GIDs Importantes</h2>
+       <p>Identificadores numéricos de grupos reservados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>GID 0</strong></code> - Grupo root</pre></li>
+          <li><pre><code><strong>GID 1-999</strong></code> - Grupos do sistema</pre></li>
+          <li><pre><code><strong>GID 1000+</strong></code> - Grupos de usuários</pre></li>
+          <li><pre><code><strong>GID 65534</strong></code> - Grupo nogroup</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Grupos do Sistema Comuns</h2>
+       <p>Grupos pré-definidos em distribuições Linux.</p>
+       <ul class="commands">
+          <li><pre><code><strong>root</strong></code> - Grupo do superusuário</pre></li>
+          <li><pre><code><strong>sudo</strong></code> - Permite executar comandos como root</pre></li>
+          <li><pre><code><strong>wheel</strong></code> - Grupo administrativo (Red Hat)</pre></li>
+          <li><pre><code><strong>adm</strong></code> - Acesso a logs do sistema</pre></li>
+          <li><pre><code><strong>dialout</strong></code> - Acesso a portas seriais</pre></li>
+          <li><pre><code><strong>cdrom</strong></code> - Acesso a drives de CD/DVD</pre></li>
+          <li><pre><code><strong>audio</strong></code> - Acesso a dispositivos de áudio</pre></li>
+          <li><pre><code><strong>video</strong></code> - Acesso a dispositivos de vídeo</pre></li>
+          <li><pre><code><strong>plugdev</strong></code> - Acesso a dispositivos plug-and-play</pre></li>
+          <li><pre><code><strong>staff</strong></code> - Usuários administrativos</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos que trabalham com grupos e permissões.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/gshadow</strong></code> - Senhas e administradores de grupos</pre></li>
+          <li><pre><code><strong>/etc/passwd</strong></code> - Informações de usuários</pre></li>
+          <li><pre><code><strong>/etc/shadow</strong></code> - Senhas dos usuários</pre></li>
+          <li><pre><code><strong>/etc/login.defs</strong></code> - Configurações de grupos</pre></li>
+          <li><pre><code><strong>/etc/subgid</strong></code> - Grupos subordinados para containers</pre></li>
+          <li><pre><code><strong>/etc/subuid</strong></code> - Usuários subordinados para containers</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Campos do /etc/group</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Campo</th>
+                  <th>Descrição</th>
+                  <th>Exemplo</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>group_name</td>
+                  <td>Nome do grupo</td>
+                  <td>sudo, www-data, kali</td>
+              </tr>
+              <tr>
+                  <td>password</td>
+                  <td>x (senha no gshadow) ou senha</td>
+                  <td>x</td>
+              </tr>
+              <tr>
+                  <td>GID</td>
+                  <td>Group ID (0-65535)</td>
+                  <td>0, 27, 1000</td>
+              </tr>
+              <tr>
+                  <td>user_list</td>
+                  <td>Membros secundários do grupo</td>
+                  <td>john,mary,kali</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Grupos de Sistema Comuns</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Grupo</th>
+                  <th>GID</th>
+                  <th>Função</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>root</td>
+                  <td>0</td>
+                  <td>Grupo do superusuário</td>
+              </tr>
+              <tr>
+                  <td>daemon</td>
+                  <td>1</td>
+                  <td>Serviços do sistema</td>
+              </tr>
+              <tr>
+                  <td>bin</td>
+                  <td>2</td>
+                  <td>Comandos binários</td>
+              </tr>
+              <tr>
+                  <td>sys</td>
+                  <td>3</td>
+                  <td>Sistema</td>
+              </tr>
+              <tr>
+                  <td>adm</td>
+                  <td>4</td>
+                  <td>Logs do sistema</td>
+              </tr>
+              <tr>
+                  <td>tty</td>
+                  <td>5</td>
+                  <td>Dispositivos TTY</td>
+              </tr>
+              <tr>
+                  <td>disk</td>
+                  <td>6</td>
+                  <td>Discos</td>
+              </tr>
+              <tr>
+                  <td>lp</td>
+                  <td>7</td>
+                  <td>Impressão</td>
+              </tr>
+              <tr>
+                  <td>mail</td>
+                  <td>8</td>
+                  <td>Email</td>
+              </tr>
+              <tr>
+                  <td>www-data</td>
+                  <td>33</td>
+                  <td>Servidor web</td>
+              </tr>
+              <tr>
+                  <td>nogroup</td>
+                  <td>65534</td>
+                  <td>Sem grupo</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Gerenciamento Prático de Grupos</h2>
+       <p>Comandos para operações comuns com grupos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Criar grupo</strong></code>
+sudo groupadd developers</pre></li>
+          <li><pre><code><strong>Adicionar usuário a grupo</strong></code>
+sudo usermod -aG developers john</pre></li>
+          <li><pre><code><strong>Remover usuário de grupo</strong></code>
+sudo gpasswd -d john developers</pre></li>
+          <li><pre><code><strong>Ver membros do grupo</strong></code>
+getent group developers</pre></li>
+          <li><pre><code><strong>Deletar grupo</strong></code>
+sudo groupdel developers</pre></li>
+          <li><pre><code><strong>Alterar GID</strong></code>
+sudo groupmod -g 2000 developers</pre></li>
+          <li><pre><code><strong>Alterar nome</strong></code>
+sudo groupmod -n devs developers</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Grupo Primário vs Secundário</h2>
+       <p>Diferença entre grupos primários e secundários.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Grupo Primário</strong></code> - Definido em /etc/passwd, GID do usuário</pre></li>
+          <li><pre><code><strong>Grupo Secundário</strong></code> - Listado em /etc/group, campo user_list</pre></li>
+          <li><pre><code><strong>Ver grupo primário</strong></code> - id -gn username</pre></li>
+          <li><pre><code><strong>Ver grupos secundários</strong></code> - id -Gn username</pre></li>
+          <li><pre><code><strong>Alterar grupo primário</strong></code> - usermod -g group username</pre></li>
+          <li><pre><code><strong>Adicionar grupo secundário</strong></code> - usermod -aG group username</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para gerenciamento de grupos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use comandos oficiais</strong></code> - Não edite /etc/group manualmente</pre></li>
+          <li><pre><code><strong>GIDs únicos</strong></code> - Cada grupo deve ter GID único</pre></li>
+          <li><pre><code><strong>Grupos lógicos</strong></code> - Organize por função/projeto</pre></li>
+          <li><pre><code><strong>Documentação</strong></code> - Mantenha lista de grupos e propósitos</pre></li>
+          <li><pre><code><strong>Auditoria</strong></code> - Revise grupos regularmente</pre></li>
+          <li><pre><code><strong>Privilégio mínimo</strong></code> - Dê apenas as permissões necessárias</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Trecho completo do arquivo /etc/group em um sistema típico:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/group - Exemplo Completo</strong></code>
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:syslog,kali
+tty:x:5:
+disk:x:6:
+lp:x:7:
+mail:x:8:
+news:x:9:
+uucp:x:10:
+man:x:12:
+proxy:x:13:
+kmem:x:15:
+dialout:x:20:kali
+fax:x:21:
+voice:x:22:
+cdrom:x:24:kali
+floppy:x:25:
+tape:x:26:
+sudo:x:27:kali,john
+audio:x:29:pulse
+dip:x:30:kali
+www-data:x:33:
+backup:x:34:
+operator:x:37:
+list:x:38:
+irc:x:39:
+src:x:40:
+gnats:x:41:
+shadow:x:42:
+utmp:x:43:
+video:x:44:kali
+sasl:x:45:
+plugdev:x:46:kali
+staff:x:50:
+games:x:60:
+users:x:100:
+nogroup:x:65534:
+kali:x:1000:
+john:x:1001:
+developers:x:1002:john,mary
+docker:x:998:kali
+libvirt:x:128:kali
+mysql:x:129:
+postgres:x:130:
+ssh:x:131:</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

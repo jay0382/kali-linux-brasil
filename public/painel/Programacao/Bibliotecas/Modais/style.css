@@ -1,0 +1,107 @@
+     body {
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #0f0;
+    }
+
+    .estilos,
+    .submenu,
+    .secao {
+      margin-bottom: 30px;
+    }
+
+    .estilos button,
+    .submenu button,
+    .secao button {
+      background-color: #0f0;
+      color: #000;
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .submenu, .secao {
+      border: 1px solid #0f0;
+      padding: 15px;
+      background-color: #1a1a1a;
+      max-width: 600px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: #222;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #111;
+      color: #fff;
+      border: 1px solid #444;
+      border-radius: 5px;
+    }
+
+    .senha-container {
+      position: relative;
+    }
+
+    .senha-container i {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 15px;
+      font-size: 22px;
+      color: #aaa;
+      cursor: pointer;
+    }
+ 
+    /* Código */
+    .codigo {
+      display: none;
+      background-color: #222;
+      color: #0f0;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #0f0;
+      overflow-x: auto;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+

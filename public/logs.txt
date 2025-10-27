@@ -1,0 +1,663 @@
+Data/Hora (SP): 2025-09-28 00:49:12
+IP: 2804:14c:f287:4681:18c1:1da6:19ef:93f8
+User Agent: Mozilla/5.0 (Linux; Android 15; SM-A057M Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.7339.155 Mobile Safari/537.36 Instagram 399.0.0.51.85 Android (35/15; 420dpi; 1080x2400; samsung; SM-A057M; a05s; qcom; pt_BR; 795513309; IABMV/1)
+Dispositivo (JS): Android: iabmv/1
+Battery Level (JS): 63%
+Timezone (JS): America/Sao_Paulo
+País: Brazil
+Região: Santa Catarina
+Cidade: Joinville
+ISP: Claro NXT Telecomunicacoes Ltda
+Latitude: -26.2659
+Longitude: -48.9987
+-------------------------
+Data/Hora (SP): 2025-09-28 00:53:23
+IP: 2804:14c:f287:4681::1000
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: Brazil
+Região: Santa Catarina
+Cidade: Joinville
+ISP: Claro NXT Telecomunicacoes Ltda
+Latitude: -26.2659
+Longitude: -48.9987
+-------------------------
+Data/Hora (SP): 2025-09-28 07:29:53
+IP: 2804:14c:f287:4681::1000
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: Brazil
+Região: Santa Catarina
+Cidade: Joinville
+ISP: Claro NXT Telecomunicacoes Ltda
+Latitude: -26.2659
+Longitude: -48.9987
+-------------------------
+Data/Hora (SP): 2025-09-28 07:31:10
+IP: 2804:14c:f287:4681::1000
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: Brazil
+Região: Santa Catarina
+Cidade: Joinville
+ISP: Claro NXT Telecomunicacoes Ltda
+Latitude: -26.2659
+Longitude: -48.9987
+-------------------------
+Data/Hora (SP): 2025-09-28 10:52:55
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-28 11:51:18
+IP: 2804:d57:76a8:6c00:906d:7e6b:bfbf:e250
+User Agent: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36
+Dispositivo (JS): Android: k
+Battery Level (JS): 60%
+Timezone (JS): America/Sao_Paulo
+País: Brazil
+Região: Santa Catarina
+Cidade: Blumenau
+ISP: V tal
+Latitude: -26.8766
+Longitude: -49.0969
+-------------------------
+Data/Hora (SP): 2025-09-28 11:53:20
+IP: 2804:214:980a:2910:1869:5b61:fd15:97e4
+User Agent: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36
+Dispositivo (JS): Android: k
+Battery Level (JS): 60%
+Timezone (JS): America/Sao_Paulo
+País: Brazil
+Região: Paraná
+Cidade: Maringá
+ISP: TIM S/A
+Latitude: -23.4262
+Longitude: -51.9388
+-------------------------
+Data/Hora (SP): 2025-09-28 11:56:02
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-28 12:50:52
+IP: 2804:30c:2e7d:400:51b9:6cb8:29be:2566
+User Agent: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36
+Dispositivo (JS): Android: k
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: Brazil
+Região: Santa Catarina
+Cidade: Joinville
+ISP: UNIFIQUE TELECOMUNICACOES S/A
+Latitude: -26.2659
+Longitude: -48.9987
+-------------------------
+Data/Hora (SP): 2025-09-28 13:26:51
+IP: 2804:30c:2e7d:400:51b9:6cb8:29be:2566
+User Agent: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36
+Dispositivo (JS): Android: k
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: Brazil
+Região: Santa Catarina
+Cidade: Joinville
+ISP: UNIFIQUE TELECOMUNICACOES S/A
+Latitude: -26.2659
+Longitude: -48.9987
+-------------------------
+Data/Hora (SP): 2025-09-28 17:01:59
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-28 17:15:30
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-28 19:22:57
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-29 20:58:52
+IP: 127.0.0.1
+User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0
+Dispositivo (JS): Linux PC
+Battery Level (JS): Não suportado
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:28:13
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:29:29
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:30:24
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:32:35
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:50:08
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:50:09
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:50:22
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:51:01
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:52:42
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:54:44
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:55:05
+IP: 127.0.0.1
+User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0
+Dispositivo (JS): Linux PC
+Battery Level (JS): Não suportado
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:57:22
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:57:30
+IP: 127.0.0.1
+User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0
+Dispositivo (JS): Linux PC
+Battery Level (JS): Não suportado
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 17:58:03
+IP: 127.0.0.1
+User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0
+Dispositivo (JS): Linux PC
+Battery Level (JS): Não suportado
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 18:23:35
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 18:23:43
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 18:24:42
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 18:48:33
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-09-30 18:57:07
+IP: 127.0.0.1
+User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0
+Dispositivo (JS): Linux PC
+Battery Level (JS): Não suportado
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-01 00:15:27
+IP: 127.0.0.1
+User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0
+Dispositivo (JS): Linux PC
+Battery Level (JS): Não suportado
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-03 18:52:21
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-16 20:00:21
+IP: 127.0.0.1
+User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+Dispositivo (JS): Linux PC
+Battery Level (JS): Não suportado
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-21 20:01:37
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-26 15:23:04
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-26 18:11:21
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-26 18:11:28
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-26 18:35:40
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-26 18:51:00
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-26 19:43:56
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-26 20:36:23
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-26 22:34:49
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-26 22:34:52
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-26 22:37:37
+IP: ::1
+User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+Dispositivo (JS): Linux PC
+Battery Level (JS): 100%
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-27 01:13:56
+IP: 192.168.1.100
+User Agent: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36
+Dispositivo (JS): Android: k
+Battery Level (JS): Não suportado
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-27 01:14:50
+IP: 192.168.1.100
+User Agent: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36
+Dispositivo (JS): Android: k
+Battery Level (JS): Não suportado
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-27 01:39:39
+IP: 127.0.0.1
+User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0
+Dispositivo (JS): Linux PC
+Battery Level (JS): Não suportado
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------
+Data/Hora (SP): 2025-10-27 01:55:30
+IP: 192.168.1.100
+User Agent: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36
+Dispositivo (JS): Android: k
+Battery Level (JS): Não suportado
+Timezone (JS): America/Sao_Paulo
+País: N/A
+Região: N/A
+Cidade: N/A
+ISP: N/A
+Latitude: N/A
+Longitude: N/A
+-------------------------

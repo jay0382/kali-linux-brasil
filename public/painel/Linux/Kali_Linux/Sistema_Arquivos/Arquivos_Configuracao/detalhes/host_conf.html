@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>/etc/host.conf - Arquivos de Configuração</title>
+   <link rel="stylesheet" href="../../../../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+ <header class="header-container">
+    <img src="../../../../../images/Portal.jpg" class="logo" alt="Logo do portal">
+    <h1>/etc/host.conf - Configuração de Resolução de Hosts</h1>
+
+    <nav>
+        <a href="../../../../../index.html">Início</a>
+        <a href="../index.html">Arquivos de Configuração</a>
+        <a href="../comandos.html">Comandos</a>
+        <a href="../scripts.html">Scripts</a>
+    </nav>
+ </header>
+
+<div class="container">
+
+    <section class="introducao">
+       <p>O arquivo <code>/etc/host.conf</code> é um arquivo de configuração histórico que controla o comportamento da resolução de nomes de hosts em sistemas Linux. Embora tenha sido amplamente substituído pelo <code>/etc/nsswitch.conf</code> em sistemas modernos, ainda é usado em algumas distribuições e cenários específicos.</p>
+    </section>
+
+    <section class="alias">
+       <h2>O que é o host.conf</h2>
+       <p>Este arquivo configura o comportamento da biblioteca de resolução de hosts.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Função Principal</strong></code> - Controlar resolução de nomes de hosts</pre></li>
+          <li><pre><code><strong>Localização</strong></code> - /etc/host.conf</pre></li>
+          <li><pre><code><strong>Formato</strong></code> - Diretiva valor</pre></li>
+          <li><pre><code><strong>Status</strong></code> - Legado, substituído por nsswitch.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Sintaxe Básica</h2>
+       <p>Formatação para configurações do host.conf.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Formato</strong></code> - diretiva valor</pre></li>
+          <li><pre><code><strong>Comentários</strong></code> - # Comentário</pre></li>
+          <li><pre><code><strong>Múltiplas diretivas</strong></code> - Uma por linha</pre></li>
+          <li><pre><code><strong>Exemplo simples</strong></code> - order hosts,bind</pre></li>
+          <li><pre><code><strong>Exemplo múltiplo</strong></code> - order hosts,bind
+multi on</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Diretivas Principais</h2>
+       <p>Configurações que controlam a resolução de hosts.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Ordem de resolução</strong></code>
+order hosts,bind</pre></li>
+          <li><pre><code><strong>Múltiplos endereços</strong></code>
+multi on</pre></li>
+          <li><pre><code><strong>Verificação spoof</strong></code>
+nospoof on</pre></li>
+          <li><pre><code><strong>Alertas spoof</strong></code>
+spoofalert on</pre></li>
+          <li><pre><code><strong>Reordenação</strong></code>
+reorder on</pre></li>
+          <li><pre><code><strong>Tratamento de erros</strong></code>
+trim domain.com</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Métodos de Resolução</h2>
+       <p>Fontes disponíveis para resolução de nomes.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Arquivo hosts</strong></code>
+hosts</pre></li>
+          <li><pre><code><strong>DNS/BIND</strong></code>
+bind</pre></li>
+          <li><pre><code><strong>NIS</strong></code>
+nis</pre></li>
+          <li><pre><code><strong>Sequência</strong></code>
+hosts,bind</pre></li>
+          <li><pre><code><strong>Alternativa</strong></code>
+bind,hosts</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Valores das Diretivas</h2>
+       <p>Valores possíveis para cada diretiva.</p>
+       <ul class="commands">
+          <li><pre><code><strong>on/off</strong></code> - Ligado/Desligado</pre></li>
+          <li><pre><code><strong>yes/no</strong></code> - Sim/Não</pre></li>
+          <li><pre><code><strong>true/false</strong></code> - Verdadeiro/Falso</pre></li>
+          <li><pre><code><strong>Valores específicos</strong></code> - hosts,bind</pre></li>
+          <li><pre><code><strong>Domínio</strong></code> - trim exemplo.com</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Comandos Relacionados</h2>
+       <p>Comandos úteis para trabalhar com resolução de hosts.</p>
+       <ul class="commands">
+          <li><pre><code><strong>getent hosts</strong></code> - Consultar hosts</pre></li>
+          <li><pre><code><strong>nslookup</strong></code> - Consulta DNS</pre></li>
+          <li><pre><code><strong>dig</strong></code> - Consulta DNS detalhada</pre></li>
+          <li><pre><code><strong>host</strong></code> - Consulta DNS simples</pre></li>
+          <li><pre><code><strong>ping</strong></code> - Testar conectividade</pre></li>
+          <li><pre><code><strong>resolvectl</strong></code> - Controlar systemd-resolved</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Arquivos Relacionados</h2>
+       <p>Outros arquivos de configuração relacionados.</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/hosts</strong></code> - Mapeamento estático de hosts</pre></li>
+          <li><pre><code><strong>/etc/nsswitch.conf</strong></code> - Substitui host.conf</pre></li>
+          <li><pre><code><strong>/etc/resolv.conf</strong></code> - Configuração DNS</pre></li>
+          <li><pre><code><strong>/etc/hostname</strong></code> - Nome do host</pre></li>
+          <li><pre><code><strong>/etc/hosts.allow</strong></code> - Controle de acesso</pre></li>
+          <li><pre><code><strong>/etc/hosts.deny</strong></code> - Controle de acesso</pre></li>
+       </ul>
+    </section>
+
+    <section class="tables">
+       <h2>Diretivas do host.conf</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Diretiva</th>
+                  <th>Descrição</th>
+                  <th>Valores</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>order</td>
+                  <td>Ordem dos métodos de resolução</td>
+                  <td>hosts,bind,nis</td>
+              </tr>
+              <tr>
+                  <td>multi</td>
+                  <td>Retornar múltiplos endereços</td>
+                  <td>on/off</td>
+              </tr>
+              <tr>
+                  <td>nospoof</td>
+                  <td>Proteção contra spoofing</td>
+                  <td>on/off</td>
+              </tr>
+              <tr>
+                  <td>spoofalert</td>
+                  <td>Alertas de tentativa de spoofing</td>
+                  <td>on/off</td>
+              </tr>
+              <tr>
+                  <td>reorder</td>
+                  <td>Reordenar endereços local primeiro</td>
+                  <td>on/off</td>
+              </tr>
+              <tr>
+                  <td>trim</td>
+                  <td>Remover domínio das consultas</td>
+                  <td>domínio</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="tables">
+       <h2>Métodos de Resolução</h2>
+       <table>
+          <thead>
+              <tr>
+                  <th>Método</th>
+                  <th>Descrição</th>
+                  <th>Arquivo/Serviço</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>hosts</td>
+                  <td>Arquivo /etc/hosts local</td>
+                  <td>/etc/hosts</td>
+              </tr>
+              <tr>
+                  <td>bind</td>
+                  <td>Servidor DNS (BIND)</td>
+                  <td>/etc/resolv.conf</td>
+              </tr>
+              <tr>
+                  <td>nis</td>
+                  <td>Network Information Service</td>
+                  <td>Servidor NIS</td>
+              </tr>
+              <tr>
+                  <td>dns</td>
+                  <td>Sinônimo para bind</td>
+                  <td>/etc/resolv.conf</td>
+              </tr>
+          </tbody>
+       </table>
+    </section>
+
+    <section class="alias">
+       <h2>Configurações para Diferentes Cenários</h2>
+       <p>Exemplos para ambientes específicos.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Sistema local simples</strong></code>
+# Configuração mínima - hosts local primeiro
+order hosts,bind
+multi on</pre></li>
+          <li><pre><code><strong>Rede corporativa</strong></code>
+# DNS primeiro com proteção
+order bind,hosts
+multi on
+nospoof on
+spoofalert on</pre></li>
+          <li><pre><code><strong>Servidor crítico</strong></code>
+# Máxima proteção e performance
+order hosts,bind
+multi off
+nospoof on
+spoofalert on
+reorder on</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Configuração de Ordem</h2>
+       <p>Exemplos de sequências de resolução.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Local primeiro</strong></code>
+order hosts,bind</pre></li>
+          <li><pre><code><strong>DNS primeiro</strong></code>
+order bind,hosts</pre></li>
+          <li><pre><code><strong>Com NIS</strong></code>
+order hosts,bind,nis</pre></li>
+          <li><pre><code><strong>NIS primeiro</strong></code>
+order nis,hosts,bind</pre></li>
+          <li><pre><code><strong>Apenas local</strong></code>
+order hosts</pre></li>
+          <li><pre><code><strong>Apenas DNS</strong></code>
+order bind</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Proteção contra Spoofing</h2>
+       <p>Configurações de segurança.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Proteção básica</strong></code>
+nospoof on</pre></li>
+          <li><pre><code><strong>Com alertas</strong></code>
+nospoof on
+spoofalert on</pre></li>
+          <li><pre><code><strong>Proteção completa</strong></code>
+order bind,hosts
+nospoof on
+spoofalert on
+reorder on</pre></li>
+          <li><pre><code><strong>Sem proteção</strong></code>
+nospoof off
+spoofalert off</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Solução de Problemas</h2>
+       <p>Diagnóstico de problemas com resolução de hosts.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Verificar configuração</strong></code>
+# Testar resolução de hosts
+getent hosts exemplo.com</pre></li>
+          <li><pre><code><strong>Problemas de ordem</strong></code>
+# Verificar ordem atual
+cat /etc/host.conf</pre></li>
+          <li><pre><code><strong>Testar DNS</strong></code>
+# Testar resolução DNS
+nslookup exemplo.com
+dig exemplo.com</pre></li>
+          <li><pre><code><strong>Verificar hosts local</strong></code>
+# Verificar entrada no hosts
+grep exemplo.com /etc/hosts</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Migração para nsswitch.conf</h2>
+       <p>Como migrar do host.conf para nsswitch.conf.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Equivalente order</strong></code>
+# host.conf: order hosts,bind
+# nsswitch.conf: hosts: files dns</pre></li>
+          <li><pre><code><strong>Equivalente multi</strong></code>
+# multi on - já é padrão no nsswitch</pre></li>
+          <li><pre><code><strong>Equivalente nospoof</strong></code>
+# Não tem equivalente direto</pre></li>
+          <li><pre><code><strong>Migração completa</strong></code>
+# Remover /etc/host.conf
+# Configurar /etc/nsswitch.conf</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Boas Práticas</h2>
+       <p>Recomendações para configuração do host.conf.</p>
+       <ul class="commands">
+          <li><pre><code><strong>Use nsswitch.conf</strong></code> - Prefira nsswitch.conf em sistemas modernos</pre></li>
+          <li><pre><code><strong>Teste mudanças</strong></code> - Teste configurações antes de aplicar</pre></li>
+          <li><pre><code><strong>Backup</strong></code> - Mantenha backup do arquivo</pre></li>
+          <li><pre><code><strong>Segurança</strong></code> - Ative nospoof em redes não confiáveis</pre></li>
+          <li><pre><code><strong>Performance</strong></code> - Coloque métodos rápidos primeiro</pre></li>
+          <li><pre><code><strong>Documentação</strong></code> - Comente configurações complexas</pre></li>
+       </ul>
+    </section>
+
+    <section class="alias">
+       <h2>Exemplo de Configuração Completa</h2>
+       <p>Configuração completa do host.conf para diferentes cenários:</p>
+       <ul class="commands">
+          <li><pre><code><strong>/etc/host.conf - Exemplo Completo</strong></code>
+# /etc/host.conf - Configuração de Resolução de Hosts
+#
+# Este arquivo controla o comportamento da resolução de nomes
+# Nota: Em sistemas modernos, use /etc/nsswitch.conf
+
+# ===== CONFIGURAÇÃO BÁSICA =====
+# Ordem de resolução: primeiro /etc/hosts, depois DNS
+order hosts,bind
+
+# Permitir múltiplos endereços IP para o mesmo host
+multi on
+
+# ===== CONFIGURAÇÕES DE SEGURANÇA =====
+# Ativar proteção contra spoofing de DNS
+nospoof on
+
+# Registrar tentativas de spoofing no syslog
+spoofalert on
+
+# ===== CONFIGURAÇÕES DE PERFORMANCE =====
+# Reordenar endereços - locais primeiro
+reorder on
+
+# ===== CONFIGURAÇÕES AVANÇADAS =====
+# Remover domínio específico das consultas
+# trim exemplo.com
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - DNS PRIMEIRO =====
+# Para sistemas que preferem DNS primeiro:
+# order bind,hosts
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - MÁXIMA SEGURANÇA =====
+# Para servidores críticos:
+# order hosts,bind
+# multi off
+# nospoof on
+# spoofalert on
+# reorder on
+
+# ===== CONFIGURAÇÃO ALTERNATIVA - SEM SEGURANÇA =====
+# Para redes internas confiáveis:
+# order hosts,bind
+# multi on
+# nospoof off
+# spoofalert off
+# reorder off
+
+# ===== NOTAS =====
+# - Em sistemas modernos, use /etc/nsswitch.conf
+# - Para verificar: getent hosts hostname
+# - Para testar DNS: nslookup hostname
+# - Logs de spoof: /var/log/syslog ou /var/log/messages
+# - Consulte man host.conf para detalhes
+
+# ===== MIGRAÇÃO PARA NSSWITCH.CONF =====
+# Equivalente no nsswitch.conf para "order hosts,bind":
+# hosts: files dns
+
+# Equivalente para "order bind,hosts":
+# hosts: dns files
+
+# A opção "multi on" é o padrão no nsswitch.conf
+# As opções nospoof e spoofalert não têm equivalente direto</pre></li>
+       </ul>
+    </section>
+
+</div>
+
+ <footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

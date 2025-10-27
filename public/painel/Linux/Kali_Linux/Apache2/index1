@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurar Alias no Apache2</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../../../componentes/estilo-global.css">
+</head>
+
+ <header class="header-container">
+    <img src="../../../images/Portal.jpg" class="logo">
+    <h1>Título da página</h1>
+
+     <nav>>
+        <a href="../../../index.html">Início</a>
+        <a href="comandos.html">Comandos</a>
+        <a href="scripts.html">Scripts</a>
+    </nav>
+</header>
+
+<body>
+  <div class="container">
+    <section class="introducao">
+    <p>O recurso <strong>Alias</strong> do Apache permite criar um endereço de URL curto e personalizado <br>
+       que aponta para um diretório específico no sistema.Isso facilita o acesso a projetos sem expor <br>
+       caminhos longos como /var/www/html/seu-projeto/public.</p>
+    </section>
+
+    <section class="alias">
+      <h2>Configurando um Alias no Apache2</h2>
+      <p>O recurso <strong>Alias</strong> permite criar um caminho de URL personalizado que aponta para outra pasta no sistema. É útil para acessar um projeto com uma URL mais curta e amigável.</p>
+
+      <ul class="commands">
+        <li>
+          <pre><code><strong># 1. Abrir o arquivo de configuração do Apache
+sudo nano /etc/apache2/sites-available/000-default.conf</strong></code></pre>
+        </li>
+
+        <li>
+          <pre><code><strong># 2. Dentro do bloco &lt;VirtualHost *:80&gt;, adicione:
+Alias /nomedosite "/var/www/html/caminho/do/projeto"
+
+&lt;Directory "/var/www/html/caminho/do/projeto"&gt;
+    Options Indexes FollowSymLinks
+    AllowOverride All
+    Require all granted
+&lt;/Directory&gt;</strong></code></pre>
+        </li>
+
+        <li>
+          <pre><code><strong># 3. Salve e feche o arquivo (Ctrl+O, Enter, depois Ctrl+X)</strong></code></pre>
+        </li>
+
+        <li>
+          <pre><code><strong># 4. Reinicie o Apache para aplicar as mudanças
+sudo systemctl restart apache2</strong></code></pre>
+        </li>
+
+        <li>
+          <pre><code><strong># 5. Acesse no navegador
+http://localhost/nomedosite</strong></code></pre>
+        </li>
+      </ul>
+
+      <p>📌 Esse método mantém o acesso ao diretório principal do Apache e a outros projetos existentes em <code>/var/www/html</code>.</p>
+    </section>
+
+    <section class="dica-extra">
+      <h2>Desabilitando o "Index of" (opcional)</h2>
+      <p>Se você quiser ocultar a listagem de diretórios quando acessar <code>localhost</code>, edite:</p>
+
+      <ul class="commands">
+        <li>
+          <pre><code><strong># Editar o arquivo apache2.conf
+sudo nano /etc/apache2/apache2.conf</strong></code></pre>
+        </li>
+
+        <li>
+          <pre><code><strong># Procure por esta seção e altere:
+&lt;Directory /var/www/&gt;
+    Options -Indexes FollowSymLinks
+    AllowOverride None
+    Require all granted
+&lt;/Directory&gt;</strong></code></pre>
+        </li>
+
+        <li>
+          <pre><code><strong># Reinicie o Apache novamente
+sudo systemctl restart apache2</strong></code></pre>
+        </li>
+      </ul>
+
+      <p>Após isso, a listagem padrão de diretórios deixará de ser exibida, aumentando a segurança do servidor local.</p>
+    </section>
+===========================================
+
+ <!-- Enviar o Projeto do Apache2 ao GitHub -->
+    <section id="github">
+        <h2>Subindo Projeto local para o Git Hub</h2>
+         <p>Passo a Passo para Enviar o Projeto do Apache2 ao GitHub</p>
+           <ol>
+             <li>
+                 <strong>Navegar para o Diretório do Projeto:</strong>
+                 <pre><code>cd /var/www/html/nome-do-projeto</code></pre>
+             </li>
+             <li>
+                 <strong>Inicializar o Repositório Git:</strong>
+                 <pre><code>git init</code></pre>
+             </li>
+             <li>
+                 <strong>Vincular o Repositório Local ao Repositório Remoto:</strong>
+                 <pre><code>git remote add origin https://github.com/jay0382/Portal-Hackers-Brasil.git</code></pre>
+             </li>
+             <li>
+                 <strong>Adicionar os Arquivos ao Repositório Local:</strong>
+                 <pre><code>git add .</code></pre>
+             </li>
+             <li>
+                 <strong>Criar um Commit Inicial:</strong>
+                 <pre><code>git commit -m "Commit inicial do projeto Portal Hackers Brasil"</code></pre>
+             </li>
+             <li>
+                 <strong>Enviar os Arquivos para o Repositório no GitHub:</strong>
+                 <pre><code>git branch -M main
+git push -u origin main</code></pre>
+             </li>
+             <li>
+                 <strong>Confirmar no GitHub:</strong>
+                 <p>Acesse o repositório no GitHub em:
+                   <a href="https://github.com/jay0382/Portal-Hackers-Brasil.git" target="_blank">https://github.com/jay0382/Portal-Hackers-Brasil.git</a>
+             </li>
+         </ol>
+           <br>
+           <h2>🧹 Resetando e Recriando Repositório Git</h2>
+                <p>Este guia mostra como remover um repositório Git antigo e subir tudo novamente do zero para o GitHub.</p>
+          <ol>
+             <li><strong>Acesse o diretório do seu projeto</strong>
+               <pre><code>cd /var/www/html/Seu_Projeto</code></pre>
+             </li>
+             <li><strong>Remover repositório Git antigo</strong>
+                <pre><code>sudo rm -rf .git</code></pre>
+             </li>
+             <li><strong>Iniciar um novo repositório Git</strong>
+                <pre><code>sudo git init</code></pre>
+             </li>
+             <li><strong>Marcar o diretório como seguro (evita erros de propriedade)</strong>
+                <pre><code>sudo git config --global --add safe.directory /var/www/html/Seu_Projeto</code></pre>
+             </li>
+             <li><strong>Conectar ao novo repositório GitHub</strong>
+                <pre><code>sudo git remote add origin https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git</code></pre>
+             </li>
+             <li><strong>Adicionar todos os arquivos e fazer o commit</strong>
+               <pre><code>
+sudo git add .
+sudo git commit -m "Commit inicial com todos os arquivos"
+sudo git branch -M main
+  </code></pre>
+             </li>
+             <li><strong>Enviar tudo ao GitHub</strong>
+               <pre><code>sudo git push -u origin main</code></pre>
+             </li>
+               <p>💡 <strong>Dica:</strong> Sempre verifique no GitHub se os arquivos foram enviados com sucesso após o push.</p>
+    </section>
+=====================================================================================
+<section class="alias">
+    <h2>Criar VirtualHost separado</h2>
+    <p>Não misture os conigurações no <strong>000-default.conf</strong>. Cada configuração deve ter seu próprio arquivo <strong>.conf</strong> em <strong>/etc/apache2/sites-available/</strong>.
+
+    <h3>1 Crie o arquivo:</h3>
+
+    <p>No <strong>000-default.conf</strong>, deixe apenas a configuração do arquivo principal, que vai garantir que o index of, abra em uma porta específica.</p>
+    <pre><code></strong>sudo nano /etc/apache2/sites-available/000-default.conf</strong></code></pre>
+    <p>Aqui vamos deixar os aquivos no apache2 (Index of), na porta 80, mas pode se usar outra, e expecificar o caminho:"/var/www/html", que é o caminho do diretório do Apache 2 no Kali Linux.</p> 
+      
+    <pre><code></strong>&lt;VirtualHost *:80&gt;
+    ServerAdmin webmaster@localhost
+    DocumentRoot /var/www/html
+
+    &lt;Directory "/var/www/html"&gt;
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+
+    ErrorLog ${APACHE_LOG_DIR}/error_80.log
+    CustomLog ${APACHE_LOG_DIR}/access_80.log combined
+&lt;/VirtualHost&gt;<strong></code></pre>
+
+    <p>Nos <strong>.conf</strong> insira as configurações para a página que se quer exibir no local host.</p>
+    <pre><code><strong>sudo nano /etc/apache2/sites-available/nome_do_projeto.conf</strong></code></pre>
+    <p>Vamos usar a porta 8080, ou outra, e inseriri o caminho para a página :</p>
+
+<pre><code><strong>&lt;VirtualHost *:8080&gt;
+    ServerAdmin webmaster@localhost
+    DocumentRoot /var/www/html/Portal_Hackers_Brasil2
+    Alias /hackers "/var/www/html/Portal_Hackers_Brasil2"
+
+    &lt;Directory "/var/www/html/Portal_Hackers_Brasil2"&gt;
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+        DirectoryIndex index.html
+    &lt;/Directory&gt;
+
+    &lt;Directory "/var/www/html/compartilhar"&gt;
+        Options +Indexes
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+
+    ErrorLog ${APACHE_LOG_DIR}/error_8080.log
+    CustomLog ${APACHE_LOG_DIR}/access_8080.log combined
+&lt;/VirtualHost&gt;</strong></code></pre>
+
+    <p>Explicação:</p>
+    <p>Cada portal em um VirtualHost separado evita que um portal abra outro.
+       Porta 8080 é apenas um exemplo, pode ser qualquer porta livre.
+       Separar em .conf facilita manutenção, ativação/desativação e integração com Cloudflare.</p>
+
+    <h3>3 Adicionar a porta no ports.conf</h3>
+    <p>Abra o arquivo:</p>
+
+    <pre><code><strong>sudo nano /etc/apache2/ports.conf</strong></code></pre>
+
+    <p>Adicione a nova porta 8080 (além das outras já configuradas):</p>
+
+<pre><code><strong>
+Listen 80
+Listen 8080
+Listen 8090
+Listen 8100
+Listen 8888
+
+&lt;IfModule ssl_module&gt;
+    Listen 443
+&lt;/IfModule&gt;
+
+&lt;IfModule mod_gnutls.c&gt;
+    Listen 443
+&lt;/IfModule&gt;</strong></code></pre>
+
+     <p>Salve e saia.</p>
+
+     <h3>4 Ativar o site</h3> 
+
+     <pre><code><strong>sudo a2ensite portal_hackers2.conf</strong></code></pre>
+
+     <p>Ative também os outros sites se ainda não estiverem ativos:</p>
+
+<pre><code><strong>sudo a2ensite 000-default.conf
+sudo a2ensite portal_hackers4.conf
+sudo a2ensite hackersbr.conf</strong></code></pre>
+
+     <h3>5 Testar configuração e recarregar Apache.</h3>
+
+     <pre><code><strong>sudo apache2ctl configtest</strong></code></pre>
+
+     <p>Deve retornar: <strong>Syntax OK</strong></p>
+
+     <p>Recarregue o Apache2.</p>
+     <pre><code><strong>sudo systemctl reload apache2</strong></code></pre>
+
+     <p>Agora, o portal antigo estará acessível via:</p>
+
+     <code><strong>http://localhost:8080/</strong></code>
+ </section>
+</div>
+    
+<footer>
+    <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+    <div class="redes-sociais">
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+</body>
+</html>

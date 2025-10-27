@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guia Completo — ngrok | Portal Hackers Brasil</title>
+  <link rel="stylesheet" href="style.css"> <!-- Substitua pelo caminho do seu CSS -->
+</head>
+<body>
+
+  <!-- Header fora do container -->
+  <header>
+    <h1>Portal Hackers Brasil</h1>
+    <nav>
+      <a href="/">Início</a> |
+      <a href="/ferramentas">Ferramentas</a> |
+      <a href="/tutoriais">Tutoriais</a>
+    </nav>
+    <hr>
+  </header>
+
+  <!-- Conteúdo principal dentro do container -->
+  <div class="container">
+
+    <!-- Seção 1: Introdução -->
+    <section>
+      <h2>O que é o ngrok?</h2>
+      <p>
+        O <strong>ngrok</strong> é uma ferramenta que cria túneis seguros da sua máquina local para a internet.
+        Ele é útil para expor localmente servidores HTTP (como testes em <code><strong>localhost:8080</strong></code>) sem precisar de configurações complexas de rede.
+      </p>
+    </section>
+
+    <!-- Seção 2: Criar conta no site -->
+    <section>
+      <h2>1️⃣ Criando sua conta no site oficial</h2>
+      <p>
+        Acesse o site oficial: <strong><a href="https://ngrok.com" target="_blank">https://ngrok.com</a><br><strong>
+        Crie sua conta gratuita e copie o seu <strong>token de autenticação (authtoken)</strong> que será usado mais tarde.
+      </p>
+    </section>
+
+    <!-- Seção 3: Instalação do ngrok no Linux -->
+    <section>
+      <h2>2️⃣ Instalando o ngrok no Linux</h2>
+      <pre><code><strong>curl -sSL https://ngrok-agent.s3.amazonaws.com/ngrok.asc | sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null
+
+echo "deb https://ngrok-agent.s3.amazonaws.com buster main" | sudo tee /etc/apt/sources.list.d/ngrok.list
+
+sudo apt update
+sudo apt install ngrok</strong></code></pre>
+    </section>
+
+    <!-- Seção 4: Autenticando o ngrok -->
+    <section>
+      <h2>3️⃣ Autenticando com seu token</h2>
+      <p>Após a instalação, execute:</p>
+      <pre><code><strong>ngrok config add-authtoken SEU_TOKEN_AQUI</strong></code></pre>
+      <p>Exemplo:</p>
+      <pre><code><strong>ngrok config add-authtoken 2nXouRPqNoa0tvdkTGaY0ygMPpx_EiCt18eKXNjhdFapLmA5</strong></code></pre>
+    </section>
+
+    <!-- Seção 5: Executando ngrok com um projeto -->
+    <section>
+      <h2>4️⃣ Como usar ngrok com seu projeto</h2>
+      <p>Suponha que seu projeto esteja na pasta:</p>
+      <pre><code><strong>/home/seu-usuario/Projetos/MeuProjeto</strong></code></pre>
+
+      <p>Acesse a pasta e execute um servidor local:</p>
+      <pre><code><strong>cd /home/seu-usuario/Projetos/MeuProjeto
+php -S localhost:8080</strong></code></pre>
+
+      <p>Ou se for HTML:</p>
+      <pre><code><strong>python3 -m http.server 8080</strong></code></pre>
+
+      <p>Em outro terminal, inicie o túnel:</p>
+      <pre><code></strong>ngrok http 8080</strong></code></pre>
+    </section>
+
+    <!-- Seção 6: Tela de exemplo -->
+    <section>
+      <h2>📷 Exemplo de sessão ativa do ngrok</h2>
+      <img src="caminho/para/Screenshot_2025-06-06_20_04_32.png" alt="Sessão ativa do ngrok" style="max-width:100%;">
+      <p>A imagem acima mostra o túnel ativo com sucesso e o link gerado para acesso externo.</p>
+    </section>
+
+    <!-- Seção 7: Script automatizado opcional -->
+    <section>
+      <h2>5️⃣ Script automatizado para abrir um projeto</h2>
+      <p>Você pode criar um script <code><strong>abrir_projeto.sh</strong></code> com o seguinte conteúdo:</p>
+      <pre><code><strong>#!/bin/bash
+PROJETO="$1"
+cd "/home/seu-usuario/Projetos/$PROJETO" || exit
+php -S localhost:8080 &amp;
+sleep 2
+ngrok http 8080</strong></code></pre>
+
+      <p>Depois torne o script executável:</p>
+      <pre><code><strong>chmod +x abrir_projeto.sh</strong></code></pre>
+
+      <p>E use com:</p>
+      <pre><code><strong>./abrir_projeto.sh MeuProjeto</strong></code></pre>
+    </section>
+
+    <!-- Seção 8: Observações finais -->
+    <section>
+      <h2>ℹ️ Observações importantes</h2>
+      <ul>
+        <li>O link gerado pelo ngrok muda a cada execução (exceto com subdomínio fixo no plano pago).</li>
+        <li>O túnel só funcionará enquanto o terminal estiver ativo.</li>
+        <li>Feche com <code><strong>Ctrl+C</strong></code> para encerrar o túnel.</li>
+      </ul>
+    </section>
+
+  </div> <!-- Fim do container -->
+
+  <!-- Footer fora do container -->
+  <footer>
+    <hr>
+    <p>&copy; 2025 Portal Hackers Brasil. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>

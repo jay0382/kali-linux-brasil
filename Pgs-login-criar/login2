@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hackers Brasil - Login</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --dark: #0a0e17;
+    --darker: #05080f;
+    --neon-green: #0fff50;
+    --neon-blue: #0af2ff;
+    --text-light: #e0e0e0;
+}
+
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Courier New', monospace;}
+
+body {
+    background-color: var(--dark);
+    color: var(--text-light);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image:
+        radial-gradient(circle at 25% 25%, rgba(10, 242, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(15, 255, 80, 0.1) 0%, transparent 50%);
+}
+
+.login-container {
+    background: var(--darker);
+    padding: 40px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 0 20px rgba(10, 242, 255, 0.1);
+    border: 1px solid rgba(10, 242, 255, 0.2);
+    position: relative;
+}
+
+.login-header {text-align:center;margin-bottom:30px;}
+.login-header h1 {color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); margin-bottom:10px;}
+
+.login-form .form-group {margin-bottom:20px; position:relative;}
+.login-form label {display:block; margin-bottom:8px; color: var(--neon-green);}
+.login-form input {
+    width:100%; padding:12px 15px; background: rgba(0,0,0,0.3);
+    border:1px solid rgba(10,242,255,0.3); border-radius:4px; color: var(--text-light);
+    font-size:16px;
+}
+.login-form input:focus {outline:none; border-color: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue);}
+.password-toggle {position:absolute; right:10px; top:35px; background:none; border:none; color: var(--neon-green); cursor:pointer;}
+
+.remember-me {display:flex; align-items:center; margin-bottom:20px;}
+.remember-me input {width:auto; margin-right:10px;}
+
+.login-btn {
+    width:100%; padding:12px; background: var(--neon-green); color: var(--dark);
+    border:none; border-radius:4px; font-weight:bold; cursor:pointer; transition:all 0.3s; margin-bottom:20px;
+}
+.login-btn:hover {box-shadow:0 0 15px var(--neon-green);}
+
+.login-links {display:flex; justify-content:space-between;}
+.login-links a {color: var(--neon-blue); text-decoration:none; font-size:14px;}
+.login-links a:hover {text-decoration:underline;}
+
+/* MODAL TOKEN */
+#tokenModal {
+    display:none; position:absolute; top:0; left:0; width:100%; height:100%;
+    background: rgba(10,14,23,0.95); backdrop-filter: blur(3px);
+    border-radius:8px; padding:40px; flex-direction:column; justify-content:center; align-items:center;
+}
+#tokenModal.active {display:flex;}
+
+.token-header {text-align:center; margin-bottom:20px;}
+.token-header h2 {color: var(--neon-blue); text-shadow:0 0 10px var(--neon-blue);}
+.token-inputs {display:flex; justify-content:space-between; margin-bottom:20px;}
+.token-inputs input {
+    width:40px; height:50px; text-align:center; font-size:24px;
+    border:1px solid rgba(10,242,255,0.3); border-radius:4px; background:rgba(0,0,0,0.3); color:var(--text-light);
+}
+.token-inputs input:focus {outline:none; border-color:var(--neon-green); box-shadow:0 0 10px var(--neon-green);}
+.token-buttons {display:flex; justify-content:space-between; width:100%;}
+.token-buttons button {
+    flex:1; margin:0 5px; padding:12px; border:none; border-radius:4px; font-weight:bold;
+    cursor:pointer; color: var(--dark); transition:all 0.3s;
+}
+#confirmTokenBtn {background:var(--neon-green);}
+#confirmTokenBtn:hover {box-shadow:0 0 15px var(--neon-green);}
+#resendTokenBtn {background:var(--neon-blue);}
+#resendTokenBtn:hover {box-shadow:0 0 15px var(--neon-blue);}
+
+/* CAPTCHA */
+.captcha-container {display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;}
+.captcha-box {flex:1; padding:12px; border-radius:4px; border:1px solid rgba(10,242,255,0.3); background: rgba(0,0,0,0.3); color: var(--text-light);}
+.captcha-refresh {margin-left:10px; cursor:pointer; color: var(--neon-blue);}
+</style>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-header">
+        <h1><i class="fas fa-user-secret"></i> Hackers Brasil</h1>
+        <p>Acesse sua conta</p>
+    </div>
+
+    <!-- LOGIN FORM POST -->
+    <form class="login-form" id="formLogin" method="POST" action="login.php" onsubmit="return validarCaptcha()">
+        <div class="form-group">
+            <label for="usuario"><i class="fas fa-user"></i> Usuário ou E-mail</label>
+            <input type="text" id="usuario" name="usuario" required>
+        </div>
+        <div class="form-group">
+            <label for="senha"><i class="fas fa-lock"></i> Senha</label>
+            <input type="password" id="senha" name="senha" required>
+            <button type="button" class="password-toggle" id="togglePassword">
+                <i class="fas fa-eye"></i>
+            </button>
+        </div>
+        <!-- CAPTCHA -->
+        <div class="form-group captcha-container">
+            <input type="text" id="captchaInput" class="captcha-box" placeholder="Digite o CAPTCHA" required>
+            <span id="captchaText" class="captcha-box" readonly></span>
+            <i class="fas fa-sync-alt captcha-refresh" onclick="gerarCaptcha()"></i>
+        </div>
+
+        <div class="remember-me">
+            <input type="checkbox" id="manterLogado" name="manterLogado">
+            <label for="manterLogado">Manter conectado</label>
+        </div>
+        <button type="submit" class="login-btn">ACESSAR</button>
+
+        <div class="login-links">
+            <a href="/forgot-password">Esqueceu a senha?</a>
+            <a href="criar-conta.html">Não tem conta? Criar uma</a>
+        </div>
+    </form>
+
+    <!-- MODAL TOKEN POST -->
+    <?php if(isset($_SESSION['login_pending']) && $_SESSION['login_pending']): ?>
+    <div id="tokenModal" class="active">
+        <div class="token-header">
+            <h2>Digite o Token de 6 dígitos</h2>
+            <p>Enviado para seu e-mail ou celular</p>
+        </div>
+        <form method="POST" action="validar_token.php">
+            <div class="token-inputs">
+                <input type="text" maxlength="1" name="token[]" class="token-box" required>
+                <input type="text" maxlength="1" name="token[]" class="token-box" required>
+                <input type="text" maxlength="1" name="token[]" class="token-box" required>
+                <input type="text" maxlength="1" name="token[]" class="token-box" required>
+                <input type="text" maxlength="1" name="token[]" class="token-box" required>
+                <input type="text" maxlength="1" name="token[]" class="token-box" required>
+            </div>
+            <div class="token-buttons">
+                <button type="submit" id="confirmTokenBtn">Confirmar Token</button>
+                <button type="submit" formaction="enviar_token_login.php" id="resendTokenBtn">Reenviar Token</button>
+            </div>
+        </form>
+    </div>
+    <?php endif; ?>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    // ======= ELEMENTOS =======
+    const formLogin = document.getElementById('formLogin');
+    const usuario = document.getElementById('usuario');
+    const senha = document.getElementById('senha');
+    const toggleSenha = document.getElementById('toggleSenha');
+    const captchaInput = document.getElementById('captcha'); // se houver captcha
+    const captchaValor = document.getElementById('captchaValor'); // valor real gerado pelo backend
+    const formToken = document.getElementById('formToken'); // modal de token
+    const tokenInput = document.getElementById('codigoToken');
+    const emailHidden = document.getElementById('emailToken'); // email ou usuário enviado ao token
+
+    // ======= MOSTRAR/OCULTAR SENHA =======
+    function togglePassword(input, button) {
+        const type = input.type === 'password' ? 'text' : 'password';
+        input.type = type;
+        button.innerHTML = type === 'password'
+            ? '<i class="fas fa-eye"></i>'
+            : '<i class="fas fa-eye-slash"></i>';
+    }
+    if(toggleSenha) toggleSenha.addEventListener('click', () => togglePassword(senha, toggleSenha));
+
+    // ======= VALIDAÇÕES =======
+    function validarCampos() {
+        if(!usuario.value.trim()) {
+            alert('Digite seu usuário.');
+            usuario.focus();
+            return false;
+        }
+        if(!senha.value.trim()) {
+            alert('Digite sua senha.');
+            senha.focus();
+            return false;
+        }
+        if(captchaInput && captchaValor) {
+            if(captchaInput.value.trim() !== captchaValor.textContent.trim()) {
+                alert('Captcha incorreto.');
+                captchaInput.focus();
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // ======= ENVIO DO FORMULÁRIO DE LOGIN =======
+    if(formLogin){
+        formLogin.addEventListener('submit', function(e){
+            e.preventDefault();
+            if(!validarCampos()) return;
+
+            const formData = new FormData(this);
+
+            fetch("../codigos_php/login.php", {
+                method: "POST",
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                switch(data.status) {
+                    case 'token_enviado':
+                        // Exibe modal do token
+                        if(emailHidden) emailHidden.value = usuario.value;
+                        document.getElementById('modalToken').style.display = 'flex';
+                        break;
+                    case 'blocked':
+                    case 'invalido':
+                    case 'erro':
+                        alert(data.mensagem);
+                        break;
+                    default:
+                        alert('Resposta inesperada do servidor.');
+                }
+            })
+            .catch(err => alert("Erro ao enviar requisição: " + err));
+        });
+    }
+
+    // ======= ENVIO DO TOKEN =======
+    if(formToken){
+        formToken.addEventListener('submit', function(e){
+            e.preventDefault();
+
+            const emailUsuario = emailHidden.value;
+            const token = tokenInput.value;
+
+            fetch("../codigos_php/verificar_token_login.php", {
+                method: "POST",
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: `usuario=${encodeURIComponent(emailUsuario)}&token=${encodeURIComponent(token)}`
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.status === 'sucesso'){
+                    document.getElementById('modalToken').style.display = 'none';
+                    window.location.href = '../painel/painel.html'; // redireciona direto
+                } else {
+                    alert(data.mensagem);
+                }
+            })
+            .catch(err => alert('Erro ao verificar token: ' + err));
+        });
+    }
+
+    // ======= RECARREGAR CAPTCHA =======
+    const btnReloadCaptcha = document.getElementById('reloadCaptcha');
+    if(btnReloadCaptcha && captchaValor){
+        btnReloadCaptcha.addEventListener('click', function(){
+            fetch('../codigos_php/gerar_captcha.php')
+                .then(res => res.text())
+                .then(data => {
+                    captchaValor.textContent = data;
+                    if(captchaInput) captchaInput.value = '';
+                })
+                .catch(err => console.error('Erro ao gerar captcha:', err));
+        });
+    }
+
+});
+</script>
+
+</body>
+</html>

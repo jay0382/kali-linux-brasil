@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLMap - Portal Hackers Brasil</title>
+     <link rel="stylesheet" href="../../../../componentes/estilo-global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="header-container">
+        <img src="../../../../images/Portal.jpg" class="logo">
+        <h1>SQLMap - Ferramenta de Teste de Injeção SQL</h1>
+
+        <nav>
+            <a href="../../../../index.html">Início</a> 
+            <a href="comandos.html">Comandos</a> 
+            <a href="scripts.html">Scripts</a> 
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="introducao">
+            <h2>Introdução ao SQLMap</h2>
+            <p>SQLMap é uma ferramenta de código aberto amplamente utilizada para detecção e exploração de vulnerabilidades de injeção SQL em aplicações web.</p>
+            
+            <h3>História e Criação</h3>
+            <p>O SQLMap foi criado em <strong>2006</strong> por <strong>Miroslav Stampar</strong>, um pesquisador de segurança croata. A ferramenta surgiu da necessidade de automatizar o processo de detecção e exploração de vulnerabilidades SQL Injection, que até então era feito manualmente.</p>
+            
+            <p>Miroslav Stampar desenvolveu o SQLMap como parte de seus estudos e pesquisas em segurança ofensiva. A ferramenta rapidamente ganhou popularidade na comunidade de segurança devido à sua eficiência e amplo conjunto de recursos.</p>
+            
+            <h3>Finalidade</h3>
+            <p>O SQLMap é utilizado para:</p>
+            <ul>
+                <li>Automatizar a detecção de vulnerabilidades SQL Injection</li>
+                <li>Explorar vulnerabilidades para extrair informações de bancos de dados</li>
+                <li>Testar a segurança de aplicações web contra ataques de injeção SQL</li>
+                <li>Realizar testes de penetração autorizados</li>
+                <li>Educar desenvolvedores sobre vulnerabilidades comuns</li>
+            </ul>
+        </section>  
+
+        <section class="parametros">
+            <h2>Parâmetros Mais Utilizados</h2>
+            <p>Comandos essenciais para uso eficiente do SQLMap</p>
+            
+            <ul class="commands">
+                <li><pre><code><strong>-u</strong></code> - Especifica a URL alvo para teste</pre></li>
+                <li><pre><code><strong>--data</strong></code> - Envia dados POST para a aplicação</pre></li>
+                <li><pre><code><strong>--method</strong></code> - Define o método HTTP (GET, POST)</pre></li>
+                <li><pre><code><strong>--level</strong></code> - Nível de teste (1-5, sendo 5 o mais completo)</pre></li>
+                <li><pre><code><strong>--risk</strong></code> - Nível de risco (1-3, sendo 3 o mais agressivo)</pre></li>
+                <li><pre><code><strong>--dbs</strong></code> - Enumera os bancos de dados disponíveis</pre></li>
+                <li><pre><code><strong>--tables</strong></code> - Lista as tabelas de um banco de dados</pre></li>
+                <li><pre><code><strong>--columns</strong></code> - Enumera as colunas de uma tabela</pre></li>
+                <li><pre><code><strong>--dump</strong></code> - Extrai os dados de uma tabela</pre></li>
+                <li><pre><code><strong>--tamper</strong></code> - Usa scripts para contornar WAFs</pre></li>
+                <li><pre><code><strong>--random-agent</strong></code> - Usa User-Agent aleatório</pre></li>
+                <li><pre><code><strong>--threads</strong></code> - Número de threads simultâneas</pre></li>
+                <li><pre><code><strong>--technique</strong></code> - Especifica técnicas de teste</pre></li>
+                <li><pre><code><strong>--batch</strong></code> - Executa em modo não interativo</pre></li>
+            </ul>
+        </section>
+
+        <section class="exemplo-pratico">
+            <h2>Exemplo Prático Completo</h2>
+            <p>Comando avançado com explicação dos parâmetros:</p>
+            
+            <pre><code>sqlmap -u "http://exemplo.com/login.php" \
+  --method POST \
+  --data "login=test&senha=test" \
+  --level=5 --risk=3 \
+  --dbs \
+  --tamper=space2comment,charencode,between \
+  --random-agent \
+  --threads=5 \
+  --technique=BEUSTQ \
+  --batch</code></pre>
+            
+            <h3>Explicação dos Parâmetros:</h3>
+            <ul>
+                <li><strong>--method POST</strong> - Define que a requisição será via método POST</li>
+                <li><strong>--data "login=test&senha=test"</strong> - Envia dados de formulário de login</li>
+                <li><strong>--level=5 --risk=3</strong> - Configuração máxima de teste (mais completo e agressivo)</li>
+                <li><strong>--dbs</strong> - Tenta enumerar todos os bancos de dados</li>
+                <li><strong>--tamper=space2comment,charencode,between</strong> - Usa scripts para ofuscar a carga e evitar detecção</li>
+                <li><strong>--random-agent</strong> - Alterna entre User-Agents para evitar bloqueio</li>
+                <li><strong>--threads=5</strong> - Usa 5 threads para maior velocidade</li>
+                <li><strong>--technique=BEUSTQ</strong> - Usa todas as técnicas de injeção disponíveis</li>
+                <li><strong>--batch</strong> - Não pede confirmações, executa automaticamente</li>
+            </ul>
+        </section>
+
+        <section class="tabela-tecnicas">
+            <h2>Técnicas de Injeção SQL</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Técnica</th>
+                        <th>Descrição</th>
+                        <th>Quando Usar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>B (Boolean-based blind)</td>
+                        <td>Injeção baseada em respostas booleanas</td>
+                        <td>Quando o erro não retorna dados diretamente</td>
+                    </tr>
+                    <tr>
+                        <td>E (Error-based)</td>
+                        <td>Explora mensagens de erro do banco</td>
+                        <td>Quando erros são exibidos na aplicação</td>
+                    </tr>
+                    <tr>
+                        <td>U (Union query-based)</td>
+                        <td>Usa operador UNION para extrair dados</td>
+                        <td>Quando a aplicação retorna dados na resposta</td>
+                    </tr>
+                    <tr>
+                        <td>S (Stacked queries)</td>
+                        <td>Executa múltiplas queries</td>
+                        <td>Quando o banco suporta múltiplas statements</td>
+                    </tr>
+                    <tr>
+                        <td>T (Time-based blind)</td>
+                        <td>Usa atrasos de tempo para inferir dados</td>
+                        <td>Quando não há saída direta de dados</td>
+                    </tr>
+                    <tr>
+                        <td>Q (Inline queries)</td>
+                        <td>Executa queries dentro de queries</td>
+                        <td>Para casos específicos de nested queries</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="video-tutorial">
+    <h2>Video Tutorial - SQLMap</h2>
+    <p>Assista ao tutorial completo de utilização do SQLMap:</p>
+    
+    <div class="video-container" style="width: 800px; height: 450px; background-color: #1a1a1a; border-radius: 5px; border: 2px solid #00ff00; display: flex; align-items: center; justify-content: center; color: #ccc;">
+        <div style="text-align: center;">
+            <i class="fas fa-play-circle" style="font-size: 48px; margin-bottom: 10px;"></i>
+            <p>Video Tutorial SQLMap</p>
+            <p>Clique no botão play para assistir</p>
+        </div>
+        <video width="800" height="450" controls style="position: absolute;">
+            <source src="../videos/sqlmap-tutorial.mp4" type="video/mp4">
+            <source src="videos/sqlmap1.webm" type="video/webm">
+            Seu navegador não suporta o elemento de vídeo.
+        </video>
+    </div>
+</section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+        <div class="redes-sociais">
+            <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Bash</title>
+   <link rel="stylesheet" href="../../componentes/estilo-global.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<header class="header-container">
+    <img src="../../images/Portal.jpg" class="logo">
+    <h1>Bash</h1>
+
+    <nav>
+        <a href="../../index.html">Início</a>
+        <a href="comandos.html">Comandos</a>
+        <a href="scripts.html">Scripts</a>
+    </nav>
+</header>
+
+<body>
+<div class="container">
+
+    <section class="introducao">
+      <h2>Introdução ao Bash</h2>
+      <p>
+        O <strong>Bash</strong> (Bourne Again SHell) é uma linguagem de shell e um interpretador de comandos para sistemas Unix/Linux.
+        Ele foi criado por <strong>Brian Fox</strong> em 1989 como um projeto do <em>Free Software Foundation</em>, para substituir o shell original <strong>Bourne Shell (sh)</strong>.
+      </p>
+      <p>
+        Bash combina a funcionalidade de um interpretador de comandos tradicional com recursos avançados de programação, incluindo variáveis, loops, funções e manipulação de arquivos.
+        Ele rapidamente se tornou o shell padrão em muitas distribuições Linux e no macOS, e é muito usado para automação, scripts de administração e tarefas de DevOps.
+      </p>
+      <p>
+        O nome “Bourne Again” é um trocadilho com o criador do Bourne Shell, <strong>Stephen Bourne</strong>, e simboliza a evolução e expansão das capacidades do shell original.
+        Bash é livre, open source e continua em desenvolvimento, sendo uma das ferramentas mais importantes para usuários e administradores de sistemas.
+      </p>
+    </section>
+
+       <section class="introducao">
+            <p>O uso correto de aspas e delimitadores é fundamental para escrever scripts Bash eficientes e sem erros. Cada tipo de aspas tem um comportamento específico na interpretação de variáveis, comandos e caracteres especiais.</p>
+        </section>
+        
+        <section class="aspas-simples">
+            <h2>Aspas Simples ' '</h2>
+            <p>Tudo dentro de aspas simples é tratado literalmente - o Bash não interpreta variáveis, comandos nem caracteres especiais.</p>
+            <ul class="commands">
+                <li><pre><code><strong>echo 'Meu nome é $USER'</strong></code> - Saída: Meu nome é $USER</pre></li>
+            </ul>
+            <p>Use quando quiser texto puro — ideal para mensagens fixas, regex, comandos que não devem expandir variáveis.</p>
+        </section>
+        
+        <section class="aspas-duplas">
+            <h2>Aspas Duplas " "</h2>
+            <p>Permitem interpretação de variáveis e substituições de comandos ($(), ` `).</p>
+            <ul class="commands">
+                <li><pre><code><strong>echo "Meu nome é $USER"</strong></code> - Saída: Meu nome é jay</pre></li>
+            </ul>
+        </section>
+        
+        <section class="sem-aspas">
+            <h2>Sem Aspas</h2>
+            <p>O Bash divide o texto em palavras separadas por espaço. Se o valor de uma variável tiver espaço, isso pode causar erro.</p>
+            <ul class="commands">
+                <li><pre><code><strong>arquivo="meu arquivo.txt"
+cat $arquivo</strong></code> - ERRO → tenta abrir dois arquivos!</pre></li>
+                <li><pre><code><strong>cat "$arquivo"</strong></code> - CORRETO → usa aspas para preservar espaços</pre></li>
+            </ul>
+            <p>💡 Dica: Sempre use aspas duplas ao redor de variáveis: "$var".</p>
+        </section>
+        
+        <section class="tables">
+            <h2>Resumo de Uso</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Situação</th>
+                        <th>Uso Recomendado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Texto fixo</td>
+                        <td>' '</td>
+                    </tr>
+                    <tr>
+                        <td>Texto com variáveis ou comandos</td>
+                        <td>" "</td>
+                    </tr>
+                    <tr>
+                        <td>Variáveis com espaços</td>
+                        <td>"$var"</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section class="outros-delimitadores">
+            <h2>Outros Delimitadores Importantes</h2>
+            
+            <h3>Ponto e Vírgula ;</h3>
+            <p>Separa comandos na mesma linha.</p>
+            <ul class="commands">
+                <li><pre><code><strong>echo "Olá"; echo "Mundo"</strong></code> - Saída: Olá Mundo</pre></li>
+            </ul>
+            
+            <h3>Parênteses ( )</h3>
+            <p>Têm vários usos, dependendo do contexto:</p>
+            <ul class="commands">
+                <li><pre><code><strong>(cd /tmp; ls)</strong></code> - Executa em subshell</pre></li>
+                <li><pre><code><strong>arquivos=$(ls)</strong></code> - Substituição de comando</pre></li>
+                <li><pre><code><strong>((x = 2 + 3))</strong></code> - Operação aritmética</pre></li>
+            </ul>
+            
+            <h3>Colchetes [ ] e [[ ]]</h3>
+            <p>São usados em testes condicionais.</p>
+            <ul class="commands">
+                <li><pre><code><strong>[ "$a" -eq 5 ]</strong></code> - Teste tradicional</pre></li>
+                <li><pre><code><strong>[[ $a == "ok" ]]</strong></code> - Teste moderno (melhor)</pre></li>
+            </ul>
+            
+            <h3>Chaves { }</h3>
+            <p>Usadas para expansão de variáveis, agrupamento de comandos e expansões de sequência.</p>
+            <ul class="commands">
+                <li><pre><code><strong>echo "Arquivo: ${HOME}/texto.txt"</strong></code> - Expansão de variável</pre></li>
+                <li><pre><code><strong>echo {A..D}</strong></code> - Saída: A B C D</pre></li>
+            </ul>
+            
+            <h3>Crase ` `</h3>
+            <p>Forma antiga de substituição de comando. Use $() em vez de crase.</p>
+            <ul class="commands">
+                <li><pre><code><strong>arquivo=`ls`</strong></code> - Ruim (forma antiga)</pre></li>
+                <li><pre><code><strong>arquivo=$(ls)</strong></code> - Melhor (forma moderna)</pre></li>
+            </ul>
+            
+            <h3>Barra invertida \</h3>
+            <p>Escapa o próximo caractere, impedindo sua interpretação.</p>
+            <ul class="commands">
+                <li><pre><code><strong>echo "Use o comando echo \"texto\""</strong></code> - Escapa as aspas internas</pre></li>
+            </ul>
+            
+            <h3>Pipe |</h3>
+            <p>Envia a saída de um comando como entrada de outro.</p>
+            <ul class="commands">
+                <li><pre><code><strong>ls | grep txt</strong></code> - Filtra arquivos .txt</pre></li>
+            </ul>
+            
+            <h3>E comercial &</h3>
+            <p>Executa comando em background.</p>
+            <ul class="commands">
+                <li><pre><code><strong>python script.py &</strong></code> - Executa em segundo plano</pre></li>
+            </ul>
+            
+            <h3>Duplo && e ||</h3>
+            <p>Executam comandos condicionalmente.</p>
+            <ul class="commands">
+                <li><pre><code><strong>mkdir backup && echo "Pasta criada"</strong></code> - Executa se o anterior for bem-sucedido</pre></li>
+            </ul>
+            
+            <h3>Redirecionadores</h3>
+            <ul class="commands">
+                <li><pre><code><strong>ls > saida.txt</strong></code> - Redireciona saída para arquivo (sobrescreve)</pre></li>
+                <li><pre><code><strong>ls >> saida.txt</strong></code> - Redireciona e acrescenta</pre></li>
+                <li><pre><code><strong>comando < entrada.txt</strong></code> - Lê entrada de um arquivo</pre></li>
+                <li><pre><code><strong>ls 2> erros.txt</strong></code> - Redireciona erros</pre></li>
+                <li><pre><code><strong>ls &> tudo.txt</strong></code> - Redireciona saída e erros juntos</pre></li>
+            </ul>
+        </section>
+        
+        <section class="tables">
+            <h2>Resumo Rápido</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Símbolo</th>
+                        <th>Função Principal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>' '</td>
+                        <td>Texto literal</td>
+                    </tr>
+                    <tr>
+                        <td>" "</td>
+                        <td>Texto com variáveis e comandos</td>
+                    </tr>
+                    <tr>
+                        <td>;</td>
+                        <td>Separar comandos</td>
+                    </tr>
+                    <tr>
+                        <td>( )</td>
+                        <td>Subshell / agrupamento / aritmética</td>
+                    </tr>
+                    <tr>
+                        <td>{ }</td>
+                        <td>Agrupamento / variáveis / sequência</td>
+                    </tr>
+                    <tr>
+                        <td>[ ], [[ ]]</td>
+                        <td>Testes condicionais</td>
+                    </tr>
+                    <tr>
+                        <td>$()</td>
+                        <td>Capturar saída de comando</td>
+                    </tr>
+                    <tr>
+                        <td>></td>
+                        <td>Redirecionamento</td>
+                    </tr>
+                    <tr>
+                        <td>&&, ||</td>
+                        <td>Execução condicional</td>
+                    </tr>
+                    <tr>
+                        <td>\</td>
+                        <td>Escapar caracteres</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="caracteres-especiais">
+            <h2>Caracteres Especiais no Bash</h2>
+            <p>Além dos delimitadores principais, o Bash utiliza diversos outros caracteres especiais com funções específicas.</p>
+    
+            <h3>Comentários (#)</h3>
+            <p>Ignora tudo à direita.</p>
+            <ul class="commands">
+                <li><pre><code><strong># Este é um script de exemplo
+echo "Hello World"  # Imprime mensagem</strong></code></pre></li>
+            </ul>
+    
+            <h3>Variáveis ($)</h3>
+            <p>Expansão de variáveis e parâmetros.</p>
+            <ul class="commands">
+                <li><pre><code><strong>nome="João"
+echo "Olá $nome"           # Olá João
+echo "PID: $$"             # Process ID
+echo "Args: $1 $2 $3"      # Parâmetros</strong></code></pre></li>
+            </ul>
+    
+            <h3>História (!)</h3>
+            <p>História de comandos e negação.</p>
+            <ul class="commands">
+                <li><pre><code><strong>!!              # Repete último comando
+!55             # Executa comando 55 do histórico
+!ssh            # Último comando começando com ssh
+!?config        # Último comando contendo 'config'</strong></code></pre></li>
+            </ul>
+    
+            <h3>Curingas (? e *)</h3>
+            <p>? (Um caractere qualquer) e status de saída , * Zero ou mais caracteres.<p>
+            <ul class="commands">
+                <li><pre><code><strong>ls *.txt        # Todos arquivos .txt
+ls file?.txt    # file1.txt, fileA.txt, etc.
+ls *.???        # Arquivos com 3 caracteres na extensão</strong></code></pre></li>
+            </ul>
+    
+            <h3>Diretórios (~ e -)</h3>
+            <p>~ Diretório home do usuário , - Opções de comandos e diretório anterior.</p>
+            <ul class="commands">
+                <li><pre><code><strong>cd ~            # Vai para home
+cd ~/Documents  # Vai para Documents na home
+cd /tmp         # Vai para /tmp
+cd -            # Volta para diretório anterior</strong></code></pre></li>
+            </ul>
+    
+            <h3>Último Argumento (_)</h3>
+            <p>Armazena o último argumento do comando anterior.</p>
+            <ul class="commands">
+                <li><pre><code><strong>echo $_</strong>  # Exibe o último argumento do comando anterior</code></pre></li>
+            </ul>
+
+            <h3>Jobs em Segundo Plano (%)</h3>
+            <p>Manipula e referencia processos em background.</p>
+            <ul class="commands">
+                <li><pre><code><strong>jobs</strong>       # Lista jobs em segundo plano
+<strong>fg %1</strong>      # Traz o job 1 para o primeiro plano
+<strong>kill %1</strong>    # Encerra o job 1</code></pre></li>
+            </ul>
+
+            <h3>Substituição Rápida (^)</h3> 
+            <p>Substitui rapidamente partes de um comando anterior sem reescrevê-lo.</p>
+            <ul class="commands">
+                <li><pre><code><strong>^antigo^novo</strong>  # Substitui 'antigo' por 'novo' no último comando</code></pre></li>
+            </ul>
+        </section>
+
+<section class="tables">
+    <h2>Exemplos Detalhados</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Caractere</th>
+                <th>Uso</th>
+                <th>Exemplo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>#</strong></td>
+                <td>Comentários</td>
+                <td><code># Isto é um comentário</code></td>
+            </tr>
+            <tr>
+                <td><strong>$</strong></td>
+                <td>Variáveis e parâmetros</td>
+                <td><code>echo $HOME $1 ${var}</code></td>
+            </tr>
+            <tr>
+                <td><strong>!</strong></td>
+                <td>História e negação</td>
+                <td><code>!55 !-1 !true</code></td>
+            </tr>
+            <tr>
+                <td><strong>?</strong></td>
+                <td>Curinga e status</td>
+                <td><code>file?.txt echo $?</code></td>
+            </tr>
+            <tr>
+                <td><strong>*</strong></td>
+                <td>Curinga</td>
+                <td><code>*.txt *.*</code></td>
+            </tr>
+            <tr>
+                <td><strong>~</strong></td>
+                <td>Diretório home</td>
+                <td><code>cd ~ ~/Documents</code></td>
+            </tr>
+            <tr>
+                <td><strong>-</strong></td>
+                <td>Opções e diretório anterior</td>
+                <td><code>ls -l cd -</code></td>
+            </tr>
+            <tr>
+                <td><strong>_</strong></td>
+                <td>Último argumento</td>
+                <td><code>echo $_</code></td>
+            </tr>
+            <tr>
+                <td><strong>%</strong></td>
+                <td>Jobs</td>
+                <td><code>jobs %1</code></td>
+            </tr>
+            <tr>
+                <td><strong>^</strong></td>
+                <td>Substituição</td>
+                <td><code>^erro^acerto</code></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="variaveis-funcoes">
+    <h2>Variáveis e Funções no Bash</h2>
+    <p>O Bash oferece diversas estruturas para armazenar dados, organizar código e controlar o fluxo de execução.</p>
+    
+    <h3>Variáveis</h3>
+    <p>Armazenam valores e permitem reutilizar dados e resultados em comandos e scripts.</p>
+    <ul class="commands">
+        <li><pre><code><strong>nome="João"</strong></code> - Declaração (sem espaços)</pre></li>
+        <li><pre><code><strong>echo $nome</strong></code> - Acesso com $</pre></li>
+        <li><pre><code><strong>echo ${nome}</strong></code> - Forma explícita (recomendada)</pre></li>
+        <li><pre><code><strong>readonly PI=3.14</strong></code> - Variável somente leitura</pre></li>
+        <li><pre><code><strong>unset nome</strong></code> - Remove variável</pre></li>
+    </ul>
+    
+    <h3>Variáveis Especiais</h3>
+    <p>São definidas automaticamente pelo Bash e fornecem informações sobre o ambiente, processos e argumentos.</p>
+    <ul class="commands">
+        <li><pre><code><strong>$0</strong></code> - Nome do script</pre></li>
+        <li><pre><code><strong>$1, $2, $3...</strong></code> - Argumentos posicionais</pre></li>
+        <li><pre><code><strong>$#</strong></code> - Número de argumentos</pre></li>
+        <li><pre><code><strong>$@</strong></code> - Todos os argumentos</pre></li>
+        <li><pre><code><strong>$*</strong></code> - Todos os argumentos como uma string</pre></li>
+        <li><pre><code><strong>$?</strong></code> - Status do último comando</pre></li>
+        <li><pre><code><strong>$$</strong></code> - PID do processo atual</pre></li>
+        <li><pre><code><strong>$!</strong></code> - PID do último job em background</pre></li>
+    </ul>
+</section>
+
+<section class="tables">
+    <h2>Tipos de Variáveis</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Exemplo</th>
+                <th>Descrição</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>String</td>
+                <td><code>nome="João"</code></td>
+                <td>Texto (padrão)</td>
+            </tr>
+            <tr>
+                <td>Número</td>
+                <td><code>idade=25</code></td>
+                <td>Inteiro (armazenado como string)</td>
+            </tr>
+            <tr>
+                <td>Array</td>
+                <td><code>frutas=("maçã" "banana")</code></td>
+                <td>Lista de valores</td>
+            </tr>
+            <tr>
+                <td>Readonly</td>
+                <td><code>readonly PATH</code></td>
+                <td>Constante (não pode ser alterada)</td>
+            </tr>
+            <tr>
+                <td>Environment</td>
+                <td><code>export VAR="valor"</code></td>
+                <td>Variável de ambiente</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="funcoes">
+    <h2>Funções</h2>
+    <p>Funções permitem organizar e reutilizar código em scripts Bash.</p>
+    
+    <h3>Sintaxes de Declaração</h3>
+    <p>Definem como criar, atribuir e manipular variáveis no Bash, sem necessidade de tipo explícito.</p>
+    <ul class="commands">
+        <li><pre><code><strong>minha_funcao() {
+    echo "Função executada"
+}</strong></code></pre></li>
+        <li><pre><code><strong>function minha_funcao {
+    echo "Função executada"
+}</strong></code></pre></li>
+    </ul>
+    
+    <h3>Função com Parâmetros</h3>
+    <p>Permite criar funções que recebem argumentos posicionais, facilitando a reutilização de código e tornando os scripts mais dinâmicos.</p>
+    <ul class="commands">
+        <li><pre><code><strong>somar() {
+    local resultado=$(( $1 + $2 ))
+    echo $resultado
+}
+somar 5 3  # Chama a função</strong></code></pre></li>
+    </ul>
+    
+    <h3>Retorno de Valores</h3>
+    <p>Define o valor de saída de uma função, geralmente usado para indicar sucesso (0) ou erro (diferente de 0), permitindo controle de fluxo em scripts.</p>
+    <ul class="commands">
+        <li><pre><code><strong>eh_par() {
+    local num=$1
+    if (( num % 2 == 0 )); then
+        return 0  # Sucesso (true)
+    else
+        return 1  # Erro (false)
+    fi
+}</strong></code></pre></li>
+    </ul>
+</section>
+
+<section class="estruturas-controle">
+    <h2>Estruturas de Controle</h2>
+    <p>As estruturas de controle no Bash permitem definir o fluxo lógico de execução dos comandos, possibilitando tomadas de decisão, repetições e verificações de condições. São essenciais para automatizar tarefas, criar loops, executar comandos apenas quando certas condições são atendidas e construir scripts dinâmicos e inteligentes.</p>
+   
+    <h3>Condicionais (if/else)</h3>
+    <p>As estruturas condicionais <code>if</code> e <code>else</code> permitem que o script tome decisões com base em comparações ou resultados de comandos. São usadas para verificar condições e executar blocos diferentes de código conforme o resultado lógico (verdadeiro ou falso).</p>
+    <ul class="commands">
+        <li><pre><code><strong>if [[ $idade -ge 18 ]]; then
+    echo "Maior de idade"
+elif [[ $idade -ge 12 ]]; then
+    echo "Adolescente"
+else
+    echo "Criança"
+fi</strong></code></pre></li>
+    </ul>
+    
+    <h3>Case/Switch</h3>
+    <p>A estrutura <code>case</code> (semelhante ao switch em outras linguagens) é usada para comparar uma variável com vários padrões possíveis, executando o bloco correspondente ao primeiro padrão que coincidir. É ideal para substituir múltiplos <code>if/elif</code> de forma mais organizada e legível.</p>
+    <ul class="commands">
+        <li><pre><code><strong>case $opcao in
+    "1") echo "Opção 1" ;;
+    "2") echo "Opção 2" ;;
+    "3") echo "Opção 3" ;;
+    *) echo "Opção inválida" ;;
+esac</strong></code></pre></li>
+    </ul>
+    
+    <h3>Loops (for)</h3>
+    <p>O loop <code>for</code> é utilizado para percorrer listas, intervalos numéricos ou resultados de comandos, executando um bloco de instruções repetidamente para cada item. É uma das formas mais práticas de automatizar tarefas repetitivas no Bash.</p>
+    <ul class="commands">
+        <li><pre><code><strong>for i in 1 2 3 4 5; do
+    echo "Número: $i"
+done</strong></code></pre></li>
+        <li><pre><code><strong>for arquivo in *.txt; do
+    echo "Processando: $arquivo"
+done</strong></code></pre></li>
+        <li><pre><code><strong>for (( i=1; i<=5; i++ )); do
+    echo "Iteração: $i"
+done</strong></code></pre></li>
+    </ul>
+    
+    <h3>Loops (while/until)</h3>
+    <p>Os loops <code>while</code> e <code>until</code> executam comandos repetidamente enquanto (ou até que) uma condição seja verdadeira. O <code>while</code> continua enquanto a condição for satisfeita, enquanto o <code>until</code> repete até que a condição se torne verdadeira.</p>
+    <ul class="commands">
+        <li><pre><code><strong>contador=1
+while [[ $contador -le 5 ]]; do
+    echo "Contador: $contador"
+    ((contador++))
+done</strong></code></pre></li>
+        <li><pre><code><strong>until [[ $contador -gt 5 ]]; do
+    echo "Contador: $contador"
+    ((contador++))
+done</strong></code></pre></li>
+    </ul>
+</section>
+
+<section class="arrays">
+    <h2>Arrays</h2>
+    <p>Arrays no Bash permitem armazenar múltiplos valores em uma única variável, facilitando o gerenciamento e a iteração sobre conjuntos de dados. Eles podem ser indexados numericamente ou associativos (chave-valor), tornando os scripts mais organizados e eficientes.</p>
+    
+    <h3>Arrays Indexados</h3>
+    <p>Usam números inteiros como índices, começando do zero. São ideais para listas simples de valores, como nomes de arquivos ou parâmetros de configuração.</p>
+    <ul class="commands">
+        <li><pre><code><strong>frutas=("maçã" "banana" "laranja")</strong></code></pre></li>
+        <li><pre><code><strong>echo ${frutas[0]}</strong></code> - Primeiro elemento</pre></li>
+        <li><pre><code><strong>echo ${frutas[@]}</strong></code> - Todos os elementos</pre></li>
+        <li><pre><code><strong>echo ${#frutas[@]}</strong></code> - Número de elementos</pre></li>
+    </ul>
+    
+    <h3>Arrays Associativos (Bash 4+)</h3>
+    <p>Arrays associativos permitem usar chaves nomeadas em vez de índices numéricos. São úteis para armazenar pares de chave-valor, tornando o código mais legível e organizado.</p>
+    <ul class="commands">
+        <li><pre><code><strong>declare -A usuario
+usuario[nome]="João"
+usuario[idade]=25
+echo ${usuario[nome]}</strong></code></pre></li>
+    </ul>
+</section>
+
+<section class="substituicoes">
+    <h2>Substituições e Expansões</h2>
+    <p>Substituições e expansões no Bash permitem processar e modificar valores de variáveis, executar comandos dentro de outros comandos e gerar resultados dinâmicos, aumentando a flexibilidade e automação dos scripts.</p>
+    
+    <h3>Substituição de Comando</h3>
+    <p>Permite capturar a saída de um comando e usá-la como valor em variáveis ou argumentos de outros comandos, utilizando a sintaxe <code>$(comando)</code>.</p>
+    <ul class="commands">
+        <li><pre><code><strong>data=$(date)</strong></code> - Armazena saída do comando</pre></li>
+        <li><pre><code><strong>arquivos=$(ls *.txt)</strong></code></pre></li>
+    </ul>
+    
+    <h3>Expansão de Variáveis</h3>
+    <p>Permite inserir o valor de uma variável em comandos ou strings, utilizando a sintaxe <code>$variavel</code> ou <code>${variavel}</code>, podendo também aplicar modificadores e padrões.</p>
+    <ul class="commands">
+        <li><pre><code><strong>${var:-padrao}</strong></code> - Usa padrão se var não definida</pre></li>
+        <li><pre><code><strong>${var:=padrao}</strong></code> - Define e usa padrão se var não definida</pre></li>
+        <li><pre><code><strong>${var:?erro}</strong></code> - Exibe erro se var não definida</pre></li>
+        <li><pre><code><strong>${var:+valor}</strong></code> - Usa valor se var definida</pre></li>
+    </ul>
+    
+    <h3>Manipulação de Strings</h3>
+    <p>Permite cortar, substituir, extrair e formatar textos armazenados em variáveis, facilitando o processamento de informações em scripts.</p>
+    <ul class="commands">
+        <li><pre><code><strong>${#string}</strong></code> - Comprimento da string</pre></li>
+        <li><pre><code><strong>${string:posicao}</strong></code> - Substring a partir da posição</pre></li>
+        <li><pre><code><strong>${string:posicao:comprimento}</strong></code> - Substring com comprimento</pre></li>
+        <li><pre><code><strong>${string#padrao}</strong></code> - Remove do início (mais curto)</pre></li>
+        <li><pre><code><strong>${string##padrao}</strong></code> - Remove do início (mais longo)</pre></li>
+        <li><pre><code><strong>${string%padrao}</strong></code> - Remove do final (mais curto)</pre></li>
+        <li><pre><code><strong>${string%%padrao}</strong></code> - Remove do final (mais longo)</pre></li>
+        <li><pre><code><strong>${string/padrao/subst}</strong></code> - Substitui primeira ocorrência</pre></li>
+        <li><pre><code><strong>${string//padrao/subst}</strong></code> - Substitui todas as ocorrências</pre></li>
+    </ul>
+</section>
+
+<section class="tables">
+    <h2>Resumo das Estruturas Principais</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Estrutura</th>
+                <th>Sintaxe</th>
+                <th>Uso</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Variável</td>
+                <td><code>var=valor</code></td>
+                <td>Armazenar dados</td>
+            </tr>
+            <tr>
+                <td>Função</td>
+                <td><code>nome() { comandos; }</code></td>
+                <td>Organizar código reutilizável</td>
+            </tr>
+            <tr>
+                <td>If/Else</td>
+                <td><code>if condição; then comandos; fi</code></td>
+                <td>Execução condicional</td>
+            </tr>
+            <tr>
+                <td>Case</td>
+                <td><code>case var in padrão) cmd;; esac</code></td>
+                <td>Seleção múltipla</td>
+            </tr>
+            <tr>
+                <td>For</td>
+                <td><code>for i in lista; do cmd; done</code></td>
+                <td>Loop sobre lista</td>
+            </tr>
+            <tr>
+                <td>While</td>
+                <td><code>while condição; do cmd; done</code></td>
+                <td>Loop enquanto condição verdadeira</td>
+            </tr>
+            <tr>
+                <td>Until</td>
+                <td><code>until condição; do cmd; done</code></td>
+                <td>Loop até condição ser verdadeira</td>
+            </tr>
+            <tr>
+                <td>Array</td>
+                <td><code>arr=(elem1 elem2)</code></td>
+                <td>Lista de elementos</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="exemplo-completo">
+    <h2>Exemplo Completo de Script</h2>
+    <ul class="commands">
+        <li><pre><code><strong>#!/bin/bash
+
+# Função para verificar se é número
+eh_numero() {
+    [[ $1 =~ ^[0-9]+$ ]]
+}
+
+# Função principal
+processar_dados() {
+    local nome=$1
+    local idade=$2
+    
+    if ! eh_numero "$idade"; then
+        echo "Erro: Idade deve ser um número"
+        return 1
+    fi
+    
+    if [[ $idade -ge 18 ]]; then
+        echo "$nome é maior de idade"
+    else
+        echo "$nome é menor de idade"
+    fi
+}
+
+# Array de usuários
+usuarios=("João:25" "Maria:17" "Pedro:30")
+
+# Processar cada usuário
+for usuario in "${usuarios[@]}"; do
+    nome="${usuario%:*}"
+    idade="${usuario#*:}"
+    processar_dados "$nome" "$idade"
+done
+
+echo "Processamento concluído!"</strong></code></pre></li>
+    </ul>
+</section>
+
+<section class="exemplo-completo">
+    <h2>Exemplo Completo de Script com Menu Interativo e Banner ANSI</h2>
+    <ul class="commands">
+        <li><pre><code><strong>#!/bin/bash
+
+# === Cores e estilos ===
+VERDE="\033[1;32m"
+AMARELO="\033[1;33m"
+AZUL="\033[1;34m"
+BRANCO="\033[1;37m"
+VERMELHO="\033[1;31m"
+RESET="\033[0m"
+
+# === Banner ANSI ===
+banner() {
+    clear
+    echo -e "${AZUL}"
+    echo "╔════════════════════════════════════════╗"
+    echo "║                                        ║"
+    echo "║   ███████╗███████╗██████╗ ██╗   ██╗    ║"
+    echo "║   ██╔════╝██╔════╝██╔══██╗██║   ██║    ║"
+    echo "║   ███████╗█████╗  ██████╔╝██║   ██║    ║"
+    echo "║   ╚════██║██╔══╝  ██╔══██╗██║   ██║    ║"
+    echo "║   ███████║███████╗██║  ██║╚██████╔╝    ║"
+    echo "║   ╚══════╝╚══════╝╚═╝  ╚═╝ ╚═════╝     ║"
+    echo "║                                        ║"
+    echo "╚════════════════════════════════════════╝"
+    echo -e "${VERDE}          Ferramenta de Sistema v1.0${RESET}"
+    echo
+}
+
+# === Função do menu ===
+menu() {
+    banner
+    echo -e "${VERDE}1)${RESET} ${BRANCO}Listar arquivos${RESET}"
+    echo -e "${VERDE}2)${RESET} ${BRANCO}Mostrar diretório atual${RESET}"
+    echo -e "${VERDE}3)${RESET} ${BRANCO}Ver data e hora${RESET}"
+    echo -e "${VERDE}4)${RESET} ${BRANCO}Sair${RESET}"
+    echo
+    echo -ne "${VERDE}Escolha uma opção:${RESET} "
+    read opcao
+}
+
+# === Loop principal ===
+while true; do
+    menu
+    clear
+    banner
+
+    case $opcao in
+        1)
+            echo -e "${AZUL}==> Listando arquivos...${RESET}"
+            echo -e "${AZUL}"
+            ls
+            echo -e "${RESET}"
+            ;;
+        2)
+            echo -e "${AZUL}==> Diretório atual:${RESET}"
+            echo -e "${AZUL}"
+            pwd
+            echo -e "${RESET}"
+            ;;
+        3)
+            echo -e "${AZUL}==> Data e hora atuais:${RESET}"
+            echo -e "${AZUL}"
+            date
+            echo -e "${RESET}"
+            ;;
+        4)
+            echo -e "${VERMELHO}Saindo...${RESET}"
+            break
+            ;;
+        *)
+            echo -e "${VERMELHO}Opção inválida!${RESET}"
+            ;;
+    esac
+
+    echo
+    echo -e "${VERDE}Pressione ENTER para voltar ao menu...${RESET}"
+    read
+done</strong></code></pre></li>
+</section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 - Portal Hackers Brasil | Todos os direitos reservados</p>
+        <div class="redes-sociais">
+            <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

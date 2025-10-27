@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Biblioteca de Modais</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #0f0;
+    }
+
+    h3 {
+      color: #0f0;
+      margin-top: 30px;
+    }
+
+    button {
+      background-color: #0f0;
+      color: #000;
+      padding: 10px 20px;
+      border: none;
+      margin: 5px 5px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .codigo {
+      display: none;
+      background-color: #222;
+      color: #0f0;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #0f0;
+      overflow-x: auto;
+    }
+
+    .submenu, .secao {
+      display: none;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: #222;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .modal-content h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #111;
+      color: #fff;
+      border: 1px solid #444;
+      border-radius: 5px;
+    }
+
+    .senha-container {
+      position: relative;
+    }
+
+    .senha-container i {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 15px;
+      font-size: 22px;
+      color: #aaa;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>📦 Biblioteca de Modais</h1>
+<p>Explore os diferentes estilos de modais disponíveis para usar em seus projetos. Cada estilo contém variações completas de Login, Cadastro, Redefinição de Senha e Token de Confirmação.</p>
+
+<!-- Menu Estilos -->
+<div class="estilos">
+  <button onclick="mostrarSubmenu('estilo1')">🎨 Estilo 1</button>
+</div>
+
+<!-- Submenu Estilo 1 -->
+<div class="submenu" id="submenu-estilo1">
+  <h3>Estilo 1</h3>
+  <button onclick="mostrarSecao('login')">🔐 Login</button>
+  <button onclick="mostrarSecao('criarConta')">🧾 Criar Conta</button>
+  <button>🔄 Redefinir Senha</button>
+  <button>📨 Token de Confirmação</button>
+</div>
+
+<!-- Seção de Login -->
+<div class="secao" id="secao-login">
+  <h3>Login</h3>
+  <button onclick="abrirModal('modalLogin')">🔐 Ver Modal Login</button>
+  <button onclick="mostrarCodigo('html')">📄 Mostrar HTML</button>
+  <button onclick="mostrarCodigo('css')">🎨 Mostrar CSS</button>
+  <button onclick="mostrarCodigo('js')">⚙ Mostrar JS</button>
+  <button onclick="mostrarCodigo('links')">📎 Mostrar Links</button>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modalLogin">
+  <div class="modal-content">
+    <span class="close" onclick="fecharModal('modalLogin')">&times;</span>
+    <h2>Login</h2>
+    <input type="text" placeholder="E-mail ou Usuário">
+    <div class="senha-container">
+      <input type="password" id="senhaLogin" placeholder="Senha">
+      <i class="fas fa-eye-slash" onclick="toggleSenha(this, 'senhaLogin')"></i>
+    </div>
+    <button>Entrar</button>
+
+    <!-- Links abaixo do botão -->
+    <div style="margin-top: 15px; text-align: center;">
+      <a href="#" onclick="abrirModal('modalRecuperarSenha')" style="color: #00f; text-decoration: underline; margin-right: 15px;">Esqueceu a senha?</a>
+      <a href="#" onclick="abrirModal('modalCadastro')" style="color: #0f0; text-decoration: underline;">Criar Conta</a>
+    </div>
+  </div>
+</div>
+
+<!-- Códigos -->
+<!-- Códigos -->
+<div class="codigo" id="codigo-html">
+  <div style="text-align: right;">
+    <button onclick="fecharCodigo('html')">❌ Fechar</button>
+  </div>
+  <pre><code>&lt;div class="modal" id="modalLogin"&gt;
+  &lt;div class="modal-content"&gt;
+    &lt;span class="close" onclick="fecharModal('modalLogin')"&gt;&amp;times;&lt;/span&gt;
+    &lt;h2&gt;Login&lt;/h2&gt;
+    &lt;input type="text" placeholder="E-mail ou Usuário"&gt;
+    &lt;div class="senha-container"&gt;
+      &lt;input type="password" id="senhaLogin" placeholder="Senha"&gt;
+      &lt;i class="fas fa-eye-slash" onclick="toggleSenha(this, 'senhaLogin')"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;button&gt;Entrar&lt;/button&gt;
+    &lt;div style="margin-top: 15px; text-align: center;"&gt;
+      &lt;a href="#" onclick="abrirModal('modalRecuperarSenha')" style="color: #00f; text-decoration: underline; margin-right: 15px;"&gt;Esqueceu a senha?&lt;/a&gt;
+      &lt;a href="#" onclick="abrirModal('modalCadastro')" style="color: #0f0; text-decoration: underline;"&gt;Criar Conta&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+
+<div class="codigo" id="codigo-css">
+  <div style="text-align: right;">
+    <button onclick="fecharCodigo('css')">❌ Fechar</button>
+  </div>
+  <pre><code>&lt;style&gt;
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background-color: #222;
+  padding: 30px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+}
+.modal-content h2 {
+  margin-top: 0;
+  text-align: center;
+}
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 5px;
+}
+.senha-container {
+  position: relative;
+}
+.senha-container i {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  font-size: 22px;
+  color: #aaa;
+  cursor: pointer;
+}
+&lt;/style&gt;
+</code></pre>
+</div>
+
+<div class="codigo" id="codigo-js">
+  <div style="text-align: right;">
+    <button onclick="fecharCodigo('js')">❌ Fechar</button>
+  </div>
+  <pre><code>&lt;script&gt;
+function abrirModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+function fecharModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+function toggleSenha(idCampo) {
+  const campo = document.getElementById(idCampo);
+  const icone = document.getElementById('toggleIcon');
+  if (campo.type === 'password') {
+    campo.type = 'text';
+    icone.classList.remove('fa-eye-slash');
+    icone.classList.add('fa-eye');
+  } else {
+    campo.type = 'password';
+    icone.classList.remove('fa-eye');
+    icone.classList.add('fa-eye-slash');
+  }
+}
+window.onclick = function(event) {
+  const modal = document.getElementById('modalLogin');
+  if (event.target === modal) {
+    modal.style.display = 'none';
+  }
+}
+&lt;/script&gt;</code></pre>
+</div>
+
+<div class="codigo" id="codigo-links">
+  <div style="text-align: right;">
+    <button onclick="fecharCodigo('links')">❌ Fechar</button>
+  </div>
+  <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"&gt;</code></pre>
+</div>
+
+<!-- Seção Criar Conta -->
+<div class="secao" id="secao-criarConta">
+  <h3>Criar Conta</h3>
+  <button onclick="abrirModal('modalCriarConta')">🧾 Ver Modal Criar Conta</button>
+  <button onclick="mostrarCodigo('htmlCriar')">📄 Mostrar HTML</button>
+  <button onclick="mostrarCodigo('cssCriar')">🎨 Mostrar CSS</button>
+  <button onclick="mostrarCodigo('jsCriar')">⚙ Mostrar JS</button>
+  <button onclick="mostrarCodigo('linksCriar')">📎 Mostrar Links</button>
+</div>
+
+<!-- Modal Criar Conta -->
+<div class="modal" id="modalCriarConta">
+  <div class="modal-content">
+    <span class="close" onclick="fecharModal('modalCriarConta')">&times;</span>
+    <h2>Criar Conta</h2>
+
+    <input type="text" placeholder="Nome Completo">
+    <input type="email" placeholder="E-mail">
+    <input type="text" placeholder="Usuário">
+
+    <div class="senha-container">
+      <input type="password" id="senhaCriar" placeholder="Senha">
+      <i class="fas fa-eye-slash" onclick="toggleSenha(this, 'senhaCriar')"></i>
+    </div>
+
+    <div class="senha-container">
+      <input type="password" id="confirmarSenha" placeholder="Confirmar Senha">
+      <i class="fas fa-eye-slash" onclick="toggleSenha(this, 'confirmarSenha')"></i>
+    </div>
+
+    <button>Criar Conta</button>
+  </div>
+</div>
+
+<!-- Códigos -->
+<div class="codigo" id="codigo-htmlCriar">
+  <div style="text-align: right;">
+    <button onclick="fecharCodigo('htmlCriar')">❌ Fechar</button>
+  </div>
+
+<!-- Códigos -->
+<div class="codigo" id="codigo-html">
+  <div style="text-align: right;">
+    <button onclick="fecharCodigo('html')">❌ Fechar</button>
+  </div>
+
+  <pre><code>&lt;div class="modal" id="modalCriarConta"&gt;
+  &lt;div class="modal-content"&gt;
+    &lt;span class="close" onclick="fecharModal('modalCriarConta')"&gt;&amp;times;&lt;/span&gt;
+    &lt;h2&gt;Criar Conta&lt;/h2&gt;
+    &lt;input type="text" placeholder="Nome Completo"&gt;
+    &lt;input type="email" placeholder="E-mail"&gt;
+    &lt;input type="text" placeholder="Usuário"&gt;
+    &lt;div class="senha-container"&gt;
+      &lt;input type="password" id="senhaCadastro" placeholder="Senha"&gt;
+      &lt;i class="fas fa-eye-slash" onclick="toggleSenha(this, 'senhaCadastro')"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;div class="senha-container"&gt;
+      &lt;input type="password" id="confirmarSenha" placeholder="Confirmar Senha"&gt;
+      &lt;i class="fas fa-eye-slash" onclick="toggleSenha(this, 'confirmarSenha')"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;button&gt;Criar Conta&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+</div>
+
+<div class="codigo" id="codigo-css-cadastro">
+  <div style="text-align: right;">
+    <button onclick="fecharCodigo('criar-conta-css')">❌ Fechar</button>
+  </div>
+  <pre><code>&lt;style&gt;
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background-color: #222;
+  padding: 30px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+}
+.modal-content h2 {
+  margin-top: 0;
+  text-align: center;
+}
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 5px;
+}
+.senha-container {
+  position: relative;
+}
+.senha-container i {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  font-size: 22px;
+  color: #aaa;
+  cursor: pointer;
+}
+&lt;/style&gt;
+</code></pre>
+</div>
+
+<div class="codigo" id="codigo-js-cadastro">
+  <div style="text-align: right;">
+    <button onclick="fecharCodigo('criar-conta-js')">❌ Fechar</button>
+  </div>
+  <pre><code>&lt;script&gt;
+function abrirModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+
+function fecharModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+function toggleSenha(icone, idCampo) {
+  const campo = document.getElementById(idCampo);
+  if (campo.type === 'password') {
+    campo.type = 'text';
+    icone.classList.remove('fa-eye-slash');
+    icone.classList.add('fa-eye');
+  } else {
+    campo.type = 'password';
+    icone.classList.remove('fa-eye');
+    icone.classList.add('fa-eye-slash');
+  }
+}
+
+window.onclick = function(event) {
+  const modais = document.querySelectorAll('.modal');
+  modais.forEach(function(modal) {
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+}
+&lt;/script&gt;
+</code></pre>
+</div>
+
+<div class="codigo" id="codigo-links">
+  <div style="text-align: right;">
+    <button onclick="fecharCodigo('links')">❌ Fechar</button>
+  </div>
+  <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"&gt;</code></pre>
+</div>
+
+
+<!-- Scripts -->
+<script>
+function mostrarSubmenu(estilo) {
+  document.querySelectorAll('.submenu').forEach(e => e.style.display = 'none');
+  document.querySelectorAll('.secao').forEach(e => e.style.display = 'none');
+  document.getElementById('submenu-' + estilo).style.display = 'block';
+}
+function mostrarSecao(secao) {
+  document.querySelectorAll('.secao').forEach(e => e.style.display = 'none');
+  document.getElementById('secao-' + secao).style.display = 'block';
+}
+function mostrarCodigo(tipo) {
+  document.getElementById('codigo-' + tipo).style.display = 'block';
+}
+function fecharCodigo(tipo) {
+  document.getElementById('codigo-' + tipo).style.display = 'none';
+}
+
+function abrirModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+
+function fecharModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+window.onclick = function(event) {
+  const modal = document.getElementById('modalLogin');
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+}
+
+function toggleSenha(icone, idCampo) {
+  const campo = document.getElementById(idCampo);
+
+  if (campo.type === 'password') {
+    campo.type = 'text';
+    icone.classList.remove('fa-eye-slash');
+    icone.classList.add('fa-eye');
+  } else {
+    campo.type = 'password';
+    icone.classList.remove('fa-eye');
+    icone.classList.add('fa-eye-slash');
+  }
+}
+</script>
+
+</body>
+</html>
