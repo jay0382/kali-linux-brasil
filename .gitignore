@@ -1,0 +1,27 @@
+# Credenciais e configurações
+.env
+*.env*
+config.php
+database.ini
+*.key
+*.pem
+
+# Logs e temporários
+*.log
+logs/
+tmp/
+temp/
+cache/
+
+# Backups
+*.bak
+*.backup
+
+# Sistema
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Usuário
+uploads/
